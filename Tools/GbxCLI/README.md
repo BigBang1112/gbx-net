@@ -164,6 +164,8 @@ A Gbx inside a PAK or ZIP archive is only written with `-o`, because archives ar
 
 Compressed data inside a Gbx, such as a lightmap, is compared after decompressing it, because GBX.NET can compress it differently than the game did.
 
+A Gbx that `gbx` modifies or saves includes a GBX.NET signature.
+
 ### set
 
 Assigns values to members of a Gbx, then writes it like `eval -w`. Without `-o`, the input file is replaced. A folder or pattern changes [many files](#many-files). Each change is shown with its old and new value.
@@ -265,7 +267,7 @@ Every destination is checked before anything is written. Extraction fails withou
 - `--overwrite` replaces existing files.
 - `--skip-existing` keeps existing files and extracts only the missing ones, so a repeated extraction continues where the last one failed.
 
-A PAK entry that is a Gbx is saved again through GBX.NET. Other entries are written exactly as stored.
+A PAK entry that is a Gbx is saved again through GBX.NET, so it includes a GBX.NET signature. Other entries are written exactly as stored.
 
 An entry that cannot be read is reported as `<entry>: <error>`, and the other entries are still extracted. The summary counts the failed entries, and the command then exits with `1`. Each entry is written to a temporary file first, so a failed entry leaves no partial file and doesn't replace an existing one.
 

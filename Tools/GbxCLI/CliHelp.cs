@@ -37,6 +37,7 @@ internal static class CliHelp
 
             Before writing, the saved Gbx is parsed again and compared with the changed one.
             A Gbx inside an archive can only be written to another file with -o.
+            A written Gbx includes a GBX.NET signature.
 
             A folder or a path with * or ? runs on many Gbx files, such as "Maps/*.Map.Gbx" or Stadium.pak/Maps/*.
             Each file shows its values on one line, or with -w, -o or -n, whether it changed. Only changed files are written.
@@ -45,6 +46,7 @@ internal static class CliHelp
             {H}Usage:{Z} gbx set <path> <member>=<value>... [-o <path>] [-n] [--no-backup] [--force]
 
             Assigns values to members of a Gbx and writes it. Without -o, the input file is replaced.
+            A written Gbx includes a GBX.NET signature.
             A folder or a path with * or ? changes many Gbx files, such as "Maps/*.Map.Gbx". Only changed files are written.
             Example: gbx set My.Map.Gbx "MapName=Night run" Decoration=48x48Night,Stadium2020,Nadeo
 
@@ -65,7 +67,7 @@ internal static class CliHelp
 
             Runs a C# script with GBX.NET available. Arguments after the script are passed as Args,
             also when they start with -. Scripts can call Print(value) and write to Output.
-            await SaveAsync(gbx, path) writes a Gbx with the same check and backup as eval --write.
+            await SaveAsync(gbx, path) writes a Gbx with the same check, backup and GBX.NET signature as eval --write.
             GetGbxFiles(path) lists the Gbx files of a folder or pattern, like eval and set select them.
             """,
         ["verify"] = $"""
@@ -104,6 +106,7 @@ internal static class CliHelp
 
             A pattern with * or ? matches whole entry paths or their ends, and * also matches folders (Media/*).
             A pattern without wildcards selects the entry with that path, or entries ending with it.
+            A Gbx entry in a PAK is saved again through GBX.NET, so it includes a GBX.NET signature.
             """,
         ["compress"] = $"""
             {H}Usage:{Z} gbx compress <file> [-o <file>] [--no-backup]
@@ -148,6 +151,8 @@ internal static class CliHelp
             {H}Global options:{Z}
               -h, --help                      Show this help. Use gbx <command> --help for a command.
               -v, --version                   Show the version.
+
+            Gbx files that gbx modifies or saves include a GBX.NET signature.
             """);
     }
 

@@ -11,7 +11,7 @@ internal sealed class Browser
 {
     public const int PageSize = 20;
 
-    private const string HelpText = "Enter a number to open an item, .. to go back, / for the root, n and p for the next and previous page, f <pattern> to filter archive entries (f alone clears it), set <number> <value> to change a value of a Gbx, save or save as <path> to write it (add --force to write despite the check), or q to quit.";
+    private const string HelpText = "Enter a number to open an item, .. to go back, / for the root, n and p for the next and previous page, f <pattern> to filter archive entries (f alone clears it), set <number> <value> to change a value of a Gbx, save or save as <path> to write it (add --force to write despite the check), or q to quit. A saved Gbx includes a GBX.NET signature.";
 
     private readonly CliContext context;
     private readonly List<BrowserFrame> frames = [];
