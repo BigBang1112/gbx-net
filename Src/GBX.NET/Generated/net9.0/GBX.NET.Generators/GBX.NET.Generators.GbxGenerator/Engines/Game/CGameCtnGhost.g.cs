@@ -615,7 +615,6 @@ public partial class CGameCtnGhost : CGameGhost, IClass
     /// <remarks>Applied with: 0x02A, 0x02D body chunks</remarks>
     [AppliedWithChunk<Chunk0309202A>]
     [AppliedWithChunk<Chunk0309202D>]
-    [Hexadecimal]
     public uint Validate_GameRules
     {
         get => this.validate_GameRules;
