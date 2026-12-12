@@ -1,0 +1,18 @@
+CGameCtnMediaBlockInputDisplay 0x030B1000 // MediaTracker overlay for an input action
+- inherits: CGameCtnMediaBlock
+
+0x000 [TM2020]
+  CControlEffectSimi Effect
+
+0x002 (skippable) [TM2020]
+  string Action
+
+0x003 (skippable) [TM2020]
+  int[] U01 // One value per effect key in the observed map
+
+0x004 (skippable) [TM2020]
+  byte U02
+
+0x005 (skippable) [TM2020]
+  int U03
+  vec3 Color = (1, 1, 1)
