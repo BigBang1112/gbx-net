@@ -9,7 +9,11 @@ CPlugSolid2Model 0x090BB000
   CPlugSkel* Skel
   CPlugMaterialUserInst[] MaterialInsts
   CPlugLightUserModel[] LightUserModels
-  CMwNod U14
+  CPlugFileImg U14
+  CMwNod U21 // TM2020 reads and releases it without use
+  CPlugVisual[] U23 // TM2020 reads and frees it without use
+  CPlugMaterial[] U24 // TM2020 reads and frees it without use
+  CMwNod U26 // TM2020 reads and releases it without use
 
 0x001 // ShootMania Minion skin
   version

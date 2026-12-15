@@ -803,6 +803,14 @@ public static class CGameCtnMediaBlockImageBuilderExtensions
     }
 }
 
+public static class CGameCtnMediaBlockInputIconBuilderExtensions
+{
+    extension(global::GBX.NET.Engines.Game.CGameCtnMediaBlockInputIcon)
+    {
+        public static global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockInputIconBuilder Create() => new();
+    }
+}
+
 public static class CGameCtnMediaBlockInterfaceBuilderExtensions
 {
     extension(global::GBX.NET.Engines.Game.CGameCtnMediaBlockInterface)

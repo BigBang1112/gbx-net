@@ -376,6 +376,9 @@ CPlugBitmap 0x09011000
     string BitmapArrayElemName = empty
   v4=
     AdditionalParameters ImageArrayAdditional
+  v5+
+    uint U01 // read and discarded by the game, which still writes v4
+    uint U02 // read and discarded by the game, which still writes v4
 
 0x035 [TM2020]
   version

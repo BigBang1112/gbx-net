@@ -34,6 +34,8 @@ archive
   v17+
     byte AnimLodCount = 1
     float[] AnimLodDistances
+  v21+
+    int3[] U09 // 12-byte records the game reads and discards; it does not write v21
 
 archive Joint
   id Name

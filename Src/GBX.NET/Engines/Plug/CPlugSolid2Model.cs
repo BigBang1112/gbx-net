@@ -83,7 +83,8 @@ public partial class CPlugSolid2Model
         public BoxAligned[]? U08;
         public string[]? U09;
         public int[]? U10;
-        public int? U11;
+        /// <summary>Read and discarded by TM2020. Replaced by <see cref="U20"/> since version 38.</summary>
+        public int[]? U11;
         public int[]? U12;
         public int? U13;
 
@@ -92,6 +93,14 @@ public partial class CPlugSolid2Model
         public string? U17;
         public int? U18;
         public (int, int, int, int, int)[]? U19;
+        /// <summary>Identifiers kept by TM2020 since version 38, in place of <see cref="U11"/>. No runtime reader is known.</summary>
+        public string[]? U20;
+        /// <summary>Read and discarded by TM2020. Only present in version 35.</summary>
+        public int? U22;
+        /// <summary>Element count of an array that TM2020 cannot read: the game traps when it is above zero.</summary>
+        public int? U25;
+        /// <summary>Element count of an array that TM2020 cannot read: the game traps when it is above zero.</summary>
+        public int? U27;
 
         public override void ReadWrite(CPlugSolid2Model n, GbxReaderWriter rw)
         {
@@ -216,11 +225,13 @@ public partial class CPlugSolid2Model
 
                                                                             if (Version >= 23)
                                                                             {
-                                                                                rw.Int32(ref U11); // array
-
-                                                                                if (U11 > 0)
+                                                                                if (Version >= 38)
                                                                                 {
-                                                                                    throw new NotSupportedException("U11 > 0 is not supported.");
+                                                                                    rw.ArrayId(ref U20);
+                                                                                }
+                                                                                else
+                                                                                {
+                                                                                    rw.Array<int>(ref U11);
                                                                                 }
 
                                                                                 rw.Array<int>(ref U12);
@@ -268,6 +279,46 @@ public partial class CPlugSolid2Model
                                                                                                         rw.Int32(ref U19[i].Item3);
                                                                                                         rw.Int32(ref U19[i].Item4);
                                                                                                         rw.Int32(ref U19[i].Item5);
+                                                                                                    }
+
+                                                                                                    if (Version >= 35)
+                                                                                                    {
+                                                                                                        rw.NodeRef(ref U21Ref);
+
+                                                                                                        if (Version < 36)
+                                                                                                        {
+                                                                                                            rw.Int32(ref U22);
+                                                                                                        }
+                                                                                                        else
+                                                                                                        {
+                                                                                                            rw.ListNodeRef<CPlugVisual>(ref U23!);
+                                                                                                            rw.ListNodeRef<CPlugMaterial>(ref U24!);
+
+                                                                                                            if (Version >= 37)
+                                                                                                            {
+                                                                                                                rw.Int32(ref U25); // array
+
+                                                                                                                if (U25 > 0)
+                                                                                                                {
+                                                                                                                    throw new NotSupportedException("U25 > 0 is not supported.");
+                                                                                                                }
+                                                                                                            }
+                                                                                                        }
+
+                                                                                                        if (Version >= 39)
+                                                                                                        {
+                                                                                                            rw.NodeRef(ref U26Ref);
+
+                                                                                                            if (Version >= 40)
+                                                                                                            {
+                                                                                                                rw.Int32(ref U27);
+
+                                                                                                                if (U27 > 0)
+                                                                                                                {
+                                                                                                                    throw new NotSupportedException("U27 > 0 is not supported.");
+                                                                                                                }
+                                                                                                            }
+                                                                                                        }
                                                                                                     }
                                                                                                 }
                                                                                             }

@@ -4589,6 +4589,78 @@ public partial class CPlugVehicleCarPhyTuning : CPlugVehiclePhyTuning, IClass
         set => this.slowMotionDuration = value;
     }
 
+    private bool brakeChargeEnabled;
+    /// <summary>
+    /// braking forward with at least two wheels on a CPlugVehicleMaterial.BrakeChargeSurface charges a timer that scales propulsion
+    /// </summary>
+    /// <remarks>Applied with: 0x0A4 v19+ body chunk</remarks>
+    [AppliedWithChunk<Chunk090ED0A4>(19)]
+    public bool BrakeChargeEnabled
+    {
+        get => this.brakeChargeEnabled;
+        set => this.brakeChargeEnabled = value;
+    }
+
+    private int brakeChargeMinDuration = 100;
+    /// <summary>
+    /// minimum charge in ms once braking stops
+    /// </summary>
+    /// <remarks>Applied with: 0x0A4 v19+ body chunk</remarks>
+    [AppliedWithChunk<Chunk090ED0A4>(19)]
+    public int BrakeChargeMinDuration
+    {
+        get => this.brakeChargeMinDuration;
+        set => this.brakeChargeMinDuration = value;
+    }
+
+    private float brakeChargeDecayRate = 1f;
+    /// <summary>
+    /// charge ms lost per ms after braking stops
+    /// </summary>
+    /// <remarks>Applied with: 0x0A4 v19+ body chunk</remarks>
+    [AppliedWithChunk<Chunk090ED0A4>(19)]
+    public float BrakeChargeDecayRate
+    {
+        get => this.brakeChargeDecayRate;
+        set => this.brakeChargeDecayRate = value;
+    }
+
+    private PlugCurve? brakeChargeAccelCoef;
+    /// <summary>
+    /// propulsion coefficient from the charge in ms
+    /// </summary>
+    /// <remarks>Applied with: 0x0A4 v19+ body chunk</remarks>
+    [AppliedWithChunk<Chunk090ED0A4>(19)]
+    public PlugCurve? BrakeChargeAccelCoef
+    {
+        get => this.brakeChargeAccelCoef;
+        set => this.brakeChargeAccelCoef = value;
+    }
+
+    private int brakeChargeMaxDuration = 1500;
+    /// <summary>
+    /// charge cap in ms
+    /// </summary>
+    /// <remarks>Applied with: 0x0A4 v20+ body chunk</remarks>
+    [AppliedWithChunk<Chunk090ED0A4>(20)]
+    public int BrakeChargeMaxDuration
+    {
+        get => this.brakeChargeMaxDuration;
+        set => this.brakeChargeMaxDuration = value;
+    }
+
+    private PlugCurve? brakeChargeWeightFromSpeed;
+    /// <summary>
+    /// weight of BrakeChargeAccelCoef from the speed in km/h
+    /// </summary>
+    /// <remarks>Applied with: 0x0A4 v20+ body chunk</remarks>
+    [AppliedWithChunk<Chunk090ED0A4>(20)]
+    public PlugCurve? BrakeChargeWeightFromSpeed
+    {
+        get => this.brakeChargeWeightFromSpeed;
+        set => this.brakeChargeWeightFromSpeed = value;
+    }
+
     private int reactorBoostEnabled;
     /// <remarks>Applied with: 0x0A7 body chunk</remarks>
     [AppliedWithChunk<Chunk090ED0A7>]
@@ -5606,6 +5678,12 @@ public partial class CPlugVehicleCarPhyTuning : CPlugVehiclePhyTuning, IClass
         ((CPlugVehicleCarPhyTuning)clone).slowMotionTimeScaleCoef = context.Clone(this.slowMotionTimeScaleCoef)!;
         ((CPlugVehicleCarPhyTuning)clone).slowMotionTimeScaleMin = context.Clone(this.slowMotionTimeScaleMin)!;
         ((CPlugVehicleCarPhyTuning)clone).slowMotionDuration = context.Clone(this.slowMotionDuration)!;
+        ((CPlugVehicleCarPhyTuning)clone).brakeChargeEnabled = context.Clone(this.brakeChargeEnabled)!;
+        ((CPlugVehicleCarPhyTuning)clone).brakeChargeMinDuration = context.Clone(this.brakeChargeMinDuration)!;
+        ((CPlugVehicleCarPhyTuning)clone).brakeChargeDecayRate = context.Clone(this.brakeChargeDecayRate)!;
+        ((CPlugVehicleCarPhyTuning)clone).brakeChargeAccelCoef = context.Clone(this.brakeChargeAccelCoef)!;
+        ((CPlugVehicleCarPhyTuning)clone).brakeChargeMaxDuration = context.Clone(this.brakeChargeMaxDuration)!;
+        ((CPlugVehicleCarPhyTuning)clone).brakeChargeWeightFromSpeed = context.Clone(this.brakeChargeWeightFromSpeed)!;
         ((CPlugVehicleCarPhyTuning)clone).reactorBoostEnabled = context.Clone(this.reactorBoostEnabled)!;
         ((CPlugVehicleCarPhyTuning)clone).reactorBoostDuration = context.Clone(this.reactorBoostDuration)!;
         ((CPlugVehicleCarPhyTuning)clone).damageEnabled = context.Clone(this.damageEnabled)!;
@@ -10708,7 +10786,7 @@ public partial class CPlugVehicleCarPhyTuning : CPlugVehiclePhyTuning, IClass
     /// CPlugVehicleCarPhyTuning 0x0A4 chunk
     /// </summary>
     [Chunk(0x090ED0A4)]
-    [ChunkGameVersion(GameVersion.TM2020, 18)]
+    [ChunkGameVersion(GameVersion.TM2020, 20)]
     public partial class Chunk090ED0A4 : Chunk<CPlugVehicleCarPhyTuning>, IVersionable
     {
         public override uint Id => 0x090ED0A4;
@@ -10770,7 +10848,7 @@ public partial class CPlugVehicleCarPhyTuning : CPlugVehiclePhyTuning, IClass
         public override void ReadWrite(CPlugVehicleCarPhyTuning n, GbxReaderWriter rw)
         {
             rw.VersionInt32(this);
-            if (Version > 18)
+            if (Version > 20)
             {
                 throw new global::GBX.NET.Exceptions.ChunkVersionNotSupportedException(Version);
             }
@@ -10870,6 +10948,20 @@ public partial class CPlugVehicleCarPhyTuning : CPlugVehiclePhyTuning, IClass
             if (Version >= 18)
             {
                 rw.Int32(ref U23);
+            }
+
+            if (Version >= 19)
+            {
+                rw.Boolean(ref n.brakeChargeEnabled);
+                rw.Int32(ref n.brakeChargeMinDuration);
+                rw.Single(ref n.brakeChargeDecayRate);
+                rw.ReadableWritable<PlugCurve>(ref n.brakeChargeAccelCoef, version: Version);
+            }
+
+            if (Version >= 20)
+            {
+                rw.Int32(ref n.brakeChargeMaxDuration);
+                rw.ReadableWritable<PlugCurve>(ref n.brakeChargeWeightFromSpeed, version: Version);
             }
         }
     }

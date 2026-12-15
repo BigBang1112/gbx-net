@@ -1,6 +1,9 @@
 CGamePlayerProfileChunk_EditorSettings 0x03163000
 - inherits: CGamePlayerProfileChunk
 
+archive
+  PluginInfo[] PluginInfos
+
 0x000 (skippable) [MP3.v1, TMT.v1, MP4.v1, TM2020.v1]
   version
   PluginInfo[] PluginInfos
@@ -11,6 +14,14 @@ CGamePlayerProfileChunk_EditorSettings 0x03163000
 
 0x002 (skippable) [MP4, TM2020]
   bool
+
+0x003 (skippable) [TM2020]
+  version
+  bool BlocksOfTheMonth_ShowNotifications
+  id[] BlocksOfTheMonth_SeenBlocks // blocks of the month already seen; ids no longer in the monthly list are pruned
+
+0x004 (skippable) [TM2020]
+  float MapEditorInventoryScale = 1 // clamped to 0.5-2
 
 archive PluginInfo
   int Version

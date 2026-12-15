@@ -213,7 +213,7 @@ CGameCtnGhost 0x03092000 // A ghost.
   string Validate_GameModeCustomData
 
 0x02A (skippable) [TM2020] // validation game rules and race start time
-  uint Validate_GameRules = 1 (hex) // packed gameplay settings, including multi-bit fields; also serialized in 0x02D
+  uint Validate_GameRules = 1 // packed gameplay settings, including multi-bit fields; also serialized in 0x02D
   int? Validate_RaceStartTime (time) // simulation time, also serialized in 0x02D
 
 0x02B (skippable) [TM2020.v1] // race result TM2020
@@ -243,7 +243,7 @@ CGameCtnGhost 0x03092000 // A ghost.
   unixtime? WalltimeEndTimestamp
   string Validate_TitleId
   checksum256? Validate_TitleChecksum
-  uint Validate_GameRules (hex)
+  uint Validate_GameRules
   int? Validate_RaceStartTime (time)
   int? Validate_ValidationSeed
   int SimulationFlags // bit 0 is SteeringWheelSensitivity
@@ -251,6 +251,10 @@ CGameCtnGhost 0x03092000 // A ghost.
 
 0x02E (skippable) [TM2020]
   string SkinCustomization
+
+0x02F (skippable) [TM2020]
+  data Validate_ValidationBytecode // LZ4-compressed bytecode (map record attempt binaryString) that uses Validate_ValidationSeed to perturb the car during the run, empty when the seed comes from the server login
+  string Validate_ServerLogin
 
 0x0304F001 (skippable, ignore, not-remapped) [TMF] // TMCP
 

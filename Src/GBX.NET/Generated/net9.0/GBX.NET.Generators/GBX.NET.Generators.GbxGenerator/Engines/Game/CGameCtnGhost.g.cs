@@ -615,7 +615,6 @@ public partial class CGameCtnGhost : CGameGhost, IClass
     /// <remarks>Applied with: 0x02A, 0x02D body chunks</remarks>
     [AppliedWithChunk<Chunk0309202A>]
     [AppliedWithChunk<Chunk0309202D>]
-    [Hexadecimal]
     public uint Validate_GameRules
     {
         get => this.validate_GameRules;
@@ -686,6 +685,27 @@ public partial class CGameCtnGhost : CGameGhost, IClass
     {
         get => this.simulationFlags;
         set => this.simulationFlags = value;
+    }
+
+    private byte[]? validate_ValidationBytecode;
+    /// <summary>
+    /// LZ4-compressed bytecode (map record attempt binaryString) that uses Validate_ValidationSeed to perturb the car during the run, empty when the seed comes from the server login
+    /// </summary>
+    /// <remarks>Applied with: 0x02F body chunk</remarks>
+    [AppliedWithChunk<Chunk0309202F>]
+    public byte[]? Validate_ValidationBytecode
+    {
+        get => this.validate_ValidationBytecode;
+        set => this.validate_ValidationBytecode = value;
+    }
+
+    private string? validate_ServerLogin;
+    /// <remarks>Applied with: 0x02F body chunk</remarks>
+    [AppliedWithChunk<Chunk0309202F>]
+    public string? Validate_ServerLogin
+    {
+        get => this.validate_ServerLogin;
+        set => this.validate_ServerLogin = value;
     }
 
     public NodeRefView References => new(this);
@@ -781,6 +801,8 @@ public partial class CGameCtnGhost : CGameGhost, IClass
         ((CGameCtnGhost)clone).walltimeEndTimestamp = context.Clone(this.walltimeEndTimestamp)!;
         ((CGameCtnGhost)clone).hasInputs = context.Clone(this.hasInputs)!;
         ((CGameCtnGhost)clone).simulationFlags = context.Clone(this.simulationFlags)!;
+        ((CGameCtnGhost)clone).validate_ValidationBytecode = context.CloneArray(this.validate_ValidationBytecode)!;
+        ((CGameCtnGhost)clone).validate_ServerLogin = context.Clone(this.validate_ServerLogin)!;
         ((CGameCtnGhost)clone).ghostUid = context.Clone(this.ghostUid)!;
         ((CGameCtnGhost)clone).inputs = context.Clone(this.inputs)!;
         ((CGameCtnGhost)clone).AlwaysOfficialData = context.Clone(this.AlwaysOfficialData)!;
@@ -2033,6 +2055,28 @@ public partial class CGameCtnGhost : CGameGhost, IClass
     }
 
     /// <summary>
+    /// CGameCtnGhost 0x02F skippable chunk
+    /// </summary>
+    [Chunk(0x0309202F)]
+    [ChunkGameVersion(GameVersion.TM2020)]
+    public partial class Chunk0309202F : SkippableChunk<CGameCtnGhost>
+    {
+        public override uint Id => 0x0309202F;
+        public override GameVersion GameVersion => GameVersion.TM2020;
+
+        internal override void DeepCloneFields(Chunk clone, DeepCloneContext context)
+        {
+            base.DeepCloneFields(clone, context);
+        }
+
+        public override void ReadWrite(CGameCtnGhost n, GbxReaderWriter rw)
+        {
+            rw.Data(ref n.validate_ValidationBytecode);
+            rw.String(ref n.validate_ServerLogin);
+        }
+    }
+
+    /// <summary>
     /// CGameCtnGhost 0xFFE skippable chunk (TICK)
     /// </summary>
     [Chunk(0x03092FFE, "TICK")]
@@ -2798,6 +2842,7 @@ public partial class CGameCtnGhost : CGameGhost, IClass
         0x0309202C => new Chunk0309202C(),
         0x0309202D => new Chunk0309202D(),
         0x0309202E => new Chunk0309202E(),
+        0x0309202F => new Chunk0309202F(),
         0x03092FFE => new Chunk03092FFE(),
         0xBB111201 => new ChunkBB111201(),
         _ => base.NewChunk(chunkId),

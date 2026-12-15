@@ -248,6 +248,18 @@ public partial class CPlugVehicleMaterial : CMwNod, IClass
         set => this.drifting_InputSteerSensitivityFromSpeed = value;
     }
 
+    private bool brakeChargeSurface;
+    /// <summary>
+    /// enables CPlugVehicleCarPhyTuning.BrakeChargeEnabled on this material
+    /// </summary>
+    /// <remarks>Applied with: 0x010 v16+ body chunk</remarks>
+    [AppliedWithChunk<Chunk090F1010>(16)]
+    public bool BrakeChargeSurface
+    {
+        get => this.brakeChargeSurface;
+        set => this.brakeChargeSurface = value;
+    }
+
     public NodeRefView References => new(this);
     public readonly struct NodeRefView
     {
@@ -293,6 +305,7 @@ public partial class CPlugVehicleMaterial : CMwNod, IClass
         ((CPlugVehicleMaterial)clone).m6_MaterialHeightDetail_Enable = context.Clone(this.m6_MaterialHeightDetail_Enable)!;
         ((CPlugVehicleMaterial)clone).drifting_TransfertForceCoef = context.Clone(this.drifting_TransfertForceCoef)!;
         ((CPlugVehicleMaterial)clone).drifting_InputSteerSensitivityFromSpeed = context.Clone(this.drifting_InputSteerSensitivityFromSpeed)!;
+        ((CPlugVehicleMaterial)clone).brakeChargeSurface = context.Clone(this.brakeChargeSurface)!;
     }
 
     public CPlugVehicleMaterial()
@@ -703,7 +716,7 @@ public partial class CPlugVehicleMaterial : CMwNod, IClass
     /// CPlugVehicleMaterial 0x010 chunk (physics)
     /// </summary>
     [Chunk(0x090F1010, "physics")]
-    [ChunkGameVersion(GameVersion.MP3 | GameVersion.MP4 | GameVersion.TM2020, 3, 7, 14)]
+    [ChunkGameVersion(GameVersion.MP3 | GameVersion.MP4 | GameVersion.TM2020, 3, 7, 16)]
     public partial class Chunk090F1010 : Chunk<CPlugVehicleMaterial>, IVersionable
     {
         public override uint Id => 0x090F1010;
@@ -711,7 +724,7 @@ public partial class CPlugVehicleMaterial : CMwNod, IClass
         {
             <= 3 => GameVersion.MP3 | GameVersion.MP4 | GameVersion.TM2020,
             <= 7 => GameVersion.MP4 | GameVersion.TM2020,
-            <= 14 => GameVersion.TM2020,
+            <= 16 => GameVersion.TM2020,
             _ => GameVersion.MP3 | GameVersion.MP4 | GameVersion.TM2020,
         };
         public int Version { get; set; }
@@ -727,6 +740,9 @@ public partial class CPlugVehicleMaterial : CMwNod, IClass
         public int U30;
         public PlugCurve? U31;
         public int U32;
+        public float U33;
+        public PlugCurve? U34;
+        public PlugCurve? U35;
 
         public Chunk090F1010() : this(GameVersion.Unspecified)
         {
@@ -744,7 +760,7 @@ public partial class CPlugVehicleMaterial : CMwNod, IClass
             }
             else if (gameVersion == GameVersion.TM2020)
             {
-                Version = 14;
+                Version = 16;
             }
 
             U25 = 3;
@@ -768,12 +784,15 @@ public partial class CPlugVehicleMaterial : CMwNod, IClass
             ((Chunk090F1010)clone).U30 = context.Clone(this.U30)!;
             ((Chunk090F1010)clone).U31 = context.Clone(this.U31)!;
             ((Chunk090F1010)clone).U32 = context.Clone(this.U32)!;
+            ((Chunk090F1010)clone).U33 = context.Clone(this.U33)!;
+            ((Chunk090F1010)clone).U34 = context.Clone(this.U34)!;
+            ((Chunk090F1010)clone).U35 = context.Clone(this.U35)!;
         }
 
         public override void ReadWrite(CPlugVehicleMaterial n, GbxReaderWriter rw)
         {
             rw.VersionInt32(this);
-            if (Version > 14)
+            if (Version > 16)
             {
                 throw new global::GBX.NET.Exceptions.ChunkVersionNotSupportedException(Version);
             }
@@ -869,6 +888,18 @@ public partial class CPlugVehicleMaterial : CMwNod, IClass
             {
                 rw.ReadableWritable<PlugCurve>(ref U31, version: Version- 12);
                 rw.Int32(ref U32);
+            }
+
+            if (Version >= 15)
+            {
+                rw.Single(ref U33);
+                rw.ReadableWritable<PlugCurve>(ref U34, version: Version);
+                rw.ReadableWritable<PlugCurve>(ref U35, version: Version);
+            }
+
+            if (Version >= 16)
+            {
+                rw.Boolean(ref n.brakeChargeSurface);
             }
         }
     }

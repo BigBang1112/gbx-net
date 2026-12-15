@@ -136,6 +136,16 @@ public partial class CPlugSkel : CMwNod, IClass, IReadableWritable, IReadable, I
         set => this.animLodDistances = value;
     }
 
+    private Int3[]? u09;
+    /// <summary>
+    /// 12-byte records the game reads and discards; it does not write v21
+    /// </summary>
+    public Int3[]? U09
+    {
+        get => this.u09;
+        set => this.u09 = value;
+    }
+
     internal override void DeepCloneFields(CMwNod clone, DeepCloneContext context)
     {
         base.DeepCloneFields(clone, context);
@@ -153,6 +163,7 @@ public partial class CPlugSkel : CMwNod, IClass, IReadableWritable, IReadable, I
         ((CPlugSkel)clone).u08 = context.CloneArray(this.u08)!;
         ((CPlugSkel)clone).animLodCount = context.Clone(this.animLodCount)!;
         ((CPlugSkel)clone).animLodDistances = context.CloneArray(this.animLodDistances)!;
+        ((CPlugSkel)clone).u09 = context.CloneArray(this.u09)!;
     }
 
     public CPlugSkel()
@@ -228,6 +239,11 @@ public partial class CPlugSkel : CMwNod, IClass, IReadableWritable, IReadable, I
         {
             rw.Byte(ref this.animLodCount);
             rw.Array<float>(ref this.animLodDistances!);
+        }
+
+        if (v >= 21)
+        {
+            rw.Array<Int3>(ref this.u09!);
         }
     }
 

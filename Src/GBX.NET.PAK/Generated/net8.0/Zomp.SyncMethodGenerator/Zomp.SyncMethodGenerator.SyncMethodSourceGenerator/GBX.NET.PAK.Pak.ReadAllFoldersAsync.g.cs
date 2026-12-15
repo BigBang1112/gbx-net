@@ -18,7 +18,7 @@ public partial class Pak
 {
     private static global::GBX.NET.PAK.PakFolder[] ReadAllFolders(global::GBX.NET.PAK.AsyncGbxReader r)
     {
-        var numFolders = r.ReadInt32();
+        var numFolders = r.ReadCount(minRecordSize: 8); // parent index and name length
         var allFolders = new global::GBX.NET.PAK.PakFolder[numFolders];
 
         for (var i = 0; i < numFolders; i++)

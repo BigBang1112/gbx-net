@@ -150,8 +150,8 @@ enum MaterialId
   Green
   Plastic
   DevDebug
-  Free3
-  XXX_Null
+  Tarmac = 79 // TM2020 since the 2026-12-01 build
+  XXX_Null = 80
 
 enum GameplayId
   None

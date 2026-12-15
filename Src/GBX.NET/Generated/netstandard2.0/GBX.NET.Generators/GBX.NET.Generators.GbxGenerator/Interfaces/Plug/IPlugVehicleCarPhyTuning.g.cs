@@ -590,6 +590,12 @@ public partial interface IPlugVehicleCarPhyTuningTM2020 : IPlugVehicleCarPhyTuni
     float? AirControlXOrientationThresholdDeg { get; set; }
     bool? AirControlXYEnabled { get; set; }
     PlugCurve? AirControlYAccelFromAngularSpeed { get; set; }
+    PlugCurve? BrakeChargeAccelCoef { get; set; }
+    float BrakeChargeDecayRate { get; set; }
+    bool BrakeChargeEnabled { get; set; }
+    int BrakeChargeMaxDuration { get; set; }
+    int BrakeChargeMinDuration { get; set; }
+    PlugCurve? BrakeChargeWeightFromSpeed { get; set; }
     PlugCurve? BrakeForceCoefFromWetness { get; set; }
     IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTM2020>? CameraModels_Alternate { get; set; }
     bool DamageEnabled { get; set; }

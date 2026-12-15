@@ -98,6 +98,30 @@ internal sealed partial class AsyncGbxReader : IDisposable, IAsyncDisposable
         return Encoding.UTF8.GetString(await ReadBytesAsync(length, cancellationToken)); 
     }
 
+    /// <summary>
+    /// Reads a record count and rejects one whose records can't fit in the stream, so a header decrypted with a wrong key fails before it allocates.
+    /// </summary>
+    /// <param name="minRecordSize">Smallest size of one record in bytes.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    [Zomp.SyncMethodGenerator.CreateSyncVersion]
+    public async Task<int> ReadCountAsync(int minRecordSize, CancellationToken cancellationToken = default)
+    {
+        var count = await ReadInt32Async(cancellationToken);
+
+        if (count < 0 || (long)count * minRecordSize > GetStreamLength())
+        {
+            throw new LengthLimitException($"Record count {count} doesn't fit in the stream.");
+        }
+
+        return count;
+    }
+
+    private long GetStreamLength()
+    {
+        // BlowfishStream can't seek, but it reports the length of the stream it decrypts
+        return stream.CanSeek || stream is BlowfishStream ? stream.Length : long.MaxValue;
+    }
+
     [Zomp.SyncMethodGenerator.CreateSyncVersion]
     public async Task<byte[]> ReadBytesAsync(int count, CancellationToken cancellationToken = default)
     {

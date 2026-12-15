@@ -211,6 +211,7 @@ public partial class CPlugVehicleMaterialBuilder : CPlugVehicleMaterialBuilderBa
     public partial class TM2020 : CPlugVehicleMaterialBuilderMembers6<TM2020>
     {
         internal TM2020(NodeBuilderState<global::GBX.NET.Engines.Plug.CPlugVehicleMaterial> state) : base(state) { }
+        public TM2020 WithBrakeChargeSurface(bool value) => Set(global::GBX.NET.Builders.Engines.Plug.CPlugVehicleMaterialBuilderAssignments.GetBrakeChargeSurfaceAssignment(), value, GameVersion.TM2020);
         public global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialTM2020 BuildInterface() => Build();
         public global::GBX.NET.Engines.Plug.CPlugVehicleMaterial Build() => BuildNode(CPlugVehicleMaterialBuilder.CreateRecipe5(GameVersion.TM2020), GameVersion.TM2020);
         partial void CustomizeNode(global::GBX.NET.Engines.Plug.CPlugVehicleMaterial node);

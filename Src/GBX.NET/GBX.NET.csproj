@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <PackageId>GBX.NET</PackageId>
-        <VersionPrefix>2.5.2</VersionPrefix>
+        <VersionPrefix>2.5.3</VersionPrefix>
         <Authors>BigBang1112</Authors>
         <Description>General purpose library for Gbx files - data from Nadeo games like Trackmania or Shootmania. It supports high performance serialization and deserialization of 500+ Gbx classes.</Description>
         <Copyright>Copyright (c) 2026 Petr Pivoňka</Copyright>
@@ -11,22 +11,16 @@
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageTags>gbx, trackmania, shootmania, maniaplanet, gamebox, net, chunk, file</PackageTags>
         <PackageReleaseNotes>
-- Added support for `CSceneVehicleCar` ghost sample versions 2 and 6
-- Added `CGameCtnGhost.GetSimulationInputs()` for replaying Competition Patch 2 (by Tomashu)
-- Deprecated `CGameCtnGhost.GetDisplayableInputs()` in favor of `GetDisplayInputs()`
-- Added Always Official ghost metadata, including race start and finish timestamps
-- Added `NodeRef.SetFile()` to assign an external file reference without loading it
-- Added `INodeRefList.EnumerateReferences()` to inspect stored references without resolving them
-- Fixed class ID remapping for older games
-- Fixed map round-trips that lost `SnappedOnBlock` links
-- `CGameCtnChallenge`: Added `BlockArchiveVersion` and `BakedBlockArchiveVersion`
-  - `Chunk0304301F.Version` was removed.
-- `CGameCtnBlock`: Added `BlockInfoVariantIndex` and `IsEditable`
-  - Use them in place of `Bit21` and `IsClip`
-- Changed `NPlugItem_SVariant.Tags` to `List&lt;KeyValuePair&lt;string, string&gt;&gt;` to preserve tag order and duplicate keys
-- Fixed `CGameCtnCollector.CatalogPosition` and `NbAvailableMax` for values above 32767
-- Fixed serialization of official campaign paths in `CGameCtnApp`, `CFuncEnvelope.KeyFramePos2`, `CPlugShaderPass.PipelineGpu.HasExternalFile`, and numeric-looking IDs in `CPlugTree`
-- Updated to .NET 11
+- Added `RecalculateMedalTimes()` to `CGameCtnChallenge` and `CGameCtnChallengeParameters` to calculate the default gold, silver, and bronze times from the author time
+- Added `CGameCtnMediaBlockInputIcon` for TM2020 MediaTracker input overlays
+- Added TM2020 ghost validation bytecode and server login fields in `CGameCtnGhost` chunk `0x02F`
+- Added TM2020 Blocks of the Month and editor inventory scale settings to player profiles
+- Added TM2020 brake charge fields to `CPlugVehicleCarPhyTuning` and `CPlugVehicleMaterial`
+- Updated `CPlugBitmap`, `CPlugSkel`, and `CPlugSolid2Model` for newer TM2020 formats
+- Renamed `CPlugSurface.MaterialId.Free3` to `Tarmac` for TM2020
+- Fixed reading and writing ManiaPlanet 1 player profiles
+- Filled in player profile interface settings and ManiaPlanet station layouts
+- Fixed wheel damping lengths in ManiaPlanet network ghost samples
         </PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
     </PropertyGroup>

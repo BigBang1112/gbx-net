@@ -1,5 +1,39 @@
 # Changelog
 
+## GBX.NET 2.5.3
+
+- Added `RecalculateMedalTimes()` to `CGameCtnChallenge` and `CGameCtnChallengeParameters` to calculate the default gold, silver, and bronze times from the author time
+- Added `CGameCtnMediaBlockInputIcon` for TM2020 MediaTracker input overlays
+- Added TM2020 ghost validation bytecode and server login fields in `CGameCtnGhost` chunk `0x02F`
+- Added TM2020 Blocks of the Month and editor inventory scale settings to player profiles
+- Added TM2020 brake charge fields to `CPlugVehicleCarPhyTuning` and `CPlugVehicleMaterial`
+- Updated `CPlugBitmap`, `CPlugSkel`, and `CPlugSolid2Model` for newer TM2020 formats
+- Renamed `CPlugSurface.MaterialId.Free3` to `Tarmac` for TM2020
+- Fixed reading and writing ManiaPlanet 1 player profiles
+- Filled in player profile interface settings and ManiaPlanet station layouts
+- Fixed wheel damping lengths in ManiaPlanet network ghost samples
+
+### GBX.NET.Builders
+
+- Added a TM2020 builder for `CGameCtnMediaBlockInputIcon`
+- Updated ghost, player profile, vehicle tuning, and vehicle material builders for the new fields
+
+### GBX.NET.CLI
+
+- Added `gbx set` to edit Gbx members, with `--dry-run` to preview changes
+- Added `eval -w` and `eval -o` to save edits, `save` to the `eval -i` prompt, and `SaveAsync` to scripts
+- Added `set`, `save`, and `save as` to the interactive browser
+- Added `gbx diff` to compare Gbx properties, replacing the separate GbxDiff tool
+- Added folder and wildcard support to `eval` and `set`, including patterns inside archives
+- Added disk wildcard support to `verify` and `GetGbxFiles` to scripts
+- Checked saves reload and compare the output before replacing a file, keep a `.bak` by default
+- Added 423 filename mappings so `gbx pack list` can resolve more hashes in TM2020 PAKs
+
+### GBX.NET.PAK
+
+- Fixed memory spikes when opening a PAK with an incorrect key
+- Fixed folder traversal for PAK headers with cyclic parent references
+
 ## GBX.NET 2.5.2
 
 - Added support for `CSceneVehicleCar` ghost sample versions 2 and 6

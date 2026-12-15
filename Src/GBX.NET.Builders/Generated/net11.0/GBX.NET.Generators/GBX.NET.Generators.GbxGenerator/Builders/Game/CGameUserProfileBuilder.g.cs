@@ -99,6 +99,8 @@ public partial class CGameUserProfileBuilder : CGameUserProfileBuilderBase<CGame
         node.Chunks.Add(new global::GBX.NET.Engines.Game.CGameUserProfile.Chunk031CC022());
         node.Chunks.Add(new global::GBX.NET.Engines.Game.CGameUserProfile.Chunk031CC023());
         node.Chunks.Add(new global::GBX.NET.Engines.Game.CGameUserProfile.Chunk031CC024());
+        node.Chunks.Add(new global::GBX.NET.Engines.Game.CGameUserProfile.Chunk031CC025() { Version = 0 });
+        node.Chunks.Add(new global::GBX.NET.Engines.Game.CGameUserProfile.Chunk031CC026());
         return node;
     }
     public TMT ForTMT() => new(state.Snapshot());
@@ -126,6 +128,9 @@ public partial class CGameUserProfileBuilder : CGameUserProfileBuilderBase<CGame
     {
         internal TM2020(NodeBuilderState<global::GBX.NET.Engines.Game.CGameUserProfile> state) : base(state) { }
         public TM2020 WithAuthorMedalCount(uint value) => Set(global::GBX.NET.Builders.Engines.Game.CGameUserProfileBuilderAssignments.GetAuthorMedalCountAssignment(), value, SupportedGames3);
+        public TM2020 WithBlocksOfTheMonth_SeenBlocks(params string[]? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameUserProfileBuilderAssignments.GetBlocksOfTheMonth_SeenBlocksAssignment(), value, SupportedGames3);
+        public TM2020 WithBlocksOfTheMonth_SeenBlocks(IEnumerable<string> values) => WithBlocksOfTheMonth_SeenBlocks(values.ToArray());
+        public TM2020 WithBlocksOfTheMonth_ShowNotifications(bool value) => Set(global::GBX.NET.Builders.Engines.Game.CGameUserProfileBuilderAssignments.GetBlocksOfTheMonth_ShowNotificationsAssignment(), value, SupportedGames3);
         public TM2020 WithBronzeMedalCount(uint value) => Set(global::GBX.NET.Builders.Engines.Game.CGameUserProfileBuilderAssignments.GetBronzeMedalCountAssignment(), value, SupportedGames3);
         public TM2020 WithClubTag(string? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameUserProfileBuilderAssignments.GetClubTagAssignment(), value, SupportedGames3);
         public TM2020 WithEditor_ShowHelp(bool value) => Set(global::GBX.NET.Builders.Engines.Game.CGameUserProfileBuilderAssignments.GetEditor_ShowHelpAssignment(), value, SupportedGames3);
@@ -135,6 +140,7 @@ public partial class CGameUserProfileBuilder : CGameUserProfileBuilderBase<CGame
         public TM2020 WithInputBindingsConfigs(IEnumerable<global::GBX.NET.Engines.Input.CInputBindingsConfig> values) => WithInputBindingsConfigs(values.ToArray());
         public TM2020 WithInputBindingsConfigs(params global::GBX.NET.Interfaces.Input.IInputBindingsConfigTM2020[] values) => WithInputBindingsConfigs(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Input.CInputBindingsConfig, global::GBX.NET.Interfaces.Input.IInputBindingsConfigTM2020>(values, false));
         public TM2020 WithInputBindingsConfigs(IEnumerable<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTM2020> values) => WithInputBindingsConfigs(values.ToArray());
+        public TM2020 WithMapEditorInventoryScale(float value) => Set(global::GBX.NET.Builders.Engines.Game.CGameUserProfileBuilderAssignments.GetMapEditorInventoryScaleAssignment(), value, SupportedGames3);
         public TM2020 WithShootParamsScreenshot(global::GBX.NET.Engines.Game.CGameCtnMediaShootParams? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameUserProfileBuilderAssignments.GetShootParamsScreenshotAssignment(), value, SupportedGames3);
         public TM2020 WithShootParamsVideo(global::GBX.NET.Engines.Game.CGameCtnMediaShootParams? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameUserProfileBuilderAssignments.GetShootParamsVideoAssignment(), value, SupportedGames3);
         public TM2020 WithSilverMedalCount(uint value) => Set(global::GBX.NET.Builders.Engines.Game.CGameUserProfileBuilderAssignments.GetSilverMedalCountAssignment(), value, SupportedGames3);

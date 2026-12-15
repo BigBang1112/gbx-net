@@ -5,7 +5,7 @@ namespace GBX.NET.Engines.Game;
 
 /// <remarks>ID: 0x03163000</remarks>
 [Class(0x03163000)]
-public partial class CGamePlayerProfileChunk_EditorSettings : CGamePlayerProfileChunk, IClass
+public partial class CGamePlayerProfileChunk_EditorSettings : CGamePlayerProfileChunk, IClass, IReadableWritable, IReadable, IWritable
 {
     [Hexadecimal]
     public static new uint Id => 0x03163000;
@@ -13,8 +13,9 @@ public partial class CGamePlayerProfileChunk_EditorSettings : CGamePlayerProfile
     internal override uint GetId() => Id;
 
     private PluginInfo[]? pluginInfos;
-    /// <remarks>Applied with: 0x000 body chunk</remarks>
+    /// <remarks>Applied with: 0x000 body chunk, archive</remarks>
     [AppliedWithChunk<Chunk03163000>]
+    [AppliedWithArchive]
     public PluginInfo[]? PluginInfos
     {
         get => this.pluginInfos;
@@ -30,15 +31,68 @@ public partial class CGamePlayerProfileChunk_EditorSettings : CGamePlayerProfile
         set => this.mapEditorCoppersLimit = value;
     }
 
+    private bool blocksOfTheMonth_ShowNotifications;
+    /// <remarks>Applied with: 0x003 body chunk</remarks>
+    [AppliedWithChunk<Chunk03163003>]
+    public bool BlocksOfTheMonth_ShowNotifications
+    {
+        get => this.blocksOfTheMonth_ShowNotifications;
+        set => this.blocksOfTheMonth_ShowNotifications = value;
+    }
+
+    private string[]? blocksOfTheMonth_SeenBlocks;
+    /// <summary>
+    /// blocks of the month already seen; ids no longer in the monthly list are pruned
+    /// </summary>
+    /// <remarks>Applied with: 0x003 body chunk</remarks>
+    [AppliedWithChunk<Chunk03163003>]
+    public string[]? BlocksOfTheMonth_SeenBlocks
+    {
+        get => this.blocksOfTheMonth_SeenBlocks;
+        set => this.blocksOfTheMonth_SeenBlocks = value;
+    }
+
+    private float mapEditorInventoryScale = 1;
+    /// <summary>
+    /// clamped to 0.5-2
+    /// </summary>
+    /// <remarks>Applied with: 0x004 body chunk</remarks>
+    [AppliedWithChunk<Chunk03163004>]
+    public float MapEditorInventoryScale
+    {
+        get => this.mapEditorInventoryScale;
+        set => this.mapEditorInventoryScale = value;
+    }
+
     internal override void DeepCloneFields(CMwNod clone, DeepCloneContext context)
     {
         base.DeepCloneFields(clone, context);
         ((CGamePlayerProfileChunk_EditorSettings)clone).pluginInfos = context.CloneArray(this.pluginInfos)!;
         ((CGamePlayerProfileChunk_EditorSettings)clone).mapEditorCoppersLimit = context.Clone(this.mapEditorCoppersLimit)!;
+        ((CGamePlayerProfileChunk_EditorSettings)clone).blocksOfTheMonth_ShowNotifications = context.Clone(this.blocksOfTheMonth_ShowNotifications)!;
+        ((CGamePlayerProfileChunk_EditorSettings)clone).blocksOfTheMonth_SeenBlocks = context.CloneArray(this.blocksOfTheMonth_SeenBlocks)!;
+        ((CGamePlayerProfileChunk_EditorSettings)clone).mapEditorInventoryScale = context.Clone(this.mapEditorInventoryScale)!;
     }
 
     public CGamePlayerProfileChunk_EditorSettings()
     {
+    }
+
+    public virtual void ReadWrite(GbxReaderWriter rw, int v = 0)
+    {
+        rw.ArrayReadableWritable<PluginInfo>(ref this.pluginInfos!, version: v);
+    }
+
+    public virtual void Read(GbxReader r, int v = 0)
+    {
+        using var rw = new GbxReaderWriter(r);
+        ReadWrite(rw, v);
+    }
+
+    public virtual void Write(GbxWriter w, int v = 0)
+    {
+        using var rw = new GbxReaderWriter(w);
+        ReadWrite(rw, v);
     }
 
     /// <summary>
@@ -134,6 +188,57 @@ public partial class CGamePlayerProfileChunk_EditorSettings : CGamePlayerProfile
         }
     }
 
+    /// <summary>
+    /// CGamePlayerProfileChunk_EditorSettings 0x003 skippable chunk
+    /// </summary>
+    [Chunk(0x03163003)]
+    [ChunkGameVersion(GameVersion.TM2020)]
+    public partial class Chunk03163003 : SkippableChunk<CGamePlayerProfileChunk_EditorSettings>, IVersionable
+    {
+        public override uint Id => 0x03163003;
+        public override GameVersion GameVersion => GameVersion.TM2020;
+        public int Version { get; set; }
+
+        internal override void DeepCloneFields(Chunk clone, DeepCloneContext context)
+        {
+            base.DeepCloneFields(clone, context);
+            ((Chunk03163003)clone).Version = context.Clone(this.Version)!;
+        }
+
+        public override void ReadWrite(CGamePlayerProfileChunk_EditorSettings n, GbxReaderWriter rw)
+        {
+            rw.VersionInt32(this);
+            if (Version > 0)
+            {
+                throw new global::GBX.NET.Exceptions.ChunkVersionNotSupportedException(Version);
+            }
+
+            rw.Boolean(ref n.blocksOfTheMonth_ShowNotifications);
+            rw.ArrayId(ref n.blocksOfTheMonth_SeenBlocks!);
+        }
+    }
+
+    /// <summary>
+    /// CGamePlayerProfileChunk_EditorSettings 0x004 skippable chunk
+    /// </summary>
+    [Chunk(0x03163004)]
+    [ChunkGameVersion(GameVersion.TM2020)]
+    public partial class Chunk03163004 : SkippableChunk<CGamePlayerProfileChunk_EditorSettings>
+    {
+        public override uint Id => 0x03163004;
+        public override GameVersion GameVersion => GameVersion.TM2020;
+
+        internal override void DeepCloneFields(Chunk clone, DeepCloneContext context)
+        {
+            base.DeepCloneFields(clone, context);
+        }
+
+        public override void ReadWrite(CGamePlayerProfileChunk_EditorSettings n, GbxReaderWriter rw)
+        {
+            rw.Single(ref n.mapEditorInventoryScale);
+        }
+    }
+
     public partial class PluginInfo : IReadableWritable, IReadable, IWritable, IDeepCloneable
     {
         private int version;
@@ -224,6 +329,8 @@ public partial class CGamePlayerProfileChunk_EditorSettings : CGamePlayerProfile
         0x03163000 => new Chunk03163000(),
         0x03163001 => new Chunk03163001(),
         0x03163002 => new Chunk03163002(),
+        0x03163003 => new Chunk03163003(),
+        0x03163004 => new Chunk03163004(),
         _ => base.NewChunk(chunkId),
     };
 }
