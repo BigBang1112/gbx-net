@@ -1,4 +1,4 @@
-CGameCtnMediaBlockInputDisplay 0x030B1000 // MediaTracker overlay for an input action
+CGameCtnMediaBlockInputIcon 0x030B1000 // MediaTracker overlay for an input action
 - inherits: CGameCtnMediaBlock
 
 0x000 [TM2020]

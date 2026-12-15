@@ -1,6 +1,6 @@
 namespace GBX.NET.Engines.Game;
 
-public partial class CGameCtnMediaBlockInputDisplay : CGameCtnMediaBlock.IHasKeys
+public partial class CGameCtnMediaBlockInputIcon : CGameCtnMediaBlock.IHasKeys
 {
     IEnumerable<IKey> IHasKeys.Keys => Effect?.Keys ?? [];
 }

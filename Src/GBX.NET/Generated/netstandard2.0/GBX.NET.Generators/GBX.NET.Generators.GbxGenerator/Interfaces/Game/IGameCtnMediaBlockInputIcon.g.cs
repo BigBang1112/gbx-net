@@ -3,7 +3,7 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockInputDisplay : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockInputDisplay>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+public partial interface IGameCtnMediaBlockInputIcon : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockInputIcon>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
 {
     new global::GBX.NET.GameVersion GameVersion { get; }
     new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
@@ -15,9 +15,12 @@ public partial interface IGameCtnMediaBlockInputDisplay : IClassVersion<global::
     string? Action { get; set; }
     Vec3 Color { get; set; }
     global::GBX.NET.Interfaces.Control.IControlEffectSimi? Effect { get; set; }
+    bool NameShade { get; set; }
+    int[]? Pulses { get; set; }
+    bool ShowActionName { get; set; }
 }
 
-public partial interface IGameCtnMediaBlockInputDisplayTM2020 : IGameCtnMediaBlockInputDisplay, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020
+public partial interface IGameCtnMediaBlockInputIconTM2020 : IGameCtnMediaBlockInputIcon, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020
 {
     new global::GBX.NET.Interfaces.Control.IControlEffectSimiTM2020? Effect { get; set; }
 }

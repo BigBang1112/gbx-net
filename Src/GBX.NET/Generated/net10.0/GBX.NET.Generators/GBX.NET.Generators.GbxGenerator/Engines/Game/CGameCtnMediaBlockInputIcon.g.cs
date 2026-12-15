@@ -8,7 +8,7 @@ namespace GBX.NET.Engines.Game;
 /// </summary>
 /// <remarks>ID: 0x030B1000</remarks>
 [Class(0x030B1000)]
-public partial class CGameCtnMediaBlockInputDisplay : CGameCtnMediaBlock, IClass
+public partial class CGameCtnMediaBlockInputIcon : CGameCtnMediaBlock, IClass
 {
     [Hexadecimal]
     public static new uint Id => 0x030B1000;
@@ -33,6 +33,33 @@ public partial class CGameCtnMediaBlockInputDisplay : CGameCtnMediaBlock, IClass
         set => this.action = value;
     }
 
+    private int[]? pulses;
+    /// <remarks>Applied with: 0x003 body chunk</remarks>
+    [AppliedWithChunk<Chunk030B1003>]
+    public int[]? Pulses
+    {
+        get => this.pulses;
+        set => this.pulses = value;
+    }
+
+    private bool showActionName;
+    /// <remarks>Applied with: 0x004 body chunk</remarks>
+    [AppliedWithChunk<Chunk030B1004>]
+    public bool ShowActionName
+    {
+        get => this.showActionName;
+        set => this.showActionName = value;
+    }
+
+    private bool nameShade;
+    /// <remarks>Applied with: 0x005 body chunk</remarks>
+    [AppliedWithChunk<Chunk030B1005>]
+    public bool NameShade
+    {
+        get => this.nameShade;
+        set => this.nameShade = value;
+    }
+
     private Vec3 color = (1, 1, 1);
     /// <remarks>Applied with: 0x005 body chunk</remarks>
     [AppliedWithChunk<Chunk030B1005>]
@@ -45,8 +72,8 @@ public partial class CGameCtnMediaBlockInputDisplay : CGameCtnMediaBlock, IClass
     public NodeRefView References => new(this);
     public readonly struct NodeRefView
     {
-        private readonly CGameCtnMediaBlockInputDisplay owner;
-        internal NodeRefView(CGameCtnMediaBlockInputDisplay owner) => this.owner = owner;
+        private readonly CGameCtnMediaBlockInputIcon owner;
+        internal NodeRefView(CGameCtnMediaBlockInputIcon owner) => this.owner = owner;
         public NodeRef<CControlEffectSimi> Effect => NodeRef.GetOrCreate(ref owner.effectRef);
     }
     public override IEnumerable<KeyValuePair<string, NodeRef>> EnumerateReferences()
@@ -59,21 +86,24 @@ public partial class CGameCtnMediaBlockInputDisplay : CGameCtnMediaBlock, IClass
     internal override void DeepCloneFields(CMwNod clone, DeepCloneContext context)
     {
         base.DeepCloneFields(clone, context);
-        ((CGameCtnMediaBlockInputDisplay)clone).effectRef = context.Clone(this.effectRef)!;
-        ((CGameCtnMediaBlockInputDisplay)clone).action = context.Clone(this.action)!;
-        ((CGameCtnMediaBlockInputDisplay)clone).color = context.Clone(this.color)!;
+        ((CGameCtnMediaBlockInputIcon)clone).effectRef = context.Clone(this.effectRef)!;
+        ((CGameCtnMediaBlockInputIcon)clone).action = context.Clone(this.action)!;
+        ((CGameCtnMediaBlockInputIcon)clone).pulses = context.CloneArray(this.pulses)!;
+        ((CGameCtnMediaBlockInputIcon)clone).showActionName = context.Clone(this.showActionName)!;
+        ((CGameCtnMediaBlockInputIcon)clone).nameShade = context.Clone(this.nameShade)!;
+        ((CGameCtnMediaBlockInputIcon)clone).color = context.Clone(this.color)!;
     }
 
-    public CGameCtnMediaBlockInputDisplay()
+    public CGameCtnMediaBlockInputIcon()
     {
     }
 
     /// <summary>
-    /// CGameCtnMediaBlockInputDisplay 0x000 chunk
+    /// CGameCtnMediaBlockInputIcon 0x000 chunk
     /// </summary>
     [Chunk(0x030B1000)]
     [ChunkGameVersion(GameVersion.TM2020)]
-    public partial class Chunk030B1000 : Chunk<CGameCtnMediaBlockInputDisplay>
+    public partial class Chunk030B1000 : Chunk<CGameCtnMediaBlockInputIcon>
     {
         public override uint Id => 0x030B1000;
         public override GameVersion GameVersion => GameVersion.TM2020;
@@ -83,18 +113,18 @@ public partial class CGameCtnMediaBlockInputDisplay : CGameCtnMediaBlock, IClass
             base.DeepCloneFields(clone, context);
         }
 
-        public override void ReadWrite(CGameCtnMediaBlockInputDisplay n, GbxReaderWriter rw)
+        public override void ReadWrite(CGameCtnMediaBlockInputIcon n, GbxReaderWriter rw)
         {
             rw.NodeRef(ref n.effectRef);
         }
     }
 
     /// <summary>
-    /// CGameCtnMediaBlockInputDisplay 0x002 skippable chunk
+    /// CGameCtnMediaBlockInputIcon 0x002 skippable chunk
     /// </summary>
     [Chunk(0x030B1002)]
     [ChunkGameVersion(GameVersion.TM2020)]
-    public partial class Chunk030B1002 : SkippableChunk<CGameCtnMediaBlockInputDisplay>
+    public partial class Chunk030B1002 : SkippableChunk<CGameCtnMediaBlockInputIcon>
     {
         public override uint Id => 0x030B1002;
         public override GameVersion GameVersion => GameVersion.TM2020;
@@ -104,78 +134,72 @@ public partial class CGameCtnMediaBlockInputDisplay : CGameCtnMediaBlock, IClass
             base.DeepCloneFields(clone, context);
         }
 
-        public override void ReadWrite(CGameCtnMediaBlockInputDisplay n, GbxReaderWriter rw)
+        public override void ReadWrite(CGameCtnMediaBlockInputIcon n, GbxReaderWriter rw)
         {
             rw.String(ref n.action);
         }
     }
 
     /// <summary>
-    /// CGameCtnMediaBlockInputDisplay 0x003 skippable chunk
+    /// CGameCtnMediaBlockInputIcon 0x003 skippable chunk
     /// </summary>
     [Chunk(0x030B1003)]
     [ChunkGameVersion(GameVersion.TM2020)]
-    public partial class Chunk030B1003 : SkippableChunk<CGameCtnMediaBlockInputDisplay>
+    public partial class Chunk030B1003 : SkippableChunk<CGameCtnMediaBlockInputIcon>
     {
         public override uint Id => 0x030B1003;
         public override GameVersion GameVersion => GameVersion.TM2020;
-        public int[]? U01;
 
         internal override void DeepCloneFields(Chunk clone, DeepCloneContext context)
         {
             base.DeepCloneFields(clone, context);
-            ((Chunk030B1003)clone).U01 = context.CloneArray(this.U01)!;
         }
 
-        public override void ReadWrite(CGameCtnMediaBlockInputDisplay n, GbxReaderWriter rw)
+        public override void ReadWrite(CGameCtnMediaBlockInputIcon n, GbxReaderWriter rw)
         {
-            rw.Array<int>(ref U01!);
+            rw.Array<int>(ref n.pulses!);
         }
     }
 
     /// <summary>
-    /// CGameCtnMediaBlockInputDisplay 0x004 skippable chunk
+    /// CGameCtnMediaBlockInputIcon 0x004 skippable chunk
     /// </summary>
     [Chunk(0x030B1004)]
     [ChunkGameVersion(GameVersion.TM2020)]
-    public partial class Chunk030B1004 : SkippableChunk<CGameCtnMediaBlockInputDisplay>
+    public partial class Chunk030B1004 : SkippableChunk<CGameCtnMediaBlockInputIcon>
     {
         public override uint Id => 0x030B1004;
         public override GameVersion GameVersion => GameVersion.TM2020;
-        public byte U02;
 
         internal override void DeepCloneFields(Chunk clone, DeepCloneContext context)
         {
             base.DeepCloneFields(clone, context);
-            ((Chunk030B1004)clone).U02 = context.Clone(this.U02)!;
         }
 
-        public override void ReadWrite(CGameCtnMediaBlockInputDisplay n, GbxReaderWriter rw)
+        public override void ReadWrite(CGameCtnMediaBlockInputIcon n, GbxReaderWriter rw)
         {
-            rw.Byte(ref U02);
+            rw.Boolean(ref n.showActionName, asByte: true);
         }
     }
 
     /// <summary>
-    /// CGameCtnMediaBlockInputDisplay 0x005 skippable chunk
+    /// CGameCtnMediaBlockInputIcon 0x005 skippable chunk
     /// </summary>
     [Chunk(0x030B1005)]
     [ChunkGameVersion(GameVersion.TM2020)]
-    public partial class Chunk030B1005 : SkippableChunk<CGameCtnMediaBlockInputDisplay>
+    public partial class Chunk030B1005 : SkippableChunk<CGameCtnMediaBlockInputIcon>
     {
         public override uint Id => 0x030B1005;
         public override GameVersion GameVersion => GameVersion.TM2020;
-        public int U03;
 
         internal override void DeepCloneFields(Chunk clone, DeepCloneContext context)
         {
             base.DeepCloneFields(clone, context);
-            ((Chunk030B1005)clone).U03 = context.Clone(this.U03)!;
         }
 
-        public override void ReadWrite(CGameCtnMediaBlockInputDisplay n, GbxReaderWriter rw)
+        public override void ReadWrite(CGameCtnMediaBlockInputIcon n, GbxReaderWriter rw)
         {
-            rw.Int32(ref U03);
+            rw.Boolean(ref n.nameShade);
             rw.Vec3(ref n.color);
         }
     }
