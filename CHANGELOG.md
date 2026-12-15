@@ -27,6 +27,7 @@
 - Added folder and wildcard support to `eval` and `set`, including patterns inside archives
 - Added disk wildcard support to `verify` and `GetGbxFiles` to scripts
 - Checked saves reload and compare the output before replacing a file, keep a `.bak` by default
+- Added 423 filename mappings so `gbx pack list` can resolve more hashes in TM2020 PAKs
 
 ### GBX.NET.PAK
 
