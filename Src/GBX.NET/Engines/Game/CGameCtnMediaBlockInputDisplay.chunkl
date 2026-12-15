@@ -8,11 +8,11 @@ CGameCtnMediaBlockInputDisplay 0x030B1000 // MediaTracker overlay for an input a
   string Action
 
 0x003 (skippable) [TM2020]
-  int[] U01 // One value per effect key in the observed map
+  int[] Pulses
 
 0x004 (skippable) [TM2020]
-  byte U02
+  boolbyte ShowActionName
 
 0x005 (skippable) [TM2020]
-  int U03
+  bool NameShade
   vec3 Color = (1, 1, 1)
