@@ -25,7 +25,7 @@
         <ToolCommandName>gbx</ToolCommandName>
         <PackageId>GBX.NET.CLI</PackageId>
         <Title>GBX.NET.CLI</Title>
-        <VersionPrefix>0.2.0</VersionPrefix>
+        <VersionPrefix>0.3.0</VersionPrefix>
         <Authors>BigBang1112</Authors>
         <Description>A command-line interface for inspecting and transforming Gbx files with GBX.NET.</Description>
         <PackageProjectUrl>https://github.com/BigBang1112/gbx-net</PackageProjectUrl>

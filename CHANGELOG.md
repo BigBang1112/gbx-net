@@ -13,12 +13,12 @@
 - Filled in player profile interface settings and ManiaPlanet station layouts
 - Fixed wheel damping lengths in ManiaPlanet network ghost samples
 
-### GBX.NET.Builders
+### GBX.NET.Builders 2.5.3
 
 - Added a TM2020 builder for `CGameCtnMediaBlockInputIcon`
 - Updated ghost, player profile, vehicle tuning, and vehicle material builders for the new fields
 
-### GBX.NET.CLI
+### GBX.NET.CLI 0.3.0
 
 - Added `gbx set` to edit Gbx members, with `--dry-run` to preview changes
 - Added `eval -w` and `eval -o` to save edits, `save` to the `eval -i` prompt, and `SaveAsync` to scripts
@@ -29,7 +29,7 @@
 - Checked saves reload and compare the output before replacing a file, keep a `.bak` by default
 - Added 423 filename mappings so `gbx pack list` can resolve more hashes in TM2020 PAKs
 
-### GBX.NET.PAK
+### GBX.NET.PAK 2.4.7
 
 - Fixed memory spikes when opening a PAK with an incorrect key
 - Fixed folder traversal for PAK headers with cyclic parent references
