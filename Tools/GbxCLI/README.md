@@ -29,6 +29,7 @@ gbx <path>
 | `diff` | `<path> <path> [--max <n>] [--strict]` | List the properties that differ between two Gbx files. |
 | `verify` (alias `pack verify`) | `<path> [-g <game>] [--roundtrip] [--strict]` | Fully parse every Gbx in a file, folder or archive. |
 | `pack list` | `<archive>[/pattern] [--resolved \| --unresolved]` | List archive entries, resolving known hashes. |
+| `pack hashes` | `<pak-or-folder> [--new] [--resolve] [--candidates <file>]` | List stored PAK filename hashes and look up their names. |
 | `pack extract` | `<archive>[/pattern] [-o <dir>] [--overwrite \| --skip-existing]` | Extract all or matching entries. |
 | `compress` | `<file> [-o <file>] [--no-backup]` | Compress a Gbx body. |
 | `decompress` | `<file> [-o <file>] [--no-backup]` | Decompress a Gbx body. |
@@ -257,6 +258,21 @@ A Gbx whose root class is unknown counts as a failure, because its body was not 
 ### pack list
 
 Writes one entry path per line, as plain text for scripts. `--resolved` keeps the entries with known names, and `--unresolved` keeps the entries that are still hashes. ZIP entries always have names.
+
+### pack hashes
+
+Lists unique stored filename hashes as `HASH NAME` for known names and `HASH` for unnamed entries. A folder scans the `.pak` and `.Pack.Gbx` files directly inside it. The command does not change the archives or the bundled catalogue.
+
+```
+gbx pack hashes Packs --new --resolve > new-hashes.txt
+gbx pack hashes Packs/Stadium.pak --candidates filenames.txt
+```
+
+- `--new` excludes hashes already recorded in the bundled catalogue, even when they have no known name.
+- `--resolve` also looks for names in stored paths and Gbx reference tables. A reference in one PAK can resolve a hash in another. Entries it cannot read are skipped.
+- `--candidates` checks a UTF-8 text file with one possible filename or path per line. Repeat it to check more files. A discovered name is only reported if it hashes to a stored entry.
+
+If an archive index cannot be read, the command still writes results from the other PAKs, reports the error on standard error, and exits with `1`.
 
 ### pack extract
 

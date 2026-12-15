@@ -92,6 +92,7 @@ public class CliTests
 
     [Test]
     [Arguments("pack", "list", "--help")]
+    [Arguments("pack", "hashes", "--help")]
     [Arguments("pack", "extract", "-h")]
     [Arguments("pack", "verify", "--help")]
     public async Task Run_PackSubcommandHelp_WritesHelp(string pack, string command, string option)

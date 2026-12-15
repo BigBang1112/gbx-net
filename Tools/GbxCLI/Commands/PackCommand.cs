@@ -6,7 +6,7 @@ internal static class PackCommand
     {
         if (!args.MoveNext())
         {
-            throw new ArgumentException("Missing command for pack: list, extract or verify. Use gbx pack --help for usage.");
+            throw new ArgumentException("Missing command for pack: list, hashes, extract or verify. Use gbx pack --help for usage.");
         }
 
         switch (args.Current)
@@ -16,6 +16,9 @@ internal static class PackCommand
                 break;
             case "list":
                 await PackListCommand.RunAsync(args, context);
+                break;
+            case "hashes":
+                await PackHashesCommand.RunAsync(args, context);
                 break;
             case "extract":
                 await PackExtractCommand.RunAsync(args, context);
