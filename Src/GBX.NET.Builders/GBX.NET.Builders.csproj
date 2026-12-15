@@ -11,8 +11,8 @@
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageTags>gbx, builder, trackmania, shootmania, maniaplanet, gamebox, net</PackageTags>
         <PackageReleaseNotes>
-- Updated map and block builders
-- Updated to .NET 11
+- Added a TM2020 builder for `CGameCtnMediaBlockInputIcon`
+- Updated ghost, player profile, vehicle tuning, and vehicle material builders for the new fields
         </PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
     </PropertyGroup>

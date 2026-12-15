@@ -31,13 +31,13 @@
         <PackageProjectUrl>https://github.com/BigBang1112/gbx-net</PackageProjectUrl>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageReleaseNotes>
-- Added `gbx set` to change members of a Gbx, with `--dry-run` to preview the changes
-- Added `eval -w` and `eval -o` to write a Gbx after the expressions, `save` to the `eval -i` prompt, and `SaveAsync` to scripts
-- A written Gbx is parsed again and compared before it replaces a file, and the previous file is kept as `.bak`
-- `eval` and `set` run on many files with a folder or pattern, such as `"Maps/*.Map.Gbx"` or `Stadium.pak/Maps/*`, and only write the changed ones
-- `verify` accepts patterns on disk, and scripts can list Gbx files with `GetGbxFiles`
-- Added `gbx diff` to list the properties that differ between two Gbx files, replacing the separate GbxDiff tool. `eval` lists what a write changes
-- Added `set`, `save` and `save as` to the browser
+- Added `gbx set` to edit Gbx members, with `--dry-run` to preview changes
+- Added `eval -w` and `eval -o` to save edits, `save` to the `eval -i` prompt, and `SaveAsync` to scripts
+- Added `set`, `save`, and `save as` to the interactive browser
+- Added `gbx diff` to compare Gbx properties, replacing the separate GbxDiff tool
+- Added folder and wildcard support to `eval` and `set`, including patterns inside archives
+- Added disk wildcard support to `verify` and `GetGbxFiles` to scripts
+- Checked saves reload and compare the output before replacing a file, keep a `.bak` by default
         </PackageReleaseNotes>
         <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
     </PropertyGroup>
