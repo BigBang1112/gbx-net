@@ -326,7 +326,7 @@ public partial class Pak : IDisposable
     [Zomp.SyncMethodGenerator.CreateSyncVersion]
     private static async Task<PakFolder[]> ReadAllFoldersAsync(AsyncGbxReader r, CancellationToken cancellationToken)
     {
-        var numFolders = await r.ReadInt32Async(cancellationToken);
+        var numFolders = await r.ReadCountAsync(minRecordSize: 8, cancellationToken); // parent index and name length
         var allFolders = new PakFolder[numFolders];
 
         for (var i = 0; i < numFolders; i++)
@@ -350,7 +350,7 @@ public partial class Pak : IDisposable
     {
         var files = ImmutableDictionary.CreateBuilder<string, PakFile>();
 
-        var numFiles = await r.ReadInt32Async(cancellationToken);
+        var numFiles = await r.ReadCountAsync(minRecordSize: 36, cancellationToken); // fields of a file with an empty name in version 13
         for (var i = 0; i < numFiles; i++)
         {
             var folderIndex = await r.ReadInt32Async(cancellationToken); // index into folders
@@ -384,19 +384,22 @@ public partial class Pak : IDisposable
             yield break;
         }
 
-        var folder = allFolders[folderIndex];
-
-        yield return folder;
-
-        if (folder.ParentIndex is null)
+        // A header decrypted with a wrong key can link folders into a cycle
+        for (var depth = 0; depth < allFolders.Length; depth++)
         {
-            yield break;
+            var folder = allFolders[folderIndex];
+
+            yield return folder;
+
+            if (folder.ParentIndex is null)
+            {
+                yield break;
+            }
+
+            folderIndex = folder.ParentIndex.Value;
         }
 
-        foreach (var f in RecurseFoldersToParent(folder.ParentIndex.Value, allFolders))
-        {
-            yield return f;
-        }
+        throw new InvalidDataException("Folder parents form a cycle.");
     }
 
     public Stream OpenFile(PakFile file) => OpenFile(file, out _);

@@ -20,7 +20,7 @@ public partial class Pak
     {
         var files = global::System.Collections.Immutable.ImmutableDictionary.CreateBuilder<string, global::GBX.NET.PAK.PakFile>();
 
-        var numFiles = r.ReadInt32();
+        var numFiles = r.ReadCount(minRecordSize: 36); // fields of a file with an empty name in version 13
         for (var i = 0; i < numFiles; i++)
         {
             var folderIndex = r.ReadInt32(); // index into folders

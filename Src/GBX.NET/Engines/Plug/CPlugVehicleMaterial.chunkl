@@ -103,7 +103,7 @@ CPlugVehicleMaterial 0x090F1000
     int U32
   v15+
     float U33 // blended with the other ground material coefficients
-    PlugCurve U34 // evaluated against a vehicle timer in ms, blended per wheel
-    PlugCurve U35 // evaluated against a vehicle timer in ms, blended per wheel
+    PlugCurve U34 // coefficient from the peak count of wheels that touched Grass, Sand or Snow, averaged over the wheels on this material once none touch them
+    PlugCurve U35 // duration in ms from the same wheel count, averaged the same way and added to the end time of the effect
   v16+
     bool BrakeChargeSurface // enables CPlugVehicleCarPhyTuning.BrakeChargeEnabled on this material
