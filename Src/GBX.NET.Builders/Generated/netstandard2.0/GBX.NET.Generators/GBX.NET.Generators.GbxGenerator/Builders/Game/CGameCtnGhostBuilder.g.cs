@@ -333,6 +333,7 @@ public partial class CGameCtnGhostBuilder : CGameCtnGhostBuilderBase<CGameCtnGho
         node.Chunks.Add(new global::GBX.NET.Engines.Game.CGameCtnGhost.Chunk0309202C(game));
         node.Chunks.Add(new global::GBX.NET.Engines.Game.CGameCtnGhost.Chunk0309202D());
         node.Chunks.Add(new global::GBX.NET.Engines.Game.CGameCtnGhost.Chunk0309202E());
+        node.Chunks.Add(new global::GBX.NET.Engines.Game.CGameCtnGhost.Chunk0309202F());
         node.Chunks.Add(new global::GBX.NET.Engines.Game.CGameGhost.Chunk0303F006(game));
         node.Chunks.Add(new global::GBX.NET.Engines.Game.CGameGhost.Chunk0303F007());
         return node;
@@ -460,6 +461,9 @@ public partial class CGameCtnGhostBuilder : CGameCtnGhostBuilderBase<CGameCtnGho
         public TM2020 WithValidate_RaceStartTime(TimeInt32? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnGhostBuilderAssignments.GetValidate_RaceStartTimeAssignment(), value, SupportedGames8);
         public TM2020 WithValidate_ScopeId(string? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnGhostBuilderAssignments.GetValidate_ScopeIdAssignment(), value, SupportedGames8);
         public TM2020 WithValidate_ScopeType(global::GBX.NET.Engines.Game.CGameCtnGhost.ScopeType value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnGhostBuilderAssignments.GetValidate_ScopeTypeAssignment(), value, SupportedGames8);
+        public TM2020 WithValidate_ServerLogin(string? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnGhostBuilderAssignments.GetValidate_ServerLoginAssignment(), value, SupportedGames8);
+        public TM2020 WithValidate_ValidationBytecode(params byte[]? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnGhostBuilderAssignments.GetValidate_ValidationBytecodeAssignment(), value, SupportedGames8);
+        public TM2020 WithValidate_ValidationBytecode(IEnumerable<byte> values) => WithValidate_ValidationBytecode(values.ToArray());
         public TM2020 WithWalltimeEndTimestamp(DateTimeOffset? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnGhostBuilderAssignments.GetWalltimeEndTimestampAssignment(), value, SupportedGames8);
         public TM2020 WithWalltimeStartTimestamp(DateTimeOffset? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnGhostBuilderAssignments.GetWalltimeStartTimestampAssignment(), value, SupportedGames8);
         public global::GBX.NET.Interfaces.Game.IGameCtnGhostTM2020 BuildInterface() => Build();

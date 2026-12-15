@@ -858,8 +858,15 @@ public partial class CPlugSurface : CPlug, IClass
         Green,
         Plastic,
         DevDebug,
-        Free3,
-        XXX_Null,
+        /// <summary>
+        /// TM2020 since the 2026-12-01 build
+        /// </summary>
+        Tarmac = 79,
+        /// <summary>
+        /// Compatibility alias for Tarmac, the previously unused slot
+        /// </summary>
+        Free3 = 79,
+        XXX_Null = 80,
     }
 
     public enum GameplayId

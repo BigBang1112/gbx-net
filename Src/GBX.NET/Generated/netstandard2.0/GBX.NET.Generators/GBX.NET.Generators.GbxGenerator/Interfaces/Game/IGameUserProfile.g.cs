@@ -44,11 +44,14 @@ public partial interface IGameUserProfileMP4 : IGameUserProfile, global::GBX.NET
 public partial interface IGameUserProfileTM2020 : IGameUserProfile
 {
     uint AuthorMedalCount { get; set; }
+    string[]? BlocksOfTheMonth_SeenBlocks { get; set; }
+    bool BlocksOfTheMonth_ShowNotifications { get; set; }
     uint BronzeMedalCount { get; set; }
     string? ClubTag { get; set; }
     bool Editor_ShowHelp { get; set; }
     uint GoldMedalCount { get; set; }
     IReadOnlyList<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTM2020>? InputBindingsConfigs { get; set; }
+    float MapEditorInventoryScale { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnMediaShootParams? ShootParamsScreenshot { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnMediaShootParams? ShootParamsVideo { get; set; }
     uint SilverMedalCount { get; set; }

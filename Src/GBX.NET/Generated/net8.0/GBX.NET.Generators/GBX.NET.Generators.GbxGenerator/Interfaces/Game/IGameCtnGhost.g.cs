@@ -174,6 +174,8 @@ public partial interface IGameCtnGhostTM2020 : IGameCtnGhost, global::GBX.NET.In
     TimeInt32? Validate_RaceStartTime { get; set; }
     string? Validate_ScopeId { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnGhost.ScopeType Validate_ScopeType { get; set; }
+    string? Validate_ServerLogin { get; set; }
+    byte[]? Validate_ValidationBytecode { get; set; }
     TimeSpan? WalltimeDuration { get; }
     DateTimeOffset? WalltimeEndTimestamp { get; set; }
     DateTimeOffset? WalltimeStartTimestamp { get; set; }

@@ -252,6 +252,10 @@ CGameCtnGhost 0x03092000 // A ghost.
 0x02E (skippable) [TM2020]
   string SkinCustomization
 
+0x02F (skippable) [TM2020]
+  data Validate_ValidationBytecode // LZ4-compressed bytecode (map record attempt binaryString) that uses Validate_ValidationSeed to perturb the car during the run, empty when the seed comes from the server login
+  string Validate_ServerLogin
+
 0x0304F001 (skippable, ignore, not-remapped) [TMF] // TMCP
 
 0xBB111201 (skippable, opt-in, not-remapped) [TMF] // Always Official

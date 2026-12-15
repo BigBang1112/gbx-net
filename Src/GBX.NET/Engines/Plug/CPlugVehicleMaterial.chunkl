@@ -52,7 +52,7 @@ CPlugVehicleMaterial 0x090F1000
   float Rumble_BumpsSpacing = 2.5f
   float Rumble_VibrationCorrection = 1
 
-0x010 [MP3.v3, MP4.v7, TM2020.v14] // physics
+0x010 [MP3.v3, MP4.v7, TM2020.v16] // physics
   version
   float Speed
   float Grip
@@ -101,3 +101,9 @@ CPlugVehicleMaterial 0x090F1000
   v14+
     PlugCurve U31 (version: Version - 12)
     int U32
+  v15+
+    float U33 // blended with the other ground material coefficients
+    PlugCurve U34 // evaluated against a vehicle timer in ms, blended per wheel
+    PlugCurve U35 // evaluated against a vehicle timer in ms, blended per wheel
+  v16+
+    bool BrakeChargeSurface // enables CPlugVehicleCarPhyTuning.BrakeChargeEnabled on this material

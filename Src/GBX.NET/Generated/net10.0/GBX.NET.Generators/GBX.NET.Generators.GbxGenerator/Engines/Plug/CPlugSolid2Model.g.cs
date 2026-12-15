@@ -128,11 +128,41 @@ public partial class CPlugSolid2Model : CMwNod, IClass
         public override uint Id => 0x090BB000;
         public override GameVersion GameVersion => GameVersion.MP3 | GameVersion.TMT | GameVersion.MP4 | GameVersion.TM2020;
 
-        private NodeRef<CMwNod>? U14Ref;
-        public CMwNod? U14
+        private NodeRef<CPlugFileImg>? U14Ref;
+        public CPlugFileImg? U14
         {
             get => U14Ref?.Resolve();
             set => NodeRef.SetEmbedded(ref U14Ref, value);
+        }
+
+        private NodeRef<CMwNod>? U21Ref;
+        /// <summary>
+        /// TM2020 reads and releases it without use
+        /// </summary>
+        public CMwNod? U21
+        {
+            get => U21Ref?.Resolve();
+            set => NodeRef.SetEmbedded(ref U21Ref, value);
+        }
+
+        /// <summary>
+        /// TM2020 reads and frees it without use
+        /// </summary>
+        public NodeRefList<CPlugVisual>? U23;
+
+        /// <summary>
+        /// TM2020 reads and frees it without use
+        /// </summary>
+        public NodeRefList<CPlugMaterial>? U24;
+
+        private NodeRef<CMwNod>? U26Ref;
+        /// <summary>
+        /// TM2020 reads and releases it without use
+        /// </summary>
+        public CMwNod? U26
+        {
+            get => U26Ref?.Resolve();
+            set => NodeRef.SetEmbedded(ref U26Ref, value);
         }
 
         public NodeRefView References => new(this);
@@ -140,12 +170,26 @@ public partial class CPlugSolid2Model : CMwNod, IClass
         {
             private readonly Chunk090BB000 owner;
             internal NodeRefView(Chunk090BB000 owner) => this.owner = owner;
-            public NodeRef<CMwNod> U14 => NodeRef.GetOrCreate(ref owner.U14Ref);
+            public NodeRef<CPlugFileImg> U14 => NodeRef.GetOrCreate(ref owner.U14Ref);
+            public NodeRef<CMwNod> U21 => NodeRef.GetOrCreate(ref owner.U21Ref);
+            public IReadOnlyList<NodeRef<CPlugVisual>>? U23 => owner.U23?.References;
+            public IReadOnlyList<NodeRef<CPlugMaterial>>? U24 => owner.U24?.References;
+            public NodeRef<CMwNod> U26 => NodeRef.GetOrCreate(ref owner.U26Ref);
         }
         public override IEnumerable<KeyValuePair<string, NodeRef>> EnumerateReferences()
         {
             foreach (var reference in base.EnumerateReferences()) yield return reference;
             yield return new("U14", NodeRef.GetOrCreate(ref U14Ref));
+            yield return new("U21", NodeRef.GetOrCreate(ref U21Ref));
+            if (U23 is not null)
+            {
+                for (var i = 0; i < U23.Count; i++) yield return new("U23" + "[" + i + "]", U23.Get(i));
+            }
+            if (U24 is not null)
+            {
+                for (var i = 0; i < U24.Count; i++) yield return new("U24" + "[" + i + "]", U24.Get(i));
+            }
+            yield return new("U26", NodeRef.GetOrCreate(ref U26Ref));
             yield break;
         }
 
@@ -153,6 +197,10 @@ public partial class CPlugSolid2Model : CMwNod, IClass
         {
             base.DeepCloneFields(clone, context);
             ((Chunk090BB000)clone).U14Ref = context.Clone(this.U14Ref)!;
+            ((Chunk090BB000)clone).U21Ref = context.Clone(this.U21Ref)!;
+            ((Chunk090BB000)clone).U23 = context.Clone(this.U23)!;
+            ((Chunk090BB000)clone).U24 = context.Clone(this.U24)!;
+            ((Chunk090BB000)clone).U26Ref = context.Clone(this.U26Ref)!;
             ((Chunk090BB000)clone).U01 = context.Clone(this.U01)!;
             ((Chunk090BB000)clone).U02 = context.CloneArray(this.U02)!;
             ((Chunk090BB000)clone).U03 = context.Clone(this.U03)!;
@@ -163,7 +211,7 @@ public partial class CPlugSolid2Model : CMwNod, IClass
             ((Chunk090BB000)clone).U08 = context.CloneArray(this.U08)!;
             ((Chunk090BB000)clone).U09 = context.CloneArray(this.U09)!;
             ((Chunk090BB000)clone).U10 = context.CloneArray(this.U10)!;
-            ((Chunk090BB000)clone).U11 = context.Clone(this.U11)!;
+            ((Chunk090BB000)clone).U11 = context.CloneArray(this.U11)!;
             ((Chunk090BB000)clone).U12 = context.CloneArray(this.U12)!;
             ((Chunk090BB000)clone).U13 = context.Clone(this.U13)!;
             ((Chunk090BB000)clone).U15 = context.Clone(this.U15)!;
@@ -171,6 +219,10 @@ public partial class CPlugSolid2Model : CMwNod, IClass
             ((Chunk090BB000)clone).U17 = context.Clone(this.U17)!;
             ((Chunk090BB000)clone).U18 = context.Clone(this.U18)!;
             ((Chunk090BB000)clone).U19 = context.CloneArray(this.U19)!;
+            ((Chunk090BB000)clone).U20 = context.CloneArray(this.U20)!;
+            ((Chunk090BB000)clone).U22 = context.Clone(this.U22)!;
+            ((Chunk090BB000)clone).U25 = context.Clone(this.U25)!;
+            ((Chunk090BB000)clone).U27 = context.Clone(this.U27)!;
             ((Chunk090BB000)clone).Version = context.Clone(this.Version)!;
         }
     }

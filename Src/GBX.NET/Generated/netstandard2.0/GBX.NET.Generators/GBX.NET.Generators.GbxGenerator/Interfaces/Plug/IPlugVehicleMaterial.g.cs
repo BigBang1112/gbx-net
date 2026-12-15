@@ -93,5 +93,6 @@ public partial interface IPlugVehicleMaterialMP4 : IPlugVehicleMaterial, global:
 
 public partial interface IPlugVehicleMaterialTM2020 : IPlugVehicleMaterial, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers2, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers7
 {
+    bool BrakeChargeSurface { get; set; }
 }
 

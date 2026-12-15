@@ -1162,7 +1162,7 @@ CPlugVehicleCarPhyTuning 0x090ED000
                           PlugCurve (version: Version - 13)
                           PlugCurve (version: Version - 13)
 
-0x0A4 [TM2020.v18]
+0x0A4 [TM2020.v20]
   version
   float SlowMotionTimeScaleCoef = 0.57f
   v1+
@@ -1208,6 +1208,14 @@ CPlugVehicleCarPhyTuning 0x090ED000
     float = 1f
   v18+
     int = 1
+  v19+
+    bool BrakeChargeEnabled // braking forward with at least two wheels on a CPlugVehicleMaterial.BrakeChargeSurface charges a timer that scales propulsion
+    int BrakeChargeMinDuration = 100 // minimum charge in ms once braking stops
+    float BrakeChargeDecayRate = 1f // charge ms lost per ms after braking stops
+    PlugCurve BrakeChargeAccelCoef // propulsion coefficient from the charge in ms
+  v20+
+    int BrakeChargeMaxDuration = 1500 // charge cap in ms
+    PlugCurve BrakeChargeWeightFromSpeed // weight of BrakeChargeAccelCoef from the speed in km/h
 
 0x0A5 [TM2020.v2]
   version

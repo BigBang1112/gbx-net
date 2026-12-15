@@ -5,11 +5,21 @@ namespace GBX.NET.Builders.Engines.Game;
 
 internal static class CGamePlayerProfileChunk_EditorSettingsBuilderAssignments
 {
-    private static NodeBuilderProperty<int>? cached0;
-    internal static NodeBuilderProperty<int> GetMapEditorCoppersLimitAssignment() => cached0 ??= new("MapEditorCoppersLimit", new Action<object, int>(Assign0));
-    private static void Assign0(object node, int value) => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings)node).MapEditorCoppersLimit = value;
-    private static NodeBuilderProperty<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]?>? cached1;
-    internal static NodeBuilderProperty<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]?> GetPluginInfosAssignment() => cached1 ??= new("PluginInfos", new Action<object, global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]?>(Assign1), new Func<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]?, global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]?>(Copy0));
-    private static void Assign1(object node, global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]? value) => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings)node).PluginInfos = value;
-    private static global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]? Copy0(global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]? value) => value is null ? null! : (global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[])value.Clone();
+    private static NodeBuilderProperty<string[]?>? cached0;
+    internal static NodeBuilderProperty<string[]?> GetBlocksOfTheMonth_SeenBlocksAssignment() => cached0 ??= new("BlocksOfTheMonth_SeenBlocks", new Action<object, string[]?>(Assign0), new Func<string[]?, string[]?>(Copy0));
+    private static void Assign0(object node, string[]? value) => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings)node).BlocksOfTheMonth_SeenBlocks = value;
+    private static NodeBuilderProperty<bool>? cached1;
+    internal static NodeBuilderProperty<bool> GetBlocksOfTheMonth_ShowNotificationsAssignment() => cached1 ??= new("BlocksOfTheMonth_ShowNotifications", new Action<object, bool>(Assign1));
+    private static void Assign1(object node, bool value) => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings)node).BlocksOfTheMonth_ShowNotifications = value;
+    private static NodeBuilderProperty<int>? cached2;
+    internal static NodeBuilderProperty<int> GetMapEditorCoppersLimitAssignment() => cached2 ??= new("MapEditorCoppersLimit", new Action<object, int>(Assign2));
+    private static void Assign2(object node, int value) => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings)node).MapEditorCoppersLimit = value;
+    private static NodeBuilderProperty<float>? cached3;
+    internal static NodeBuilderProperty<float> GetMapEditorInventoryScaleAssignment() => cached3 ??= new("MapEditorInventoryScale", new Action<object, float>(Assign3));
+    private static void Assign3(object node, float value) => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings)node).MapEditorInventoryScale = value;
+    private static NodeBuilderProperty<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]?>? cached4;
+    internal static NodeBuilderProperty<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]?> GetPluginInfosAssignment() => cached4 ??= new("PluginInfos", new Action<object, global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]?>(Assign4), new Func<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]?, global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]?>(Copy1));
+    private static void Assign4(object node, global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]? value) => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings)node).PluginInfos = value;
+    private static string[]? Copy0(string[]? value) => value is null ? null! : (string[])value.Clone();
+    private static global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]? Copy1(global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]? value) => value is null ? null! : (global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[])value.Clone();
 }

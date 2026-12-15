@@ -310,6 +310,39 @@ public partial class CGameUserProfile : CMwNod, IClass
         set => this.shootParamsScreenshot = value;
     }
 
+    private bool blocksOfTheMonth_ShowNotifications;
+    /// <remarks>Applied with: 0x025 body chunk</remarks>
+    [AppliedWithChunk<Chunk031CC025>]
+    public bool BlocksOfTheMonth_ShowNotifications
+    {
+        get => this.blocksOfTheMonth_ShowNotifications;
+        set => this.blocksOfTheMonth_ShowNotifications = value;
+    }
+
+    private string[]? blocksOfTheMonth_SeenBlocks;
+    /// <summary>
+    /// blocks of the month already seen, ids no longer in the monthly list are pruned
+    /// </summary>
+    /// <remarks>Applied with: 0x025 body chunk</remarks>
+    [AppliedWithChunk<Chunk031CC025>]
+    public string[]? BlocksOfTheMonth_SeenBlocks
+    {
+        get => this.blocksOfTheMonth_SeenBlocks;
+        set => this.blocksOfTheMonth_SeenBlocks = value;
+    }
+
+    private float mapEditorInventoryScale = 1;
+    /// <summary>
+    /// clamped to 0.5-2
+    /// </summary>
+    /// <remarks>Applied with: 0x026 body chunk</remarks>
+    [AppliedWithChunk<Chunk031CC026>]
+    public float MapEditorInventoryScale
+    {
+        get => this.mapEditorInventoryScale;
+        set => this.mapEditorInventoryScale = value;
+    }
+
     public NodeRefView References => new(this);
     public readonly struct NodeRefView
     {
@@ -365,6 +398,9 @@ public partial class CGameUserProfile : CMwNod, IClass
         ((CGameUserProfile)clone).vehicleSettings = context.CloneArray(this.vehicleSettings)!;
         ((CGameUserProfile)clone).shootParamsVideo = context.Clone(this.shootParamsVideo)!;
         ((CGameUserProfile)clone).shootParamsScreenshot = context.Clone(this.shootParamsScreenshot)!;
+        ((CGameUserProfile)clone).blocksOfTheMonth_ShowNotifications = context.Clone(this.blocksOfTheMonth_ShowNotifications)!;
+        ((CGameUserProfile)clone).blocksOfTheMonth_SeenBlocks = context.CloneArray(this.blocksOfTheMonth_SeenBlocks)!;
+        ((CGameUserProfile)clone).mapEditorInventoryScale = context.Clone(this.mapEditorInventoryScale)!;
     }
 
     public CGameUserProfile()
@@ -2017,6 +2053,57 @@ public partial class CGameUserProfile : CMwNod, IClass
         }
     }
 
+    /// <summary>
+    /// CGameUserProfile 0x025 skippable chunk
+    /// </summary>
+    [Chunk(0x031CC025)]
+    [ChunkGameVersion(GameVersion.TM2020)]
+    public partial class Chunk031CC025 : SkippableChunk<CGameUserProfile>, IVersionable
+    {
+        public override uint Id => 0x031CC025;
+        public override GameVersion GameVersion => GameVersion.TM2020;
+        public int Version { get; set; }
+
+        internal override void DeepCloneFields(Chunk clone, DeepCloneContext context)
+        {
+            base.DeepCloneFields(clone, context);
+            ((Chunk031CC025)clone).Version = context.Clone(this.Version)!;
+        }
+
+        public override void ReadWrite(CGameUserProfile n, GbxReaderWriter rw)
+        {
+            rw.VersionInt32(this);
+            if (Version > 0)
+            {
+                throw new global::GBX.NET.Exceptions.ChunkVersionNotSupportedException(Version);
+            }
+
+            rw.Boolean(ref n.blocksOfTheMonth_ShowNotifications);
+            rw.ArrayId(ref n.blocksOfTheMonth_SeenBlocks!);
+        }
+    }
+
+    /// <summary>
+    /// CGameUserProfile 0x026 skippable chunk
+    /// </summary>
+    [Chunk(0x031CC026)]
+    [ChunkGameVersion(GameVersion.TM2020)]
+    public partial class Chunk031CC026 : SkippableChunk<CGameUserProfile>
+    {
+        public override uint Id => 0x031CC026;
+        public override GameVersion GameVersion => GameVersion.TM2020;
+
+        internal override void DeepCloneFields(Chunk clone, DeepCloneContext context)
+        {
+            base.DeepCloneFields(clone, context);
+        }
+
+        public override void ReadWrite(CGameUserProfile n, GbxReaderWriter rw)
+        {
+            rw.Single(ref n.mapEditorInventoryScale);
+        }
+    }
+
     public partial class Sticker : IReadableWritable, IReadable, IWritable, IDeepCloneable
     {
         private string? stickerName;
@@ -3023,6 +3110,8 @@ public partial class CGameUserProfile : CMwNod, IClass
         0x031CC022 => new Chunk031CC022(),
         0x031CC023 => new Chunk031CC023(),
         0x031CC024 => new Chunk031CC024(),
+        0x031CC025 => new Chunk031CC025(),
+        0x031CC026 => new Chunk031CC026(),
         _ => base.NewChunk(chunkId),
     };
 }

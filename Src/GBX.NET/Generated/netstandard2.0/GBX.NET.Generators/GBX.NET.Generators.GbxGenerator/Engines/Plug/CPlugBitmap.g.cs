@@ -2195,6 +2195,8 @@ public partial class CPlugBitmap : CPlug, IClass
             _ => GameVersion.MP4 | GameVersion.TM2020,
         };
         public int Version { get; set; }
+        public uint U01;
+        public uint U02;
 
         public Chunk09011034() : this(GameVersion.Unspecified)
         {
@@ -2216,6 +2218,8 @@ public partial class CPlugBitmap : CPlug, IClass
         {
             base.DeepCloneFields(clone, context);
             ((Chunk09011034)clone).Version = context.Clone(this.Version)!;
+            ((Chunk09011034)clone).U01 = context.Clone(this.U01)!;
+            ((Chunk09011034)clone).U02 = context.Clone(this.U02)!;
         }
 
         public override void ReadWrite(CPlugBitmap n, GbxReaderWriter rw)
@@ -2247,6 +2251,12 @@ public partial class CPlugBitmap : CPlug, IClass
             if (Version == 4)
             {
                 rw.ReadableWritable<AdditionalParameters>(ref n.imageArrayAdditional, version: Version);
+            }
+
+            if (Version >= 5)
+            {
+                rw.UInt32(ref U01);
+                rw.UInt32(ref U02);
             }
         }
     }

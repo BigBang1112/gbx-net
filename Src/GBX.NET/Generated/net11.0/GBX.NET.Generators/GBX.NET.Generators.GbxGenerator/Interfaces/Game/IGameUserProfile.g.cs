@@ -48,6 +48,8 @@ public partial interface IGameUserProfileMP4 : IGameUserProfile, global::GBX.NET
 public partial interface IGameUserProfileTM2020 : IGameUserProfile
 {
     uint AuthorMedalCount { get; set; }
+    string[]? BlocksOfTheMonth_SeenBlocks { get; set; }
+    bool BlocksOfTheMonth_ShowNotifications { get; set; }
     uint BronzeMedalCount { get; set; }
     string? ClubTag { get; set; }
     bool Editor_ShowHelp { get; set; }
@@ -57,6 +59,7 @@ public partial interface IGameUserProfileTM2020 : IGameUserProfile
         get => ((global::GBX.NET.Engines.Game.CGameUserProfile)this).InputBindingsConfigs is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Input.CInputBindingsConfig, global::GBX.NET.Interfaces.Input.IInputBindingsConfigTM2020>(((global::GBX.NET.Engines.Game.CGameUserProfile)this).GetInputBindingsConfigsInterfaceReferences, true, "InputBindingsConfigs");
         set => ((global::GBX.NET.Engines.Game.CGameUserProfile)this).InputBindingsConfigs = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Input.CInputBindingsConfig>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Input.CInputBindingsConfig, global::GBX.NET.Interfaces.Input.IInputBindingsConfigTM2020>(value, false));
     }
+    float MapEditorInventoryScale { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnMediaShootParams? ShootParamsScreenshot { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnMediaShootParams? ShootParamsVideo { get; set; }
     uint SilverMedalCount { get; set; }

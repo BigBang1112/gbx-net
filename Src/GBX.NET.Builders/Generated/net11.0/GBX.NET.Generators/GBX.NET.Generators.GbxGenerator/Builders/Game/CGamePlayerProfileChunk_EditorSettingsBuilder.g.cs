@@ -8,6 +8,7 @@ public abstract class CGamePlayerProfileChunk_EditorSettingsBuilderBase<TSelf> :
     private protected CGamePlayerProfileChunk_EditorSettingsBuilderBase() { }
     private protected CGamePlayerProfileChunk_EditorSettingsBuilderBase(NodeBuilderState<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings> state) : base(state) { }
     private protected const GameVersion SupportedGames1 = GameVersion.MP3 | GameVersion.MP4 | GameVersion.TM2020 | GameVersion.TMT;
+    private protected const GameVersion SupportedGames2 = GameVersion.TM2020;
     public TSelf WithMapEditorCoppersLimit(int value) => Set(global::GBX.NET.Builders.Engines.Game.CGamePlayerProfileChunk_EditorSettingsBuilderAssignments.GetMapEditorCoppersLimitAssignment(), value, SupportedGames1);
     public TSelf WithPluginInfos(params global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]? value) => Set(global::GBX.NET.Builders.Engines.Game.CGamePlayerProfileChunk_EditorSettingsBuilderAssignments.GetPluginInfosAssignment(), value, SupportedGames1);
     public TSelf WithPluginInfos(IEnumerable<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo> values) => WithPluginInfos(values.ToArray());
@@ -25,6 +26,13 @@ public partial class CGamePlayerProfileChunk_EditorSettingsBuilder : CGamePlayer
     {
         var node = CreateRecipe0(game);
         node.Chunks.Add(new global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.Chunk03163002());
+        return node;
+    }
+    private static global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings CreateRecipe2(GameVersion game)
+    {
+        var node = CreateRecipe1(game);
+        node.Chunks.Add(new global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.Chunk03163003() { Version = 0 });
+        node.Chunks.Add(new global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.Chunk03163004());
         return node;
     }
     public MP3 ForMP3() => new(state.Snapshot());
@@ -57,8 +65,12 @@ public partial class CGamePlayerProfileChunk_EditorSettingsBuilder : CGamePlayer
     public partial class TM2020 : CGamePlayerProfileChunk_EditorSettingsBuilderBase<TM2020>
     {
         internal TM2020(NodeBuilderState<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings> state) : base(state) { }
+        public TM2020 WithBlocksOfTheMonth_SeenBlocks(params string[]? value) => Set(global::GBX.NET.Builders.Engines.Game.CGamePlayerProfileChunk_EditorSettingsBuilderAssignments.GetBlocksOfTheMonth_SeenBlocksAssignment(), value, SupportedGames2);
+        public TM2020 WithBlocksOfTheMonth_SeenBlocks(IEnumerable<string> values) => WithBlocksOfTheMonth_SeenBlocks(values.ToArray());
+        public TM2020 WithBlocksOfTheMonth_ShowNotifications(bool value) => Set(global::GBX.NET.Builders.Engines.Game.CGamePlayerProfileChunk_EditorSettingsBuilderAssignments.GetBlocksOfTheMonth_ShowNotificationsAssignment(), value, SupportedGames2);
+        public TM2020 WithMapEditorInventoryScale(float value) => Set(global::GBX.NET.Builders.Engines.Game.CGamePlayerProfileChunk_EditorSettingsBuilderAssignments.GetMapEditorInventoryScaleAssignment(), value, SupportedGames2);
         public global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_EditorSettingsTM2020 BuildInterface() => Build();
-        public global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings Build() => BuildNode(CGamePlayerProfileChunk_EditorSettingsBuilder.CreateRecipe1(GameVersion.TM2020), GameVersion.TM2020);
+        public global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings Build() => BuildNode(CGamePlayerProfileChunk_EditorSettingsBuilder.CreateRecipe2(GameVersion.TM2020), GameVersion.TM2020);
         partial void CustomizeNode(global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings node);
     }
 }

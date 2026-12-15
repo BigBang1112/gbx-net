@@ -23,5 +23,8 @@ public partial interface IGamePlayerProfileChunk_EditorSettingsMP4 : IGamePlayer
 
 public partial interface IGamePlayerProfileChunk_EditorSettingsTM2020 : IGamePlayerProfileChunk_EditorSettings
 {
+    string[]? BlocksOfTheMonth_SeenBlocks { get; set; }
+    bool BlocksOfTheMonth_ShowNotifications { get; set; }
+    float MapEditorInventoryScale { get; set; }
 }
 
