@@ -29,6 +29,7 @@
         <Authors>BigBang1112</Authors>
         <Description>A command-line interface for inspecting and transforming Gbx files with GBX.NET.</Description>
         <PackageProjectUrl>https://github.com/BigBang1112/gbx-net</PackageProjectUrl>
+        <PackageIcon>logo_icon_outline.png</PackageIcon>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageReleaseNotes>
 - Added `gbx set` to edit Gbx members, with `--dry-run` to preview changes
@@ -45,6 +46,7 @@
 
     <ItemGroup>
         <None Include="README.md" Pack="true" PackagePath="\" />
+        <None Include="../../Media/logo_icon_outline.png" Pack="true" PackagePath="\" />
         <EmbeddedResource Include="$(FileHashesSource)" Link="Resources/FileHashes.txt" LogicalName="GbxCLI.FileHashes.txt.gz" />
         <InternalsVisibleTo Include="GbxCLI.Tests" />
         <AssemblyMetadata Include="CliDistribution" Value=".NET tool" Condition="'$(PackAsTool)' == 'true'" />
