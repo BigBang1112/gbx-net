@@ -4,7 +4,7 @@ using GBX.NET.PAK;
 
 var game = PakListGame.TM;
 var pakFilePaths = new List<string>();
-var keys = new Dictionary<string, byte[]?>(StringComparer.OrdinalIgnoreCase);
+var keys = new Dictionary<string, List<byte[]?>>(StringComparer.OrdinalIgnoreCase);
 var hashes = new Dictionary<string, string?>();
 var fileNameEnd = default(string);
 var referencedFiles = false;
@@ -13,10 +13,7 @@ var keysTxtPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "keys.txt"
 
 if (File.Exists(keysTxtPath))
 {
-    foreach (var (name, keyInfo) in ParseKeysFromTxt(keysTxtPath))
-    {
-        keys[name] = keyInfo;
-    }
+    AddKeys(keys, ParseKeysFromTxt(keysTxtPath));
 }
 
 var hashesTxtPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "hashes.txt");
@@ -50,10 +47,7 @@ while (argsEnumerator.MoveNext())
             throw new Exception("Keys file does not exist.");
         }
 
-        foreach (var (name, keyInfo) in ParseKeysFromTxt(keysFilePath))
-        {
-            keys[name] = keyInfo;
-        }
+        AddKeys(keys, ParseKeysFromTxt(keysFilePath));
 
         continue;
     }
@@ -130,22 +124,16 @@ foreach (var pakFilePath in pakFilePaths)
 
         if (File.Exists(keysFilePath))
         {
-            foreach (var (name, keyInfo) in ParseKeysFromTxt(keysFilePath))
-            {
-                keys[name] = keyInfo;
-            }
+            AddKeys(keys, ParseKeysFromTxt(keysFilePath));
         }
 
         if (File.Exists(pakListFilePath))
         {
-            foreach (var (name, keyInfo) in (await PakList.ParseAsync(pakListFilePath, game)).ToKeyInfoDictionary())
-            {
-                keys[name] = keyInfo;
-            }
+            AddKeys(keys, (await PakList.ParseAsync(pakListFilePath, game)).ToKeyInfoDictionary().Select(x => (x.Key, x.Value)));
 
             Console.WriteLine("Bruteforcing possible file names from hashes...");
 
-            foreach (var (hash, fileName) in await Pak.BruteforceFileHashesAsync(directoryPath, keys, keepUnresolvedHashes: false))
+            foreach (var (hash, fileName) in await Pak.BruteforceFileHashesAsync(directoryPath, await FindKeysAsync(directoryPath, keys), keepUnresolvedHashes: false))
             {
                 hashes[hash] = fileName;
             }
@@ -157,8 +145,8 @@ foreach (var pakFilePath in pakFilePaths)
     var pakId = Path.GetFileNameWithoutExtension(pakFilePath);
     var extractFolderPath = pakId;
 
-    await using var pak = keys.TryGetValue(pakId, out var keyData)
-        ? await Pak.ParseAsync(pakFilePath, keyData)
+    await using var pak = keys.TryGetValue(pakId, out var pakKeys)
+        ? await Pak.ParseAsync(pakFilePath, await FindKeyAsync(pakFilePath, pakKeys))
         : await Pak.ParseAsync(pakFilePath);
 
     Console.WriteLine($"Pak: {pakFilePath}");
@@ -230,6 +218,63 @@ static void CopyFileToStream(Pak pak, PakFile file, Stream stream)
     var data = new byte[file.UncompressedSize];
     var count = pakItemFileStream.Read(data);
     stream.Write(data, 0, count);
+}
+
+static void AddKeys(Dictionary<string, List<byte[]?>> keys, IEnumerable<(string, byte[]?)> keysToAdd)
+{
+    foreach (var (name, key) in keysToAdd)
+    {
+        if (!keys.TryGetValue(name, out var pakKeys))
+        {
+            keys[name] = pakKeys = [];
+        }
+
+        pakKeys.Add(key);
+    }
+}
+
+// Different games can use the same Pak name with a different key (for example Resource in TM2020 and Vsk5).
+static async Task<byte[]?> FindKeyAsync(string pakFilePath, List<byte[]?> pakKeys)
+{
+    var pakLength = new FileInfo(pakFilePath).Length;
+
+    // The last added key is the most specific one, so it is tried first and used if no key works.
+    for (var i = pakKeys.Count - 1; i >= 0 && pakKeys.Count > 1; i--)
+    {
+        try
+        {
+            await using var pak = await Pak.ParseAsync(pakFilePath, pakKeys[i]);
+
+            // A wrong key usually fails to parse, but it could also list files past the end of the Pak.
+            if (pak.Files.Count > 0 && pak.Files.Values.All(x => x.Offset == uint.MaxValue || x.Offset <= pakLength))
+            {
+                return pakKeys[i];
+            }
+        }
+        catch
+        {
+            // wrong key
+        }
+    }
+
+    return pakKeys[^1];
+}
+
+static async Task<Dictionary<string, byte[]?>> FindKeysAsync(string directoryPath, Dictionary<string, List<byte[]?>> keys)
+{
+    var foundKeys = new Dictionary<string, byte[]?>(StringComparer.OrdinalIgnoreCase);
+
+    foreach (var pakFilePath in Directory.GetFiles(directoryPath, "*.pak").Concat(Directory.GetFiles(directoryPath, "*.Pack.Gbx")))
+    {
+        var pakId = Path.GetFileNameWithoutExtension(pakFilePath);
+
+        if (keys.TryGetValue(pakId, out var pakKeys))
+        {
+            foundKeys[pakId] = await FindKeyAsync(pakFilePath, pakKeys);
+        }
+    }
+
+    return foundKeys;
 }
 
 static IEnumerable<(string, byte[]?)> ParseKeysFromTxt(string keysFileName)
