@@ -109,10 +109,7 @@ internal sealed class GbxHeaderWriter(GbxHeader header, GbxWriter writer)
     private void WritePartiallyKnownHeaderUserData(GbxHeaderUnknown unknownHeader)
     {
         using var concatenatedDataMs = new MemoryStream();
-        using var concatenatedDataW = new GbxWriter(concatenatedDataMs, writer.Settings with { CloseStream = false })
-        {
-            ClassIdRemapMode = writer.ClassIdRemapMode
-        };
+        using var concatenatedDataW = writer.CreateBufferWriter(concatenatedDataMs);
         using var concatenatedDataRw = new GbxReaderWriter(concatenatedDataW);
 
         var infos = new List<HeaderChunkInfo>();
@@ -165,10 +162,7 @@ internal sealed class GbxHeaderWriter(GbxHeader header, GbxWriter writer)
         }
 
         using var concatenatedDataMs = new MemoryStream();
-        using var concatenatedDataW = new GbxWriter(concatenatedDataMs, writer.Settings with { CloseStream = false })
-        {
-            ClassIdRemapMode = writer.ClassIdRemapMode
-        };
+        using var concatenatedDataW = writer.CreateBufferWriter(concatenatedDataMs);
         using var concatenatedDataRw = new GbxReaderWriter(concatenatedDataW);
 
         var infos = new List<HeaderChunkInfo>();

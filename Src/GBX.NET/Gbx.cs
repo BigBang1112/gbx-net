@@ -512,15 +512,16 @@ public partial class Gbx : IGbx
         logger?.LogInformation("Gbx Save (IMPLICIT)");
         logger?.LogDebug("File path: {FilePath}", (stream as FileStream)?.Name);
 
-        var packDescVersion = settings.PackDescVersion ?? PackDescVersion.GetValueOrDefault(3);
+        settings = settings with
+        {
+            PackDescVersion = settings.PackDescVersion ?? PackDescVersion,
+            ClassIdRemapMode = settings.ClassIdRemapMode ?? ClassIdRemapMode
+        };
         var deprecVersion = DeprecVersion.GetValueOrDefault(10);
-        var classIdRemapMode = settings.ClassIdRemapMode ?? ClassIdRemapMode;
 
         using var writer = new GbxWriter(stream, settings)
         {
-            PackDescVersion = packDescVersion,
-            DeprecVersion = deprecVersion,
-            ClassIdRemapMode = classIdRemapMode
+            DeprecVersion = deprecVersion
         };
 
         Header.Write(writer, Node);
@@ -549,10 +550,8 @@ public partial class Gbx : IGbx
             using var bodyWriter = new GbxWriter(bodyUncompressedMs, settings with { CloseStream = false })
             {
                 IsRelease = writer.IsRelease,
-                PackDescVersion = packDescVersion,
                 DeprecVersion = deprecVersion,
-                ReferenceTable = outputRefTable,
-                ClassIdRemapMode = classIdRemapMode
+                ReferenceTable = outputRefTable
             };
 
             Body.WriteUncompressed(Node, bodyWriter);

@@ -1,3 +1,4 @@
+using GBX.NET.Engines.Game;
 using GBX.NET.Exceptions;
 using GBX.NET.Serialization;
 using System.Text;
@@ -31,6 +32,89 @@ public class GbxWriterTests
 
         // Assert
         await Assert.That(w.BaseStream).IsSameReferenceAs(ms);
+    }
+
+    [Test]
+    [Arguments(null, (byte)3)]
+    [Arguments((byte)0, (byte)0)]
+    [Arguments((byte)2, (byte)2)]
+    public async Task WritePackDesc_UsesConfiguredVersion(byte? configuredVersion, byte expectedVersion)
+    {
+        using var stream = new MemoryStream();
+        using var writer = new GbxWriter(stream, new GbxWriteSettings { PackDescVersion = configuredVersion });
+
+        writer.Write(new PackDesc("Skin.zip"));
+
+        await Assert.That(stream.ToArray()[0]).IsEqualTo(expectedVersion);
+    }
+
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task WriteBufferedPayload_UsesParentSerializationOptions(bool compressed)
+    {
+        using var stream = new MemoryStream();
+        using var writer = new GbxWriter(stream, new GbxWriteSettings { PackDescVersion = 0 })
+        {
+            ClassIdRemapMode = ClassIdRemapMode.Id2006
+        };
+
+        if (compressed)
+        {
+            writer.WriteZlibData(null, WritePayload);
+        }
+        else
+        {
+            writer.WriteEncapsulated(WritePayload);
+        }
+
+        stream.Position = 0;
+        using var reader = new GbxReader(stream);
+        if (compressed)
+        {
+            using var payloadReader = reader.ReadZlibData().OpenDecompressedReader();
+            await AssertPayload(payloadReader);
+        }
+        else
+        {
+            using var payload = new MemoryStream(reader.ReadEncapsulated().Data);
+            using var payloadReader = new GbxReader(payload);
+            await AssertPayload(payloadReader);
+        }
+
+        static void WritePayload(GbxWriter writer)
+        {
+            writer.Write(new PackDesc("Skin.zip"));
+            writer.WriteChunkId(0x2E001123);
+        }
+
+        static async Task AssertPayload(GbxReader reader)
+        {
+            await Assert.That(reader.ReadPackDesc().FilePath).IsEqualTo("Skin.zip");
+            await Assert.That(reader.PackDescVersion).IsEqualTo((byte)0);
+            await Assert.That(reader.ReadUInt32()).IsEqualTo(0x2400A123u);
+        }
+    }
+
+    [Test]
+    [Arguments(null, (byte)2)]
+    [Arguments((byte)0, (byte)0)]
+    public async Task Save_PrefersConfiguredPackDescVersionOverGbxVersion(byte? configuredVersion, byte expectedVersion)
+    {
+        var node = new CGameCtnMediaBlockSound { Sound = new PackDesc("sound.ogg") };
+        node.Chunks.Add(new CGameCtnMediaBlockSound.Chunk030A7001());
+        var gbx = new Gbx<CGameCtnMediaBlockSound>(node)
+        {
+            PackDescVersion = 2,
+            BodyCompression = GbxCompression.Uncompressed
+        };
+        using var stream = new MemoryStream();
+
+        gbx.Save(stream, new GbxWriteSettings { PackDescVersion = configuredVersion });
+        stream.Position = 0;
+
+        var parsed = Gbx.Parse<CGameCtnMediaBlockSound>(stream);
+        await Assert.That(parsed.PackDescVersion).IsEqualTo(expectedVersion);
     }
 
     [Test]

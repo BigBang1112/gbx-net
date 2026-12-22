@@ -196,6 +196,7 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
 
     private readonly XmlWriter? xmlWriter;
     private const int IdVersionToWrite = 3;
+    private const byte DefaultPackDescVersion = 3;
 
     private int? idVersion;
     private Dictionary<string, int>? idDict;
@@ -228,7 +229,7 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
 
     internal Encapsulation? Encapsulation { get => encapsulation; set => encapsulation = value; }
 
-    internal byte PackDescVersion { get; set; } = 3;
+    internal byte PackDescVersion { get; set; } = DefaultPackDescVersion;
     internal int DeprecVersion { get; set; } = 10;
 
     internal int? ExpectedNodeCount { get; set; }
@@ -248,6 +249,8 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
     public GbxWriter(Stream output, GbxWriteSettings settings = default) : base(output, encoding, !settings.CloseStream)
     {
         Settings = settings;
+        PackDescVersion = settings.PackDescVersion ?? DefaultPackDescVersion;
+        ClassIdRemapMode = settings.ClassIdRemapMode ?? ClassIdRemapMode.Latest;
     }
 
     public GbxWriter(XmlWriter output) : base(Stream.Null, encoding)
@@ -255,6 +258,13 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
         xmlWriter = output;
         Mode = SerializationMode.Xml;
     }
+
+    internal GbxWriter CreateBufferWriter(Stream output) => new(output, Settings with
+    {
+        CloseStream = false,
+        PackDescVersion = PackDescVersion,
+        ClassIdRemapMode = ClassIdRemapMode
+    });
 
     internal void LoadFrom(IGbxWriter writer)
     {
@@ -1315,7 +1325,7 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
         }
 
         using var uncompressedStream = new MemoryStream();
-        using var writer = new GbxWriter(uncompressedStream);
+        using var writer = CreateBufferWriter(uncompressedStream);
 
         using var rwBuffer = new GbxReaderWriter(writer);
         readableWritable.ReadWrite(rwBuffer, version);
@@ -1344,7 +1354,7 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
         }
 
         using var uncompressedStream = new MemoryStream();
-        using var writer = new GbxWriter(uncompressedStream);
+        using var writer = CreateBufferWriter(uncompressedStream);
 
         writable.Write(writer, version);
         writer.Flush();
@@ -1367,7 +1377,7 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
         }
 
         using var uncompressedStream = new MemoryStream();
-        using var writer = new GbxWriter(uncompressedStream);
+        using var writer = CreateBufferWriter(uncompressedStream);
         action(writer);
         writer.Flush();
 
@@ -2286,7 +2296,7 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
         Write(0);
 
         using var ms = new MemoryStream();
-        using var wBuffer = new GbxWriter(ms, Settings with { CloseStream = false });
+        using var wBuffer = CreateBufferWriter(ms);
         using var _ = new Encapsulation(wBuffer);
 
         action(wBuffer);
