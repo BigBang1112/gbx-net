@@ -12,7 +12,11 @@ public partial class CGameCtnCollector
         get => string.IsNullOrEmpty(ident.Id) && !string.IsNullOrEmpty(name)
             ? ident with { Id = name! }
             : ident;
-        set => ident = value;
+        // The getter shows Name in place of an empty Id. Changing the ident through 'with' must not store it,
+        // as the game only replaces the Id with the file path when it's empty.
+        set => ident = !ReferenceEquals(ident, Ident.Empty) && string.IsNullOrEmpty(ident.Id) && value?.Id == name
+            ? value! with { Id = ident.Id }
+            : value!;
     }
 
     public partial string? Name
