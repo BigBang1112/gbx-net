@@ -170,8 +170,6 @@ public abstract class CGameItemModelBuilderMembers9<TSelf> : CGameItemModelBuild
     public TSelf WithSkinDirectory(string? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameCtnCollectorBuilderAssignments.GetSkinDirectoryAssignment(), value, SupportedGames5);
     public TSelf WithTrafficParams(global::GBX.NET.Engines.Plug.CPlugTrafficObjectParams? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetTrafficParamsAssignment(), value, SupportedGames5);
     public TSelf WithTrafficParamsReference(NodeRef<global::GBX.NET.Engines.Plug.CPlugTrafficObjectParams> value) => SetReference(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetTrafficParamsReferenceAssignment(), value, SupportedGames5);
-    public TSelf WithVisModelCustom(global::GBX.NET.Engines.MwFoundations.CMwNod? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetVisModelCustomAssignment(), value, SupportedGames5);
-    public TSelf WithVisModelCustomReference(NodeRef<global::GBX.NET.Engines.MwFoundations.CMwNod> value) => SetReference(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetVisModelCustomReferenceAssignment(), value, SupportedGames5);
     public TSelf WithWaypointType(global::GBX.NET.Engines.GameData.CGameItemModel.EWaypointType value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetWaypointTypeAssignment(), value, SupportedGames5);
 }
 public abstract class CGameItemModelBuilderMembers10<TSelf> : CGameItemModelBuilderMembers9<TSelf> where TSelf : CGameItemModelBuilderMembers10<TSelf>
@@ -182,6 +180,8 @@ public abstract class CGameItemModelBuilderMembers10<TSelf> : CGameItemModelBuil
     public TSelf WithDefaultCam(global::GBX.NET.Engines.GameData.CGameItemModel.EDefaultCam value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetDefaultCamAssignment(), value, SupportedGames11);
     public TSelf WithProdState(global::GBX.NET.Engines.GameData.CGameCtnCollector.EProdState value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameCtnCollectorBuilderAssignments.GetProdStateAssignment(), value, SupportedGames11);
     public TSelf WithSkinDirNameCustom(string? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetSkinDirNameCustomAssignment(), value, SupportedGames11);
+    public TSelf WithVisModelCustom(global::GBX.NET.Engines.MwFoundations.CMwNod? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetVisModelCustomAssignment(), value, SupportedGames11);
+    public TSelf WithVisModelCustomReference(NodeRef<global::GBX.NET.Engines.MwFoundations.CMwNod> value) => SetReference(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetVisModelCustomReferenceAssignment(), value, SupportedGames11);
 }
 public abstract class CGameItemModelBuilderMembers11<TSelf> : CGameItemModelBuilderMembers10<TSelf> where TSelf : CGameItemModelBuilderMembers11<TSelf>
 {
@@ -635,9 +635,13 @@ public partial class CGameItemModelBuilder : CGameItemModelBuilderBase<CGameItem
         public MP3 WithLegacyIcon(global::GBX.NET.Engines.Plug.CPlugFileImg? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetLegacyIconAssignment(), value, SupportedGames8);
         public MP3 WithLegacyIconReference(NodeRef<global::GBX.NET.Engines.Plug.CPlugFileImg> value) => SetReference(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetLegacyIconReferenceAssignment(), value, SupportedGames8);
         public MP3 WithLegacyTriggerShape(Iso4 value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetLegacyTriggerShapeAssignment(), value, SupportedGames8);
+        public MP3 WithPhyModel(global::GBX.NET.Engines.MwFoundations.CMwNod? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetPhyModelAssignment(), value, SupportedGames8);
+        public MP3 WithPhyModelReference(NodeRef<global::GBX.NET.Engines.MwFoundations.CMwNod> value) => SetReference(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetPhyModelReferenceAssignment(), value, SupportedGames8);
         public MP3 WithRaceInterfaceFid(global::GBX.NET.Interfaces.Scene.IScene2dMP3? value) => base.WithRaceInterfaceFid(value is null ? (global::GBX.NET.Engines.Scene.CScene2d?)null : value is global::GBX.NET.Engines.Scene.CScene2d node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value)));
         public MP3 WithTurretParams(global::GBX.NET.Engines.Plug.CPlugTurretObjectParams? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetTurretParamsAssignment(), value, SupportedGames8);
         public MP3 WithTurretParamsReference(NodeRef<global::GBX.NET.Engines.Plug.CPlugTurretObjectParams> value) => SetReference(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetTurretParamsReferenceAssignment(), value, SupportedGames8);
+        public MP3 WithVisModel(global::GBX.NET.Engines.MwFoundations.CMwNod? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetVisModelAssignment(), value, SupportedGames8);
+        public MP3 WithVisModelReference(NodeRef<global::GBX.NET.Engines.MwFoundations.CMwNod> value) => SetReference(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetVisModelReferenceAssignment(), value, SupportedGames8);
         public global::GBX.NET.Interfaces.GameData.IGameItemModelMP3 BuildInterface() => Build();
         public global::GBX.NET.Engines.GameData.CGameItemModel Build() => BuildNode(CGameItemModelBuilder.CreateRecipe7(GameVersion.MP3), GameVersion.MP3);
         partial void CustomizeNode(global::GBX.NET.Engines.GameData.CGameItemModel node);
@@ -658,11 +662,15 @@ public partial class CGameItemModelBuilder : CGameItemModelBuilderBase<CGameItem
         public TMT WithLegacyItemClipIdCount(int value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetLegacyItemClipIdCountAssignment(), value, SupportedGames18);
         public TMT WithLegacyItemClipIndexCount(int value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetLegacyItemClipIndexCountAssignment(), value, SupportedGames18);
         public TMT WithLegacyTriggerShape(Iso4 value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetLegacyTriggerShapeAssignment(), value, SupportedGames8);
+        public TMT WithPhyModel(global::GBX.NET.Engines.MwFoundations.CMwNod? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetPhyModelAssignment(), value, SupportedGames8);
+        public TMT WithPhyModelReference(NodeRef<global::GBX.NET.Engines.MwFoundations.CMwNod> value) => SetReference(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetPhyModelReferenceAssignment(), value, SupportedGames8);
         public TMT WithRaceInterfaceFid(global::GBX.NET.Interfaces.Scene.IScene2dTMT? value) => base.WithRaceInterfaceFid(value is null ? (global::GBX.NET.Engines.Scene.CScene2d?)null : value is global::GBX.NET.Engines.Scene.CScene2d node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value)));
         public TMT WithTrafficParams(global::GBX.NET.Interfaces.Plug.IPlugTrafficObjectParamsTMT? value) => base.WithTrafficParams(value is null ? (global::GBX.NET.Engines.Plug.CPlugTrafficObjectParams?)null : value is global::GBX.NET.Engines.Plug.CPlugTrafficObjectParams node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value)));
         public TMT WithTurretParams(global::GBX.NET.Engines.Plug.CPlugTurretObjectParams? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetTurretParamsAssignment(), value, SupportedGames8);
         public TMT WithTurretParamsReference(NodeRef<global::GBX.NET.Engines.Plug.CPlugTurretObjectParams> value) => SetReference(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetTurretParamsReferenceAssignment(), value, SupportedGames8);
         public TMT WithTurretParams(global::GBX.NET.Interfaces.Plug.IPlugTurretObjectParamsTMT? value) => WithTurretParams(value is null ? (global::GBX.NET.Engines.Plug.CPlugTurretObjectParams?)null : value is global::GBX.NET.Engines.Plug.CPlugTurretObjectParams node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value)));
+        public TMT WithVisModel(global::GBX.NET.Engines.MwFoundations.CMwNod? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetVisModelAssignment(), value, SupportedGames8);
+        public TMT WithVisModelReference(NodeRef<global::GBX.NET.Engines.MwFoundations.CMwNod> value) => SetReference(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetVisModelReferenceAssignment(), value, SupportedGames8);
         public global::GBX.NET.Interfaces.GameData.IGameItemModelTMT BuildInterface() => Build();
         public global::GBX.NET.Engines.GameData.CGameItemModel Build() => BuildNode(CGameItemModelBuilder.CreateRecipe8(GameVersion.TMT), GameVersion.TMT);
         partial void CustomizeNode(global::GBX.NET.Engines.GameData.CGameItemModel node);

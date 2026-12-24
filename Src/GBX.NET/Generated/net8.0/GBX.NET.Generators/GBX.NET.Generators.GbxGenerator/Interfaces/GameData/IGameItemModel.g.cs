@@ -13,6 +13,8 @@ public interface IGameItemModelMembers2 : global::GBX.NET.Interfaces.GameData.IG
 {
     global::GBX.NET.Engines.Plug.CPlugFileImg? LegacyIcon { get; set; }
     Iso4 LegacyTriggerShape { get; set; }
+    global::GBX.NET.Engines.MwFoundations.CMwNod? PhyModel { get; set; }
+    global::GBX.NET.Engines.MwFoundations.CMwNod? VisModel { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 public interface IGameItemModelMembers3<T0, T1> : global::GBX.NET.Interfaces.GameData.IGameItemModel where T0 : class where T1 : class
@@ -41,7 +43,6 @@ public interface IGameItemModelMembers3<T0, T1> : global::GBX.NET.Interfaces.Gam
     Vec3[]? LegacyPivotPositions { get; set; }
     float LegacyPivotSnapDistance { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? PhyModelCustom { get; set; }
-    global::GBX.NET.Engines.MwFoundations.CMwNod? VisModelCustom { get; set; }
     global::GBX.NET.Engines.GameData.CGameItemModel.EWaypointType WaypointType { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
@@ -162,6 +163,7 @@ public interface IGameItemModelMembers15 : global::GBX.NET.Interfaces.GameData.I
     global::GBX.NET.Engines.GameData.CGameActionModel[]? Actions { get; set; }
     global::GBX.NET.Engines.GameData.CGameItemModel.EDefaultCam DefaultCam { get; set; }
     string? SkinDirNameCustom { get; set; }
+    global::GBX.NET.Engines.MwFoundations.CMwNod? VisModelCustom { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 public interface IGameItemModelMembers16<T0, T1> : global::GBX.NET.Interfaces.GameData.IGameItemModel where T0 : class where T1 : class

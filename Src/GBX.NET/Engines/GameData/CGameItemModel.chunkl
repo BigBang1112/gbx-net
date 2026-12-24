@@ -107,30 +107,24 @@ CGameItemModel 0x2E002000
   version
   if ItemType == EItemType.Ornament || ItemType == EItemType.PickUp || ItemType == EItemType.Spot
     v8-
-      CMwNod PhyModelCustom
-      CMwNod VisModelCustom
+      CMwNod PhyModel
+      CMwNod VisModel
   else if ItemType == EItemType.Vehicle
     v9-
-      CMwNod PhyModelCustom
-      CMwNod VisModelCustom
+      CMwNod PhyModel
+      CMwNod VisModel
   else if ItemType != EItemType.Block
     v11-
-      CMwNod PhyModelCustom
-      CMwNod VisModelCustom
+      CMwNod PhyModel
+      CMwNod VisModel
   v1=
     CMwNod VisualModel
   v3+
     id DefaultWeaponName
   v4+
-    if n.References.PhyModelCustom.Kind != NodeRefKind.None
-      int PhyModelCustomIndex (local, write: -1)
-    else
-      CMwNod PhyModelCustom
+    CMwNod PhyModelCustom
   v5+
-    if n.References.VisModelCustom.Kind != NodeRefKind.None
-      int VisModelCustomIndex (local, write: -1)
-    else
-      CMwNod VisModelCustom
+    CMwNod VisModelCustom
   v6+
     CGameActionModel[] Actions (direct)
   v7+

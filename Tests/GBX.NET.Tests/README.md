@@ -29,7 +29,7 @@ dotnet test --project Tests/GBX.NET.Tests/GBX.NET.Tests.csproj
 - parsing, saving, and parsing again keeps the object graph (deep comparison with `GbxAssert`)
 - saving again preserves the serialized bytes outside the signature, verifies any signatures, and preserves their metadata except the save timestamp and digest
 
-The first save can normalize the game's encoding, so the original file bytes don't have to match.
+The first save can normalize the game's encoding, so the original file bytes don't have to match. If a fixture does save back to the same bytes, add it to `RealFixturesPreserveOriginalBytesAfterSaving` too. That catches a value written to the wrong field, which a second parse can miss.
 
 - Name fixtures `<Class> <Game> <NNN>.<Extension>.Gbx`, for example `CGameCtnChallenge TMF 004.Challenge.Gbx`. The parsed node's `GameVersion` must include `<Game>`.
 - Replays are skipped until `CGameCtnReplayRecord.IsWriteSupported` is true.

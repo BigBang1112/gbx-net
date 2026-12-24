@@ -295,22 +295,22 @@ public partial class CGameItemModel : CGameCtnCollector, IClass
         set => this.freePlacement = value;
     }
 
-    private NodeRef<CMwNod>? phyModelCustomRef;
-    /// <remarks>Applied with: 0x019 body chunk</remarks>
-    [AppliedWithChunk<Chunk2E002019>]
-    public CMwNod? PhyModelCustom
+    private NodeRef<CMwNod>? phyModelRef;
+    /// <remarks>Applied with: 0x019 v0-11 body chunk</remarks>
+    [AppliedWithChunk<Chunk2E002019>(0, 11)]
+    public CMwNod? PhyModel
     {
-        get => phyModelCustomRef?.Resolve();
-        set => NodeRef.SetEmbedded(ref phyModelCustomRef, value);
+        get => phyModelRef?.Resolve();
+        set => NodeRef.SetEmbedded(ref phyModelRef, value);
     }
 
-    private NodeRef<CMwNod>? visModelCustomRef;
-    /// <remarks>Applied with: 0x019 body chunk</remarks>
-    [AppliedWithChunk<Chunk2E002019>]
-    public CMwNod? VisModelCustom
+    private NodeRef<CMwNod>? visModelRef;
+    /// <remarks>Applied with: 0x019 v0-11 body chunk</remarks>
+    [AppliedWithChunk<Chunk2E002019>(0, 11)]
+    public CMwNod? VisModel
     {
-        get => visModelCustomRef?.Resolve();
-        set => NodeRef.SetEmbedded(ref visModelCustomRef, value);
+        get => visModelRef?.Resolve();
+        set => NodeRef.SetEmbedded(ref visModelRef, value);
     }
 
     private NodeRef<CMwNod>? visualModelRef;
@@ -329,6 +329,24 @@ public partial class CGameItemModel : CGameCtnCollector, IClass
     {
         get => this.defaultWeaponName;
         set => this.defaultWeaponName = value;
+    }
+
+    private NodeRef<CMwNod>? phyModelCustomRef;
+    /// <remarks>Applied with: 0x019 v4+ body chunk</remarks>
+    [AppliedWithChunk<Chunk2E002019>(4)]
+    public CMwNod? PhyModelCustom
+    {
+        get => phyModelCustomRef?.Resolve();
+        set => NodeRef.SetEmbedded(ref phyModelCustomRef, value);
+    }
+
+    private NodeRef<CMwNod>? visModelCustomRef;
+    /// <remarks>Applied with: 0x019 v5+ body chunk</remarks>
+    [AppliedWithChunk<Chunk2E002019>(5)]
+    public CMwNod? VisModelCustom
+    {
+        get => visModelCustomRef?.Resolve();
+        set => NodeRef.SetEmbedded(ref visModelCustomRef, value);
     }
 
     private CGameActionModel[]? actions;
@@ -779,9 +797,11 @@ public partial class CGameItemModel : CGameCtnCollector, IClass
         public NodeRef<CPlugLight> ProjFront => NodeRef.GetOrCreate(ref owner.projFrontRef);
         public NodeRef<CPlugAudioEnvironment> AudioEnvironmentInCar => NodeRef.GetOrCreate(ref owner.audioEnvironmentInCarRef);
         public NodeRef<CMwNod> DefaultSkinFid => NodeRef.GetOrCreate(ref owner.defaultSkinFidRef);
+        public NodeRef<CMwNod> PhyModel => NodeRef.GetOrCreate(ref owner.phyModelRef);
+        public NodeRef<CMwNod> VisModel => NodeRef.GetOrCreate(ref owner.visModelRef);
+        public NodeRef<CMwNod> VisualModel => NodeRef.GetOrCreate(ref owner.visualModelRef);
         public NodeRef<CMwNod> PhyModelCustom => NodeRef.GetOrCreate(ref owner.phyModelCustomRef);
         public NodeRef<CMwNod> VisModelCustom => NodeRef.GetOrCreate(ref owner.visModelCustomRef);
-        public NodeRef<CMwNod> VisualModel => NodeRef.GetOrCreate(ref owner.visualModelRef);
         public NodeRef<CMwNod> EntityModelEdition => NodeRef.GetOrCreate(ref owner.entityModelEditionRef);
         public NodeRef<CMwNod> EntityModel => NodeRef.GetOrCreate(ref owner.entityModelRef);
         public NodeRef<CPlugVFXFile> VFX => NodeRef.GetOrCreate(ref owner.vFXRef);
@@ -833,9 +853,11 @@ public partial class CGameItemModel : CGameCtnCollector, IClass
         yield return new("ProjFront", NodeRef.GetOrCreate(ref projFrontRef));
         yield return new("AudioEnvironmentInCar", NodeRef.GetOrCreate(ref audioEnvironmentInCarRef));
         yield return new("DefaultSkinFid", NodeRef.GetOrCreate(ref defaultSkinFidRef));
+        yield return new("PhyModel", NodeRef.GetOrCreate(ref phyModelRef));
+        yield return new("VisModel", NodeRef.GetOrCreate(ref visModelRef));
+        yield return new("VisualModel", NodeRef.GetOrCreate(ref visualModelRef));
         yield return new("PhyModelCustom", NodeRef.GetOrCreate(ref phyModelCustomRef));
         yield return new("VisModelCustom", NodeRef.GetOrCreate(ref visModelCustomRef));
-        yield return new("VisualModel", NodeRef.GetOrCreate(ref visualModelRef));
         yield return new("EntityModelEdition", NodeRef.GetOrCreate(ref entityModelEditionRef));
         yield return new("EntityModel", NodeRef.GetOrCreate(ref entityModelRef));
         yield return new("VFX", NodeRef.GetOrCreate(ref vFXRef));
@@ -884,10 +906,12 @@ public partial class CGameItemModel : CGameCtnCollector, IClass
         ((CGameItemModel)clone).audioEnvironmentInCarRef = context.Clone(this.audioEnvironmentInCarRef)!;
         ((CGameItemModel)clone).defaultSkinFidRef = context.Clone(this.defaultSkinFidRef)!;
         ((CGameItemModel)clone).freePlacement = context.Clone(this.freePlacement)!;
-        ((CGameItemModel)clone).phyModelCustomRef = context.Clone(this.phyModelCustomRef)!;
-        ((CGameItemModel)clone).visModelCustomRef = context.Clone(this.visModelCustomRef)!;
+        ((CGameItemModel)clone).phyModelRef = context.Clone(this.phyModelRef)!;
+        ((CGameItemModel)clone).visModelRef = context.Clone(this.visModelRef)!;
         ((CGameItemModel)clone).visualModelRef = context.Clone(this.visualModelRef)!;
         ((CGameItemModel)clone).defaultWeaponName = context.Clone(this.defaultWeaponName)!;
+        ((CGameItemModel)clone).phyModelCustomRef = context.Clone(this.phyModelCustomRef)!;
+        ((CGameItemModel)clone).visModelCustomRef = context.Clone(this.visModelCustomRef)!;
         ((CGameItemModel)clone).actions = context.CloneArray(this.actions)!;
         ((CGameItemModel)clone).defaultCam = context.Clone(this.defaultCam)!;
         ((CGameItemModel)clone).entityModelEditionRef = context.Clone(this.entityModelEditionRef)!;
@@ -1674,24 +1698,24 @@ public partial class CGameItemModel : CGameCtnCollector, IClass
             {
                 if (Version <= 8)
                 {
-                    rw.NodeRef(ref n.phyModelCustomRef);
-                    rw.NodeRef(ref n.visModelCustomRef);
+                    rw.NodeRef(ref n.phyModelRef);
+                    rw.NodeRef(ref n.visModelRef);
                 }
             }
             else if (n.ItemType== EItemType.Vehicle)
             {
                 if (Version <= 9)
                 {
-                    rw.NodeRef(ref n.phyModelCustomRef);
-                    rw.NodeRef(ref n.visModelCustomRef);
+                    rw.NodeRef(ref n.phyModelRef);
+                    rw.NodeRef(ref n.visModelRef);
                 }
             }
             else if (n.ItemType!= EItemType.Block)
             {
                 if (Version <= 11)
                 {
-                    rw.NodeRef(ref n.phyModelCustomRef);
-                    rw.NodeRef(ref n.visModelCustomRef);
+                    rw.NodeRef(ref n.phyModelRef);
+                    rw.NodeRef(ref n.visModelRef);
                 }
             }
 
@@ -1707,26 +1731,12 @@ public partial class CGameItemModel : CGameCtnCollector, IClass
 
             if (Version >= 4)
             {
-                if (n.References.PhyModelCustom.Kind != NodeRefKind.None)
-                {
-                    var phyModelCustomIndex = rw.Int32((rw.Writer is null ? default : (- 1)));
-                }
-                else
-                {
-                    rw.NodeRef(ref n.phyModelCustomRef);
-                }
+                rw.NodeRef(ref n.phyModelCustomRef);
             }
 
             if (Version >= 5)
             {
-                if (n.References.VisModelCustom.Kind != NodeRefKind.None)
-                {
-                    var visModelCustomIndex = rw.Int32((rw.Writer is null ? default : (- 1)));
-                }
-                else
-                {
-                    rw.NodeRef(ref n.visModelCustomRef);
-                }
+                rw.NodeRef(ref n.visModelCustomRef);
             }
 
             if (Version >= 6)
