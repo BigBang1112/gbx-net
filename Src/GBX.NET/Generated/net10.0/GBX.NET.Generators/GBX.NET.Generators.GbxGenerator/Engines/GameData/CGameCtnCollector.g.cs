@@ -15,11 +15,16 @@ public partial class CGameCtnCollector : CMwNod, IClass
 
     internal override uint GetId() => Id;
 
+    private Ident ident = Ident.Empty;
     /// <remarks>Applied with: 0x003 header chunk, 0x002, 0x00B body chunks</remarks>
     [AppliedWithChunk<HeaderChunk2E001003>]
     [AppliedWithChunk<Chunk2E001002>]
     [AppliedWithChunk<Chunk2E00100B>]
-    public partial Ident Ident { get; set; }
+    public Ident Ident
+    {
+        get => this.ident;
+        set => this.ident = value;
+    }
 
     private string? pageName;
     /// <remarks>Applied with: 0x003 header chunk, 0x000, 0x001, 0x003, 0x004, 0x009 body chunks</remarks>
@@ -262,6 +267,7 @@ public partial class CGameCtnCollector : CMwNod, IClass
     internal override void DeepCloneFields(CMwNod clone, DeepCloneContext context)
     {
         base.DeepCloneFields(clone, context);
+        ((CGameCtnCollector)clone).ident = context.Clone(this.ident)!;
         ((CGameCtnCollector)clone).pageName = context.Clone(this.pageName)!;
         ((CGameCtnCollector)clone).parentCollectorId = context.Clone(this.parentCollectorId)!;
         ((CGameCtnCollector)clone).flags = context.Clone(this.flags)!;
@@ -282,7 +288,6 @@ public partial class CGameCtnCollector : CMwNod, IClass
         ((CGameCtnCollector)clone).modelKitDbReleaseRef = context.Clone(this.modelKitDbReleaseRef)!;
         ((CGameCtnCollector)clone).isAdvanced = context.Clone(this.isAdvanced)!;
         ((CGameCtnCollector)clone).iconPhase01 = context.Clone(this.iconPhase01)!;
-        ((CGameCtnCollector)clone).ident = context.Clone(this.ident)!;
         ((CGameCtnCollector)clone).name = context.Clone(this.name)!;
         ((CGameCtnCollector)clone).catalogPosition = context.Clone(this.catalogPosition)!;
         ((CGameCtnCollector)clone).nbAvailableMin = context.Clone(this.nbAvailableMin)!;

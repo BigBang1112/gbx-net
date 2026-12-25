@@ -4,21 +4,7 @@ namespace GBX.NET.Engines.GameData;
 
 public partial class CGameCtnCollector
 {
-    private Ident ident = Ident.Empty;
     private string? name;
-
-    public partial Ident Ident
-    {
-        get => string.IsNullOrEmpty(ident.Id) && !string.IsNullOrEmpty(name)
-            ? ident with { Id = name! }
-            : ident;
-        // The getter shows Name in place of an empty Id. Changing the ident through 'with' must not store it,
-        // as the game only replaces the Id with the file path when it's empty.
-        set => ident = !ReferenceEquals(ident, Ident.Empty) && string.IsNullOrEmpty(ident.Id) && value?.Id == name
-            ? value! with { Id = ident.Id }
-            : value!;
-    }
-
     public partial string? Name
     {
         get => !string.IsNullOrEmpty(name) || string.IsNullOrEmpty(ident.Id)

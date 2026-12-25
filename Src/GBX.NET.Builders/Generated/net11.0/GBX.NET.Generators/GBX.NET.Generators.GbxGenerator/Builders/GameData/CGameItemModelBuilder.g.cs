@@ -26,7 +26,7 @@ public abstract class CGameItemModelBuilderBase<TSelf> : NodeBuilder<global::GBX
     private protected const GameVersion SupportedGames17 = GameVersion.TMF | GameVersion.TMU | GameVersion.VSK5;
     private protected const GameVersion SupportedGames18 = GameVersion.TMT;
     public TSelf WithCatalogPosition(int value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameCtnCollectorBuilderAssignments.GetCatalogPositionAssignment(), value, SupportedGames1);
-    public TSelf WithIdent(global::GBX.NET.Ident value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameCtnCollectorBuilderAssignments.GetIdentAssignment(), value, SupportedGames1);
+    public TSelf WithIdent(Ident value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameCtnCollectorBuilderAssignments.GetIdentAssignment(), value, SupportedGames1);
     public TSelf WithIsInternal(bool value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameCtnCollectorBuilderAssignments.GetIsInternalAssignment(), value, SupportedGames1);
     public TSelf WithPageName(string? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameCtnCollectorBuilderAssignments.GetPageNameAssignment(), value, SupportedGames1);
     public TSelf WithRaceInterfaceFid(global::GBX.NET.Engines.Scene.CScene2d? value) => Set(global::GBX.NET.Builders.Engines.GameData.CGameItemModelBuilderAssignments.GetRaceInterfaceFidAssignment(), value, SupportedGames1);

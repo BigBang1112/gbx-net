@@ -201,7 +201,7 @@ public class CGameCtnCollectorLayoutTests
     }
 
     [Test]
-    public async Task Ident_ChangedCollection_KeepsStoredIdEmpty()
+    public async Task Ident_ChangedCollection_KeepsIdEmpty()
     {
         static byte[] IdentPayload(int collection) => Payload(writer => writer.Write(new Ident("", collection, "Author")));
 
@@ -209,11 +209,10 @@ public class CGameCtnCollectorLayoutTests
         var chunk = new CGameCtnCollector.Chunk2E00100B();
         Read(IdentPayload(12), node, chunk);
 
-        // Twice, so that the first change does not affect the second.
-        node.Ident = node.Ident with { Collection = new Id(26) };
         node.Ident = node.Ident with { Collection = new Id(10003) };
 
-        await Assert.That(node.Ident.Id).IsEqualTo("New Item");
+        await Assert.That(node.Ident.Id).IsEqualTo("");
+        await Assert.That(node.Name).IsEqualTo("New Item");
         await RoundTrip(IdentPayload(10003), node, chunk);
     }
 
