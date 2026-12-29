@@ -50,6 +50,9 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
         var unlinkedFiles = new List<UnlinkedGbxRefTableFile>();
         var unlinkedResources = new List<UnlinkedGbxRefTableResource>();
 
+        var maxPathLength = Settings.MaxDataSize ?? GbxReader.MaxDataSize;
+        var totalPathLength = 0L;
+
         for (var i = 0; i < numExternalNodes; i++)
         {
             var flags = reader.ReadInt32();
@@ -85,7 +88,17 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
             }
 
             var dirIndex = reader.ReadInt32() - 1;
-            var filePath = dirIndex == -1 ? name : Path.Combine(directoryList[dirIndex].ToString(), name);
+            var directoryPath = dirIndex == -1 ? string.Empty : directoryList[dirIndex].Path;
+
+            // Every file repeats the path of its folder, so many files in a long path can take much more memory than the file itself
+            totalPathLength += directoryPath.Length + name.Length;
+
+            if (totalPathLength > maxPathLength)
+            {
+                throw new LengthLimitException($"File paths in the reference table exceed maximum allowed size {maxPathLength}.");
+            }
+
+            var filePath = dirIndex == -1 ? name : Path.Combine(directoryPath, name);
 
             var file = new GbxRefTableFile(refTable, flags, useFile, filePath);
             logger?.LogInformation("External file: {File}", file);
@@ -147,7 +160,13 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
 
     private sealed record Dir(string Name, Dir? Parent)
     {
-        public override string ToString()
+        private string? path;
+
+        public string Path => path ??= GetPath();
+
+        public override string ToString() => Path;
+
+        private string GetPath()
         {
             var names = new Stack<string>();
 
@@ -156,7 +175,7 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
                 names.Push(dir.Name);
             }
 
-            return Path.Combine(names.ToArray());
+            return System.IO.Path.Combine(names.ToArray());
         }
     }
 }

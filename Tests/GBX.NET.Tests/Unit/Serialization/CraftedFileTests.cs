@@ -545,6 +545,23 @@ public class CraftedFileTests
     }
 
     [Test]
+    public void ParseRefTable_ManyFilesInLongPath_Throws()
+    {
+        using var stream = Payload(w =>
+        {
+            w.Write(1_000);
+            w.Write(0);
+            w.Write(1);
+            w.Write(new string('A', 10_000));
+            w.Write(0);
+            for (var i = 1; i <= 1_000; i++) WriteFile(w, i, dirIndex: 1);
+        });
+        using var reader = new GbxReader(stream, new GbxReadSettings { MaxDataSize = 1_000_000 });
+
+        Assert.Throws<LengthLimitException>(() => new GbxRefTableReader(reader, new GbxHeader<CPlugTree>(GbxHeaderBasic.Default), null).Parse());
+    }
+
+    [Test]
     public void ReadGhostSamples_ManyWithoutData_Throws()
     {
         using var stream = Payload(w =>
