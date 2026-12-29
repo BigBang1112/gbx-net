@@ -454,6 +454,24 @@ public class CraftedFileTests
         Assert.Throws<InsufficientExecutionStackException>(() => _ = tree.GetAllChildrenWithLocation().Count());
     }
 
+    [Test]
+    [Arguments(0)]
+    [Arguments(1)]
+    [Arguments(1024)]
+    [Arguments(1025)]
+    [Arguments(5_000_000)]
+    public async Task WriteData_ShorterThanLength_WritesZeros(int padding)
+    {
+        using var stream = new MemoryStream();
+        using var writer = new GbxWriter(stream);
+
+        writer.WriteData([1, 2], length: 2 + padding);
+        writer.WriteData(null, length: padding);
+
+        await Assert.That(stream.Length).IsEqualTo(2 + padding * 2);
+        await Assert.That(stream.ToArray().AsSpan(2).IndexOfAnyExcept((byte)0)).IsEqualTo(-1);
+    }
+
     private static Exception? RunOnThread(int maxStackSize, Action action)
     {
         var exception = default(Exception);

@@ -1639,11 +1639,7 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
     {
         if (value is null)
         {
-#if NET6_0_OR_GREATER
-            Write(stackalloc byte[length]);
-#else
-            Write(new byte[length]);
-#endif
+            WritePadding(length);
             return;
         }
 
@@ -1660,10 +1656,27 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
             return;
         }
 
+        WritePadding(length - value.Length);
+    }
+
+    private void WritePadding(int length)
+    {
 #if NET6_0_OR_GREATER
-        Write(stackalloc byte[length - value.Length]);
+        Span<byte> padding = stackalloc byte[Math.Min(length, 1024)];
 #else
-        Write(new byte[length - value.Length]);
+        var padding = new byte[Math.Min(length, 1024)];
+#endif
+
+        while (length > padding.Length)
+        {
+            Write(padding);
+            length -= padding.Length;
+        }
+
+#if NET6_0_OR_GREATER
+        Write(padding.Slice(0, length));
+#else
+        Write(padding, 0, length);
 #endif
     }
 
@@ -1776,18 +1789,9 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
         Write(bytes.Slice(0, count).ToArray());
 #endif
 
-        var remaining = byteLength - count;
-        if (remaining == 0)
+        if (count < byteLength)
         {
-            return;
-        }
-
-        var padding = new byte[Math.Min(remaining, 4096)];
-        while (remaining > 0)
-        {
-            var paddingLength = Math.Min(remaining, padding.Length);
-            Write(padding, 0, paddingLength);
-            remaining -= paddingLength;
+            WritePadding(byteLength - count);
         }
     }
 
