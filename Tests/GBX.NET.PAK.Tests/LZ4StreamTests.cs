@@ -31,4 +31,13 @@ public class LZ4StreamTests
         await Assert.That(buffer.All(value => value == 2)).IsTrue();
         await Assert.That(stream.Read(buffer, 0, buffer.Length)).IsEqualTo(0);
     }
+
+    [Test]
+    public void Read_AfterDispose_ThrowsInsteadOfUsingFreedMemory()
+    {
+        var stream = new LZ4Stream(new MemoryStream([5, 0, 0x40, 1, 2, 3, 4]), 4);
+        stream.Dispose();
+
+        Assert.Throws<ObjectDisposedException>(() => stream.ReadByte());
+    }
 }

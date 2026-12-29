@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 namespace GBX.NET.Engines.Script;
 
@@ -152,6 +153,7 @@ public partial class CScriptTraitsMetadata
 
         // ArchiveWithTypeBuffer
         var typeOrTraitCount = version >= 1 ? r.ReadSmallLen() : r.ReadInt32();
+        r.EnsureValidLength(typeOrTraitCount);
 
         if (version < 3)
         {
@@ -174,6 +176,7 @@ public partial class CScriptTraitsMetadata
         }
 
         var traitCount = r.ReadSmallLen();
+        r.EnsureValidLength(traitCount);
         traits = new Dictionary<string, ScriptTrait>(traitCount);
 
         for (var i = 0; i < traitCount; i++)
@@ -207,12 +210,16 @@ public partial class CScriptTraitsMetadata
     
     private static ScriptTrait ReadScriptArray(GbxReader r, IScriptType type, bool noContent, int version)
     {
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         if (type is not ScriptArrayType arrayType)
         {
             throw new ArgumentException("EScriptType.Array not matching ScriptArrayType.", nameof(type));
         }
 
         var arrayFieldCount = noContent ? 0 : (version >= 1 ? r.ReadSmallLen() : r.ReadInt32());
+        r.EnsureValidLength(arrayFieldCount);
+
         var isRegularArray = arrayType.KeyType.Type == EScriptType.Void;
 
         if (isRegularArray)
@@ -247,6 +254,9 @@ public partial class CScriptTraitsMetadata
     /// </summary>
     internal static IScriptType ReadType(GbxReader r, int version)
     {
+        // Arrays and structs can contain themselves
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         var type = (EScriptType)(version >= 1 ? r.ReadByte() : r.ReadInt32());
 
         switch (type)
@@ -280,6 +290,8 @@ public partial class CScriptTraitsMetadata
 
     private static ScriptStructTrait ReadScriptStruct(GbxReader r, IScriptType type, bool noContent, int version)
     {
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         if (version < 2)
         {
             throw new StructsNotSupportedException();
@@ -365,6 +377,9 @@ public partial class CScriptTraitsMetadata
 
     internal static void WriteType(GbxWriter w, IScriptType type, int version)
     {
+        // Arrays and structs can contain themselves
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         if (version >= 1)
         {
             w.Write((byte)type.Type);
@@ -404,6 +419,9 @@ public partial class CScriptTraitsMetadata
 
     internal static void WriteContents(GbxWriter w, ScriptTrait trait, int version)
     {
+        // Arrays and structs can contain themselves
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         switch (trait)
         {
             case ScriptTrait<bool> boolTrait:

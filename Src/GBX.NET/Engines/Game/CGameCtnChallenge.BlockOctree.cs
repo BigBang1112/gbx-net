@@ -17,6 +17,7 @@ public partial class CGameCtnChallenge
 
             if (rw.Reader is not null)
             {
+                rw.Reader.EnsureValidLength(count);
                 nodes = new BlockOctreeNode[count];
             }
 

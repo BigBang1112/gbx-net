@@ -88,6 +88,8 @@ public partial class CGameCtnMediaBlockTriangles : CGameCtnMediaBlock.IHasKeys
             var numKeys = rw.Int32(n.Keys.Count);
             if (rw.Reader is not null)
             {
+                rw.Reader.EnsureValidLength(numKeys, elementSize: 4);
+                n.vertices = []; // Every new key copies the vertex count
                 n.Keys = new List<Key>(numKeys);
                 for (var i = 0; i < numKeys; i++)
                 {
@@ -106,6 +108,9 @@ public partial class CGameCtnMediaBlockTriangles : CGameCtnMediaBlock.IHasKeys
             {
                 throw new InvalidDataException("The position matrix must have one row per key.");
             }
+
+            // The first row already resizes all other rows
+            rw.Reader?.EnsureValidLength(numVerts, elementSize: checked(numPositionKeys * 12));
 
             foreach (var key in n.Keys)
             {

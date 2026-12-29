@@ -175,50 +175,6 @@ public partial class CPlugGameSkin : CMwNod, IClass
             ((HeaderChunk090F4000)clone).U01 = context.Clone(this.U01)!;
             ((HeaderChunk090F4000)clone).U02 = context.Clone(this.U02)!;
         }
-
-        public override void ReadWrite(CPlugGameSkin n, GbxReaderWriter rw)
-        {
-            rw.VersionByte(this);
-            if (Version > 8)
-            {
-                throw new global::GBX.NET.Exceptions.ChunkVersionNotSupportedException(Version);
-            }
-
-            rw.String(ref n.dirName);
-
-            if (Version >= 1)
-            {
-                rw.String(ref n.painterTextureName);
-                rw.String(ref n.painterSceneId);
-            }
-
-            rw.ArrayReadableWritable<HeaderFid>(ref n.headerFids!, version: Version, byteLengthPrefix: true);
-
-            if (Version >= 4)
-            {
-                rw.String(ref n.dirNameAlt);
-
-                if (Version >= 5)
-                {
-                    rw.Boolean(ref n.disableSkinAddition);
-
-                    if (Version >= 6)
-                    {
-                        rw.String(ref n.packSubFolder);
-
-                        if (Version >= 7)
-                        {
-                            rw.Int32(ref U01);
-
-                            if (Version >= 8)
-                            {
-                                rw.Byte(ref U02);
-                            }
-                        }
-                    }
-                }
-            }
-        }
     }
 
     /// <summary>

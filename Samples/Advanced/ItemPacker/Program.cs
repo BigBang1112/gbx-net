@@ -22,14 +22,14 @@ var itemDirectory = Path.GetDirectoryName(itemFileName) ?? Environment.CurrentDi
 var itemGbx = Gbx.Parse<CGameItemModel>(itemFileName, new() { Logger = logger });
 var itemNode = itemGbx.Node;
 
-if (itemNode.PhyModelCustom is CGameObjectPhyModel { MoveShape: not null } phyModel)
+if (itemNode.PhyModel is CGameObjectPhyModel { MoveShape: not null } phyModel)
 {
     var shape = Gbx.ParseNode<CPlugSurface>(Path.Combine(itemDirectory, phyModel.MoveShape), new() { Logger = logger });
     phyModel.MoveShapeFid = shape;
     phyModel.MoveShape = null;
 }
 
-if (itemNode.VisModelCustom is CGameObjectVisModel { Mesh: not null } visModel)
+if (itemNode.VisModel is CGameObjectVisModel { Mesh: not null } visModel)
 {
     var mesh = Gbx.ParseNode<CPlugSolid2Model>(Path.Combine(itemDirectory, visModel.Mesh), new() { Logger = logger });
     visModel.MeshShaded = mesh;

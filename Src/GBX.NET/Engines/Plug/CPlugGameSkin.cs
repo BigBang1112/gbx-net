@@ -1,4 +1,6 @@
-﻿namespace GBX.NET.Engines.Plug;
+﻿using GBX.NET.Exceptions;
+
+namespace GBX.NET.Engines.Plug;
 
 public partial class CPlugGameSkin
 {
@@ -19,6 +21,79 @@ public partial class CPlugGameSkin
     /// <summary>Compatibility alias for <see cref="CustomizableSounds"/>.</summary>
     [AppliedWithChunk<Chunk090F4001>]
     public Fid[]? CustomizableFids2 { get => CustomizableSounds; set => CustomizableSounds = value; }
+
+    public partial class HeaderChunk090F4000
+    {
+        public override void ReadWrite(CPlugGameSkin n, GbxReaderWriter rw)
+        {
+            rw.VersionByte(this);
+
+            if (Version > 8)
+            {
+                throw new ChunkVersionNotSupportedException(Version);
+            }
+
+            rw.String(ref n.dirName);
+
+            if (Version >= 1)
+            {
+                rw.String(ref n.painterTextureName);
+                rw.String(ref n.painterSceneId);
+            }
+
+            ReadWriteHeaderFids(n, rw);
+
+            if (Version >= 4)
+            {
+                rw.String(ref n.dirNameAlt);
+            }
+
+            if (Version >= 5)
+            {
+                rw.Boolean(ref n.disableSkinAddition);
+            }
+
+            if (Version >= 6)
+            {
+                rw.String(ref n.packSubFolder);
+            }
+
+            if (Version >= 7)
+            {
+                rw.Int32(ref U01);
+            }
+
+            if (Version >= 8)
+            {
+                rw.Byte(ref U02);
+            }
+        }
+
+        /// <remarks>
+        /// <see cref="GbxReaderWriter.ArrayReadableWritable{T}(T[], bool, int)"/> calls <see cref="IReadableWritable"/>, which some nodes implement
+        /// by reading their body. Using it in a header chunk would keep every body chunk in trimmed apps that only read headers.
+        /// </remarks>
+        private void ReadWriteHeaderFids(CPlugGameSkin n, GbxReaderWriter rw)
+        {
+            var count = rw.Byte(checked((byte)(n.headerFids?.Length ?? 0)));
+
+            if (rw.Reader is not null)
+            {
+                rw.Reader.EnsureValidLength(count);
+                n.headerFids = new HeaderFid[count];
+            }
+
+            for (var i = 0; i < count; i++)
+            {
+                if (rw.Reader is not null)
+                {
+                    n.headerFids![i] = new HeaderFid();
+                }
+
+                (n.headerFids![i] ?? new HeaderFid()).ReadWrite(rw, Version);
+            }
+        }
+    }
 
     public partial class Chunk090F4000
     {
@@ -57,6 +132,7 @@ public partial class CPlugGameSkin
 
         if (rw.Reader is not null)
         {
+            rw.Reader.EnsureValidLength(count);
             fids = new Fid[count];
         }
 

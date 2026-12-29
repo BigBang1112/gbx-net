@@ -53,7 +53,7 @@ public partial interface IGameCtnCollector : IClassVersion<global::GBX.NET.Engin
 {
     int CatalogPosition { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? IconFid { get; set; }
-    global::GBX.NET.Ident Ident { get; set; }
+    Ident Ident { get; set; }
     bool IsInternal { get; set; }
     string? PageName { get; set; }
 }

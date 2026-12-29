@@ -65,6 +65,28 @@ public class GbxRoundTripTests
         await GbxAssert.HaveEqualSavedBytes(firstSave.ToArray(), secondSave.ToArray());
     }
 
+    [Test]
+    [Arguments("CGameItemModel/CGameItemModel MP4 004.Item.Gbx", false)] // 0x019 v12 with PhyModelCustom
+    [Arguments("CGameItemModel/CGameItemModel MP4 004.Item.Gbx", true)]
+    [Arguments("CGameItemModel/CGameItemModel MP4 005.Item.Gbx", false)] // 0x019 v9 with PhyModelCustom
+    [Arguments("CGameItemModel/CGameItemModel MP4 005.Item.Gbx", true)]
+    [Arguments("CGameItemModel/CGameItemModel MP4 006.Item.Gbx", false)] // Embedded icon
+    [Arguments("CGameItemModel/CGameItemModel MP4 006.Item.Gbx", true)]
+    public async Task RealFixturesPreserveOriginalBytesAfterSaving(string filePath, bool async)
+    {
+        // Arrange
+        var originalBytes = await File.ReadAllBytesAsync(TestFiles.Gbx(filePath));
+        using var input = new MemoryStream(originalBytes);
+        var gbx = await Parse(input, async);
+        using var saved = new MemoryStream();
+
+        // Act
+        gbx.Save(saved, WriteSettings);
+
+        // Assert
+        await GbxAssert.HaveEqualSavedBytes(originalBytes, saved.ToArray());
+    }
+
     private static GbxWriteSettings WriteSettings => new() { Logger = new TestLogger() };
 
     private static async Task<Gbx> Parse(Stream stream, bool async)

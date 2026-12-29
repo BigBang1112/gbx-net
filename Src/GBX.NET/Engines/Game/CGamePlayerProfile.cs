@@ -123,7 +123,7 @@ public partial class CGamePlayerProfile
 
             if (rw.Reader is GbxReader r)
             {
-                n.oldProfileChunks = new CGamePlayerProfileChunk[r.ReadInt32()];
+                n.oldProfileChunks = new CGamePlayerProfileChunk[r.ReadCount()];
 
                 for (var i = 0; i < n.oldProfileChunks.Length; i++)
                 {
@@ -267,7 +267,7 @@ public partial class CGamePlayerProfile
     {
         if (rw.Reader is GbxReader r)
         {
-            profileChunks = new CGamePlayerProfileChunk[r.ReadInt32()];
+            profileChunks = new CGamePlayerProfileChunk[r.ReadCount()];
 
             for (var i = 0; i < profileChunks.Length; i++)
             {
@@ -365,7 +365,7 @@ public partial class CGamePlayerProfile
                 }
 
                 using var ms = new MemoryStream();
-                using var chunkWriter = new GbxWriter(ms, w.Settings);
+                using var chunkWriter = w.CreateBufferWriter(ms);
                 using var chunkRw = new GbxReaderWriter(chunkWriter);
                 var versions = GetProfileArchiveVersions(chunkClassId)
                     ?? throw new NotSupportedException($"Archive versions for profile chunk 0x{chunkClassId:X8} are unknown.");

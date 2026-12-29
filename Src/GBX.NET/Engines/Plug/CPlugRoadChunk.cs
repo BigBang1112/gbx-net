@@ -59,7 +59,7 @@ public partial class CPlugRoadChunk
                                     {
                                         if (rw.Reader is not null)
                                         {
-                                            var count = rw.Reader.ReadInt32();
+                                            var count = rw.Reader.ReadCount();
                                             U15 = new Vec3[count][];
 
                                             for (var i = 0; i < count; i++)

@@ -47,9 +47,9 @@ internal static class CGameCtnCollectorBuilderAssignments
     private static NodeBuilderProperty<byte[]?>? cached11;
     internal static NodeBuilderProperty<byte[]?> GetIconWebPAssignment() => cached11 ??= new("IconWebP", new Action<object, byte[]?>(Assign11), new Func<byte[]?, byte[]?>(Copy2));
     private static void Assign11(object node, byte[]? value) => ((global::GBX.NET.Engines.GameData.CGameCtnCollector)node).IconWebP = value;
-    private static NodeBuilderProperty<global::GBX.NET.Ident>? cached12;
-    internal static NodeBuilderProperty<global::GBX.NET.Ident> GetIdentAssignment() => cached12 ??= new("Ident", new Action<object, global::GBX.NET.Ident>(Assign12));
-    private static void Assign12(object node, global::GBX.NET.Ident value) => ((global::GBX.NET.Engines.GameData.CGameCtnCollector)node).Ident = value;
+    private static NodeBuilderProperty<Ident>? cached12;
+    internal static NodeBuilderProperty<Ident> GetIdentAssignment() => cached12 ??= new("Ident", new Action<object, Ident>(Assign12));
+    private static void Assign12(object node, Ident value) => ((global::GBX.NET.Engines.GameData.CGameCtnCollector)node).Ident = value;
     private static NodeBuilderProperty<bool>? cached13;
     internal static NodeBuilderProperty<bool> GetIsAdvancedAssignment() => cached13 ??= new("IsAdvanced", new Action<object, bool>(Assign13));
     private static void Assign13(object node, bool value) => ((global::GBX.NET.Engines.GameData.CGameCtnCollector)node).IsAdvanced = value;

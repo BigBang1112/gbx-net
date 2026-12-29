@@ -15,7 +15,7 @@ public partial class CPlugBitmapDecals
 
         public void Read(GbxReader r, int v = 0)
         {
-            var count = r.ReadInt32();
+            var count = r.ReadCount();
             Decals = new Decal[count][];
 
             if (v < 3)
@@ -29,7 +29,7 @@ public partial class CPlugBitmapDecals
             {
                 for (var i = 0; i < count; i++)
                 {
-                    var count2 = r.ReadInt32();
+                    var count2 = r.ReadCount();
                     Decals[i] = new Decal[count2];
                     for (var j = 0; j < count2; j++)
                     {

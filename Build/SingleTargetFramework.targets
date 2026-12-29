@@ -1,0 +1,9 @@
+<Project>
+
+  <PropertyGroup>
+    <_SingleTargetFramework Condition="$([System.String]::new(';$(TargetFrameworks);').Contains(';$(SingleTargetFramework);'))">$(SingleTargetFramework)</_SingleTargetFramework>
+    <_SingleTargetFramework Condition="$([System.String]::new(';$(TargetFrameworks);').Contains(';$(SingleTargetFramework)-windows;'))">$(SingleTargetFramework)-windows</_SingleTargetFramework>
+    <TargetFrameworks Condition="'$(_SingleTargetFramework)' != ''">$(_SingleTargetFramework)</TargetFrameworks>
+  </PropertyGroup>
+
+</Project>
