@@ -4,21 +4,21 @@
 namespace GBX.NET.Interfaces.Control;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleSheetMembers1<T0, T1> : global::GBX.NET.Interfaces.Control.IControlStyleSheet where T0 : class where T1 : class
+public interface IControlStyleSheetMembers1<T0, T1> where T0 : class where T1 : class
 {
-    new T0? Buffer
+    T0? Buffer
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Control.CControlStyleSheet)this).Buffer);
         set => ((global::GBX.NET.Engines.Control.CControlStyleSheet)this).Buffer = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwRefBuffer node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? MasterStyle
+    T1? MasterStyle
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Control.CControlStyleSheet)this).MasterStyle);
         set => ((global::GBX.NET.Engines.Control.CControlStyleSheet)this).MasterStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleSheetMembers2<T0> : global::GBX.NET.Interfaces.Control.IControlStyleSheet where T0 : class
+public interface IControlStyleSheetMembers2<T0> where T0 : class
 {
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod?>? Overrides { get; set; }
     T0? PagerIconStyle
@@ -37,15 +37,19 @@ public interface IControlStyleSheetMembers2<T0> : global::GBX.NET.Interfaces.Con
         set => ((global::GBX.NET.Engines.Control.CControlStyleSheet)this).PagerTextStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IControlStyleSheet : IClassVersion<global::GBX.NET.Engines.Control.CControlStyleSheet>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IControlStyleSheetMembers3
+{
+    Vec3[]? Colors { get; set; }
+    float[]? ColorsAlpha { get; set; }
+}
+public partial interface IControlStyleSheet : IClassVersion<global::GBX.NET.Engines.Control.CControlStyleSheet>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers3
 {
     global::GBX.NET.Interfaces.MwFoundations.IMwRefBuffer? Buffer
     {
         get => (global::GBX.NET.Interfaces.MwFoundations.IMwRefBuffer?)(object?)(((global::GBX.NET.Engines.Control.CControlStyleSheet)this).Buffer);
         set => ((global::GBX.NET.Engines.Control.CControlStyleSheet)this).Buffer = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwRefBuffer node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    Vec3[]? Colors { get; set; }
-    float[]? ColorsAlpha { get; set; }
     global::GBX.NET.Interfaces.Control.IControlStyle? MasterStyle
     {
         get => (global::GBX.NET.Interfaces.Control.IControlStyle?)(object?)(((global::GBX.NET.Engines.Control.CControlStyleSheet)this).MasterStyle);
@@ -53,35 +57,35 @@ public partial interface IControlStyleSheet : IClassVersion<global::GBX.NET.Engi
     }
 }
 
-public partial interface IControlStyleSheetTMSX : IControlStyleSheet, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMSX, global::GBX.NET.Interfaces.Control.IControlStyleTMSX>
+public partial interface IControlStyleSheetTMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlStyleSheet>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMSX, global::GBX.NET.Interfaces.Control.IControlStyleTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers3
 {
 }
 
-public partial interface IControlStyleSheetTMNESWC : IControlStyleSheet, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMNESWC, global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC>
+public partial interface IControlStyleSheetTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlStyleSheet>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMNESWC, global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers3
 {
 }
 
-public partial interface IControlStyleSheetTMU : IControlStyleSheet, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMU, global::GBX.NET.Interfaces.Control.IControlStyleTMU>
+public partial interface IControlStyleSheetTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlStyleSheet>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMU, global::GBX.NET.Interfaces.Control.IControlStyleTMU>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers3
 {
 }
 
-public partial interface IControlStyleSheetVSK5 : IControlStyleSheet, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferVSK5, global::GBX.NET.Interfaces.Control.IControlStyleVSK5>
+public partial interface IControlStyleSheetVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlStyleSheet>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferVSK5, global::GBX.NET.Interfaces.Control.IControlStyleVSK5>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers3
 {
 }
 
-public partial interface IControlStyleSheetTMF : IControlStyleSheet, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMF, global::GBX.NET.Interfaces.Control.IControlStyleTMF>
+public partial interface IControlStyleSheetTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlStyleSheet>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMF, global::GBX.NET.Interfaces.Control.IControlStyleTMF>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers3
 {
 }
 
-public partial interface IControlStyleSheetTMT : IControlStyleSheet, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMT, global::GBX.NET.Interfaces.Control.IControlStyleTMT>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers2<global::GBX.NET.Interfaces.Control.IControlStyleTMT>
+public partial interface IControlStyleSheetTMT : IClassVersion<global::GBX.NET.Engines.Control.CControlStyleSheet>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMT, global::GBX.NET.Interfaces.Control.IControlStyleTMT>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers2<global::GBX.NET.Interfaces.Control.IControlStyleTMT>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers3
 {
 }
 
-public partial interface IControlStyleSheetMP4 : IControlStyleSheet, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP4, global::GBX.NET.Interfaces.Control.IControlStyleMP4>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers2<global::GBX.NET.Interfaces.Control.IControlStyleMP4>
+public partial interface IControlStyleSheetMP4 : IClassVersion<global::GBX.NET.Engines.Control.CControlStyleSheet>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP4, global::GBX.NET.Interfaces.Control.IControlStyleMP4>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers2<global::GBX.NET.Interfaces.Control.IControlStyleMP4>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers3
 {
 }
 
-public partial interface IControlStyleSheetTM2020 : IControlStyleSheet, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTM2020, global::GBX.NET.Interfaces.Control.IControlStyleTM2020>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers2<global::GBX.NET.Interfaces.Control.IControlStyleTM2020>
+public partial interface IControlStyleSheetTM2020 : IClassVersion<global::GBX.NET.Engines.Control.CControlStyleSheet>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTM2020, global::GBX.NET.Interfaces.Control.IControlStyleTM2020>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers2<global::GBX.NET.Interfaces.Control.IControlStyleTM2020>, global::GBX.NET.Interfaces.Control.IControlStyleSheetMembers3
 {
 }
 

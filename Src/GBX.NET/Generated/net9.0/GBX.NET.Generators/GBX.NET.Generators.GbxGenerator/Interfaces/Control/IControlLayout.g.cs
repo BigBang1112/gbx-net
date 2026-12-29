@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Control;
 
-public partial interface IControlLayout : IClassVersion<global::GBX.NET.Engines.Control.CControlLayout>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IControlLayoutMembers1
 {
     int AlignHorizontal { get; set; }
     int AlignVertical { get; set; }
@@ -12,44 +13,47 @@ public partial interface IControlLayout : IClassVersion<global::GBX.NET.Engines.
     float RatioHorizontal { get; set; }
     float RatioVertical { get; set; }
 }
-
-public partial interface IControlLayoutTM10 : IControlLayout
+public partial interface IControlLayout : IClassVersion<global::GBX.NET.Engines.Control.CControlLayout>, global::GBX.NET.Interfaces.Control.IControlLayoutMembers1
 {
 }
 
-public partial interface IControlLayoutTMPU : IControlLayout
+public partial interface IControlLayoutTM10 : IClassVersion<global::GBX.NET.Engines.Control.CControlLayout>, global::GBX.NET.Interfaces.Control.IControlLayoutMembers1
 {
 }
 
-public partial interface IControlLayoutTMSX : IControlLayout
+public partial interface IControlLayoutTMPU : IClassVersion<global::GBX.NET.Engines.Control.CControlLayout>, global::GBX.NET.Interfaces.Control.IControlLayoutMembers1
 {
 }
 
-public partial interface IControlLayoutTMNESWC : IControlLayout
+public partial interface IControlLayoutTMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlLayout>, global::GBX.NET.Interfaces.Control.IControlLayoutMembers1
 {
 }
 
-public partial interface IControlLayoutTMU : IControlLayout
+public partial interface IControlLayoutTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlLayout>, global::GBX.NET.Interfaces.Control.IControlLayoutMembers1
 {
 }
 
-public partial interface IControlLayoutVSK5 : IControlLayout
+public partial interface IControlLayoutTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlLayout>, global::GBX.NET.Interfaces.Control.IControlLayoutMembers1
 {
 }
 
-public partial interface IControlLayoutTMF : IControlLayout
+public partial interface IControlLayoutVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlLayout>, global::GBX.NET.Interfaces.Control.IControlLayoutMembers1
 {
 }
 
-public partial interface IControlLayoutTMT : IControlLayout
+public partial interface IControlLayoutTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlLayout>, global::GBX.NET.Interfaces.Control.IControlLayoutMembers1
 {
 }
 
-public partial interface IControlLayoutMP4 : IControlLayout
+public partial interface IControlLayoutTMT : IClassVersion<global::GBX.NET.Engines.Control.CControlLayout>, global::GBX.NET.Interfaces.Control.IControlLayoutMembers1
 {
 }
 
-public partial interface IControlLayoutTM2020 : IControlLayout
+public partial interface IControlLayoutMP4 : IClassVersion<global::GBX.NET.Engines.Control.CControlLayout>, global::GBX.NET.Interfaces.Control.IControlLayoutMembers1
+{
+}
+
+public partial interface IControlLayoutTM2020 : IClassVersion<global::GBX.NET.Engines.Control.CControlLayout>, global::GBX.NET.Interfaces.Control.IControlLayoutMembers1
 {
 }
 

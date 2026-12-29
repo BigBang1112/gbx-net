@@ -3,24 +3,21 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockCameraEffectScript : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectScript>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffect
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockCameraEffectScriptMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectScript.Key>? Keys { get; set; }
     string Script { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockCameraEffectScriptTMT : IGameCtnMediaBlockCameraEffectScript, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMT
+public partial interface IGameCtnMediaBlockCameraEffectScript : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectScript>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffect, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectScriptMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraEffectScriptMP4 : IGameCtnMediaBlockCameraEffectScript, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectMP4
+public partial interface IGameCtnMediaBlockCameraEffectScriptTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectScript>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectScriptMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockCameraEffectScriptMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectScript>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectScriptMembers1
 {
 }
 

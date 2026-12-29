@@ -5,16 +5,9 @@ namespace GBX.NET.Interfaces.GameData;
 
 public partial interface IGameModulePlaygroundHudModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameModulePlaygroundHudModel>, global::GBX.NET.Interfaces.GameData.IGameModuleModelCommon
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameModulePlaygroundHudModelMP4 : IGameModulePlaygroundHudModel, global::GBX.NET.Interfaces.GameData.IGameModuleModelCommonMP4
+public partial interface IGameModulePlaygroundHudModelMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameModulePlaygroundHudModel>, global::GBX.NET.Interfaces.GameData.IGameModuleModelCommonMP4
 {
     global::GBX.NET.Engines.GameData.CGameModulePlaygroundHudModel.Slot? Altimeter { get; set; }
     global::GBX.NET.Engines.GameData.CGameModulePlaygroundHudModel.Slot? Chrono { get; set; }
@@ -29,7 +22,7 @@ public partial interface IGameModulePlaygroundHudModelMP4 : IGameModulePlaygroun
     global::GBX.NET.Engines.GameData.CGameModulePlaygroundHudModel.Slot? Throttle { get; set; }
 }
 
-public partial interface IGameModulePlaygroundHudModelTM2020 : IGameModulePlaygroundHudModel, global::GBX.NET.Interfaces.GameData.IGameModuleModelCommonTM2020
+public partial interface IGameModulePlaygroundHudModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameModulePlaygroundHudModel>, global::GBX.NET.Interfaces.GameData.IGameModuleModelCommonTM2020
 {
 }
 

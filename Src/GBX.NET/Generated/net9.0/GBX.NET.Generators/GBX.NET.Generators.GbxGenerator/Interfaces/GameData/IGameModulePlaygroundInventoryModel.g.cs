@@ -5,23 +5,16 @@ namespace GBX.NET.Interfaces.GameData;
 
 public partial interface IGameModulePlaygroundInventoryModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameModulePlaygroundInventoryModel>, global::GBX.NET.Interfaces.GameData.IGameModulePlaygroundModel
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameModulePlaygroundInventoryModelMP4 : IGameModulePlaygroundInventoryModel, global::GBX.NET.Interfaces.GameData.IGameModulePlaygroundModelMP4
+public partial interface IGameModulePlaygroundInventoryModelMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameModulePlaygroundInventoryModel>, global::GBX.NET.Interfaces.GameData.IGameModulePlaygroundModelMP4
 {
     global::GBX.NET.Engines.GameData.CGameModulePlaygroundInventoryModel.Category[]? Categories { get; set; }
     int SlotCapacity { get; set; }
     string? Title { get; set; }
 }
 
-public partial interface IGameModulePlaygroundInventoryModelTM2020 : IGameModulePlaygroundInventoryModel, global::GBX.NET.Interfaces.GameData.IGameModulePlaygroundModelTM2020
+public partial interface IGameModulePlaygroundInventoryModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameModulePlaygroundInventoryModel>, global::GBX.NET.Interfaces.GameData.IGameModulePlaygroundModelTM2020
 {
 }
 

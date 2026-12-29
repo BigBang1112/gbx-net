@@ -5,32 +5,25 @@ namespace GBX.NET.Interfaces.Game;
 
 public partial interface IGameCtnMediaBlockTriangles2D : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTriangles2D>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTriangles
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameCtnMediaBlockTriangles2DTMF : IGameCtnMediaBlockTriangles2D, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrianglesTMF
+public partial interface IGameCtnMediaBlockTriangles2DTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTriangles2D>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrianglesTMF
 {
 }
 
-public partial interface IGameCtnMediaBlockTriangles2DMP3 : IGameCtnMediaBlockTriangles2D, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrianglesMP3
+public partial interface IGameCtnMediaBlockTriangles2DMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTriangles2D>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrianglesMP3
 {
 }
 
-public partial interface IGameCtnMediaBlockTriangles2DTMT : IGameCtnMediaBlockTriangles2D, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrianglesTMT
+public partial interface IGameCtnMediaBlockTriangles2DTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTriangles2D>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrianglesTMT
 {
 }
 
-public partial interface IGameCtnMediaBlockTriangles2DMP4 : IGameCtnMediaBlockTriangles2D, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrianglesMP4
+public partial interface IGameCtnMediaBlockTriangles2DMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTriangles2D>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrianglesMP4
 {
 }
 
-public partial interface IGameCtnMediaBlockTriangles2DTM2020 : IGameCtnMediaBlockTriangles2D, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrianglesTM2020
+public partial interface IGameCtnMediaBlockTriangles2DTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTriangles2D>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrianglesTM2020
 {
 }
 

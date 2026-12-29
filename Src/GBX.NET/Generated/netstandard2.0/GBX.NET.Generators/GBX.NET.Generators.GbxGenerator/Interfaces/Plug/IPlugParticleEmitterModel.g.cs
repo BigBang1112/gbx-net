@@ -4,12 +4,12 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugParticleEmitterModelMembers1 : global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel
+public interface IPlugParticleEmitterModelMembers1
 {
     bool IsSplashMode { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugParticleEmitterModelMembers2 : global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel
+public interface IPlugParticleEmitterModelMembers2
 {
     float Coef { get; set; }
     int EmitPeriod { get; set; }
@@ -22,44 +22,44 @@ public interface IPlugParticleEmitterModelMembers2 : global::GBX.NET.Interfaces.
     int VortexCountPerCircle { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugParticleEmitterModelMembers3<T0> : global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel where T0 : class
+public interface IPlugParticleEmitterModelMembers3<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? ParticleEmitterSubModels { get; set; }
+    IReadOnlyList<T0>? ParticleEmitterSubModels { get; set; }
 }
 public partial interface IPlugParticleEmitterModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel>
 {
     IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModel>? ParticleEmitterSubModels { get; set; }
 }
 
-public partial interface IPlugParticleEmitterModelTMSX : IPlugParticleEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelTMSX>
+public partial interface IPlugParticleEmitterModelTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelTMSX>
 {
 }
 
-public partial interface IPlugParticleEmitterModelTMNESWC : IPlugParticleEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelTMNESWC>
+public partial interface IPlugParticleEmitterModelTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelTMNESWC>
 {
 }
 
-public partial interface IPlugParticleEmitterModelVSK5 : IPlugParticleEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelVSK5>
+public partial interface IPlugParticleEmitterModelVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelVSK5>
 {
 }
 
-public partial interface IPlugParticleEmitterModelTMF : IPlugParticleEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelTMF>
+public partial interface IPlugParticleEmitterModelTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelTMF>
 {
 }
 
-public partial interface IPlugParticleEmitterModelMP3 : IPlugParticleEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMP3>
+public partial interface IPlugParticleEmitterModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMP3>
 {
 }
 
-public partial interface IPlugParticleEmitterModelTMT : IPlugParticleEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelTMT>
+public partial interface IPlugParticleEmitterModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelTMT>
 {
 }
 
-public partial interface IPlugParticleEmitterModelMP4 : IPlugParticleEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMP4>
+public partial interface IPlugParticleEmitterModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMP4>
 {
 }
 
-public partial interface IPlugParticleEmitterModelTM2020 : IPlugParticleEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelTM2020>
+public partial interface IPlugParticleEmitterModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelTM2020>
 {
     Vec3 CircleNormal { get; set; }
     float Lod_cPixelMin { get; set; }

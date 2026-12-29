@@ -4,17 +4,17 @@
 namespace GBX.NET.Interfaces.System;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers1 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers1
 {
     bool EnableD3D9_BC4_BC5 { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers2 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers2
 {
     bool EnableD3D9Ex { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers3 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers3
 {
     int ConfigVersion { get; set; }
     global::GBX.NET.Engines.System.CSystemConfigDisplay.EDeferredAA DeferredAA { get; set; }
@@ -43,14 +43,14 @@ public interface ISystemConfigDisplayMembers3 : global::GBX.NET.Interfaces.Syste
     global::GBX.NET.Engines.System.CSystemConfigDisplay.EVehicleReflect VehicleReflect { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers4 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers4
 {
     string? AdapterDesc { get; set; }
     bool AsyncRenderEnabled { get; set; }
     bool ForceD3D11FeatureLevel10 { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers5 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers5
 {
     global::GBX.NET.Engines.System.CSystemConfigDisplay.EFilterAnisoQ FilterAnisoQ { get; set; }
     bool StereoscopyAdvanced { get; set; }
@@ -58,29 +58,29 @@ public interface ISystemConfigDisplayMembers5 : global::GBX.NET.Interfaces.Syste
     bool WaterGeomStadium { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers6 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers6
 {
     float GeomLodScaleZ { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers7 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers7
 {
     bool WaterComplex { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers8 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers8
 {
     int AnisoQuality { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers9 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers9
 {
     bool ForceFxColors { get; set; }
     bool ForceFxMotionBlur { get; set; }
     global::GBX.NET.Engines.System.CSystemConfigDisplay.EPresetOld PresetOld { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers10 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers10
 {
     float AgpUseFactor { get; set; }
     global::GBX.NET.Engines.System.CSystemConfigDisplay.EAutoScale AutoScale { get; set; }
@@ -97,12 +97,12 @@ public interface ISystemConfigDisplayMembers10 : global::GBX.NET.Interfaces.Syst
     int ZClipNbBlock { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers11 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers11
 {
     int MaxFiltering { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers12 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers12
 {
     bool DisableShadowBuffer { get; set; }
     bool FullScreen { get; set; }
@@ -112,22 +112,22 @@ public interface ISystemConfigDisplayMembers12 : global::GBX.NET.Interfaces.Syst
     bool VSync { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers13 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers13
 {
     global::GBX.NET.Engines.System.CSystemConfigDisplay.ERenderingApi RenderingApi { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers14 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers14
 {
     bool EnableLightMap { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers15 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers15
 {
     bool ForceFxBloom { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers16 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers16
 {
     bool DisableWindowedAntiAlias { get; set; }
     bool EnableCheckLags { get; set; }
@@ -136,12 +136,13 @@ public interface ISystemConfigDisplayMembers16 : global::GBX.NET.Interfaces.Syst
     global::GBX.NET.Engines.System.CSystemConfigDisplay.ELightMapCompute LightMapCompute { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISystemConfigDisplayMembers17 : global::GBX.NET.Interfaces.System.ISystemConfigDisplay
+public interface ISystemConfigDisplayMembers17
 {
     int MultiThreadCountMax { get; set; }
     bool MultiThreadEnable { get; set; }
 }
-public partial interface ISystemConfigDisplay : IClassVersion<global::GBX.NET.Engines.System.CSystemConfigDisplay>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ISystemConfigDisplayMembers18
 {
     global::GBX.NET.Engines.System.CSystemConfigDisplay.EAntialiasing Antialiasing { get; set; }
     global::GBX.NET.Engines.System.CSystemConfigDisplay.EColorDepth ColorDepth { get; set; }
@@ -154,51 +155,54 @@ public partial interface ISystemConfigDisplay : IClassVersion<global::GBX.NET.En
     global::GBX.NET.Engines.System.CSystemConfigDisplay.ETexturesQuality TexturesQuality { get; set; }
     global::GBX.NET.Engines.System.CSystemConfigDisplay.EVertexProcess VertexProcess { get; set; }
 }
+public partial interface ISystemConfigDisplay : IClassVersion<global::GBX.NET.Engines.System.CSystemConfigDisplay>, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers18
+{
+}
 
-public partial interface ISystemConfigDisplayTMPU : ISystemConfigDisplay, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers11, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12
+public partial interface ISystemConfigDisplayTMPU : IClassVersion<global::GBX.NET.Engines.System.CSystemConfigDisplay>, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers11, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers18
 {
     int GfxQualityOld { get; set; }
 }
 
-public partial interface ISystemConfigDisplayTMO : ISystemConfigDisplay, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers7, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers8, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers9, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers11, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12
+public partial interface ISystemConfigDisplayTMO : IClassVersion<global::GBX.NET.Engines.System.CSystemConfigDisplay>, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers7, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers8, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers9, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers11, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers18
 {
 }
 
-public partial interface ISystemConfigDisplayTMSX : ISystemConfigDisplay, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers7, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers8, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers9, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers11, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12
+public partial interface ISystemConfigDisplayTMSX : IClassVersion<global::GBX.NET.Engines.System.CSystemConfigDisplay>, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers7, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers8, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers9, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers11, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers18
 {
 }
 
-public partial interface ISystemConfigDisplayTMNESWC : ISystemConfigDisplay, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers6, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers7, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers8, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers9, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers11, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12
+public partial interface ISystemConfigDisplayTMNESWC : IClassVersion<global::GBX.NET.Engines.System.CSystemConfigDisplay>, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers6, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers7, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers8, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers9, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers11, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers18
 {
 }
 
-public partial interface ISystemConfigDisplayTMU : ISystemConfigDisplay, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers6, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers8, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers9, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers11, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers14, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers15, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16
+public partial interface ISystemConfigDisplayTMU : IClassVersion<global::GBX.NET.Engines.System.CSystemConfigDisplay>, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers6, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers8, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers9, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers11, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers14, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers15, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers18
 {
 }
 
-public partial interface ISystemConfigDisplayVSK5 : ISystemConfigDisplay, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers6, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers8, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers9, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers11, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers14, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers15, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers17
+public partial interface ISystemConfigDisplayVSK5 : IClassVersion<global::GBX.NET.Engines.System.CSystemConfigDisplay>, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers6, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers8, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers9, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers11, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers14, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers15, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers17, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers18
 {
 }
 
-public partial interface ISystemConfigDisplayTMF : ISystemConfigDisplay, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers5, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers6, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers9, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers15, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers17
+public partial interface ISystemConfigDisplayTMF : IClassVersion<global::GBX.NET.Engines.System.CSystemConfigDisplay>, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers5, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers6, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers9, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers12, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers15, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers17, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers18
 {
     global::GBX.NET.Engines.System.CSystemConfigDisplay.ELightMapQualityOld LightMapQualityOld { get; set; }
     bool TreeAlwaysHq { get; set; }
 }
 
-public partial interface ISystemConfigDisplayMP3 : ISystemConfigDisplay, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers1, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers2, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers3, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers5, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers17
+public partial interface ISystemConfigDisplayMP3 : IClassVersion<global::GBX.NET.Engines.System.CSystemConfigDisplay>, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers1, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers2, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers3, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers5, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers17, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers18
 {
 }
 
-public partial interface ISystemConfigDisplayTMT : ISystemConfigDisplay, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers1, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers2, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers3, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers5, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers13, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers17
+public partial interface ISystemConfigDisplayTMT : IClassVersion<global::GBX.NET.Engines.System.CSystemConfigDisplay>, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers1, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers2, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers3, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers5, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers13, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers17, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers18
 {
 }
 
-public partial interface ISystemConfigDisplayMP4 : ISystemConfigDisplay, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers2, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers3, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers4, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers5, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers13, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers17
+public partial interface ISystemConfigDisplayMP4 : IClassVersion<global::GBX.NET.Engines.System.CSystemConfigDisplay>, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers2, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers3, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers4, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers5, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers13, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers17, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers18
 {
 }
 
-public partial interface ISystemConfigDisplayTM2020 : ISystemConfigDisplay, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers3, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers4, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers5, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers13, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers17
+public partial interface ISystemConfigDisplayTM2020 : IClassVersion<global::GBX.NET.Engines.System.CSystemConfigDisplay>, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers3, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers4, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers5, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers10, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers13, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers16, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers17, global::GBX.NET.Interfaces.System.ISystemConfigDisplayMembers18
 {
     bool AutomaticEnabled { get; set; }
     int AutomaticMinFps { get; set; }

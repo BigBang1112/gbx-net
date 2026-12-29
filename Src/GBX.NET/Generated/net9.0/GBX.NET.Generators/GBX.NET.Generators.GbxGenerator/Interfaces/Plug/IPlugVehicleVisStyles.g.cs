@@ -4,29 +4,33 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisStylesMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStyles where T0 : class
+public interface IPlugVehicleVisStylesMembers1<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? RandomGroups
+    IReadOnlyList<T0>? RandomGroups
     {
         get => ((global::GBX.NET.Engines.Plug.CPlugVehicleVisStyles)this).RandomGroups is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyleRandomGroup, T0>(((global::GBX.NET.Engines.Plug.CPlugVehicleVisStyles)this).GetRandomGroupsInterfaceReferences, true, "RandomGroups");
         set => ((global::GBX.NET.Engines.Plug.CPlugVehicleVisStyles)this).RandomGroups = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyleRandomGroup>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyleRandomGroup, T0>(value, false));
     }
 }
-public partial interface IPlugVehicleVisStyles : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyles>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehicleVisStylesMembers2
+{
+    string? UnwantedTrafficVehiclesMatchName { get; set; }
+}
+public partial interface IPlugVehicleVisStyles : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyles>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStylesMembers2
 {
     IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStyleRandomGroup>? RandomGroups
     {
         get => ((global::GBX.NET.Engines.Plug.CPlugVehicleVisStyles)this).RandomGroups is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyleRandomGroup, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStyleRandomGroup>(((global::GBX.NET.Engines.Plug.CPlugVehicleVisStyles)this).GetRandomGroupsInterfaceReferences, true, "RandomGroups");
         set => ((global::GBX.NET.Engines.Plug.CPlugVehicleVisStyles)this).RandomGroups = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyleRandomGroup>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyleRandomGroup, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStyleRandomGroup>(value, false));
     }
-    string? UnwantedTrafficVehiclesMatchName { get; set; }
 }
 
-public partial interface IPlugVehicleVisStylesMP4 : IPlugVehicleVisStyles, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStylesMembers1<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStyleRandomGroupMP4>
+public partial interface IPlugVehicleVisStylesMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyles>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStylesMembers1<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStyleRandomGroupMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStylesMembers2
 {
 }
 
-public partial interface IPlugVehicleVisStylesTM2020 : IPlugVehicleVisStyles, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStylesMembers1<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStyleRandomGroupTM2020>
+public partial interface IPlugVehicleVisStylesTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyles>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStylesMembers1<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStyleRandomGroupTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStylesMembers2
 {
 }
 

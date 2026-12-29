@@ -3,48 +3,45 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockTransitionFade : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTransitionFade>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransition
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockTransitionFadeMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     Vec4 Color { get; set; }
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTransitionFade.Key>? Keys { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockTransitionFadeTMSX : IGameCtnMediaBlockTransitionFade, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionTMSX
+public partial interface IGameCtnMediaBlockTransitionFade : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTransitionFade>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransition, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionFadeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTransitionFadeTMNESWC : IGameCtnMediaBlockTransitionFade, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionTMNESWC
+public partial interface IGameCtnMediaBlockTransitionFadeTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTransitionFade>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionTMSX, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionFadeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTransitionFadeTMU : IGameCtnMediaBlockTransitionFade, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionTMU
+public partial interface IGameCtnMediaBlockTransitionFadeTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTransitionFade>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionFadeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTransitionFadeVSK5 : IGameCtnMediaBlockTransitionFade, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionVSK5
+public partial interface IGameCtnMediaBlockTransitionFadeTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTransitionFade>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionTMU, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionFadeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTransitionFadeTMF : IGameCtnMediaBlockTransitionFade, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionTMF
+public partial interface IGameCtnMediaBlockTransitionFadeVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTransitionFade>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionFadeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTransitionFadeTMT : IGameCtnMediaBlockTransitionFade, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionTMT
+public partial interface IGameCtnMediaBlockTransitionFadeTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTransitionFade>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionFadeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTransitionFadeMP4 : IGameCtnMediaBlockTransitionFade, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionMP4
+public partial interface IGameCtnMediaBlockTransitionFadeTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTransitionFade>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionFadeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTransitionFadeTM2020 : IGameCtnMediaBlockTransitionFade, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionTM2020
+public partial interface IGameCtnMediaBlockTransitionFadeMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTransitionFade>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionFadeMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockTransitionFadeTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTransitionFade>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTransitionFadeMembers1
 {
 }
 

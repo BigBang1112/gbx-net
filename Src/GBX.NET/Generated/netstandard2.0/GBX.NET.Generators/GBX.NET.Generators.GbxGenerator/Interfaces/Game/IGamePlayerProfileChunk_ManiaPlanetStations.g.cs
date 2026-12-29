@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGamePlayerProfileChunk_ManiaPlanetStations : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ManiaPlanetStations>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerProfileChunk_ManiaPlanetStationsMembers1
 {
     bool HasSeenWelcomePage { get; set; }
     int InstallStationClickCount { get; set; }
@@ -12,20 +13,23 @@ public partial interface IGamePlayerProfileChunk_ManiaPlanetStations : IClassVer
     string? LatestTitleIdLoaded { get; set; }
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ManiaPlanetStations.GameStationDesc[]? Stations { get; set; }
 }
-
-public partial interface IGamePlayerProfileChunk_ManiaPlanetStationsMP3 : IGamePlayerProfileChunk_ManiaPlanetStations
+public partial interface IGamePlayerProfileChunk_ManiaPlanetStations : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ManiaPlanetStations>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ManiaPlanetStationsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_ManiaPlanetStationsTMT : IGamePlayerProfileChunk_ManiaPlanetStations
+public partial interface IGamePlayerProfileChunk_ManiaPlanetStationsMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ManiaPlanetStations>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ManiaPlanetStationsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_ManiaPlanetStationsMP4 : IGamePlayerProfileChunk_ManiaPlanetStations
+public partial interface IGamePlayerProfileChunk_ManiaPlanetStationsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ManiaPlanetStations>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ManiaPlanetStationsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_ManiaPlanetStationsTM2020 : IGamePlayerProfileChunk_ManiaPlanetStations
+public partial interface IGamePlayerProfileChunk_ManiaPlanetStationsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ManiaPlanetStations>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ManiaPlanetStationsMembers1
+{
+}
+
+public partial interface IGamePlayerProfileChunk_ManiaPlanetStationsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ManiaPlanetStations>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ManiaPlanetStationsMembers1
 {
 }
 

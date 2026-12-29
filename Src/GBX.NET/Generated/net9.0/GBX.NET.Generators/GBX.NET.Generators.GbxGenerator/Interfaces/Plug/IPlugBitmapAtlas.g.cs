@@ -3,24 +3,28 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugBitmapAtlas : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapAtlas>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugBitmapAtlasMembers1
 {
     global::GBX.NET.Engines.Plug.CPlugBitmapAtlas.SubTex[]? SubTextures { get; set; }
 }
-
-public partial interface IPlugBitmapAtlasMP3 : IPlugBitmapAtlas
+public partial interface IPlugBitmapAtlas : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapAtlas>, global::GBX.NET.Interfaces.Plug.IPlugBitmapAtlasMembers1
 {
 }
 
-public partial interface IPlugBitmapAtlasTMT : IPlugBitmapAtlas
+public partial interface IPlugBitmapAtlasMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapAtlas>, global::GBX.NET.Interfaces.Plug.IPlugBitmapAtlasMembers1
 {
 }
 
-public partial interface IPlugBitmapAtlasMP4 : IPlugBitmapAtlas
+public partial interface IPlugBitmapAtlasTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapAtlas>, global::GBX.NET.Interfaces.Plug.IPlugBitmapAtlasMembers1
 {
 }
 
-public partial interface IPlugBitmapAtlasTM2020 : IPlugBitmapAtlas
+public partial interface IPlugBitmapAtlasMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapAtlas>, global::GBX.NET.Interfaces.Plug.IPlugBitmapAtlasMembers1
+{
+}
+
+public partial interface IPlugBitmapAtlasTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapAtlas>, global::GBX.NET.Interfaces.Plug.IPlugBitmapAtlasMembers1
 {
 }
 

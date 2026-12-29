@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugFxSystem : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxSystem>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugFxSystemMembers1
 {
     bool HasSource { get; set; }
     uint InputClassId { get; set; }
@@ -13,8 +14,11 @@ public partial interface IPlugFxSystem : IClassVersion<global::GBX.NET.Engines.P
     int VariableVersion { get; set; }
     global::GBX.NET.Engines.Plug.CPlugFxSystem.Variable[]? Variables { get; set; }
 }
+public partial interface IPlugFxSystem : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxSystem>, global::GBX.NET.Interfaces.Plug.IPlugFxSystemMembers1
+{
+}
 
-public partial interface IPlugFxSystemTM2020 : IPlugFxSystem
+public partial interface IPlugFxSystemTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxSystem>, global::GBX.NET.Interfaces.Plug.IPlugFxSystemMembers1
 {
 }
 

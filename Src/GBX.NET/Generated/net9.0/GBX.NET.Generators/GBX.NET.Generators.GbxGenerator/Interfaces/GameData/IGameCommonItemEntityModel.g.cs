@@ -7,13 +7,13 @@ public partial interface IGameCommonItemEntityModel : IClassVersion<global::GBX.
 {
 }
 
-public partial interface IGameCommonItemEntityModelMP4 : IGameCommonItemEntityModel
+public partial interface IGameCommonItemEntityModelMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameCommonItemEntityModel>
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? PhyModel { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? VisModel { get; set; }
 }
 
-public partial interface IGameCommonItemEntityModelTM2020 : IGameCommonItemEntityModel
+public partial interface IGameCommonItemEntityModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameCommonItemEntityModel>
 {
     IReadOnlyList<global::GBX.NET.Interfaces.GameData.IGameActionModelTM2020>? Actions
     {

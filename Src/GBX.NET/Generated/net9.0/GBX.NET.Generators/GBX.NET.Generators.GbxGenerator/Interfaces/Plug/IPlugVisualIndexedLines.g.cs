@@ -3,59 +3,56 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugVisualIndexedLines : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines>, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexed
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVisualIndexedLinesMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines.ERenderMode RenderMode { get; set; }
 }
-
-public partial interface IPlugVisualIndexedLinesTM10 : IPlugVisualIndexedLines, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTM10
+public partial interface IPlugVisualIndexedLines : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines>, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexed, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedLinesMembers1
 {
 }
 
-public partial interface IPlugVisualIndexedLinesTMPU : IPlugVisualIndexedLines, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTMPU
+public partial interface IPlugVisualIndexedLinesTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines>, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTM10, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedLinesMembers1
 {
 }
 
-public partial interface IPlugVisualIndexedLinesTMSX : IPlugVisualIndexedLines, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTMSX
+public partial interface IPlugVisualIndexedLinesTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines>, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTMPU, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedLinesMembers1
 {
 }
 
-public partial interface IPlugVisualIndexedLinesTMNESWC : IPlugVisualIndexedLines, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTMNESWC
+public partial interface IPlugVisualIndexedLinesTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines>, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTMSX, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedLinesMembers1
 {
 }
 
-public partial interface IPlugVisualIndexedLinesTMU : IPlugVisualIndexedLines, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTMU
+public partial interface IPlugVisualIndexedLinesTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines>, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedLinesMembers1
 {
 }
 
-public partial interface IPlugVisualIndexedLinesVSK5 : IPlugVisualIndexedLines, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedVSK5
+public partial interface IPlugVisualIndexedLinesTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines>, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTMU, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedLinesMembers1
 {
 }
 
-public partial interface IPlugVisualIndexedLinesTMF : IPlugVisualIndexedLines, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTMF
+public partial interface IPlugVisualIndexedLinesVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines>, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedVSK5, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedLinesMembers1
 {
 }
 
-public partial interface IPlugVisualIndexedLinesMP3 : IPlugVisualIndexedLines, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedMP3
+public partial interface IPlugVisualIndexedLinesTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines>, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTMF, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedLinesMembers1
 {
 }
 
-public partial interface IPlugVisualIndexedLinesTMT : IPlugVisualIndexedLines, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTMT
+public partial interface IPlugVisualIndexedLinesMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines>, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedMP3, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedLinesMembers1
 {
 }
 
-public partial interface IPlugVisualIndexedLinesMP4 : IPlugVisualIndexedLines, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedMP4
+public partial interface IPlugVisualIndexedLinesTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines>, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTMT, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedLinesMembers1
 {
 }
 
-public partial interface IPlugVisualIndexedLinesTM2020 : IPlugVisualIndexedLines, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTM2020
+public partial interface IPlugVisualIndexedLinesMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines>, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedMP4, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedLinesMembers1
+{
+}
+
+public partial interface IPlugVisualIndexedLinesTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexedLines>, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedTM2020, global::GBX.NET.Interfaces.Plug.IPlugVisualIndexedLinesMembers1
 {
 }
 

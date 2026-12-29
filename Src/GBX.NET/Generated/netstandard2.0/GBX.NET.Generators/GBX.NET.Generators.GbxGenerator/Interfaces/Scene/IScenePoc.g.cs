@@ -3,70 +3,56 @@
 
 namespace GBX.NET.Interfaces.Scene;
 
-public partial interface IScenePoc : IClassVersion<global::GBX.NET.Engines.Scene.CScenePoc>, global::GBX.NET.Interfaces.Scene.ISceneObject
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IScenePocMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     bool IsActive { get; set; }
 }
-
-public partial interface IScenePocTM10 : IScenePoc, global::GBX.NET.Interfaces.Scene.ISceneObjectTM10
+public partial interface IScenePoc : IClassVersion<global::GBX.NET.Engines.Scene.CScenePoc>, global::GBX.NET.Interfaces.Scene.ISceneObject, global::GBX.NET.Interfaces.Scene.IScenePocMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTM10? Motion { get; set; }
 }
 
-public partial interface IScenePocTMPU : IScenePoc, global::GBX.NET.Interfaces.Scene.ISceneObjectTMPU
+public partial interface IScenePocTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CScenePoc>, global::GBX.NET.Interfaces.Scene.ISceneObjectTM10, global::GBX.NET.Interfaces.Scene.IScenePocMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMPU? Motion { get; set; }
 }
 
-public partial interface IScenePocTMSX : IScenePoc, global::GBX.NET.Interfaces.Scene.ISceneObjectTMSX
+public partial interface IScenePocTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CScenePoc>, global::GBX.NET.Interfaces.Scene.ISceneObjectTMPU, global::GBX.NET.Interfaces.Scene.IScenePocMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMSX? Motion { get; set; }
 }
 
-public partial interface IScenePocTMNESWC : IScenePoc, global::GBX.NET.Interfaces.Scene.ISceneObjectTMNESWC
+public partial interface IScenePocTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CScenePoc>, global::GBX.NET.Interfaces.Scene.ISceneObjectTMSX, global::GBX.NET.Interfaces.Scene.IScenePocMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion { get; set; }
 }
 
-public partial interface IScenePocTMU : IScenePoc, global::GBX.NET.Interfaces.Scene.ISceneObjectTMU
+public partial interface IScenePocTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CScenePoc>, global::GBX.NET.Interfaces.Scene.ISceneObjectTMNESWC, global::GBX.NET.Interfaces.Scene.IScenePocMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMU? Motion { get; set; }
 }
 
-public partial interface IScenePocVSK5 : IScenePoc, global::GBX.NET.Interfaces.Scene.ISceneObjectVSK5
+public partial interface IScenePocTMU : IClassVersion<global::GBX.NET.Engines.Scene.CScenePoc>, global::GBX.NET.Interfaces.Scene.ISceneObjectTMU, global::GBX.NET.Interfaces.Scene.IScenePocMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionVSK5? Motion { get; set; }
 }
 
-public partial interface IScenePocTMF : IScenePoc, global::GBX.NET.Interfaces.Scene.ISceneObjectTMF
+public partial interface IScenePocVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CScenePoc>, global::GBX.NET.Interfaces.Scene.ISceneObjectVSK5, global::GBX.NET.Interfaces.Scene.IScenePocMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMF? Motion { get; set; }
 }
 
-public partial interface IScenePocMP3 : IScenePoc, global::GBX.NET.Interfaces.Scene.ISceneObjectMP3
+public partial interface IScenePocTMF : IClassVersion<global::GBX.NET.Engines.Scene.CScenePoc>, global::GBX.NET.Interfaces.Scene.ISceneObjectTMF, global::GBX.NET.Interfaces.Scene.IScenePocMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionMP3? Motion { get; set; }
 }
 
-public partial interface IScenePocTMT : IScenePoc, global::GBX.NET.Interfaces.Scene.ISceneObjectTMT
+public partial interface IScenePocMP3 : IClassVersion<global::GBX.NET.Engines.Scene.CScenePoc>, global::GBX.NET.Interfaces.Scene.ISceneObjectMP3, global::GBX.NET.Interfaces.Scene.IScenePocMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMT? Motion { get; set; }
 }
 
-public partial interface IScenePocMP4 : IScenePoc, global::GBX.NET.Interfaces.Scene.ISceneObjectMP4
+public partial interface IScenePocTMT : IClassVersion<global::GBX.NET.Engines.Scene.CScenePoc>, global::GBX.NET.Interfaces.Scene.ISceneObjectTMT, global::GBX.NET.Interfaces.Scene.IScenePocMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionMP4? Motion { get; set; }
 }
 
-public partial interface IScenePocTM2020 : IScenePoc, global::GBX.NET.Interfaces.Scene.ISceneObjectTM2020
+public partial interface IScenePocMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CScenePoc>, global::GBX.NET.Interfaces.Scene.ISceneObjectMP4, global::GBX.NET.Interfaces.Scene.IScenePocMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTM2020? Motion { get; set; }
+}
+
+public partial interface IScenePocTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CScenePoc>, global::GBX.NET.Interfaces.Scene.ISceneObjectTM2020, global::GBX.NET.Interfaces.Scene.IScenePocMembers1
+{
 }
 

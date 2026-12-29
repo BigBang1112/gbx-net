@@ -3,14 +3,18 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugGameSkinAndFolder : IClassVersion<global::GBX.NET.Engines.Plug.CPlugGameSkinAndFolder>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugGameSkinAndFolderMembers1
 {
     string? RemapFolder { get; set; }
+}
+public partial interface IPlugGameSkinAndFolder : IClassVersion<global::GBX.NET.Engines.Plug.CPlugGameSkinAndFolder>, global::GBX.NET.Interfaces.Plug.IPlugGameSkinAndFolderMembers1
+{
     global::GBX.NET.Interfaces.Plug.IPlugGameSkin? Remapping { get; set; }
 }
 
-public partial interface IPlugGameSkinAndFolderTM2020 : IPlugGameSkinAndFolder
+public partial interface IPlugGameSkinAndFolderTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugGameSkinAndFolder>, global::GBX.NET.Interfaces.Plug.IPlugGameSkinAndFolderMembers1
 {
-    new global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020? Remapping { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020? Remapping { get; set; }
 }
 

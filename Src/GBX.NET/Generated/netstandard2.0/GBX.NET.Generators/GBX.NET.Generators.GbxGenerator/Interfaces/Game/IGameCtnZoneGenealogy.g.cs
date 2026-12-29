@@ -3,27 +3,31 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnZoneGenealogy : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneGenealogy>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnZoneGenealogyMembers1
 {
     int CurrentIndex { get; set; }
     string? CurrentZoneId { get; set; }
     Direction Dir { get; set; }
     string[]? ZoneIds { get; set; }
 }
-
-public partial interface IGameCtnZoneGenealogyMP3 : IGameCtnZoneGenealogy
+public partial interface IGameCtnZoneGenealogy : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneGenealogy>, global::GBX.NET.Interfaces.Game.IGameCtnZoneGenealogyMembers1
 {
 }
 
-public partial interface IGameCtnZoneGenealogyTMT : IGameCtnZoneGenealogy
+public partial interface IGameCtnZoneGenealogyMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneGenealogy>, global::GBX.NET.Interfaces.Game.IGameCtnZoneGenealogyMembers1
 {
 }
 
-public partial interface IGameCtnZoneGenealogyMP4 : IGameCtnZoneGenealogy
+public partial interface IGameCtnZoneGenealogyTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneGenealogy>, global::GBX.NET.Interfaces.Game.IGameCtnZoneGenealogyMembers1
 {
 }
 
-public partial interface IGameCtnZoneGenealogyTM2020 : IGameCtnZoneGenealogy
+public partial interface IGameCtnZoneGenealogyMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneGenealogy>, global::GBX.NET.Interfaces.Game.IGameCtnZoneGenealogyMembers1
+{
+}
+
+public partial interface IGameCtnZoneGenealogyTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneGenealogy>, global::GBX.NET.Interfaces.Game.IGameCtnZoneGenealogyMembers1
 {
 }
 

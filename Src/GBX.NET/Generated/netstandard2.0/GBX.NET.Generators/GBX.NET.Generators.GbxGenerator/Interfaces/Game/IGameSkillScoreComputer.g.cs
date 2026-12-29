@@ -7,11 +7,11 @@ public partial interface IGameSkillScoreComputer : IClassVersion<global::GBX.NET
 {
 }
 
-public partial interface IGameSkillScoreComputerTMF : IGameSkillScoreComputer
+public partial interface IGameSkillScoreComputerTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameSkillScoreComputer>
 {
 }
 
-public partial interface IGameSkillScoreComputerMP3 : IGameSkillScoreComputer
+public partial interface IGameSkillScoreComputerMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameSkillScoreComputer>
 {
 }
 

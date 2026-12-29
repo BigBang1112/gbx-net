@@ -5,40 +5,33 @@ namespace GBX.NET.Interfaces.System;
 
 public partial interface ISystemCmdDuplicateNod : IClassVersion<global::GBX.NET.Engines.System.CSystemCmdDuplicateNod>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClass
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ISystemCmdDuplicateNodTM10 : ISystemCmdDuplicateNod, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassTM10
+public partial interface ISystemCmdDuplicateNodTM10 : IClassVersion<global::GBX.NET.Engines.System.CSystemCmdDuplicateNod>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassTM10
 {
 }
 
-public partial interface ISystemCmdDuplicateNodTMPU : ISystemCmdDuplicateNod, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassTMPU
+public partial interface ISystemCmdDuplicateNodTMPU : IClassVersion<global::GBX.NET.Engines.System.CSystemCmdDuplicateNod>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassTMPU
 {
 }
 
-public partial interface ISystemCmdDuplicateNodTMSX : ISystemCmdDuplicateNod, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassTMSX
+public partial interface ISystemCmdDuplicateNodTMSX : IClassVersion<global::GBX.NET.Engines.System.CSystemCmdDuplicateNod>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassTMSX
 {
 }
 
-public partial interface ISystemCmdDuplicateNodTMNESWC : ISystemCmdDuplicateNod, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassTMNESWC
+public partial interface ISystemCmdDuplicateNodTMNESWC : IClassVersion<global::GBX.NET.Engines.System.CSystemCmdDuplicateNod>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassTMNESWC
 {
 }
 
-public partial interface ISystemCmdDuplicateNodTMU : ISystemCmdDuplicateNod, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassTMU
+public partial interface ISystemCmdDuplicateNodTMU : IClassVersion<global::GBX.NET.Engines.System.CSystemCmdDuplicateNod>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassTMU
 {
 }
 
-public partial interface ISystemCmdDuplicateNodVSK5 : ISystemCmdDuplicateNod, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassVSK5
+public partial interface ISystemCmdDuplicateNodVSK5 : IClassVersion<global::GBX.NET.Engines.System.CSystemCmdDuplicateNod>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassVSK5
 {
 }
 
-public partial interface ISystemCmdDuplicateNodTMF : ISystemCmdDuplicateNod, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassTMF
+public partial interface ISystemCmdDuplicateNodTMF : IClassVersion<global::GBX.NET.Engines.System.CSystemCmdDuplicateNod>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpClassTMF
 {
 }
 

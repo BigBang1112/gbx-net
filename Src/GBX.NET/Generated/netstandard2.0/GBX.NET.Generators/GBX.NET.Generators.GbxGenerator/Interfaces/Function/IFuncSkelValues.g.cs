@@ -4,41 +4,45 @@
 namespace GBX.NET.Interfaces.Function;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncSkelValuesMembers1<T0> : global::GBX.NET.Interfaces.Function.IFuncSkelValues where T0 : class
+public interface IFuncSkelValuesMembers1<T0> where T0 : class
 {
-    new T0? Skel { get; set; }
+    T0? Skel { get; set; }
 }
-public partial interface IFuncSkelValues : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkelValues>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IFuncSkelValuesMembers2
 {
     global::GBX.NET.Engines.Function.CFuncKeysSkel.Loc[]? Locations { get; set; }
+}
+public partial interface IFuncSkelValues : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkelValues>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers2
+{
     global::GBX.NET.Interfaces.Function.IFuncSkel? Skel { get; set; }
 }
 
-public partial interface IFuncSkelValuesTM10 : IFuncSkelValues, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTM10>
+public partial interface IFuncSkelValuesTM10 : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkelValues>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTM10>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers2
 {
 }
 
-public partial interface IFuncSkelValuesTMPU : IFuncSkelValues, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMPU>
+public partial interface IFuncSkelValuesTMPU : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkelValues>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMPU>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers2
 {
 }
 
-public partial interface IFuncSkelValuesTMSX : IFuncSkelValues, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMSX>
+public partial interface IFuncSkelValuesTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkelValues>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMSX>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers2
 {
 }
 
-public partial interface IFuncSkelValuesTMNESWC : IFuncSkelValues, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMNESWC>
+public partial interface IFuncSkelValuesTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkelValues>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMNESWC>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers2
 {
 }
 
-public partial interface IFuncSkelValuesTMU : IFuncSkelValues, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMU>
+public partial interface IFuncSkelValuesTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkelValues>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMU>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers2
 {
 }
 
-public partial interface IFuncSkelValuesVSK5 : IFuncSkelValues, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelVSK5>
+public partial interface IFuncSkelValuesVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkelValues>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelVSK5>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers2
 {
 }
 
-public partial interface IFuncSkelValuesTMF : IFuncSkelValues, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMF>
+public partial interface IFuncSkelValuesTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkelValues>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMF>, global::GBX.NET.Interfaces.Function.IFuncSkelValuesMembers2
 {
 }
 

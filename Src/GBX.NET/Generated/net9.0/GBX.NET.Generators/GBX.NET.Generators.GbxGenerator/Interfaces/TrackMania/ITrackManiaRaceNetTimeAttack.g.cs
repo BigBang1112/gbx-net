@@ -5,56 +5,49 @@ namespace GBX.NET.Interfaces.TrackMania;
 
 public partial interface ITrackManiaRaceNetTimeAttack : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetTimeAttack>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNet
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ITrackManiaRaceNetTimeAttackTM10 : ITrackManiaRaceNetTimeAttack, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTM10
+public partial interface ITrackManiaRaceNetTimeAttackTM10 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetTimeAttack>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTM10
 {
 }
 
-public partial interface ITrackManiaRaceNetTimeAttackTMPU : ITrackManiaRaceNetTimeAttack, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMPU
+public partial interface ITrackManiaRaceNetTimeAttackTMPU : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetTimeAttack>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMPU
 {
 }
 
-public partial interface ITrackManiaRaceNetTimeAttackTMSX : ITrackManiaRaceNetTimeAttack, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMSX
+public partial interface ITrackManiaRaceNetTimeAttackTMSX : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetTimeAttack>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMSX
 {
 }
 
-public partial interface ITrackManiaRaceNetTimeAttackTMNESWC : ITrackManiaRaceNetTimeAttack, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMNESWC
+public partial interface ITrackManiaRaceNetTimeAttackTMNESWC : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetTimeAttack>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMNESWC
 {
 }
 
-public partial interface ITrackManiaRaceNetTimeAttackTMU : ITrackManiaRaceNetTimeAttack, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMU
+public partial interface ITrackManiaRaceNetTimeAttackTMU : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetTimeAttack>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMU
 {
 }
 
-public partial interface ITrackManiaRaceNetTimeAttackVSK5 : ITrackManiaRaceNetTimeAttack, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetVSK5
+public partial interface ITrackManiaRaceNetTimeAttackVSK5 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetTimeAttack>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetVSK5
 {
 }
 
-public partial interface ITrackManiaRaceNetTimeAttackTMF : ITrackManiaRaceNetTimeAttack, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMF
+public partial interface ITrackManiaRaceNetTimeAttackTMF : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetTimeAttack>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMF
 {
 }
 
-public partial interface ITrackManiaRaceNetTimeAttackMP3 : ITrackManiaRaceNetTimeAttack, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetMP3
+public partial interface ITrackManiaRaceNetTimeAttackMP3 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetTimeAttack>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetMP3
 {
 }
 
-public partial interface ITrackManiaRaceNetTimeAttackTMT : ITrackManiaRaceNetTimeAttack, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMT
+public partial interface ITrackManiaRaceNetTimeAttackTMT : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetTimeAttack>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMT
 {
 }
 
-public partial interface ITrackManiaRaceNetTimeAttackMP4 : ITrackManiaRaceNetTimeAttack, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetMP4
+public partial interface ITrackManiaRaceNetTimeAttackMP4 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetTimeAttack>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetMP4
 {
 }
 
-public partial interface ITrackManiaRaceNetTimeAttackTM2020 : ITrackManiaRaceNetTimeAttack, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTM2020
+public partial interface ITrackManiaRaceNetTimeAttackTM2020 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetTimeAttack>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTM2020
 {
 }
 

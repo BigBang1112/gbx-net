@@ -225,7 +225,9 @@ Preserve `GBX.NET.Interfaces.<Engine>` and the existing naming convention, such 
 
 Generate a common interface from the intersection of members supported by its emitted game interfaces. Do not infer interface inheritance from release order. One later game can remove a member or change its type. Reuse a game interface as a base only when all inherited contracts remain valid.
 
-Mirror node inheritance separately from game release order. A derived common interface inherits its base node's common interface, and its game interfaces inherit the corresponding base game interfaces where available. Redeclare shared `IClassVersion<T>` operations on the derived common view so that retaining both the derived and base generic contracts does not make `Save()` or `ToGbx()` ambiguous.
+Mirror node inheritance separately from game release order. A derived common interface inherits its base node's common interface, and its game interfaces inherit the corresponding base game interfaces where available. The shared file operations are on the non-generic `IClassVersion`, so retaining both the derived and base generic contracts does not make `Save()` or `ToGbx()` ambiguous.
+
+Do not inherit the common interface from a game interface. The compiler lists every inherited interface on each type, and trimming follows all paths between them, which multiply with each level of the node hierarchy. Members shared by several interfaces of a node are declared in member groups without a base interface. Nodes with handwritten interfaces keep the inheritance, as their game interfaces rely on the common contract.
 
 When this intersection shrinks, follow the [compatibility guidance](#compatibility-when-the-common-intersection-changes) for handwritten obsolete members. The generated intersection remains derived from current game support.
 

@@ -4,62 +4,66 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockSkinMembers1 : global::GBX.NET.Interfaces.Game.IGameCtnBlockSkin
+public interface IGameCtnBlockSkinMembers1
 {
     string? SkinName { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockSkinMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnBlockSkin
+public interface IGameCtnBlockSkinMembers2
 {
     PackDesc? PackDesc { get; set; }
     PackDesc? ParentPackDesc { get; set; }
 }
-public partial interface IGameCtnBlockSkin : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockSkin>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnBlockSkinMembers3
 {
     string? Text { get; set; }
 }
-
-public partial interface IGameCtnBlockSkinTM10 : IGameCtnBlockSkin, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers1
+public partial interface IGameCtnBlockSkin : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockSkin>, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers3
 {
 }
 
-public partial interface IGameCtnBlockSkinTMPU : IGameCtnBlockSkin, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers1
+public partial interface IGameCtnBlockSkinTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockSkin>, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers1, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers3
 {
 }
 
-public partial interface IGameCtnBlockSkinTMSX : IGameCtnBlockSkin, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2
+public partial interface IGameCtnBlockSkinTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockSkin>, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers1, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers3
 {
 }
 
-public partial interface IGameCtnBlockSkinTMNESWC : IGameCtnBlockSkin, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2
+public partial interface IGameCtnBlockSkinTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockSkin>, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers3
 {
 }
 
-public partial interface IGameCtnBlockSkinTMU : IGameCtnBlockSkin, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2
+public partial interface IGameCtnBlockSkinTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockSkin>, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers3
 {
 }
 
-public partial interface IGameCtnBlockSkinVSK5 : IGameCtnBlockSkin, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2
+public partial interface IGameCtnBlockSkinTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockSkin>, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers3
 {
 }
 
-public partial interface IGameCtnBlockSkinTMF : IGameCtnBlockSkin, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2
+public partial interface IGameCtnBlockSkinVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockSkin>, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers3
 {
 }
 
-public partial interface IGameCtnBlockSkinMP3 : IGameCtnBlockSkin, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2
+public partial interface IGameCtnBlockSkinTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockSkin>, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers3
 {
 }
 
-public partial interface IGameCtnBlockSkinTMT : IGameCtnBlockSkin, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2
+public partial interface IGameCtnBlockSkinMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockSkin>, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers3
 {
 }
 
-public partial interface IGameCtnBlockSkinMP4 : IGameCtnBlockSkin, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2
+public partial interface IGameCtnBlockSkinTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockSkin>, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers3
 {
 }
 
-public partial interface IGameCtnBlockSkinTM2020 : IGameCtnBlockSkin, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2
+public partial interface IGameCtnBlockSkinMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockSkin>, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers3
+{
+}
+
+public partial interface IGameCtnBlockSkinTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockSkin>, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers2, global::GBX.NET.Interfaces.Game.IGameCtnBlockSkinMembers3
 {
     PackDesc? ForegroundPackDesc { get; set; }
 }

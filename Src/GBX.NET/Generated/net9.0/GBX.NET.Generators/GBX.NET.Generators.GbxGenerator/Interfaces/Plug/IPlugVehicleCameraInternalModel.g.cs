@@ -4,43 +4,40 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCameraInternalModelMembers1 : global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModel
+public interface IPlugVehicleCameraInternalModelMembers1
 {
     bool CamBlendEnabled { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCameraInternalModelMembers2 : global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModel
+public interface IPlugVehicleCameraInternalModelMembers2
 {
     bool IsFirstPerson { get; set; }
     Vec3 PitchYawRoll { get; set; }
 }
-public partial interface IPlugVehicleCameraInternalModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraInternalModel>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModel
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehicleCameraInternalModelMembers3
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     float? Fov { get; set; }
     string? Name { get; set; }
     Vec3 RelativePos { get; set; }
 }
-
-public partial interface IPlugVehicleCameraInternalModelMP3 : IPlugVehicleCameraInternalModel
+public partial interface IPlugVehicleCameraInternalModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraInternalModel>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModel, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers3
 {
 }
 
-public partial interface IPlugVehicleCameraInternalModelTMT : IPlugVehicleCameraInternalModel, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTMT, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers2
+public partial interface IPlugVehicleCameraInternalModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraInternalModel>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers3
 {
 }
 
-public partial interface IPlugVehicleCameraInternalModelMP4 : IPlugVehicleCameraInternalModel, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers2
+public partial interface IPlugVehicleCameraInternalModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraInternalModel>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTMT, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers3
 {
 }
 
-public partial interface IPlugVehicleCameraInternalModelTM2020 : IPlugVehicleCameraInternalModel, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers2
+public partial interface IPlugVehicleCameraInternalModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraInternalModel>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers3
+{
+}
+
+public partial interface IPlugVehicleCameraInternalModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraInternalModel>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraInternalModelMembers3
 {
     float BulletTimeFovSmoothDelta_m_Delta { get; set; }
     int BulletTimeFovSmoothDelta_m_TimeDown { get; set; }

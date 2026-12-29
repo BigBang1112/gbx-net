@@ -4,58 +4,62 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationSizeMembers1 : global::GBX.NET.Interfaces.Game.IGameCtnDecorationSize
+public interface IGameCtnDecorationSizeMembers1
 {
     int BaseHeightOffset { get; set; }
     bool OffsetBlockY { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationSizeMembers2<T0> : global::GBX.NET.Interfaces.Game.IGameCtnDecorationSize where T0 : class
+public interface IGameCtnDecorationSizeMembers2<T0> where T0 : class
 {
-    new T0? Scene { get; set; }
+    T0? Scene { get; set; }
 }
-public partial interface IGameCtnDecorationSize : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationSize>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnDecorationSizeMembers3
 {
     int BaseHeightBase { get; set; }
     Vec2 EditionZoneMax { get; set; }
     Vec2 EditionZoneMin { get; set; }
-    global::GBX.NET.Interfaces.Scene.ISceneLayout? Scene { get; set; }
     Int3 Size { get; set; }
 }
+public partial interface IGameCtnDecorationSize : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationSize>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers3
+{
+    global::GBX.NET.Interfaces.Scene.ISceneLayout? Scene { get; set; }
+}
 
-public partial interface IGameCtnDecorationSizeTMSX : IGameCtnDecorationSize, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutTMSX>
+public partial interface IGameCtnDecorationSizeTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationSize>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutTMSX>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers3
 {
 }
 
-public partial interface IGameCtnDecorationSizeTMNESWC : IGameCtnDecorationSize, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutTMNESWC>
+public partial interface IGameCtnDecorationSizeTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationSize>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers3
 {
 }
 
-public partial interface IGameCtnDecorationSizeTMU : IGameCtnDecorationSize, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutTMU>
+public partial interface IGameCtnDecorationSizeTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationSize>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutTMU>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers3
 {
 }
 
-public partial interface IGameCtnDecorationSizeVSK5 : IGameCtnDecorationSize, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutVSK5>
+public partial interface IGameCtnDecorationSizeVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationSize>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers3
 {
 }
 
-public partial interface IGameCtnDecorationSizeTMF : IGameCtnDecorationSize, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutTMF>
+public partial interface IGameCtnDecorationSizeTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationSize>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutTMF>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers3
 {
 }
 
-public partial interface IGameCtnDecorationSizeMP3 : IGameCtnDecorationSize, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers1, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutMP3>
+public partial interface IGameCtnDecorationSizeMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationSize>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers1, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers3
 {
 }
 
-public partial interface IGameCtnDecorationSizeTMT : IGameCtnDecorationSize, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers1, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutTMT>
+public partial interface IGameCtnDecorationSizeTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationSize>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers1, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers3
 {
 }
 
-public partial interface IGameCtnDecorationSizeMP4 : IGameCtnDecorationSize, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers1, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutMP4>
+public partial interface IGameCtnDecorationSizeMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationSize>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers1, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers3
 {
 }
 
-public partial interface IGameCtnDecorationSizeTM2020 : IGameCtnDecorationSize, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers1, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutTM2020>
+public partial interface IGameCtnDecorationSizeTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationSize>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers1, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers2<global::GBX.NET.Interfaces.Scene.ISceneLayoutTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMembers3
 {
 }
 

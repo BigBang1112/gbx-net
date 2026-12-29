@@ -3,43 +3,40 @@
 
 namespace GBX.NET.Interfaces.Function;
 
-public partial interface IFuncSegment : IClassVersion<global::GBX.NET.Engines.Function.CFuncSegment>, global::GBX.NET.Interfaces.Function.IFunc
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IFuncSegmentMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::GBX.NET.Engines.Function.CFuncSegment.Key[]? Keys { get; set; }
 }
-
-public partial interface IFuncSegmentTMSX : IFuncSegment, global::GBX.NET.Interfaces.Function.IFuncTMSX
+public partial interface IFuncSegment : IClassVersion<global::GBX.NET.Engines.Function.CFuncSegment>, global::GBX.NET.Interfaces.Function.IFunc, global::GBX.NET.Interfaces.Function.IFuncSegmentMembers1
 {
 }
 
-public partial interface IFuncSegmentTMNESWC : IFuncSegment, global::GBX.NET.Interfaces.Function.IFuncTMNESWC
+public partial interface IFuncSegmentTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncSegment>, global::GBX.NET.Interfaces.Function.IFuncTMSX, global::GBX.NET.Interfaces.Function.IFuncSegmentMembers1
 {
 }
 
-public partial interface IFuncSegmentTMU : IFuncSegment, global::GBX.NET.Interfaces.Function.IFuncTMU
+public partial interface IFuncSegmentTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncSegment>, global::GBX.NET.Interfaces.Function.IFuncTMNESWC, global::GBX.NET.Interfaces.Function.IFuncSegmentMembers1
 {
 }
 
-public partial interface IFuncSegmentVSK5 : IFuncSegment, global::GBX.NET.Interfaces.Function.IFuncVSK5
+public partial interface IFuncSegmentTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncSegment>, global::GBX.NET.Interfaces.Function.IFuncTMU, global::GBX.NET.Interfaces.Function.IFuncSegmentMembers1
 {
 }
 
-public partial interface IFuncSegmentTMF : IFuncSegment, global::GBX.NET.Interfaces.Function.IFuncTMF
+public partial interface IFuncSegmentVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncSegment>, global::GBX.NET.Interfaces.Function.IFuncVSK5, global::GBX.NET.Interfaces.Function.IFuncSegmentMembers1
 {
 }
 
-public partial interface IFuncSegmentTMT : IFuncSegment, global::GBX.NET.Interfaces.Function.IFuncTMT
+public partial interface IFuncSegmentTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncSegment>, global::GBX.NET.Interfaces.Function.IFuncTMF, global::GBX.NET.Interfaces.Function.IFuncSegmentMembers1
 {
 }
 
-public partial interface IFuncSegmentMP4 : IFuncSegment, global::GBX.NET.Interfaces.Function.IFuncMP4
+public partial interface IFuncSegmentTMT : IClassVersion<global::GBX.NET.Engines.Function.CFuncSegment>, global::GBX.NET.Interfaces.Function.IFuncTMT, global::GBX.NET.Interfaces.Function.IFuncSegmentMembers1
+{
+}
+
+public partial interface IFuncSegmentMP4 : IClassVersion<global::GBX.NET.Engines.Function.CFuncSegment>, global::GBX.NET.Interfaces.Function.IFuncMP4, global::GBX.NET.Interfaces.Function.IFuncSegmentMembers1
 {
 }
 

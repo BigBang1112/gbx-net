@@ -3,32 +3,36 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdExpBool : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpBool>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdExpBoolMembers1
 {
     bool Bool { get; set; }
 }
-
-public partial interface IMwCmdExpBoolTM10 : IMwCmdExpBool
+public partial interface IMwCmdExpBool : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpBool>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolMembers1
 {
 }
 
-public partial interface IMwCmdExpBoolTMPU : IMwCmdExpBool
+public partial interface IMwCmdExpBoolTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpBool>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolMembers1
 {
 }
 
-public partial interface IMwCmdExpBoolTMSX : IMwCmdExpBool
+public partial interface IMwCmdExpBoolTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpBool>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolMembers1
 {
 }
 
-public partial interface IMwCmdExpBoolTMNESWC : IMwCmdExpBool
+public partial interface IMwCmdExpBoolTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpBool>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolMembers1
 {
 }
 
-public partial interface IMwCmdExpBoolTMU : IMwCmdExpBool
+public partial interface IMwCmdExpBoolTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpBool>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolMembers1
 {
 }
 
-public partial interface IMwCmdExpBoolTMF : IMwCmdExpBool
+public partial interface IMwCmdExpBoolTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpBool>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolMembers1
+{
+}
+
+public partial interface IMwCmdExpBoolTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpBool>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolMembers1
 {
 }
 

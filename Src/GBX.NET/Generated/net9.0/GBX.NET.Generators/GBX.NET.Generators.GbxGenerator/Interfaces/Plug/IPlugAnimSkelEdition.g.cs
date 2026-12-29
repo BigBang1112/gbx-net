@@ -3,9 +3,13 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugAnimSkelEdition : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimSkelEdition>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugAnimSkelEditionMembers1
 {
     int FlagsVersion { get; set; }
+}
+public partial interface IPlugAnimSkelEdition : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimSkelEdition>, global::GBX.NET.Interfaces.Plug.IPlugAnimSkelEditionMembers1
+{
     global::GBX.NET.Interfaces.Plug.IPlugSkel? Skel
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugSkel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugAnimSkelEdition)this).Skel);
@@ -13,9 +17,9 @@ public partial interface IPlugAnimSkelEdition : IClassVersion<global::GBX.NET.En
     }
 }
 
-public partial interface IPlugAnimSkelEditionMP4 : IPlugAnimSkelEdition
+public partial interface IPlugAnimSkelEditionMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimSkelEdition>, global::GBX.NET.Interfaces.Plug.IPlugAnimSkelEditionMembers1
 {
-    new global::GBX.NET.Interfaces.Plug.IPlugSkelMP4? Skel
+    global::GBX.NET.Interfaces.Plug.IPlugSkelMP4? Skel
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugSkelMP4?)(object?)(((global::GBX.NET.Engines.Plug.CPlugAnimSkelEdition)this).Skel);
         set => ((global::GBX.NET.Engines.Plug.CPlugAnimSkelEdition)this).Skel = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSkel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));

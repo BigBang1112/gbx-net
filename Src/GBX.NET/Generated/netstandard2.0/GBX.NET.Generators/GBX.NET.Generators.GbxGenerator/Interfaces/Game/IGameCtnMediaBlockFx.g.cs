@@ -5,44 +5,37 @@ namespace GBX.NET.Interfaces.Game;
 
 public partial interface IGameCtnMediaBlockFx : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFx>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameCtnMediaBlockFxTMSX : IGameCtnMediaBlockFx, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMSX
+public partial interface IGameCtnMediaBlockFxTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFx>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMSX
 {
 }
 
-public partial interface IGameCtnMediaBlockFxTMNESWC : IGameCtnMediaBlockFx, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMNESWC
+public partial interface IGameCtnMediaBlockFxTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFx>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMNESWC
 {
 }
 
-public partial interface IGameCtnMediaBlockFxTMU : IGameCtnMediaBlockFx, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMU
+public partial interface IGameCtnMediaBlockFxTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFx>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMU
 {
 }
 
-public partial interface IGameCtnMediaBlockFxVSK5 : IGameCtnMediaBlockFx, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockVSK5
+public partial interface IGameCtnMediaBlockFxVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFx>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockVSK5
 {
 }
 
-public partial interface IGameCtnMediaBlockFxTMF : IGameCtnMediaBlockFx, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF
+public partial interface IGameCtnMediaBlockFxTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFx>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF
 {
 }
 
-public partial interface IGameCtnMediaBlockFxTMT : IGameCtnMediaBlockFx, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT
+public partial interface IGameCtnMediaBlockFxTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFx>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT
 {
 }
 
-public partial interface IGameCtnMediaBlockFxMP4 : IGameCtnMediaBlockFx, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4
+public partial interface IGameCtnMediaBlockFxMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFx>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4
 {
 }
 
-public partial interface IGameCtnMediaBlockFxTM2020 : IGameCtnMediaBlockFx, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020
+public partial interface IGameCtnMediaBlockFxTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFx>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020
 {
 }
 

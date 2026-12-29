@@ -4,34 +4,38 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameControlDataTypeMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameControlDataType where T0 : class
+public interface IGameControlDataTypeMembers1<T0> where T0 : class
 {
-    new T0? CardTemplate
+    T0? CardTemplate
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Game.CGameControlDataType)this).CardTemplate);
         set => ((global::GBX.NET.Engines.Game.CGameControlDataType)this).CardTemplate = value is null ? null : value is global::GBX.NET.Engines.Game.CGameControlCard node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IGameControlDataType : IClassVersion<global::GBX.NET.Engines.Game.CGameControlDataType>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameControlDataTypeMembers2
+{
+    uint ClassId { get; set; }
+    string? Name { get; set; }
+}
+public partial interface IGameControlDataType : IClassVersion<global::GBX.NET.Engines.Game.CGameControlDataType>, global::GBX.NET.Interfaces.Game.IGameControlDataTypeMembers2
 {
     global::GBX.NET.Interfaces.Game.IGameControlCard? CardTemplate
     {
         get => (global::GBX.NET.Interfaces.Game.IGameControlCard?)(object?)(((global::GBX.NET.Engines.Game.CGameControlDataType)this).CardTemplate);
         set => ((global::GBX.NET.Engines.Game.CGameControlDataType)this).CardTemplate = value is null ? null : value is global::GBX.NET.Engines.Game.CGameControlCard node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    uint ClassId { get; set; }
-    string? Name { get; set; }
 }
 
-public partial interface IGameControlDataTypeTMU : IGameControlDataType, global::GBX.NET.Interfaces.Game.IGameControlDataTypeMembers1<global::GBX.NET.Interfaces.Game.IGameControlCardTMU>
+public partial interface IGameControlDataTypeTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameControlDataType>, global::GBX.NET.Interfaces.Game.IGameControlDataTypeMembers1<global::GBX.NET.Interfaces.Game.IGameControlCardTMU>, global::GBX.NET.Interfaces.Game.IGameControlDataTypeMembers2
 {
 }
 
-public partial interface IGameControlDataTypeMP4 : IGameControlDataType, global::GBX.NET.Interfaces.Game.IGameControlDataTypeMembers1<global::GBX.NET.Interfaces.Game.IGameControlCardMP4>
+public partial interface IGameControlDataTypeMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlDataType>, global::GBX.NET.Interfaces.Game.IGameControlDataTypeMembers1<global::GBX.NET.Interfaces.Game.IGameControlCardMP4>, global::GBX.NET.Interfaces.Game.IGameControlDataTypeMembers2
 {
 }
 
-public partial interface IGameControlDataTypeTM2020 : IGameControlDataType, global::GBX.NET.Interfaces.Game.IGameControlDataTypeMembers1<global::GBX.NET.Interfaces.Game.IGameControlCardTM2020>
+public partial interface IGameControlDataTypeTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlDataType>, global::GBX.NET.Interfaces.Game.IGameControlDataTypeMembers1<global::GBX.NET.Interfaces.Game.IGameControlCardTM2020>, global::GBX.NET.Interfaces.Game.IGameControlDataTypeMembers2
 {
 }
 

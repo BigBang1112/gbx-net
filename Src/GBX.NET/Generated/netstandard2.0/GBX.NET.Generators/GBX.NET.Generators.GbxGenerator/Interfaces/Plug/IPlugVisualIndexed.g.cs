@@ -5,56 +5,49 @@ namespace GBX.NET.Interfaces.Plug;
 
 public partial interface IPlugVisualIndexed : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexed>, global::GBX.NET.Interfaces.Plug.IPlugVisual3D
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IPlugVisualIndexedTM10 : IPlugVisualIndexed, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTM10
+public partial interface IPlugVisualIndexedTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexed>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTM10
 {
 }
 
-public partial interface IPlugVisualIndexedTMPU : IPlugVisualIndexed, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMPU
+public partial interface IPlugVisualIndexedTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexed>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMPU
 {
 }
 
-public partial interface IPlugVisualIndexedTMSX : IPlugVisualIndexed, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMSX
+public partial interface IPlugVisualIndexedTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexed>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMSX
 {
 }
 
-public partial interface IPlugVisualIndexedTMNESWC : IPlugVisualIndexed, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMNESWC
+public partial interface IPlugVisualIndexedTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexed>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMNESWC
 {
 }
 
-public partial interface IPlugVisualIndexedTMU : IPlugVisualIndexed, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMU
+public partial interface IPlugVisualIndexedTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexed>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMU
 {
 }
 
-public partial interface IPlugVisualIndexedVSK5 : IPlugVisualIndexed, global::GBX.NET.Interfaces.Plug.IPlugVisual3DVSK5
+public partial interface IPlugVisualIndexedVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexed>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DVSK5
 {
 }
 
-public partial interface IPlugVisualIndexedTMF : IPlugVisualIndexed, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMF
+public partial interface IPlugVisualIndexedTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexed>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMF
 {
 }
 
-public partial interface IPlugVisualIndexedMP3 : IPlugVisualIndexed, global::GBX.NET.Interfaces.Plug.IPlugVisual3DMP3
+public partial interface IPlugVisualIndexedMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexed>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DMP3
 {
 }
 
-public partial interface IPlugVisualIndexedTMT : IPlugVisualIndexed, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMT
+public partial interface IPlugVisualIndexedTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexed>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMT
 {
 }
 
-public partial interface IPlugVisualIndexedMP4 : IPlugVisualIndexed, global::GBX.NET.Interfaces.Plug.IPlugVisual3DMP4
+public partial interface IPlugVisualIndexedMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexed>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DMP4
 {
 }
 
-public partial interface IPlugVisualIndexedTM2020 : IPlugVisualIndexed, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTM2020
+public partial interface IPlugVisualIndexedTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualIndexed>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTM2020
 {
 }
 

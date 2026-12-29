@@ -4,37 +4,34 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnMediaBlockCheatEmptyCarsMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCheatEmptyCars where T0 : class
+public interface IGameCtnMediaBlockCheatEmptyCarsMembers1<T0> where T0 : class
 {
-    new T0? DataTape
+    T0? DataTape
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnMediaBlockCheatEmptyCars)this).DataTape);
         set => ((global::GBX.NET.Engines.Game.CGameCtnMediaBlockCheatEmptyCars)this).DataTape = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugDataTape node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IGameCtnMediaBlockCheatEmptyCars : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCheatEmptyCars>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockCheatEmptyCarsMembers2
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
+    TimeSingle End { get; set; }
+    TimeSingle Start { get; set; }
+}
+public partial interface IGameCtnMediaBlockCheatEmptyCars : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCheatEmptyCars>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCheatEmptyCarsMembers2
+{
     global::GBX.NET.Interfaces.Plug.IPlugDataTape? DataTape
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugDataTape?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnMediaBlockCheatEmptyCars)this).DataTape);
         set => ((global::GBX.NET.Engines.Game.CGameCtnMediaBlockCheatEmptyCars)this).DataTape = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugDataTape node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    TimeSingle End { get; set; }
-    TimeSingle Start { get; set; }
 }
 
-public partial interface IGameCtnMediaBlockCheatEmptyCarsTMT : IGameCtnMediaBlockCheatEmptyCars, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCheatEmptyCarsMembers1<global::GBX.NET.Interfaces.Plug.IPlugDataTapeTMT>
+public partial interface IGameCtnMediaBlockCheatEmptyCarsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCheatEmptyCars>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCheatEmptyCarsMembers1<global::GBX.NET.Interfaces.Plug.IPlugDataTapeTMT>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCheatEmptyCarsMembers2
 {
 }
 
-public partial interface IGameCtnMediaBlockCheatEmptyCarsMP4 : IGameCtnMediaBlockCheatEmptyCars, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCheatEmptyCarsMembers1<global::GBX.NET.Interfaces.Plug.IPlugDataTapeMP4>
+public partial interface IGameCtnMediaBlockCheatEmptyCarsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCheatEmptyCars>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCheatEmptyCarsMembers1<global::GBX.NET.Interfaces.Plug.IPlugDataTapeMP4>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCheatEmptyCarsMembers2
 {
 }
 

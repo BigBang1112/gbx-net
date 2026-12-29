@@ -3,14 +3,18 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameSaveLaunchedCheckpoints : IClassVersion<global::GBX.NET.Engines.Game.CGameSaveLaunchedCheckpoints>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameSaveLaunchedCheckpointsMembers1
 {
     global::GBX.NET.Engines.Game.CGameSaveLaunchedCheckpoints.Checkpoint[]? Checkpoints { get; set; }
     int RecordVersion { get; set; }
     global::GBX.NET.Engines.Game.CGameSaveLaunchedCheckpoints.Snapshot[]? Snapshots { get; set; }
 }
+public partial interface IGameSaveLaunchedCheckpoints : IClassVersion<global::GBX.NET.Engines.Game.CGameSaveLaunchedCheckpoints>, global::GBX.NET.Interfaces.Game.IGameSaveLaunchedCheckpointsMembers1
+{
+}
 
-public partial interface IGameSaveLaunchedCheckpointsTM2020 : IGameSaveLaunchedCheckpoints
+public partial interface IGameSaveLaunchedCheckpointsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameSaveLaunchedCheckpoints>, global::GBX.NET.Interfaces.Game.IGameSaveLaunchedCheckpointsMembers1
 {
 }
 

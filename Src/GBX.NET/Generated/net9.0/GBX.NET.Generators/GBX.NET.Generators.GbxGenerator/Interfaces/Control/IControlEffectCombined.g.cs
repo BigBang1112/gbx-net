@@ -4,9 +4,9 @@
 namespace GBX.NET.Interfaces.Control;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlEffectCombinedMembers1<T0> : global::GBX.NET.Interfaces.Control.IControlEffectCombined where T0 : class
+public interface IControlEffectCombinedMembers1<T0> where T0 : class
 {
-    new T0? Effects
+    T0? Effects
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Control.CControlEffectCombined)this).Effects);
         set => ((global::GBX.NET.Engines.Control.CControlEffectCombined)this).Effects = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwRefBuffer node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
@@ -14,13 +14,6 @@ public interface IControlEffectCombinedMembers1<T0> : global::GBX.NET.Interfaces
 }
 public partial interface IControlEffectCombined : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectCombined>, global::GBX.NET.Interfaces.Control.IControlEffect
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::GBX.NET.Interfaces.MwFoundations.IMwRefBuffer? Effects
     {
         get => (global::GBX.NET.Interfaces.MwFoundations.IMwRefBuffer?)(object?)(((global::GBX.NET.Engines.Control.CControlEffectCombined)this).Effects);
@@ -28,31 +21,31 @@ public partial interface IControlEffectCombined : IClassVersion<global::GBX.NET.
     }
 }
 
-public partial interface IControlEffectCombinedTMSX : IControlEffectCombined, global::GBX.NET.Interfaces.Control.IControlEffectTMSX, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMSX>
+public partial interface IControlEffectCombinedTMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectCombined>, global::GBX.NET.Interfaces.Control.IControlEffectTMSX, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMSX>
 {
 }
 
-public partial interface IControlEffectCombinedTMNESWC : IControlEffectCombined, global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMNESWC>
+public partial interface IControlEffectCombinedTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectCombined>, global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMNESWC>
 {
 }
 
-public partial interface IControlEffectCombinedTMU : IControlEffectCombined, global::GBX.NET.Interfaces.Control.IControlEffectTMU, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMU>
+public partial interface IControlEffectCombinedTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectCombined>, global::GBX.NET.Interfaces.Control.IControlEffectTMU, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMU>
 {
 }
 
-public partial interface IControlEffectCombinedVSK5 : IControlEffectCombined, global::GBX.NET.Interfaces.Control.IControlEffectVSK5, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferVSK5>
+public partial interface IControlEffectCombinedVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectCombined>, global::GBX.NET.Interfaces.Control.IControlEffectVSK5, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferVSK5>
 {
 }
 
-public partial interface IControlEffectCombinedTMF : IControlEffectCombined, global::GBX.NET.Interfaces.Control.IControlEffectTMF, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMF>
+public partial interface IControlEffectCombinedTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectCombined>, global::GBX.NET.Interfaces.Control.IControlEffectTMF, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMF>
 {
 }
 
-public partial interface IControlEffectCombinedTMT : IControlEffectCombined, global::GBX.NET.Interfaces.Control.IControlEffectTMT, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMT>
+public partial interface IControlEffectCombinedTMT : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectCombined>, global::GBX.NET.Interfaces.Control.IControlEffectTMT, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMT>
 {
 }
 
-public partial interface IControlEffectCombinedMP4 : IControlEffectCombined, global::GBX.NET.Interfaces.Control.IControlEffectMP4, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP4>
+public partial interface IControlEffectCombinedMP4 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectCombined>, global::GBX.NET.Interfaces.Control.IControlEffectMP4, global::GBX.NET.Interfaces.Control.IControlEffectCombinedMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP4>
 {
 }
 

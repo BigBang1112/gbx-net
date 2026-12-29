@@ -7,31 +7,31 @@ public partial interface ISceneTrafficGraph : IClassVersion<global::GBX.NET.Engi
 {
 }
 
-public partial interface ISceneTrafficGraphTM10 : ISceneTrafficGraph
+public partial interface ISceneTrafficGraphTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneTrafficGraph>
 {
 }
 
-public partial interface ISceneTrafficGraphTMPU : ISceneTrafficGraph
+public partial interface ISceneTrafficGraphTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneTrafficGraph>
 {
 }
 
-public partial interface ISceneTrafficGraphTMSX : ISceneTrafficGraph
+public partial interface ISceneTrafficGraphTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneTrafficGraph>
 {
 }
 
-public partial interface ISceneTrafficGraphTMNESWC : ISceneTrafficGraph
+public partial interface ISceneTrafficGraphTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneTrafficGraph>
 {
 }
 
-public partial interface ISceneTrafficGraphTMU : ISceneTrafficGraph
+public partial interface ISceneTrafficGraphTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneTrafficGraph>
 {
 }
 
-public partial interface ISceneTrafficGraphVSK5 : ISceneTrafficGraph
+public partial interface ISceneTrafficGraphVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneTrafficGraph>
 {
 }
 
-public partial interface ISceneTrafficGraphTMF : ISceneTrafficGraph
+public partial interface ISceneTrafficGraphTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneTrafficGraph>
 {
 }
 

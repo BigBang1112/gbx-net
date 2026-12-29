@@ -4,19 +4,19 @@
 namespace GBX.NET.Interfaces.Control;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlEffectMasterMembers1<T0, T1> : global::GBX.NET.Interfaces.Control.IControlEffectMaster where T0 : class where T1 : class
+public interface IControlEffectMasterMembers1<T0, T1> where T0 : class where T1 : class
 {
-    new T0? ActionEffect { get; set; }
-    new T0? FocusEffect { get; set; }
-    new T0? FocusGainedByAnotherEffect { get; set; }
-    new T0? FocusGainedEffect { get; set; }
-    new T0? FocusLostByAnotherEffect { get; set; }
-    new T0? FocusLostEffect { get; set; }
-    new T0? HidingEffect { get; set; }
-    new T0? ManagedEffect { get; set; }
-    new T0? ShowingEffect { get; set; }
-    new T0? SleepingEffect { get; set; }
-    new T1? SpecialEffect { get; set; }
+    T0? ActionEffect { get; set; }
+    T0? FocusEffect { get; set; }
+    T0? FocusGainedByAnotherEffect { get; set; }
+    T0? FocusGainedEffect { get; set; }
+    T0? FocusLostByAnotherEffect { get; set; }
+    T0? FocusLostEffect { get; set; }
+    T0? HidingEffect { get; set; }
+    T0? ManagedEffect { get; set; }
+    T0? ShowingEffect { get; set; }
+    T0? SleepingEffect { get; set; }
+    T1? SpecialEffect { get; set; }
 }
 public partial interface IControlEffectMaster : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMaster>
 {
@@ -33,39 +33,39 @@ public partial interface IControlEffectMaster : IClassVersion<global::GBX.NET.En
     global::GBX.NET.Interfaces.MwFoundations.IMwRefBuffer? SpecialEffect { get; set; }
 }
 
-public partial interface IControlEffectMasterTMSX : IControlEffectMaster, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectTMSX, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMSX>
+public partial interface IControlEffectMasterTMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMaster>, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectTMSX, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMSX>
 {
 }
 
-public partial interface IControlEffectMasterTMNESWC : IControlEffectMaster, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMNESWC>
+public partial interface IControlEffectMasterTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMaster>, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMNESWC>
 {
 }
 
-public partial interface IControlEffectMasterTMU : IControlEffectMaster, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectTMU, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMU>
+public partial interface IControlEffectMasterTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMaster>, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectTMU, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMU>
 {
 }
 
-public partial interface IControlEffectMasterVSK5 : IControlEffectMaster, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectVSK5, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferVSK5>
+public partial interface IControlEffectMasterVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMaster>, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectVSK5, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferVSK5>
 {
 }
 
-public partial interface IControlEffectMasterTMF : IControlEffectMaster, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectTMF, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMF>
+public partial interface IControlEffectMasterTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMaster>, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectTMF, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMF>
 {
 }
 
-public partial interface IControlEffectMasterMP3 : IControlEffectMaster, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectMP3, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP3>
+public partial interface IControlEffectMasterMP3 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMaster>, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectMP3, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP3>
 {
 }
 
-public partial interface IControlEffectMasterTMT : IControlEffectMaster, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectTMT, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMT>
+public partial interface IControlEffectMasterTMT : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMaster>, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectTMT, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMT>
 {
 }
 
-public partial interface IControlEffectMasterMP4 : IControlEffectMaster, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectMP4, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP4>
+public partial interface IControlEffectMasterMP4 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMaster>, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectMP4, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP4>
 {
 }
 
-public partial interface IControlEffectMasterTM2020 : IControlEffectMaster, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectTM2020, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTM2020>
+public partial interface IControlEffectMasterTM2020 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMaster>, global::GBX.NET.Interfaces.Control.IControlEffectMasterMembers1<global::GBX.NET.Interfaces.Control.IControlEffectTM2020, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTM2020>
 {
 }
 

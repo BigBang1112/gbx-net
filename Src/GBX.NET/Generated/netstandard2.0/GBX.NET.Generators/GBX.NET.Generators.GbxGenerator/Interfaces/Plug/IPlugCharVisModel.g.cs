@@ -4,80 +4,80 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugCharVisModelMembers1<T0, T1, T2> : global::GBX.NET.Interfaces.Plug.IPlugCharVisModel where T0 : class where T1 : class where T2 : class
+public interface IPlugCharVisModelMembers1<T0, T1, T2> where T0 : class where T1 : class where T2 : class
 {
     T0? GrapnelModel { get; set; }
     float GrapnelReturnSpeed { get; set; }
     T1? NullMesh { get; set; }
     T1? ParagliderMesh { get; set; }
-    new T2? ShieldModel { get; set; }
+    T2? ShieldModel { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugCharVisModelMembers2<T0, T1, T2, T3> : global::GBX.NET.Interfaces.Plug.IPlugCharVisModel where T0 : class where T1 : class where T2 : class where T3 : class
+public interface IPlugCharVisModelMembers2<T0, T1, T2, T3> where T0 : class where T1 : class where T2 : class where T3 : class
 {
-    new T0? AttractorModel { get; set; }
-    new T1? JumpMaterialImpact { get; set; }
-    new T1? LandMaterialImpact { get; set; }
-    new T2? Particle_Deactivated { get; set; }
-    new T2? Particle_DeactivatedShot { get; set; }
-    new T2? Particle_Deprecated_InjuredLight { get; set; }
-    new T2? Particle_EvolutionChange { get; set; }
-    new T2? Particle_EvolutionInProgress { get; set; }
-    new T2? Particle_JumpPad { get; set; }
-    new T2? Particle_ShieldDestroyed { get; set; }
-    new T2? Particle_ShieldDestroyed_Mesh { get; set; }
-    new T2? Particle_Spawn { get; set; }
-    new T2? Particle_SpeedUp { get; set; }
-    new T2? Particle_TeleportSpawn { get; set; }
-    new T2? Particle_TeleportUnspawn { get; set; }
-    new T2? Particle_Turbo { get; set; }
-    new T3? Sound_Attractor { get; set; }
-    new T3? Sound_Breathe { get; set; }
-    new T3? Sound_EvolutionChange { get; set; }
-    new T3? Sound_EvolutionInProgress { get; set; }
-    new T3? Sound_Gliding { get; set; }
-    new T3? Sound_Notice_Attractor { get; set; }
-    new T3? Sound_Notice_BackFlipJump { get; set; }
-    new T3? Sound_Notice_BulletHit { get; set; }
-    new T3? Sound_Notice_DoubleJump { get; set; }
-    new T3? Sound_Notice_FallDamage { get; set; }
-    new T3? Sound_Notice_Fire { get; set; }
-    new T3? Sound_Notice_FreeWheeling { get; set; }
-    new T3? Sound_Notice_FrontFlipJump { get; set; }
-    new T3? Sound_Notice_GesturePointTo { get; set; }
-    new T3? Sound_Notice_GestureTaunt { get; set; }
-    new T3? Sound_Notice_InjuredEliminated { get; set; }
-    new T3? Sound_Notice_InjuredEliminatedShot { get; set; }
-    new T3? Sound_Notice_InjuredLight { get; set; }
-    new T3? Sound_Notice_Jump { get; set; }
-    new T3? Sound_Notice_JumpChain1 { get; set; }
-    new T3? Sound_Notice_JumpChain2 { get; set; }
-    new T3? Sound_Notice_JumpPadBig { get; set; }
-    new T3? Sound_Notice_JumpPadMed { get; set; }
-    new T3? Sound_Notice_JumpPadSmall { get; set; }
-    new T3? Sound_Notice_Land { get; set; }
-    new T3? Sound_Notice_MissingStamina { get; set; }
-    new T3? Sound_Notice_Spawn { get; set; }
-    new T3? Sound_Notice_SpeedUp { get; set; }
-    new T3? Sound_Notice_TechJump { get; set; }
-    new T3? Sound_Notice_TeleportSpawn { get; set; }
-    new T3? Sound_Notice_TeleportUnspawn { get; set; }
-    new T3? Sound_Notice_Turbo { get; set; }
-    new T3? Sound_Notice_WallJump { get; set; }
-    new T3? Sound_Notice_ZoomIn { get; set; }
-    new T3? Sound_Notice_ZoomOut { get; set; }
-    new T3? Sound_RunBody { get; set; }
-    new T3? Sound_Slide { get; set; }
-    new T3? Sound_SwimBody { get; set; }
-    new T3? Sound_Swimming { get; set; }
-    new T3? Sound_WalkBody { get; set; }
-    new T3? Sound_WalkBodySilent { get; set; }
-    new T1? WalkStepMaterialImpact { get; set; }
+    T0? AttractorModel { get; set; }
+    T1? JumpMaterialImpact { get; set; }
+    T1? LandMaterialImpact { get; set; }
+    T2? Particle_Deactivated { get; set; }
+    T2? Particle_DeactivatedShot { get; set; }
+    T2? Particle_Deprecated_InjuredLight { get; set; }
+    T2? Particle_EvolutionChange { get; set; }
+    T2? Particle_EvolutionInProgress { get; set; }
+    T2? Particle_JumpPad { get; set; }
+    T2? Particle_ShieldDestroyed { get; set; }
+    T2? Particle_ShieldDestroyed_Mesh { get; set; }
+    T2? Particle_Spawn { get; set; }
+    T2? Particle_SpeedUp { get; set; }
+    T2? Particle_TeleportSpawn { get; set; }
+    T2? Particle_TeleportUnspawn { get; set; }
+    T2? Particle_Turbo { get; set; }
+    T3? Sound_Attractor { get; set; }
+    T3? Sound_Breathe { get; set; }
+    T3? Sound_EvolutionChange { get; set; }
+    T3? Sound_EvolutionInProgress { get; set; }
+    T3? Sound_Gliding { get; set; }
+    T3? Sound_Notice_Attractor { get; set; }
+    T3? Sound_Notice_BackFlipJump { get; set; }
+    T3? Sound_Notice_BulletHit { get; set; }
+    T3? Sound_Notice_DoubleJump { get; set; }
+    T3? Sound_Notice_FallDamage { get; set; }
+    T3? Sound_Notice_Fire { get; set; }
+    T3? Sound_Notice_FreeWheeling { get; set; }
+    T3? Sound_Notice_FrontFlipJump { get; set; }
+    T3? Sound_Notice_GesturePointTo { get; set; }
+    T3? Sound_Notice_GestureTaunt { get; set; }
+    T3? Sound_Notice_InjuredEliminated { get; set; }
+    T3? Sound_Notice_InjuredEliminatedShot { get; set; }
+    T3? Sound_Notice_InjuredLight { get; set; }
+    T3? Sound_Notice_Jump { get; set; }
+    T3? Sound_Notice_JumpChain1 { get; set; }
+    T3? Sound_Notice_JumpChain2 { get; set; }
+    T3? Sound_Notice_JumpPadBig { get; set; }
+    T3? Sound_Notice_JumpPadMed { get; set; }
+    T3? Sound_Notice_JumpPadSmall { get; set; }
+    T3? Sound_Notice_Land { get; set; }
+    T3? Sound_Notice_MissingStamina { get; set; }
+    T3? Sound_Notice_Spawn { get; set; }
+    T3? Sound_Notice_SpeedUp { get; set; }
+    T3? Sound_Notice_TechJump { get; set; }
+    T3? Sound_Notice_TeleportSpawn { get; set; }
+    T3? Sound_Notice_TeleportUnspawn { get; set; }
+    T3? Sound_Notice_Turbo { get; set; }
+    T3? Sound_Notice_WallJump { get; set; }
+    T3? Sound_Notice_ZoomIn { get; set; }
+    T3? Sound_Notice_ZoomOut { get; set; }
+    T3? Sound_RunBody { get; set; }
+    T3? Sound_Slide { get; set; }
+    T3? Sound_SwimBody { get; set; }
+    T3? Sound_Swimming { get; set; }
+    T3? Sound_WalkBody { get; set; }
+    T3? Sound_WalkBodySilent { get; set; }
+    T1? WalkStepMaterialImpact { get; set; }
 }
-public partial interface IPlugCharVisModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharVisModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugCharVisModelMembers3
 {
     int AimingAfterFireDurationMs { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModel? AttractorModel { get; set; }
     Vec3 AttractorRelPos { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? AudioEnvironmentForFirstPerson { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? DummySkinnable { get; set; }
@@ -85,19 +85,61 @@ public partial interface IPlugCharVisModel : IClassVersion<global::GBX.NET.Engin
     float HurtViewOffsetAngle { get; set; }
     int HurtViewOffsetDuration { get; set; }
     float HurtViewOffsetPos { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? JumpMaterialImpact { get; set; }
     PlugCurve? JumpPitchFromVel { get; set; }
     float JumpViewOffsetAngle { get; set; }
     int JumpViewOffsetDuration1 { get; set; }
     int JumpViewOffsetDuration2 { get; set; }
     float JumpViewOffsetPos { get; set; }
     PlugCurve? JumpVolumeFromVel { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? LandMaterialImpact { get; set; }
     float LandViewOffsetAngle { get; set; }
     int LandViewOffsetDuration1 { get; set; }
     int LandViewOffsetDuration2 { get; set; }
     float LandViewOffsetPos { get; set; }
     PlugCurve? LandVolumeFromVel { get; set; }
+    PlugCurve? RunStepBodyPitchFromVel { get; set; }
+    PlugCurve? RunStepBodyVolumeFromVel { get; set; }
+    PlugCurve? RunStepDistFromVel { get; set; }
+    PlugCurve? RunStepDistFromVel_Snow { get; set; }
+    PlugCurve? RunStepImpactPitchFromVel { get; set; }
+    PlugCurve? RunStepImpactVolumeFromVel { get; set; }
+    PlugCurve? RunViewBobAmountFromVel { get; set; }
+    float RunViewBobOffsetPitch { get; set; }
+    float RunViewBobOffsetPos { get; set; }
+    float RunViewBobOffsetRoll { get; set; }
+    PlugCurve? SlideSurfPitchFromVel { get; set; }
+    PlugCurve? SlideSurfgVolumeFromVel { get; set; }
+    float StrafeMaxRollAngle { get; set; }
+    float StrafeSmoothingPeriod { get; set; }
+    PlugCurve? SwimStepBodyPitchFromVel { get; set; }
+    PlugCurve? SwimStepBodyVolumeFromVel { get; set; }
+    PlugCurve? SwimStepDistFromVel { get; set; }
+    PlugCurve? SwimStepImpactPitchFromVel { get; set; }
+    PlugCurve? SwimStepImpactVolumeFromVel { get; set; }
+    PlugCurve? SwimmingPitchFromVel { get; set; }
+    PlugCurve? SwimmingVolumeFromVel { get; set; }
+    float ViewBobPitchStepPhase { get; set; }
+    float ViewBobRollWalkCyclePhase { get; set; }
+    int WalkImpactBodyDelay { get; set; }
+    PlugCurve? WalkStepBodyPitchFromVel { get; set; }
+    PlugCurve? WalkStepBodyVolumeFromVel { get; set; }
+    PlugCurve? WalkStepDistFromVel { get; set; }
+    PlugCurve? WalkStepDistFromVel_Snow { get; set; }
+    PlugCurve? WalkStepImpactPitchFromVel { get; set; }
+    PlugCurve? WalkStepImpactVolumeFromVel { get; set; }
+    Vec3 WalkStepSoundOffset { get; set; }
+    PlugCurve? WalkViewBobAmountFromVel { get; set; }
+    PlugCurve? WalkViewBobAmountFromVel_Rushing { get; set; }
+    float WalkViewBobOffsetPitch { get; set; }
+    float WalkViewBobOffsetPos { get; set; }
+    float WalkViewBobOffsetRoll { get; set; }
+    PlugCurve? WallJumpPitchFromVel { get; set; }
+    PlugCurve? WallJumpVolumeFromVel { get; set; }
+}
+public partial interface IPlugCharVisModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharVisModel>, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers3
+{
+    global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModel? AttractorModel { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? JumpMaterialImpact { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? LandMaterialImpact { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? Particle_Deactivated { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? Particle_DeactivatedShot { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? Particle_Deprecated_InjuredLight { get; set; }
@@ -111,19 +153,7 @@ public partial interface IPlugCharVisModel : IClassVersion<global::GBX.NET.Engin
     global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? Particle_TeleportSpawn { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? Particle_TeleportUnspawn { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? Particle_Turbo { get; set; }
-    PlugCurve? RunStepBodyPitchFromVel { get; set; }
-    PlugCurve? RunStepBodyVolumeFromVel { get; set; }
-    PlugCurve? RunStepDistFromVel { get; set; }
-    PlugCurve? RunStepDistFromVel_Snow { get; set; }
-    PlugCurve? RunStepImpactPitchFromVel { get; set; }
-    PlugCurve? RunStepImpactVolumeFromVel { get; set; }
-    PlugCurve? RunViewBobAmountFromVel { get; set; }
-    float RunViewBobOffsetPitch { get; set; }
-    float RunViewBobOffsetPos { get; set; }
-    float RunViewBobOffsetRoll { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugShieldModel? ShieldModel { get; set; }
-    PlugCurve? SlideSurfPitchFromVel { get; set; }
-    PlugCurve? SlideSurfgVolumeFromVel { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSound? Sound_Attractor { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSound? Sound_Breathe { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSound? Sound_EvolutionChange { get; set; }
@@ -165,45 +195,19 @@ public partial interface IPlugCharVisModel : IClassVersion<global::GBX.NET.Engin
     global::GBX.NET.Interfaces.Plug.IPlugSound? Sound_Swimming { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSound? Sound_WalkBody { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSound? Sound_WalkBodySilent { get; set; }
-    float StrafeMaxRollAngle { get; set; }
-    float StrafeSmoothingPeriod { get; set; }
-    PlugCurve? SwimStepBodyPitchFromVel { get; set; }
-    PlugCurve? SwimStepBodyVolumeFromVel { get; set; }
-    PlugCurve? SwimStepDistFromVel { get; set; }
-    PlugCurve? SwimStepImpactPitchFromVel { get; set; }
-    PlugCurve? SwimStepImpactVolumeFromVel { get; set; }
-    PlugCurve? SwimmingPitchFromVel { get; set; }
-    PlugCurve? SwimmingVolumeFromVel { get; set; }
-    float ViewBobPitchStepPhase { get; set; }
-    float ViewBobRollWalkCyclePhase { get; set; }
-    int WalkImpactBodyDelay { get; set; }
-    PlugCurve? WalkStepBodyPitchFromVel { get; set; }
-    PlugCurve? WalkStepBodyVolumeFromVel { get; set; }
-    PlugCurve? WalkStepDistFromVel { get; set; }
-    PlugCurve? WalkStepDistFromVel_Snow { get; set; }
-    PlugCurve? WalkStepImpactPitchFromVel { get; set; }
-    PlugCurve? WalkStepImpactVolumeFromVel { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? WalkStepMaterialImpact { get; set; }
-    Vec3 WalkStepSoundOffset { get; set; }
-    PlugCurve? WalkViewBobAmountFromVel { get; set; }
-    PlugCurve? WalkViewBobAmountFromVel_Rushing { get; set; }
-    float WalkViewBobOffsetPitch { get; set; }
-    float WalkViewBobOffsetPos { get; set; }
-    float WalkViewBobOffsetRoll { get; set; }
-    PlugCurve? WallJumpPitchFromVel { get; set; }
-    PlugCurve? WallJumpVolumeFromVel { get; set; }
 }
 
-public partial interface IPlugCharVisModelTMT : IPlugCharVisModel, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>
+public partial interface IPlugCharVisModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharVisModel>, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers3
 {
-    new global::GBX.NET.Engines.Plug.CPlugShieldModel? ShieldModel { get; set; }
+    global::GBX.NET.Engines.Plug.CPlugShieldModel? ShieldModel { get; set; }
 }
 
-public partial interface IPlugCharVisModelMP4 : IPlugCharVisModel, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP4, global::GBX.NET.Interfaces.Plug.IPlugShieldModelMP4>, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>
+public partial interface IPlugCharVisModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharVisModel>, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP4, global::GBX.NET.Interfaces.Plug.IPlugShieldModelMP4>, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers3
 {
 }
 
-public partial interface IPlugCharVisModelTM2020 : IPlugCharVisModel, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugShieldModelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>
+public partial interface IPlugCharVisModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharVisModel>, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugShieldModelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>, global::GBX.NET.Interfaces.Plug.IPlugCharVisModelMembers3
 {
 }
 

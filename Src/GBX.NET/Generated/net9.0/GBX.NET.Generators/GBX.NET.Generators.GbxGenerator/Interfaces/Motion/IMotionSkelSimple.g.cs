@@ -4,9 +4,9 @@
 namespace GBX.NET.Interfaces.Motion;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMotionSkelSimpleMembers1<T0> : global::GBX.NET.Interfaces.Motion.IMotionSkelSimple where T0 : class
+public interface IMotionSkelSimpleMembers1<T0> where T0 : class
 {
-    new T0? SkelValues
+    T0? SkelValues
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Motion.CMotionSkelSimple)this).SkelValues);
         set => ((global::GBX.NET.Engines.Motion.CMotionSkelSimple)this).SkelValues = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncSkelValues node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
@@ -21,31 +21,31 @@ public partial interface IMotionSkelSimple : IClassVersion<global::GBX.NET.Engin
     }
 }
 
-public partial interface IMotionSkelSimpleTM10 : IMotionSkelSimple, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesTM10>
+public partial interface IMotionSkelSimpleTM10 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionSkelSimple>, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesTM10>
 {
 }
 
-public partial interface IMotionSkelSimpleTMPU : IMotionSkelSimple, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesTMPU>
+public partial interface IMotionSkelSimpleTMPU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionSkelSimple>, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesTMPU>
 {
 }
 
-public partial interface IMotionSkelSimpleTMSX : IMotionSkelSimple, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesTMSX>
+public partial interface IMotionSkelSimpleTMSX : IClassVersion<global::GBX.NET.Engines.Motion.CMotionSkelSimple>, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesTMSX>
 {
 }
 
-public partial interface IMotionSkelSimpleTMNESWC : IMotionSkelSimple, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesTMNESWC>
+public partial interface IMotionSkelSimpleTMNESWC : IClassVersion<global::GBX.NET.Engines.Motion.CMotionSkelSimple>, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesTMNESWC>
 {
 }
 
-public partial interface IMotionSkelSimpleTMU : IMotionSkelSimple, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesTMU>
+public partial interface IMotionSkelSimpleTMU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionSkelSimple>, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesTMU>
 {
 }
 
-public partial interface IMotionSkelSimpleVSK5 : IMotionSkelSimple, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesVSK5>
+public partial interface IMotionSkelSimpleVSK5 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionSkelSimple>, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesVSK5>
 {
 }
 
-public partial interface IMotionSkelSimpleTMF : IMotionSkelSimple, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesTMF>
+public partial interface IMotionSkelSimpleTMF : IClassVersion<global::GBX.NET.Engines.Motion.CMotionSkelSimple>, global::GBX.NET.Interfaces.Motion.IMotionSkelSimpleMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelValuesTMF>
 {
 }
 

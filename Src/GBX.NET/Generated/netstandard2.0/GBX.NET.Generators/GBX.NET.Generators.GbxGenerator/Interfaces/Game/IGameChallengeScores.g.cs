@@ -7,11 +7,11 @@ public partial interface IGameChallengeScores : IClassVersion<global::GBX.NET.En
 {
 }
 
-public partial interface IGameChallengeScoresTMF : IGameChallengeScores
+public partial interface IGameChallengeScoresTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameChallengeScores>
 {
 }
 
-public partial interface IGameChallengeScoresMP3 : IGameChallengeScores
+public partial interface IGameChallengeScoresMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameChallengeScores>
 {
 }
 

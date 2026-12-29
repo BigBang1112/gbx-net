@@ -4,64 +4,61 @@
 namespace GBX.NET.Interfaces.Motion;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMotionCmdBaseMembers1<T0> : global::GBX.NET.Interfaces.Motion.IMotionCmdBase where T0 : class
+public interface IMotionCmdBaseMembers1<T0> where T0 : class
 {
-    new T0? CmdBaseParams { get; set; }
+    T0? CmdBaseParams { get; set; }
 }
-public partial interface IMotionCmdBase : IClassVersion<global::GBX.NET.Engines.Motion.CMotionCmdBase>, global::GBX.NET.Interfaces.MwFoundations.IMwCmd
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMotionCmdBaseMembers2
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
-    global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParams? CmdBaseParams { get; set; }
     bool IsAbsolutePhase { get; set; }
     bool IsOnce { get; set; }
     uint Period { get; set; }
     float Phase { get; set; }
     global::GBX.NET.Engines.Motion.CMotionCmdBase.EWaveType WaveType { get; set; }
 }
+public partial interface IMotionCmdBase : IClassVersion<global::GBX.NET.Engines.Motion.CMotionCmdBase>, global::GBX.NET.Interfaces.MwFoundations.IMwCmd, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers2
+{
+    global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParams? CmdBaseParams { get; set; }
+}
 
-public partial interface IMotionCmdBaseTM10 : IMotionCmdBase, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTM10, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTM10>
+public partial interface IMotionCmdBaseTM10 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionCmdBase>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTM10, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTM10>, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers2
 {
 }
 
-public partial interface IMotionCmdBaseTMPU : IMotionCmdBase, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTMPU, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTMPU>
+public partial interface IMotionCmdBaseTMPU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionCmdBase>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTMPU, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTMPU>, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers2
 {
 }
 
-public partial interface IMotionCmdBaseTMSX : IMotionCmdBase, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTMSX, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTMSX>
+public partial interface IMotionCmdBaseTMSX : IClassVersion<global::GBX.NET.Engines.Motion.CMotionCmdBase>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTMSX, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTMSX>, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers2
 {
 }
 
-public partial interface IMotionCmdBaseTMNESWC : IMotionCmdBase, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTMNESWC, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTMNESWC>
+public partial interface IMotionCmdBaseTMNESWC : IClassVersion<global::GBX.NET.Engines.Motion.CMotionCmdBase>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTMNESWC, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTMNESWC>, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers2
 {
 }
 
-public partial interface IMotionCmdBaseTMU : IMotionCmdBase, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTMU, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTMU>
+public partial interface IMotionCmdBaseTMU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionCmdBase>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTMU, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTMU>, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers2
 {
 }
 
-public partial interface IMotionCmdBaseVSK5 : IMotionCmdBase, global::GBX.NET.Interfaces.MwFoundations.IMwCmdVSK5, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsVSK5>
+public partial interface IMotionCmdBaseVSK5 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionCmdBase>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdVSK5, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsVSK5>, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers2
 {
 }
 
-public partial interface IMotionCmdBaseTMF : IMotionCmdBase, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTMF, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTMF>
+public partial interface IMotionCmdBaseTMF : IClassVersion<global::GBX.NET.Engines.Motion.CMotionCmdBase>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTMF, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTMF>, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers2
 {
 }
 
-public partial interface IMotionCmdBaseMP3 : IMotionCmdBase, global::GBX.NET.Interfaces.MwFoundations.IMwCmdMP3, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsMP3>
+public partial interface IMotionCmdBaseMP3 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionCmdBase>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdMP3, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsMP3>, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers2
 {
 }
 
-public partial interface IMotionCmdBaseTMT : IMotionCmdBase, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTMT, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTMT>
+public partial interface IMotionCmdBaseTMT : IClassVersion<global::GBX.NET.Engines.Motion.CMotionCmdBase>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdTMT, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsTMT>, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers2
 {
 }
 
-public partial interface IMotionCmdBaseMP4 : IMotionCmdBase, global::GBX.NET.Interfaces.MwFoundations.IMwCmdMP4, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsMP4>
+public partial interface IMotionCmdBaseMP4 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionCmdBase>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdMP4, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers1<global::GBX.NET.Interfaces.Motion.IMotionCmdBaseParamsMP4>, global::GBX.NET.Interfaces.Motion.IMotionCmdBaseMembers2
 {
 }
 

@@ -4,39 +4,43 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameLeagueManagerMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameLeagueManager where T0 : class
+public interface IGameLeagueManagerMembers1<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? Leagues
+    IReadOnlyList<T0>? Leagues
     {
         get => ((global::GBX.NET.Engines.Game.CGameLeagueManager)this).Leagues is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameLeague, T0>(((global::GBX.NET.Engines.Game.CGameLeagueManager)this).GetLeaguesInterfaceReferences, true, "Leagues");
         set => ((global::GBX.NET.Engines.Game.CGameLeagueManager)this).Leagues = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameLeague>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameLeague, T0>(value, false));
     }
 }
-public partial interface IGameLeagueManager : IClassVersion<global::GBX.NET.Engines.Game.CGameLeagueManager>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameLeagueManagerMembers2
 {
     int CacheDuration { get; set; }
+    DateTime? Timestamp { get; set; }
+    bool Updated { get; set; }
+}
+public partial interface IGameLeagueManager : IClassVersion<global::GBX.NET.Engines.Game.CGameLeagueManager>, global::GBX.NET.Interfaces.Game.IGameLeagueManagerMembers2
+{
     IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameLeague>? Leagues
     {
         get => ((global::GBX.NET.Engines.Game.CGameLeagueManager)this).Leagues is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameLeague, global::GBX.NET.Interfaces.Game.IGameLeague>(((global::GBX.NET.Engines.Game.CGameLeagueManager)this).GetLeaguesInterfaceReferences, true, "Leagues");
         set => ((global::GBX.NET.Engines.Game.CGameLeagueManager)this).Leagues = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameLeague>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameLeague, global::GBX.NET.Interfaces.Game.IGameLeague>(value, false));
     }
-    DateTime? Timestamp { get; set; }
-    bool Updated { get; set; }
 }
 
-public partial interface IGameLeagueManagerMP3 : IGameLeagueManager, global::GBX.NET.Interfaces.Game.IGameLeagueManagerMembers1<global::GBX.NET.Interfaces.Game.IGameLeagueMP3>
+public partial interface IGameLeagueManagerMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameLeagueManager>, global::GBX.NET.Interfaces.Game.IGameLeagueManagerMembers1<global::GBX.NET.Interfaces.Game.IGameLeagueMP3>, global::GBX.NET.Interfaces.Game.IGameLeagueManagerMembers2
 {
 }
 
-public partial interface IGameLeagueManagerTMT : IGameLeagueManager, global::GBX.NET.Interfaces.Game.IGameLeagueManagerMembers1<global::GBX.NET.Interfaces.Game.IGameLeagueTMT>
+public partial interface IGameLeagueManagerTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameLeagueManager>, global::GBX.NET.Interfaces.Game.IGameLeagueManagerMembers1<global::GBX.NET.Interfaces.Game.IGameLeagueTMT>, global::GBX.NET.Interfaces.Game.IGameLeagueManagerMembers2
 {
 }
 
-public partial interface IGameLeagueManagerMP4 : IGameLeagueManager, global::GBX.NET.Interfaces.Game.IGameLeagueManagerMembers1<global::GBX.NET.Interfaces.Game.IGameLeagueMP4>
+public partial interface IGameLeagueManagerMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameLeagueManager>, global::GBX.NET.Interfaces.Game.IGameLeagueManagerMembers1<global::GBX.NET.Interfaces.Game.IGameLeagueMP4>, global::GBX.NET.Interfaces.Game.IGameLeagueManagerMembers2
 {
 }
 
-public partial interface IGameLeagueManagerTM2020 : IGameLeagueManager, global::GBX.NET.Interfaces.Game.IGameLeagueManagerMembers1<global::GBX.NET.Interfaces.Game.IGameLeagueTM2020>
+public partial interface IGameLeagueManagerTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameLeagueManager>, global::GBX.NET.Interfaces.Game.IGameLeagueManagerMembers1<global::GBX.NET.Interfaces.Game.IGameLeagueTM2020>, global::GBX.NET.Interfaces.Game.IGameLeagueManagerMembers2
 {
 }
 

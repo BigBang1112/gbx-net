@@ -7,11 +7,11 @@ public partial interface IGameModuleModelCommon : IClassVersion<global::GBX.NET.
 {
 }
 
-public partial interface IGameModuleModelCommonMP4 : IGameModuleModelCommon
+public partial interface IGameModuleModelCommonMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameModuleModelCommon>
 {
 }
 
-public partial interface IGameModuleModelCommonTM2020 : IGameModuleModelCommon
+public partial interface IGameModuleModelCommonTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameModuleModelCommon>
 {
 }
 

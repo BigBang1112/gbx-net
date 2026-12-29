@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugAudioMembers1 : global::GBX.NET.Interfaces.Plug.IPlugAudio
+public interface IPlugAudioMembers1
 {
     string Name { get; set; }
 }
@@ -12,47 +12,47 @@ public partial interface IPlugAudio : IClassVersion<global::GBX.NET.Engines.Plug
 {
 }
 
-public partial interface IPlugAudioTM10 : IPlugAudio
+public partial interface IPlugAudioTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudio>
 {
 }
 
-public partial interface IPlugAudioTMPU : IPlugAudio
+public partial interface IPlugAudioTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudio>
 {
 }
 
-public partial interface IPlugAudioTMSX : IPlugAudio, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
+public partial interface IPlugAudioTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudio>, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
 {
 }
 
-public partial interface IPlugAudioTMNESWC : IPlugAudio, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
+public partial interface IPlugAudioTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudio>, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
 {
 }
 
-public partial interface IPlugAudioTMU : IPlugAudio, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
+public partial interface IPlugAudioTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudio>, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
 {
 }
 
-public partial interface IPlugAudioVSK5 : IPlugAudio, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
+public partial interface IPlugAudioVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudio>, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
 {
 }
 
-public partial interface IPlugAudioTMF : IPlugAudio, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
+public partial interface IPlugAudioTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudio>, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
 {
 }
 
-public partial interface IPlugAudioMP3 : IPlugAudio, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
+public partial interface IPlugAudioMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudio>, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
 {
 }
 
-public partial interface IPlugAudioTMT : IPlugAudio, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
+public partial interface IPlugAudioTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudio>, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
 {
 }
 
-public partial interface IPlugAudioMP4 : IPlugAudio, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
+public partial interface IPlugAudioMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudio>, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
 {
 }
 
-public partial interface IPlugAudioTM2020 : IPlugAudio, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
+public partial interface IPlugAudioTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudio>, global::GBX.NET.Interfaces.Plug.IPlugAudioMembers1
 {
 }
 

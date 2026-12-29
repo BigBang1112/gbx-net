@@ -4,9 +4,9 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameControlCardManagerMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameControlCardManager where T0 : class
+public interface IGameControlCardManagerMembers1<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? DataTypes
+    IReadOnlyList<T0>? DataTypes
     {
         get => ((global::GBX.NET.Engines.Game.CGameControlCardManager)this).DataTypes is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameControlDataType, T0>(((global::GBX.NET.Engines.Game.CGameControlCardManager)this).GetDataTypesInterfaceReferences, true, "DataTypes");
         set => ((global::GBX.NET.Engines.Game.CGameControlCardManager)this).DataTypes = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameControlDataType>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameControlDataType, T0>(value, false));
@@ -21,15 +21,15 @@ public partial interface IGameControlCardManager : IClassVersion<global::GBX.NET
     }
 }
 
-public partial interface IGameControlCardManagerTMU : IGameControlCardManager, global::GBX.NET.Interfaces.Game.IGameControlCardManagerMembers1<global::GBX.NET.Interfaces.Game.IGameControlDataTypeTMU>
+public partial interface IGameControlCardManagerTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCardManager>, global::GBX.NET.Interfaces.Game.IGameControlCardManagerMembers1<global::GBX.NET.Interfaces.Game.IGameControlDataTypeTMU>
 {
 }
 
-public partial interface IGameControlCardManagerMP4 : IGameControlCardManager, global::GBX.NET.Interfaces.Game.IGameControlCardManagerMembers1<global::GBX.NET.Interfaces.Game.IGameControlDataTypeMP4>
+public partial interface IGameControlCardManagerMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCardManager>, global::GBX.NET.Interfaces.Game.IGameControlCardManagerMembers1<global::GBX.NET.Interfaces.Game.IGameControlDataTypeMP4>
 {
 }
 
-public partial interface IGameControlCardManagerTM2020 : IGameControlCardManager, global::GBX.NET.Interfaces.Game.IGameControlCardManagerMembers1<global::GBX.NET.Interfaces.Game.IGameControlDataTypeTM2020>
+public partial interface IGameControlCardManagerTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCardManager>, global::GBX.NET.Interfaces.Game.IGameControlCardManagerMembers1<global::GBX.NET.Interfaces.Game.IGameControlDataTypeTM2020>
 {
 }
 

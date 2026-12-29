@@ -3,25 +3,29 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGamePlayerOfficialScores : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerOfficialScores>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerOfficialScoresMembers1
 {
     global::GBX.NET.Engines.Game.CGamePlayerOfficialScores.FilteredPlayerRank[]? FilteredPlayerRanks { get; set; }
     global::GBX.NET.Engines.Game.CGamePlayerOfficialScores.TransactionalNatural? GlobalScore { get; set; }
 }
-
-public partial interface IGamePlayerOfficialScoresTMF : IGamePlayerOfficialScores
+public partial interface IGamePlayerOfficialScores : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerOfficialScores>, global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScoresMembers1
 {
 }
 
-public partial interface IGamePlayerOfficialScoresMP3 : IGamePlayerOfficialScores
+public partial interface IGamePlayerOfficialScoresTMF : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerOfficialScores>, global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScoresMembers1
 {
 }
 
-public partial interface IGamePlayerOfficialScoresTMT : IGamePlayerOfficialScores
+public partial interface IGamePlayerOfficialScoresMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerOfficialScores>, global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScoresMembers1
 {
 }
 
-public partial interface IGamePlayerOfficialScoresMP4 : IGamePlayerOfficialScores
+public partial interface IGamePlayerOfficialScoresTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerOfficialScores>, global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScoresMembers1
+{
+}
+
+public partial interface IGamePlayerOfficialScoresMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerOfficialScores>, global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScoresMembers1
 {
 }
 

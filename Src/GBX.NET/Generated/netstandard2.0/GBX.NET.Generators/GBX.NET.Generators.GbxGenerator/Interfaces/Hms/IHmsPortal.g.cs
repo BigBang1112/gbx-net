@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Hms;
 
-public partial interface IHmsPortal : IClassVersion<global::GBX.NET.Engines.Hms.CHmsPortal>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IHmsPortalMembers1
 {
     bool CanPassThrough { get; set; }
     bool CanSeeThrough { get; set; }
@@ -23,44 +24,47 @@ public partial interface IHmsPortal : IClassVersion<global::GBX.NET.Engines.Hms.
     float SeeThroughOpacity { get; set; }
     bool SoundCanPassThrough { get; set; }
 }
-
-public partial interface IHmsPortalTM10 : IHmsPortal
+public partial interface IHmsPortal : IClassVersion<global::GBX.NET.Engines.Hms.CHmsPortal>, global::GBX.NET.Interfaces.Hms.IHmsPortalMembers1
 {
 }
 
-public partial interface IHmsPortalTMPU : IHmsPortal
+public partial interface IHmsPortalTM10 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsPortal>, global::GBX.NET.Interfaces.Hms.IHmsPortalMembers1
 {
 }
 
-public partial interface IHmsPortalTMSX : IHmsPortal
+public partial interface IHmsPortalTMPU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsPortal>, global::GBX.NET.Interfaces.Hms.IHmsPortalMembers1
 {
 }
 
-public partial interface IHmsPortalTMNESWC : IHmsPortal
+public partial interface IHmsPortalTMSX : IClassVersion<global::GBX.NET.Engines.Hms.CHmsPortal>, global::GBX.NET.Interfaces.Hms.IHmsPortalMembers1
 {
 }
 
-public partial interface IHmsPortalTMU : IHmsPortal
+public partial interface IHmsPortalTMNESWC : IClassVersion<global::GBX.NET.Engines.Hms.CHmsPortal>, global::GBX.NET.Interfaces.Hms.IHmsPortalMembers1
 {
 }
 
-public partial interface IHmsPortalVSK5 : IHmsPortal
+public partial interface IHmsPortalTMU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsPortal>, global::GBX.NET.Interfaces.Hms.IHmsPortalMembers1
 {
 }
 
-public partial interface IHmsPortalTMF : IHmsPortal
+public partial interface IHmsPortalVSK5 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsPortal>, global::GBX.NET.Interfaces.Hms.IHmsPortalMembers1
 {
 }
 
-public partial interface IHmsPortalMP3 : IHmsPortal
+public partial interface IHmsPortalTMF : IClassVersion<global::GBX.NET.Engines.Hms.CHmsPortal>, global::GBX.NET.Interfaces.Hms.IHmsPortalMembers1
 {
 }
 
-public partial interface IHmsPortalTMT : IHmsPortal
+public partial interface IHmsPortalMP3 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsPortal>, global::GBX.NET.Interfaces.Hms.IHmsPortalMembers1
 {
 }
 
-public partial interface IHmsPortalMP4 : IHmsPortal
+public partial interface IHmsPortalTMT : IClassVersion<global::GBX.NET.Engines.Hms.CHmsPortal>, global::GBX.NET.Interfaces.Hms.IHmsPortalMembers1
+{
+}
+
+public partial interface IHmsPortalMP4 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsPortal>, global::GBX.NET.Interfaces.Hms.IHmsPortalMembers1
 {
 }
 

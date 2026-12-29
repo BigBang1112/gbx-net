@@ -7,15 +7,15 @@ public partial interface IGamePlayerProfileChunk_ChallengesScores : IClassVersio
 {
 }
 
-public partial interface IGamePlayerProfileChunk_ChallengesScoresMP3 : IGamePlayerProfileChunk_ChallengesScores
+public partial interface IGamePlayerProfileChunk_ChallengesScoresMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ChallengesScores>
 {
 }
 
-public partial interface IGamePlayerProfileChunk_ChallengesScoresTMT : IGamePlayerProfileChunk_ChallengesScores
+public partial interface IGamePlayerProfileChunk_ChallengesScoresTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ChallengesScores>
 {
 }
 
-public partial interface IGamePlayerProfileChunk_ChallengesScoresMP4 : IGamePlayerProfileChunk_ChallengesScores
+public partial interface IGamePlayerProfileChunk_ChallengesScoresMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ChallengesScores>
 {
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ChallengesScores.SContextMapRecordForProfile[]? ContextMapRecordsForProfile { get; set; }
 }

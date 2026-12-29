@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.VirtualSkipper;
 
-public partial interface IVskTrafficPath : IClassVersion<global::GBX.NET.Engines.VirtualSkipper.CVskTrafficPath>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IVskTrafficPathMembers1
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? Ghost { get; set; }
     bool IsApplyRegattaRules { get; set; }
@@ -12,8 +13,11 @@ public partial interface IVskTrafficPath : IClassVersion<global::GBX.NET.Engines
     string? Name { get; set; }
     int StartTime { get; set; }
 }
+public partial interface IVskTrafficPath : IClassVersion<global::GBX.NET.Engines.VirtualSkipper.CVskTrafficPath>, global::GBX.NET.Interfaces.VirtualSkipper.IVskTrafficPathMembers1
+{
+}
 
-public partial interface IVskTrafficPathVSK5 : IVskTrafficPath
+public partial interface IVskTrafficPathVSK5 : IClassVersion<global::GBX.NET.Engines.VirtualSkipper.CVskTrafficPath>, global::GBX.NET.Interfaces.VirtualSkipper.IVskTrafficPathMembers1
 {
 }
 

@@ -4,28 +4,28 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugFxLightningMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugFxLightning where T0 : class
+public interface IPlugFxLightningMembers1<T0> where T0 : class
 {
-    new T0? Sound { get; set; }
+    T0? Sound { get; set; }
 }
 public partial interface IPlugFxLightning : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLightning>
 {
     global::GBX.NET.Interfaces.Plug.IPlugSound? Sound { get; set; }
 }
 
-public partial interface IPlugFxLightningMP3 : IPlugFxLightning, global::GBX.NET.Interfaces.Plug.IPlugFxLightningMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP3>
+public partial interface IPlugFxLightningMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLightning>, global::GBX.NET.Interfaces.Plug.IPlugFxLightningMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP3>
 {
 }
 
-public partial interface IPlugFxLightningTMT : IPlugFxLightning, global::GBX.NET.Interfaces.Plug.IPlugFxLightningMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>
+public partial interface IPlugFxLightningTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLightning>, global::GBX.NET.Interfaces.Plug.IPlugFxLightningMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>
 {
 }
 
-public partial interface IPlugFxLightningMP4 : IPlugFxLightning, global::GBX.NET.Interfaces.Plug.IPlugFxLightningMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>
+public partial interface IPlugFxLightningMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLightning>, global::GBX.NET.Interfaces.Plug.IPlugFxLightningMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>
 {
 }
 
-public partial interface IPlugFxLightningTM2020 : IPlugFxLightning, global::GBX.NET.Interfaces.Plug.IPlugFxLightningMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>
+public partial interface IPlugFxLightningTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLightning>, global::GBX.NET.Interfaces.Plug.IPlugFxLightningMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>
 {
 }
 

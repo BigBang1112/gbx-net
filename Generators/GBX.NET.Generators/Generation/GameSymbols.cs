@@ -6,13 +6,12 @@ namespace GBX.NET.Generators.Generation;
 internal sealed class GameSymbols : IEquatable<GameSymbols>
 {
     private GameSymbols(bool hasRuntime, bool hasBuilderRuntime, bool defaultImplementations,
-        ImmutableArray<string> classContract, ImmutableArray<KeyValuePair<string, long>> games,
+        ImmutableArray<KeyValuePair<string, long>> games,
         ImmutableDictionary<string, string> propertyTypes, ImmutableDictionary<string, long> methodMasks)
     {
         HasRuntime = hasRuntime;
         HasBuilderRuntime = hasBuilderRuntime;
         DefaultImplementations = defaultImplementations;
-        ClassContract = classContract;
         Games = games;
         PropertyTypes = propertyTypes;
         MethodMasks = methodMasks;
@@ -21,9 +20,6 @@ internal sealed class GameSymbols : IEquatable<GameSymbols>
     public bool HasRuntime { get; }
     public bool HasBuilderRuntime { get; }
     public bool DefaultImplementations { get; }
-
-    // IClassVersion<T> members redeclared on a derived common view.
-    public ImmutableArray<string> ClassContract { get; }
 
     // GameVersion constants in declaration order.
     public ImmutableArray<KeyValuePair<string, long>> Games { get; }
@@ -49,7 +45,7 @@ internal sealed class GameSymbols : IEquatable<GameSymbols>
             compilation.GetTypeByMetadataName("GBX.NET.Builders.NodeBuilderState`1") is not null;
         var defaultImplementations = compilation.SupportsRuntimeCapability(RuntimeCapability.DefaultImplementationsOfInterfaces);
         if (classVersion is null || gameVersion is null)
-            return new(false, hasBuilderRuntime, defaultImplementations, [], [],
+            return new(false, hasBuilderRuntime, defaultImplementations, [],
                 ImmutableDictionary<string, string>.Empty, ImmutableDictionary<string, long>.Empty);
 
         var games = gameVersion.GetMembers().OfType<IFieldSymbol>().Where(static f => f.HasConstantValue)
@@ -88,38 +84,13 @@ internal sealed class GameSymbols : IEquatable<GameSymbols>
             }
         }
 
-        return new(true, hasBuilderRuntime, defaultImplementations, ClassContractLines(classVersion), games,
+        return new(true, hasBuilderRuntime, defaultImplementations, games,
             propertyTypes.ToImmutable(), methodMasks.ToImmutable());
     }
 
-    // A derived node retains IClassVersion<Derived> for typed parsing, while
-    // its base view carries IClassVersion<Base>. Redeclare their shared
-    // operations once on the derived common view to avoid ambiguous calls.
-    private static ImmutableArray<string> ClassContractLines(INamedTypeSymbol contract)
-    {
-        var lines = ImmutableArray.CreateBuilder<string>();
-        foreach (var property in contract.GetMembers().OfType<IPropertySymbol>())
-            lines.Add($"new {property.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)} {SyntaxOverlap.Escape(property.Name)} {{ get; }}");
-        foreach (var method in contract.GetMembers().OfType<IMethodSymbol>().Where(static m => m.MethodKind == MethodKind.Ordinary))
-        {
-            var parameters = string.Join(", ", method.Parameters.Select(p => p.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) +
-                " " + SyntaxOverlap.Escape(p.Name) + (p.HasExplicitDefaultValue ? " = " + DefaultParameter(p.ExplicitDefaultValue) : "")));
-            lines.Add($"new {method.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)} {SyntaxOverlap.Escape(method.Name)}({parameters});");
-        }
-        return lines.ToImmutable();
-    }
-
-    private static string DefaultParameter(object? value) => value switch
-    {
-        null => "default",
-        bool boolean => boolean ? "true" : "false",
-        string text => SymbolDisplay.FormatLiteral(text, true),
-        _ => Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture) ?? "default"
-    };
-
     public bool Equals(GameSymbols? other) => other is not null && HasRuntime == other.HasRuntime &&
         HasBuilderRuntime == other.HasBuilderRuntime && DefaultImplementations == other.DefaultImplementations &&
-        ClassContract.SequenceEqual(other.ClassContract) && Games.SequenceEqual(other.Games) &&
+        Games.SequenceEqual(other.Games) &&
         Same(PropertyTypes, other.PropertyTypes) && Same(MethodMasks, other.MethodMasks);
 
     public override bool Equals(object? obj) => Equals(obj as GameSymbols);

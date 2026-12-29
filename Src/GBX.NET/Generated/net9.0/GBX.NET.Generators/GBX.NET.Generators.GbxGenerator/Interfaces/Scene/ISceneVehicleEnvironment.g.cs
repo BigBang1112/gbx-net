@@ -4,9 +4,9 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneVehicleEnvironmentMembers1<T0> : global::GBX.NET.Interfaces.Scene.ISceneVehicleEnvironment where T0 : class
+public interface ISceneVehicleEnvironmentMembers1<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? Materials
+    IReadOnlyList<T0>? Materials
     {
         get => ((global::GBX.NET.Engines.Scene.CSceneVehicleEnvironment)this).Materials is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugMaterial, T0>(((global::GBX.NET.Engines.Scene.CSceneVehicleEnvironment)this).GetMaterialsInterfaceReferences, true, "Materials");
         set => ((global::GBX.NET.Engines.Scene.CSceneVehicleEnvironment)this).Materials = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugMaterial>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugMaterial, T0>(value, false));
@@ -21,23 +21,23 @@ public partial interface ISceneVehicleEnvironment : IClassVersion<global::GBX.NE
     }
 }
 
-public partial interface ISceneVehicleEnvironmentTMPU : ISceneVehicleEnvironment, global::GBX.NET.Interfaces.Scene.ISceneVehicleEnvironmentMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMPU>
+public partial interface ISceneVehicleEnvironmentTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleEnvironment>, global::GBX.NET.Interfaces.Scene.ISceneVehicleEnvironmentMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMPU>
 {
 }
 
-public partial interface ISceneVehicleEnvironmentTMSX : ISceneVehicleEnvironment, global::GBX.NET.Interfaces.Scene.ISceneVehicleEnvironmentMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMSX>
+public partial interface ISceneVehicleEnvironmentTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleEnvironment>, global::GBX.NET.Interfaces.Scene.ISceneVehicleEnvironmentMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMSX>
 {
 }
 
-public partial interface ISceneVehicleEnvironmentTMNESWC : ISceneVehicleEnvironment, global::GBX.NET.Interfaces.Scene.ISceneVehicleEnvironmentMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMNESWC>
+public partial interface ISceneVehicleEnvironmentTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleEnvironment>, global::GBX.NET.Interfaces.Scene.ISceneVehicleEnvironmentMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMNESWC>
 {
 }
 
-public partial interface ISceneVehicleEnvironmentVSK5 : ISceneVehicleEnvironment, global::GBX.NET.Interfaces.Scene.ISceneVehicleEnvironmentMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5>
+public partial interface ISceneVehicleEnvironmentVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleEnvironment>, global::GBX.NET.Interfaces.Scene.ISceneVehicleEnvironmentMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5>
 {
 }
 
-public partial interface ISceneVehicleEnvironmentTMF : ISceneVehicleEnvironment, global::GBX.NET.Interfaces.Scene.ISceneVehicleEnvironmentMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF>
+public partial interface ISceneVehicleEnvironmentTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleEnvironment>, global::GBX.NET.Interfaces.Scene.ISceneVehicleEnvironmentMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF>
 {
 }
 

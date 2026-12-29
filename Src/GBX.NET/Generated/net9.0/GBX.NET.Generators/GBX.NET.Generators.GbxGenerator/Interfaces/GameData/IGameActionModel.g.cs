@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.GameData;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameActionModelMembers1 : global::GBX.NET.Interfaces.GameData.IGameActionModel
+public interface IGameActionModelMembers1
 {
     int ActionType { get; set; }
     bool IsCustom { get; set; }
@@ -12,21 +12,21 @@ public interface IGameActionModelMembers1 : global::GBX.NET.Interfaces.GameData.
     string? LegacyText { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameActionModelMembers2<T0, T1> : global::GBX.NET.Interfaces.GameData.IGameActionModel where T0 : class where T1 : class
+public interface IGameActionModelMembers2<T0, T1> where T0 : class where T1 : class
 {
-    new T0? Anim
+    T0? Anim
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.GameData.CGameActionModel)this).Anim);
         set => ((global::GBX.NET.Engines.GameData.CGameActionModel)this).Anim = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugAnimFile node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? Script
+    T1? Script
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.GameData.CGameActionModel)this).Script);
         set => ((global::GBX.NET.Engines.GameData.CGameActionModel)this).Script = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugScriptWithSettings node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameActionModelMembers3<T0, T1> : global::GBX.NET.Interfaces.GameData.IGameActionModel where T0 : class where T1 : class
+public interface IGameActionModelMembers3<T0, T1> where T0 : class where T1 : class
 {
     string ActionName { get; set; }
     IReadOnlyList<T0>? BulletModels_Nadeo
@@ -42,26 +42,22 @@ public interface IGameActionModelMembers3<T0, T1> : global::GBX.NET.Interfaces.G
     bool UseVehicleGuns { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameActionModelMembers4 : global::GBX.NET.Interfaces.GameData.IGameActionModel
+public interface IGameActionModelMembers4
 {
     bool LegacyFlag { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameActionModelMembers5 : global::GBX.NET.Interfaces.GameData.IGameActionModel
+public interface IGameActionModelMembers5
 {
     int InventoryItemClass { get; set; }
     int SpriteBlockVersion { get; set; }
     global::GBX.NET.Engines.GameData.CGameActionModel.SpriteBlock[]? SpriteBlocks { get; set; }
 }
-public partial interface IGameActionModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameActionModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameActionModelMembers6
 {
     int ActionScriptEffectVersion { get; set; }
     global::GBX.NET.Engines.GameData.CGameActionModel.ActionScriptEffect[]? ActionScriptEffects { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugAnimFile? Anim
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugAnimFile?)(object?)(((global::GBX.NET.Engines.GameData.CGameActionModel)this).Anim);
-        set => ((global::GBX.NET.Engines.GameData.CGameActionModel)this).Anim = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugAnimFile node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     int BeamVersion { get; set; }
     global::GBX.NET.Engines.Plug.CPlugCustomBeamModel[]? Beams { get; set; }
     global::GBX.NET.Engines.GameData.CGameActionModel.ScriptParams? Cooldown { get; set; }
@@ -75,31 +71,39 @@ public partial interface IGameActionModel : IClassVersion<global::GBX.NET.Engine
     int ParticleBlockVersion { get; set; }
     global::GBX.NET.Engines.GameData.CGameActionModel.ParticleBlock[]? ParticleBlocks { get; set; }
     global::GBX.NET.Engines.Plug.CPlugCustomBulletModel[]? Projectiles { get; set; }
+    int ScriptParamsVersion { get; set; }
+    int SoundBlockVersion { get; set; }
+    global::GBX.NET.Engines.GameData.CGameActionModel.SoundBlock[]? SoundBlocks { get; set; }
+}
+public partial interface IGameActionModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameActionModel>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers6
+{
+    global::GBX.NET.Interfaces.Plug.IPlugAnimFile? Anim
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugAnimFile?)(object?)(((global::GBX.NET.Engines.GameData.CGameActionModel)this).Anim);
+        set => ((global::GBX.NET.Engines.GameData.CGameActionModel)this).Anim = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugAnimFile node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
     global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettings? Script
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettings?)(object?)(((global::GBX.NET.Engines.GameData.CGameActionModel)this).Script);
         set => ((global::GBX.NET.Engines.GameData.CGameActionModel)this).Script = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugScriptWithSettings node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    int ScriptParamsVersion { get; set; }
-    int SoundBlockVersion { get; set; }
-    global::GBX.NET.Engines.GameData.CGameActionModel.SoundBlock[]? SoundBlocks { get; set; }
 }
 
-public partial interface IGameActionModelMP3 : IGameActionModel, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers1, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugAnimFileMP3, global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettingsMP3>
+public partial interface IGameActionModelMP3 : IClassVersion<global::GBX.NET.Engines.GameData.CGameActionModel>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers1, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugAnimFileMP3, global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettingsMP3>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers6
 {
 }
 
-public partial interface IGameActionModelTMT : IGameActionModel, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers1, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugAnimFileTMT, global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettingsTMT>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers4, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers5
+public partial interface IGameActionModelTMT : IClassVersion<global::GBX.NET.Engines.GameData.CGameActionModel>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers1, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugAnimFileTMT, global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettingsTMT>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers4, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers5, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers6
 {
     int[]? LegacyInventoryValues { get; set; }
 }
 
-public partial interface IGameActionModelMP4 : IGameActionModel, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers1, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugAnimFileMP4, global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettingsMP4>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugBulletModelMP4, global::GBX.NET.Interfaces.Plug.IPlugShieldModelMP4>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers4, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers5
+public partial interface IGameActionModelMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameActionModel>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers1, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugAnimFileMP4, global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettingsMP4>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugBulletModelMP4, global::GBX.NET.Interfaces.Plug.IPlugShieldModelMP4>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers4, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers5, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers6
 {
     bool IsLockModeActive { get; set; }
 }
 
-public partial interface IGameActionModelTM2020 : IGameActionModel, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugAnimFileTM2020, global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettingsTM2020>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugBulletModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugShieldModelTM2020>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers5
+public partial interface IGameActionModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameActionModel>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugAnimFileTM2020, global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettingsTM2020>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugBulletModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugShieldModelTM2020>, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers5, global::GBX.NET.Interfaces.GameData.IGameActionModelMembers6
 {
     int Behaviour { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugBulletModelTM2020? CompatBullet_Nadeo

@@ -4,31 +4,24 @@
 namespace GBX.NET.Interfaces.Motion;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMotionManagerTrailsMembers1<T0> : global::GBX.NET.Interfaces.Motion.IMotionManagerTrails where T0 : class
+public interface IMotionManagerTrailsMembers1<T0> where T0 : class
 {
-    new T0? MobilTrails { get; set; }
+    T0? MobilTrails { get; set; }
 }
 public partial interface IMotionManagerTrails : IClassVersion<global::GBX.NET.Engines.Motion.CMotionManagerTrails>, global::GBX.NET.Interfaces.Motion.IMotionManager
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::GBX.NET.Interfaces.Scene.ISceneMobilTrails? MobilTrails { get; set; }
 }
 
-public partial interface IMotionManagerTrailsTM10 : IMotionManagerTrails, global::GBX.NET.Interfaces.Motion.IMotionManagerTM10, global::GBX.NET.Interfaces.Motion.IMotionManagerTrailsMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsTM10>
+public partial interface IMotionManagerTrailsTM10 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionManagerTrails>, global::GBX.NET.Interfaces.Motion.IMotionManagerTM10, global::GBX.NET.Interfaces.Motion.IMotionManagerTrailsMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsTM10>
 {
 }
 
-public partial interface IMotionManagerTrailsTMPU : IMotionManagerTrails, global::GBX.NET.Interfaces.Motion.IMotionManagerTMPU, global::GBX.NET.Interfaces.Motion.IMotionManagerTrailsMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsTMPU>
+public partial interface IMotionManagerTrailsTMPU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionManagerTrails>, global::GBX.NET.Interfaces.Motion.IMotionManagerTMPU, global::GBX.NET.Interfaces.Motion.IMotionManagerTrailsMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsTMPU>
 {
 }
 
-public partial interface IMotionManagerTrailsTMSX : IMotionManagerTrails, global::GBX.NET.Interfaces.Motion.IMotionManagerTMSX, global::GBX.NET.Interfaces.Motion.IMotionManagerTrailsMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsTMSX>
+public partial interface IMotionManagerTrailsTMSX : IClassVersion<global::GBX.NET.Engines.Motion.CMotionManagerTrails>, global::GBX.NET.Interfaces.Motion.IMotionManagerTMSX, global::GBX.NET.Interfaces.Motion.IMotionManagerTrailsMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsTMSX>
 {
 }
 

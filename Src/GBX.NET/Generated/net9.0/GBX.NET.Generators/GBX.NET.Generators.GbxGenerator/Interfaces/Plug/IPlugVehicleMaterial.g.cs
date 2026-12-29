@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleMaterialMembers1 : global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterial
+public interface IPlugVehicleMaterialMembers1
 {
     float FrictionMax { get; set; }
     float FrictionSpeedMax { get; set; }
@@ -15,14 +15,14 @@ public interface IPlugVehicleMaterialMembers1 : global::GBX.NET.Interfaces.Plug.
     float M7_BumpReplacementSpeedCoef { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleMaterialMembers2 : global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterial
+public interface IPlugVehicleMaterialMembers2
 {
     float Drifting_InputSteerSensitivityFromSpeed { get; set; }
     float Drifting_TransfertForceCoef { get; set; }
     bool M6_MaterialHeightDetail_Enable { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleMaterialMembers3<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterial where T0 : class where T1 : class
+public interface IPlugVehicleMaterialMembers3<T0, T1> where T0 : class where T1 : class
 {
     T0? TrailManagerModel
     {
@@ -36,12 +36,12 @@ public interface IPlugVehicleMaterialMembers3<T0, T1> : global::GBX.NET.Interfac
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleMaterialMembers4 : global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterial
+public interface IPlugVehicleMaterialMembers4
 {
     bool TrailIsOnlyWhenSliding { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleMaterialMembers5<T0> : global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterial where T0 : class
+public interface IPlugVehicleMaterialMembers5<T0> where T0 : class
 {
     T0? MaterialHeightDetailBitmap
     {
@@ -50,18 +50,19 @@ public interface IPlugVehicleMaterialMembers5<T0> : global::GBX.NET.Interfaces.P
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleMaterialMembers6 : global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterial
+public interface IPlugVehicleMaterialMembers6
 {
     float VibrationMax { get; set; }
     float VibrationSpeedCoef { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleMaterialMembers7 : global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterial
+public interface IPlugVehicleMaterialMembers7
 {
     float Rumble_BumpsSpacing { get; set; }
     float Rumble_VibrationCorrection { get; set; }
 }
-public partial interface IPlugVehicleMaterial : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterial>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehicleMaterialMembers8
 {
     float AccelerationCoef { get; set; }
     float BrakeCoef { get; set; }
@@ -70,40 +71,43 @@ public partial interface IPlugVehicleMaterial : IClassVersion<global::GBX.NET.En
     byte MaterialId { get; set; }
     float Speed { get; set; }
 }
-
-public partial interface IPlugVehicleMaterialTM10 : IPlugVehicleMaterial, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers3<global::GBX.NET.Interfaces.Plug.IPlugFlockModelTM10, global::GBX.NET.Interfaces.Plug.IPlugShaderTM10>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6
+public partial interface IPlugVehicleMaterial : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterial>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers8
 {
 }
 
-public partial interface IPlugVehicleMaterialTMPU : IPlugVehicleMaterial, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers3<global::GBX.NET.Interfaces.Plug.IPlugFlockModelTMPU, global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6
+public partial interface IPlugVehicleMaterialTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterial>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers3<global::GBX.NET.Interfaces.Plug.IPlugFlockModelTM10, global::GBX.NET.Interfaces.Plug.IPlugShaderTM10>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers8
 {
 }
 
-public partial interface IPlugVehicleMaterialTMSX : IPlugVehicleMaterial, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6
+public partial interface IPlugVehicleMaterialTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterial>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers3<global::GBX.NET.Interfaces.Plug.IPlugFlockModelTMPU, global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers8
 {
 }
 
-public partial interface IPlugVehicleMaterialTMNESWC : IPlugVehicleMaterial, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6
+public partial interface IPlugVehicleMaterialTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterial>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers8
 {
 }
 
-public partial interface IPlugVehicleMaterialVSK5 : IPlugVehicleMaterial, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6
+public partial interface IPlugVehicleMaterialTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterial>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers8
 {
 }
 
-public partial interface IPlugVehicleMaterialTMF : IPlugVehicleMaterial, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers7
+public partial interface IPlugVehicleMaterialVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterial>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers8
 {
 }
 
-public partial interface IPlugVehicleMaterialMP3 : IPlugVehicleMaterial, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers7
+public partial interface IPlugVehicleMaterialTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterial>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers7, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers8
 {
 }
 
-public partial interface IPlugVehicleMaterialMP4 : IPlugVehicleMaterial, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers2, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers7
+public partial interface IPlugVehicleMaterialMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterial>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers7, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers8
 {
 }
 
-public partial interface IPlugVehicleMaterialTM2020 : IPlugVehicleMaterial, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers2, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers7
+public partial interface IPlugVehicleMaterialMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterial>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers2, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers7, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers8
+{
+}
+
+public partial interface IPlugVehicleMaterialTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterial>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers2, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers7, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialMembers8
 {
     bool BrakeChargeSurface { get; set; }
 }

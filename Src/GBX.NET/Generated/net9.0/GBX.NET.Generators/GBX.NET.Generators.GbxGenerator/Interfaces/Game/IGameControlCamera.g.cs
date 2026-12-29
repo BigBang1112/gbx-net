@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameControlCameraMembers1 : global::GBX.NET.Interfaces.Game.IGameControlCamera
+public interface IGameControlCameraMembers1
 {
     float DefaultFarZ { get; set; }
     float DefaultNearZ { get; set; }
@@ -19,7 +19,7 @@ public interface IGameControlCameraMembers1 : global::GBX.NET.Interfaces.Game.IG
     bool UseForcedUp { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameControlCameraMembers2 : global::GBX.NET.Interfaces.Game.IGameControlCamera
+public interface IGameControlCameraMembers2
 {
     bool CanCameraMove { get; set; }
     float DefaultFov { get; set; }
@@ -34,45 +34,49 @@ public interface IGameControlCameraMembers2 : global::GBX.NET.Interfaces.Game.IG
     bool UseForcedLocation { get; set; }
     bool UseOnlyFollowedMobilPosition { get; set; }
 }
-public partial interface IGameControlCamera : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCamera>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameControlCameraMembers3
 {
     string? Name { get; set; }
 }
+public partial interface IGameControlCamera : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCamera>, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers3
+{
+}
 
-public partial interface IGameControlCameraTMSX : IGameControlCamera, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2
+public partial interface IGameControlCameraTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCamera>, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers3
 {
     Vec3 RelativeTargetPos { get; set; }
 }
 
-public partial interface IGameControlCameraTMNESWC : IGameControlCamera, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2
+public partial interface IGameControlCameraTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCamera>, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers3
 {
 }
 
-public partial interface IGameControlCameraTMU : IGameControlCamera, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2
+public partial interface IGameControlCameraTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCamera>, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers3
 {
 }
 
-public partial interface IGameControlCameraVSK5 : IGameControlCamera, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2
+public partial interface IGameControlCameraVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCamera>, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers3
 {
 }
 
-public partial interface IGameControlCameraTMF : IGameControlCamera, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2
+public partial interface IGameControlCameraTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCamera>, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers3
 {
 }
 
-public partial interface IGameControlCameraMP3 : IGameControlCamera
+public partial interface IGameControlCameraMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCamera>, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers3
 {
 }
 
-public partial interface IGameControlCameraTMT : IGameControlCamera, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2
+public partial interface IGameControlCameraTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCamera>, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers3
 {
 }
 
-public partial interface IGameControlCameraMP4 : IGameControlCamera, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2
+public partial interface IGameControlCameraMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCamera>, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers3
 {
 }
 
-public partial interface IGameControlCameraTM2020 : IGameControlCamera, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2
+public partial interface IGameControlCameraTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlCamera>, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers1, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers2, global::GBX.NET.Interfaces.Game.IGameControlCameraMembers3
 {
 }
 

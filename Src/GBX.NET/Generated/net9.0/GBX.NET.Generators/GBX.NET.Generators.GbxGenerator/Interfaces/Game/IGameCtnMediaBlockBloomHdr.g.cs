@@ -3,27 +3,24 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockBloomHdr : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockBloomHdr>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockBloomHdrMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockBloomHdr.Key>? Keys { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockBloomHdrTMT : IGameCtnMediaBlockBloomHdr, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT
+public partial interface IGameCtnMediaBlockBloomHdr : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockBloomHdr>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockBloomHdrMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockBloomHdrMP4 : IGameCtnMediaBlockBloomHdr, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4
+public partial interface IGameCtnMediaBlockBloomHdrTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockBloomHdr>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockBloomHdrMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockBloomHdrTM2020 : IGameCtnMediaBlockBloomHdr, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020
+public partial interface IGameCtnMediaBlockBloomHdrMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockBloomHdr>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockBloomHdrMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockBloomHdrTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockBloomHdr>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockBloomHdrMembers1
 {
 }
 

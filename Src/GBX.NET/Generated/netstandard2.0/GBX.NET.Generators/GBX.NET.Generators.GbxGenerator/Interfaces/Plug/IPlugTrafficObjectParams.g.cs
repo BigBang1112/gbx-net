@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugTrafficObjectParams : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrafficObjectParams>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugTrafficObjectParamsMembers1
 {
     Iso4 BaseOffset { get; set; }
     float DefaultAcceleration { get; set; }
@@ -13,8 +14,11 @@ public partial interface IPlugTrafficObjectParams : IClassVersion<global::GBX.NE
     int TrafficModel { get; set; }
     int TrafficPathType { get; set; }
 }
+public partial interface IPlugTrafficObjectParams : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrafficObjectParams>, global::GBX.NET.Interfaces.Plug.IPlugTrafficObjectParamsMembers1
+{
+}
 
-public partial interface IPlugTrafficObjectParamsTMT : IPlugTrafficObjectParams
+public partial interface IPlugTrafficObjectParamsTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrafficObjectParams>, global::GBX.NET.Interfaces.Plug.IPlugTrafficObjectParamsMembers1
 {
 }
 

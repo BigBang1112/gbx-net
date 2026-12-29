@@ -4,11 +4,12 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneVehicleCarMarksModelSubMembers1<T0> : global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelSub where T0 : class
+public interface ISceneVehicleCarMarksModelSubMembers1<T0> where T0 : class
 {
-    new T0? Material { get; set; }
+    T0? Material { get; set; }
 }
-public partial interface ISceneVehicleCarMarksModelSub : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleCarMarksModelSub>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ISceneVehicleCarMarksModelSubMembers2
 {
     float Alpha { get; set; }
     float AlphaCoefForceX { get; set; }
@@ -22,7 +23,6 @@ public partial interface ISceneVehicleCarMarksModelSub : IClassVersion<global::G
     float FadeDist { get; set; }
     float GroundOffset { get; set; }
     bool LegacyFlag { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugMaterial? Material { get; set; }
     float SampleMinDist { get; set; }
     float TexVPerMeter { get; set; }
     float Width { get; set; }
@@ -30,16 +30,20 @@ public partial interface ISceneVehicleCarMarksModelSub : IClassVersion<global::G
     float WidthCoefForceZ { get; set; }
     float WidthMax { get; set; }
 }
+public partial interface ISceneVehicleCarMarksModelSub : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleCarMarksModelSub>, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelSubMembers2
+{
+    global::GBX.NET.Interfaces.Plug.IPlugMaterial? Material { get; set; }
+}
 
-public partial interface ISceneVehicleCarMarksModelSubTMT : ISceneVehicleCarMarksModelSub, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelSubMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>
+public partial interface ISceneVehicleCarMarksModelSubTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleCarMarksModelSub>, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelSubMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelSubMembers2
 {
 }
 
-public partial interface ISceneVehicleCarMarksModelSubMP4 : ISceneVehicleCarMarksModelSub, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelSubMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>
+public partial interface ISceneVehicleCarMarksModelSubMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleCarMarksModelSub>, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelSubMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelSubMembers2
 {
 }
 
-public partial interface ISceneVehicleCarMarksModelSubTM2020 : ISceneVehicleCarMarksModelSub, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelSubMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>
+public partial interface ISceneVehicleCarMarksModelSubTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleCarMarksModelSub>, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelSubMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelSubMembers2
 {
 }
 

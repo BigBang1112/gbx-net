@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Function;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncKeysRealMembers1 : global::GBX.NET.Interfaces.Function.IFuncKeysReal
+public interface IFuncKeysRealMembers1
 {
     bool ForceTangentMaxX { get; set; }
     bool ForceTangentMinX { get; set; }
@@ -12,67 +12,60 @@ public interface IFuncKeysRealMembers1 : global::GBX.NET.Interfaces.Function.IFu
     float ForcedTangentMinX { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncKeysRealMembers2 : global::GBX.NET.Interfaces.Function.IFuncKeysReal
+public interface IFuncKeysRealMembers2
 {
     float[]? Ys { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncKeysRealMembers3 : global::GBX.NET.Interfaces.Function.IFuncKeysReal
+public interface IFuncKeysRealMembers3
 {
     global::GBX.NET.Engines.Function.CFuncKeysReal.ERealInterp RealInterp { get; set; }
 }
 public partial interface IFuncKeysReal : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysReal>, global::GBX.NET.Interfaces.Function.IFuncKeys
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IFuncKeysRealTM10 : IFuncKeysReal, global::GBX.NET.Interfaces.Function.IFuncKeysTM10, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2
+public partial interface IFuncKeysRealTM10 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysReal>, global::GBX.NET.Interfaces.Function.IFuncKeysTM10, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2
 {
 }
 
-public partial interface IFuncKeysRealTMPU : IFuncKeysReal, global::GBX.NET.Interfaces.Function.IFuncKeysTMPU, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2
+public partial interface IFuncKeysRealTMPU : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysReal>, global::GBX.NET.Interfaces.Function.IFuncKeysTMPU, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2
 {
 }
 
-public partial interface IFuncKeysRealTMSX : IFuncKeysReal, global::GBX.NET.Interfaces.Function.IFuncKeysTMSX, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
+public partial interface IFuncKeysRealTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysReal>, global::GBX.NET.Interfaces.Function.IFuncKeysTMSX, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
 {
 }
 
-public partial interface IFuncKeysRealTMNESWC : IFuncKeysReal, global::GBX.NET.Interfaces.Function.IFuncKeysTMNESWC, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
+public partial interface IFuncKeysRealTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysReal>, global::GBX.NET.Interfaces.Function.IFuncKeysTMNESWC, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
 {
 }
 
-public partial interface IFuncKeysRealTMU : IFuncKeysReal, global::GBX.NET.Interfaces.Function.IFuncKeysTMU, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
+public partial interface IFuncKeysRealTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysReal>, global::GBX.NET.Interfaces.Function.IFuncKeysTMU, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
 {
 }
 
-public partial interface IFuncKeysRealVSK5 : IFuncKeysReal, global::GBX.NET.Interfaces.Function.IFuncKeysVSK5, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
+public partial interface IFuncKeysRealVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysReal>, global::GBX.NET.Interfaces.Function.IFuncKeysVSK5, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
 {
 }
 
-public partial interface IFuncKeysRealTMF : IFuncKeysReal, global::GBX.NET.Interfaces.Function.IFuncKeysTMF, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
+public partial interface IFuncKeysRealTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysReal>, global::GBX.NET.Interfaces.Function.IFuncKeysTMF, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
 {
 }
 
-public partial interface IFuncKeysRealMP3 : IFuncKeysReal, global::GBX.NET.Interfaces.Function.IFuncKeysMP3, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers1, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
+public partial interface IFuncKeysRealMP3 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysReal>, global::GBX.NET.Interfaces.Function.IFuncKeysMP3, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers1, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
 {
 }
 
-public partial interface IFuncKeysRealTMT : IFuncKeysReal, global::GBX.NET.Interfaces.Function.IFuncKeysTMT, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers1, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
+public partial interface IFuncKeysRealTMT : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysReal>, global::GBX.NET.Interfaces.Function.IFuncKeysTMT, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers1, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
 {
 }
 
-public partial interface IFuncKeysRealMP4 : IFuncKeysReal, global::GBX.NET.Interfaces.Function.IFuncKeysMP4, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers1, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
+public partial interface IFuncKeysRealMP4 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysReal>, global::GBX.NET.Interfaces.Function.IFuncKeysMP4, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers1, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers2, global::GBX.NET.Interfaces.Function.IFuncKeysRealMembers3
 {
 }
 
-public partial interface IFuncKeysRealTM2020 : IFuncKeysReal, global::GBX.NET.Interfaces.Function.IFuncKeysTM2020
+public partial interface IFuncKeysRealTM2020 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysReal>, global::GBX.NET.Interfaces.Function.IFuncKeysTM2020
 {
 }
 

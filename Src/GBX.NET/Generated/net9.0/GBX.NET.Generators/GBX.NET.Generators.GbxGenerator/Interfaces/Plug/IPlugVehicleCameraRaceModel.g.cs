@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCameraRaceModelMembers1 : global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRaceModel
+public interface IPlugVehicleCameraRaceModelMembers1
 {
     string? CameraId { get; set; }
     float Fov { get; set; }
@@ -16,39 +16,17 @@ public interface IPlugVehicleCameraRaceModelMembers1 : global::GBX.NET.Interface
 }
 public partial interface IPlugVehicleCameraRaceModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRaceModel>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModel
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IPlugVehicleCameraRaceModelTMT : IPlugVehicleCameraRaceModel, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTMT
+public partial interface IPlugVehicleCameraRaceModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRaceModel>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTMT
 {
-    new global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelTMT? Shake
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelTMT?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCameraRaceModel)this).Shake);
-        set => ((global::GBX.NET.Engines.Plug.CPlugVehicleCameraRaceModel)this).Shake = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugCamShakeModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
 }
 
-public partial interface IPlugVehicleCameraRaceModelMP4 : IPlugVehicleCameraRaceModel, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRaceModelMembers1
+public partial interface IPlugVehicleCameraRaceModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRaceModel>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRaceModelMembers1
 {
-    new global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelMP4? Shake
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelMP4?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCameraRaceModel)this).Shake);
-        set => ((global::GBX.NET.Engines.Plug.CPlugVehicleCameraRaceModel)this).Shake = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugCamShakeModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
 }
 
-public partial interface IPlugVehicleCameraRaceModelTM2020 : IPlugVehicleCameraRaceModel, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRaceModelMembers1
+public partial interface IPlugVehicleCameraRaceModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRaceModel>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRaceModelMembers1
 {
-    new global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelTM2020? Shake
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelTM2020?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCameraRaceModel)this).Shake);
-        set => ((global::GBX.NET.Engines.Plug.CPlugVehicleCameraRaceModel)this).Shake = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugCamShakeModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
 }
 

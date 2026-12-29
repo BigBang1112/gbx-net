@@ -3,12 +3,16 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugRecastPolyMeshData : IClassVersion<global::GBX.NET.Engines.Plug.CPlugRecastPolyMeshData>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugRecastPolyMeshDataMembers1
 {
     global::GBX.NET.Engines.Plug.CPlugRecastPolyMeshData.HeightfieldLayer[]? HeightfieldLayers { get; set; }
 }
+public partial interface IPlugRecastPolyMeshData : IClassVersion<global::GBX.NET.Engines.Plug.CPlugRecastPolyMeshData>, global::GBX.NET.Interfaces.Plug.IPlugRecastPolyMeshDataMembers1
+{
+}
 
-public partial interface IPlugRecastPolyMeshDataTM2020 : IPlugRecastPolyMeshData
+public partial interface IPlugRecastPolyMeshDataTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugRecastPolyMeshData>, global::GBX.NET.Interfaces.Plug.IPlugRecastPolyMeshDataMembers1
 {
 }
 

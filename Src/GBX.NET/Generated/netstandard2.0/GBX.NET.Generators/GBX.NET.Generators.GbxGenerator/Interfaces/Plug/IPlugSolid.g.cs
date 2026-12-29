@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSolidMembers1<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugSolid where T0 : class where T1 : class
+public interface IPlugSolidMembers1<T0, T1> where T0 : class where T1 : class
 {
     DateTime? FileWriteTime { get; set; }
     bool HasPreLightGen { get; set; }
@@ -15,12 +15,12 @@ public interface IPlugSolidMembers1<T0, T1> : global::GBX.NET.Interfaces.Plug.IP
     IReadOnlyList<T1>? Sounds { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSolidMembers2 : global::GBX.NET.Interfaces.Plug.IPlugSolid
+public interface IPlugSolidMembers2
 {
     global::GBX.NET.Engines.Plug.CPlugSolid.LodNormalMap? SolidLodNormalMap { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSolidMembers3 : global::GBX.NET.Interfaces.Plug.IPlugSolid
+public interface IPlugSolidMembers3
 {
     float AngularFluidFriction { get; set; }
     Vec3 CenterOfMass { get; set; }
@@ -30,70 +30,74 @@ public interface IPlugSolidMembers3 : global::GBX.NET.Interfaces.Plug.IPlugSolid
     float MaxDistPerStep { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSolidMembers4<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugSolid where T0 : class where T1 : class
+public interface IPlugSolidMembers4<T0, T1> where T0 : class where T1 : class
 {
-    new T0? Model { get; set; }
-    new T1? Tree { get; set; }
+    T0? Model { get; set; }
+    T1? Tree { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSolidMembers5 : global::GBX.NET.Interfaces.Plug.IPlugSolid
+public interface IPlugSolidMembers5
 {
     byte TileCountU { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSolidMembers6 : global::GBX.NET.Interfaces.Plug.IPlugSolid
+public interface IPlugSolidMembers6
 {
     bool? ModelIsExternal { get; set; }
 }
-public partial interface IPlugSolid : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugSolidMembers7
 {
-    global::GBX.NET.Interfaces.Plug.IPlugSolid? Model { get; set; }
     int PlugIdCounter { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugTree? Tree { get; set; }
     bool UseModel { get; set; }
 }
+public partial interface IPlugSolid : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers7
+{
+    global::GBX.NET.Interfaces.Plug.IPlugSolid? Model { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugTree? Tree { get; set; }
+}
 
-public partial interface IPlugSolidTM10 : IPlugSolid, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTM10, global::GBX.NET.Interfaces.Plug.IPlugTreeTM10>
+public partial interface IPlugSolidTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTM10, global::GBX.NET.Interfaces.Plug.IPlugTreeTM10>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers7
 {
 }
 
-public partial interface IPlugSolidTMPU : IPlugSolid, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMPU, global::GBX.NET.Interfaces.Plug.IPlugTreeTMPU>
+public partial interface IPlugSolidTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMPU, global::GBX.NET.Interfaces.Plug.IPlugTreeTMPU>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers7
 {
 }
 
-public partial interface IPlugSolidTMSX : IPlugSolid, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMSX, global::GBX.NET.Interfaces.Plug.IPlugTreeTMSX>
+public partial interface IPlugSolidTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMSX, global::GBX.NET.Interfaces.Plug.IPlugTreeTMSX>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers7
 {
 }
 
-public partial interface IPlugSolidTMNESWC : IPlugSolid, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugTreeTMNESWC>
+public partial interface IPlugSolidTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugTreeTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers7
 {
 }
 
-public partial interface IPlugSolidTMU : IPlugSolid, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMU, global::GBX.NET.Interfaces.Plug.IPlugTreeTMU>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers5, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6
+public partial interface IPlugSolidTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMU, global::GBX.NET.Interfaces.Plug.IPlugTreeTMU>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers5, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers7
 {
 }
 
-public partial interface IPlugSolidVSK5 : IPlugSolid, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidVSK5, global::GBX.NET.Interfaces.Plug.IPlugTreeVSK5>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers5, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6
+public partial interface IPlugSolidVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidVSK5, global::GBX.NET.Interfaces.Plug.IPlugTreeVSK5>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers5, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers7
 {
 }
 
-public partial interface IPlugSolidTMF : IPlugSolid, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMF, global::GBX.NET.Interfaces.Plug.IPlugTreeTMF>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers5, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6
+public partial interface IPlugSolidTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers3, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMF, global::GBX.NET.Interfaces.Plug.IPlugTreeTMF>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers5, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers7
 {
 }
 
-public partial interface IPlugSolidMP3 : IPlugSolid, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP3, global::GBX.NET.Interfaces.Plug.IPlugSoundMP3>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidMP3, global::GBX.NET.Interfaces.Plug.IPlugTreeMP3>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6
+public partial interface IPlugSolidMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP3, global::GBX.NET.Interfaces.Plug.IPlugSoundMP3>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidMP3, global::GBX.NET.Interfaces.Plug.IPlugTreeMP3>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers7
 {
 }
 
-public partial interface IPlugSolidTMT : IPlugSolid, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMT, global::GBX.NET.Interfaces.Plug.IPlugTreeTMT>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6
+public partial interface IPlugSolidTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMT, global::GBX.NET.Interfaces.Plug.IPlugTreeTMT>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers7
 {
 }
 
-public partial interface IPlugSolidMP4 : IPlugSolid, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers2, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidMP4, global::GBX.NET.Interfaces.Plug.IPlugTreeMP4>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6
+public partial interface IPlugSolidMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers2, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidMP4, global::GBX.NET.Interfaces.Plug.IPlugTreeMP4>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers7
 {
 }
 
-public partial interface IPlugSolidTM2020 : IPlugSolid, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers2, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020, global::GBX.NET.Interfaces.Plug.IPlugTreeTM2020>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6
+public partial interface IPlugSolidTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers2, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020, global::GBX.NET.Interfaces.Plug.IPlugTreeTM2020>, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers6, global::GBX.NET.Interfaces.Plug.IPlugSolidMembers7
 {
     global::GBX.NET.Interfaces.Plug.IPlugPathTM2020? Path { get; set; }
 }

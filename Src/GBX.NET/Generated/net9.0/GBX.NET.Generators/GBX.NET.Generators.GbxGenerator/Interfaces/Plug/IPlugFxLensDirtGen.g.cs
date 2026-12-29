@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugFxLensDirtGen : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLensDirtGen>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugFxLensDirtGenMembers1
 {
     string? AtlasId { get; set; }
     int Count { get; set; }
@@ -12,16 +13,19 @@ public partial interface IPlugFxLensDirtGen : IClassVersion<global::GBX.NET.Engi
     float ScreenSizeYMax { get; set; }
     float ScreenSizeYMin { get; set; }
 }
-
-public partial interface IPlugFxLensDirtGenTMT : IPlugFxLensDirtGen
+public partial interface IPlugFxLensDirtGen : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLensDirtGen>, global::GBX.NET.Interfaces.Plug.IPlugFxLensDirtGenMembers1
 {
 }
 
-public partial interface IPlugFxLensDirtGenMP4 : IPlugFxLensDirtGen
+public partial interface IPlugFxLensDirtGenTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLensDirtGen>, global::GBX.NET.Interfaces.Plug.IPlugFxLensDirtGenMembers1
 {
 }
 
-public partial interface IPlugFxLensDirtGenTM2020 : IPlugFxLensDirtGen
+public partial interface IPlugFxLensDirtGenMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLensDirtGen>, global::GBX.NET.Interfaces.Plug.IPlugFxLensDirtGenMembers1
+{
+}
+
+public partial interface IPlugFxLensDirtGenTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLensDirtGen>, global::GBX.NET.Interfaces.Plug.IPlugFxLensDirtGenMembers1
 {
 }
 

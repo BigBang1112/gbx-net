@@ -4,118 +4,56 @@
 namespace GBX.NET.Interfaces.Control;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlListConstructionMembers1 : global::GBX.NET.Interfaces.Control.IControlListConstruction
+public interface IControlListConstructionMembers1
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? StyleNotValid { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? StyleValid { get; set; }
 }
 public partial interface IControlListConstruction : IClassVersion<global::GBX.NET.Engines.Control.CControlListConstruction>, global::GBX.NET.Interfaces.Control.IControlList
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IControlListConstructionTM10 : IControlListConstruction, global::GBX.NET.Interfaces.Control.IControlListTM10, global::GBX.NET.Interfaces.Control.IControlListConstructionMembers1
+public partial interface IControlListConstructionTM10 : IClassVersion<global::GBX.NET.Engines.Control.CControlListConstruction>, global::GBX.NET.Interfaces.Control.IControlListTM10, global::GBX.NET.Interfaces.Control.IControlListConstructionMembers1
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTM10? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM10? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM10? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM10? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>? ObjectLink { get; set; }
 }
 
-public partial interface IControlListConstructionTMPU : IControlListConstruction, global::GBX.NET.Interfaces.Control.IControlListTMPU, global::GBX.NET.Interfaces.Control.IControlListConstructionMembers1
+public partial interface IControlListConstructionTMPU : IClassVersion<global::GBX.NET.Engines.Control.CControlListConstruction>, global::GBX.NET.Interfaces.Control.IControlListTMPU, global::GBX.NET.Interfaces.Control.IControlListConstructionMembers1
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMPU? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMPU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMPU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMPU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>? ObjectLink { get; set; }
 }
 
-public partial interface IControlListConstructionTMSX : IControlListConstruction, global::GBX.NET.Interfaces.Control.IControlListTMSX, global::GBX.NET.Interfaces.Control.IControlListConstructionMembers1
+public partial interface IControlListConstructionTMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlListConstruction>, global::GBX.NET.Interfaces.Control.IControlListTMSX, global::GBX.NET.Interfaces.Control.IControlListConstructionMembers1
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMSX? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMSX? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMSX? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMSX? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>? ObjectLink { get; set; }
 }
 
-public partial interface IControlListConstructionTMNESWC : IControlListConstruction, global::GBX.NET.Interfaces.Control.IControlListTMNESWC, global::GBX.NET.Interfaces.Control.IControlListConstructionMembers1
+public partial interface IControlListConstructionTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlListConstruction>, global::GBX.NET.Interfaces.Control.IControlListTMNESWC, global::GBX.NET.Interfaces.Control.IControlListConstructionMembers1
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMNESWC? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>? ObjectLink { get; set; }
 }
 
-public partial interface IControlListConstructionTMU : IControlListConstruction, global::GBX.NET.Interfaces.Control.IControlListTMU, global::GBX.NET.Interfaces.Control.IControlListConstructionMembers1
+public partial interface IControlListConstructionTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlListConstruction>, global::GBX.NET.Interfaces.Control.IControlListTMU, global::GBX.NET.Interfaces.Control.IControlListConstructionMembers1
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMU? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>? ObjectLink { get; set; }
 }
 
-public partial interface IControlListConstructionVSK5 : IControlListConstruction, global::GBX.NET.Interfaces.Control.IControlListVSK5, global::GBX.NET.Interfaces.Control.IControlListConstructionMembers1
+public partial interface IControlListConstructionVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlListConstruction>, global::GBX.NET.Interfaces.Control.IControlListVSK5, global::GBX.NET.Interfaces.Control.IControlListConstructionMembers1
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainVSK5? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutVSK5? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleVSK5? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionVSK5? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>? ObjectLink { get; set; }
 }
 
-public partial interface IControlListConstructionTMF : IControlListConstruction, global::GBX.NET.Interfaces.Control.IControlListTMF
+public partial interface IControlListConstructionTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlListConstruction>, global::GBX.NET.Interfaces.Control.IControlListTMF
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMF? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMF? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMF? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMF? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>? ObjectLink { get; set; }
 }
 
-public partial interface IControlListConstructionMP3 : IControlListConstruction, global::GBX.NET.Interfaces.Control.IControlListMP3
+public partial interface IControlListConstructionMP3 : IClassVersion<global::GBX.NET.Engines.Control.CControlListConstruction>, global::GBX.NET.Interfaces.Control.IControlListMP3
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Engines.Control.CControlLayout? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP3? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP3? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>? ObjectLink { get; set; }
 }
 
-public partial interface IControlListConstructionTMT : IControlListConstruction, global::GBX.NET.Interfaces.Control.IControlListTMT
+public partial interface IControlListConstructionTMT : IClassVersion<global::GBX.NET.Engines.Control.CControlListConstruction>, global::GBX.NET.Interfaces.Control.IControlListTMT
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMT? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMT? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMT? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>? ObjectLink { get; set; }
 }
 
-public partial interface IControlListConstructionMP4 : IControlListConstruction, global::GBX.NET.Interfaces.Control.IControlListMP4
+public partial interface IControlListConstructionMP4 : IClassVersion<global::GBX.NET.Engines.Control.CControlListConstruction>, global::GBX.NET.Interfaces.Control.IControlListMP4
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutMP4? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP4? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP4? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>? ObjectLink { get; set; }
 }
 
-public partial interface IControlListConstructionTM2020 : IControlListConstruction, global::GBX.NET.Interfaces.Control.IControlListTM2020
+public partial interface IControlListConstructionTM2020 : IClassVersion<global::GBX.NET.Engines.Control.CControlListConstruction>, global::GBX.NET.Interfaces.Control.IControlListTM2020
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM2020? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM2020? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM2020? Motion { get; set; }
-    new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>? ObjectLink { get; set; }
 }
 

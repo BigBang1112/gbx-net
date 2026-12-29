@@ -3,48 +3,45 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockFxBlurMotion : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurMotion>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlur
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockFxBlurMotionMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     TimeSingle End { get; set; }
     TimeSingle Start { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockFxBlurMotionTMSX : IGameCtnMediaBlockFxBlurMotion, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurTMSX
+public partial interface IGameCtnMediaBlockFxBlurMotion : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurMotion>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlur, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurMotionMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurMotionTMNESWC : IGameCtnMediaBlockFxBlurMotion, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurTMNESWC
+public partial interface IGameCtnMediaBlockFxBlurMotionTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurMotion>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurTMSX, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurMotionMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurMotionTMU : IGameCtnMediaBlockFxBlurMotion, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurTMU
+public partial interface IGameCtnMediaBlockFxBlurMotionTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurMotion>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurMotionMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurMotionVSK5 : IGameCtnMediaBlockFxBlurMotion, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurVSK5
+public partial interface IGameCtnMediaBlockFxBlurMotionTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurMotion>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurTMU, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurMotionMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurMotionTMF : IGameCtnMediaBlockFxBlurMotion, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurTMF
+public partial interface IGameCtnMediaBlockFxBlurMotionVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurMotion>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurMotionMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurMotionTMT : IGameCtnMediaBlockFxBlurMotion, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurTMT
+public partial interface IGameCtnMediaBlockFxBlurMotionTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurMotion>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurMotionMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurMotionMP4 : IGameCtnMediaBlockFxBlurMotion, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurMP4
+public partial interface IGameCtnMediaBlockFxBlurMotionTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurMotion>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurMotionMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurMotionTM2020 : IGameCtnMediaBlockFxBlurMotion, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurTM2020
+public partial interface IGameCtnMediaBlockFxBlurMotionMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurMotion>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurMotionMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockFxBlurMotionTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurMotion>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurMotionMembers1
 {
 }
 

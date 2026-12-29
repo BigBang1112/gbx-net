@@ -5,52 +5,45 @@ namespace GBX.NET.Interfaces.Scene;
 
 public partial interface ISceneFxSuperSample : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxSuperSample>, global::GBX.NET.Interfaces.Scene.ISceneFxCompo
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ISceneFxSuperSampleTM10 : ISceneFxSuperSample, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10
+public partial interface ISceneFxSuperSampleTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxSuperSample>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10
 {
 }
 
-public partial interface ISceneFxSuperSampleTMPU : ISceneFxSuperSample, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU
+public partial interface ISceneFxSuperSampleTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxSuperSample>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU
 {
 }
 
-public partial interface ISceneFxSuperSampleTMSX : ISceneFxSuperSample, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX
+public partial interface ISceneFxSuperSampleTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxSuperSample>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX
 {
 }
 
-public partial interface ISceneFxSuperSampleTMNESWC : ISceneFxSuperSample, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMNESWC
+public partial interface ISceneFxSuperSampleTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxSuperSample>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMNESWC
 {
 }
 
-public partial interface ISceneFxSuperSampleTMU : ISceneFxSuperSample, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMU
+public partial interface ISceneFxSuperSampleTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxSuperSample>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMU
 {
 }
 
-public partial interface ISceneFxSuperSampleVSK5 : ISceneFxSuperSample, global::GBX.NET.Interfaces.Scene.ISceneFxCompoVSK5
+public partial interface ISceneFxSuperSampleVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxSuperSample>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoVSK5
 {
 }
 
-public partial interface ISceneFxSuperSampleTMF : ISceneFxSuperSample, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF
+public partial interface ISceneFxSuperSampleTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxSuperSample>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF
 {
 }
 
-public partial interface ISceneFxSuperSampleTMT : ISceneFxSuperSample, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT
+public partial interface ISceneFxSuperSampleTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxSuperSample>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT
 {
 }
 
-public partial interface ISceneFxSuperSampleMP4 : ISceneFxSuperSample, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4
+public partial interface ISceneFxSuperSampleMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxSuperSample>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4
 {
 }
 
-public partial interface ISceneFxSuperSampleTM2020 : ISceneFxSuperSample, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM2020
+public partial interface ISceneFxSuperSampleTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxSuperSample>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM2020
 {
 }
 

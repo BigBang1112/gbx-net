@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugFxWindOnDecal : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxWindOnDecal>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugFxWindOnDecalMembers1
 {
     float Amplitude { get; set; }
     float OscillationBlend { get; set; }
@@ -14,16 +15,19 @@ public partial interface IPlugFxWindOnDecal : IClassVersion<global::GBX.NET.Engi
     float WindDirection { get; set; }
     float WindSpeed { get; set; }
 }
-
-public partial interface IPlugFxWindOnDecalTMT : IPlugFxWindOnDecal
+public partial interface IPlugFxWindOnDecal : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxWindOnDecal>, global::GBX.NET.Interfaces.Plug.IPlugFxWindOnDecalMembers1
 {
 }
 
-public partial interface IPlugFxWindOnDecalMP4 : IPlugFxWindOnDecal
+public partial interface IPlugFxWindOnDecalTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxWindOnDecal>, global::GBX.NET.Interfaces.Plug.IPlugFxWindOnDecalMembers1
 {
 }
 
-public partial interface IPlugFxWindOnDecalTM2020 : IPlugFxWindOnDecal
+public partial interface IPlugFxWindOnDecalMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxWindOnDecal>, global::GBX.NET.Interfaces.Plug.IPlugFxWindOnDecalMembers1
+{
+}
+
+public partial interface IPlugFxWindOnDecalTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxWindOnDecal>, global::GBX.NET.Interfaces.Plug.IPlugFxWindOnDecalMembers1
 {
 }
 

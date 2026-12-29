@@ -7,15 +7,15 @@ public partial interface IPlugIconIndex : IClassVersion<global::GBX.NET.Engines.
 {
 }
 
-public partial interface IPlugIconIndexTMT : IPlugIconIndex
+public partial interface IPlugIconIndexTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugIconIndex>
 {
 }
 
-public partial interface IPlugIconIndexMP4 : IPlugIconIndex
+public partial interface IPlugIconIndexMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugIconIndex>
 {
 }
 
-public partial interface IPlugIconIndexTM2020 : IPlugIconIndex
+public partial interface IPlugIconIndexTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugIconIndex>
 {
 }
 

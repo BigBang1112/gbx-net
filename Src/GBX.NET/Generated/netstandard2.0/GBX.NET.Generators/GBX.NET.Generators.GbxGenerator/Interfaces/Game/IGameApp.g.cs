@@ -7,43 +7,43 @@ public partial interface IGameApp : IClassVersion<global::GBX.NET.Engines.Game.C
 {
 }
 
-public partial interface IGameAppTM10 : IGameApp
+public partial interface IGameAppTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameApp>
 {
 }
 
-public partial interface IGameAppTMPU : IGameApp
+public partial interface IGameAppTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameApp>
 {
 }
 
-public partial interface IGameAppTMSX : IGameApp
+public partial interface IGameAppTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameApp>
 {
 }
 
-public partial interface IGameAppTMNESWC : IGameApp
+public partial interface IGameAppTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameApp>
 {
 }
 
-public partial interface IGameAppTMU : IGameApp
+public partial interface IGameAppTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameApp>
 {
 }
 
-public partial interface IGameAppVSK5 : IGameApp
+public partial interface IGameAppVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameApp>
 {
 }
 
-public partial interface IGameAppTMF : IGameApp
+public partial interface IGameAppTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameApp>
 {
 }
 
-public partial interface IGameAppTMT : IGameApp
+public partial interface IGameAppTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameApp>
 {
 }
 
-public partial interface IGameAppMP4 : IGameApp
+public partial interface IGameAppMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameApp>
 {
 }
 
-public partial interface IGameAppTM2020 : IGameApp
+public partial interface IGameAppTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameApp>
 {
 }
 

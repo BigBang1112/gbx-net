@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameLeague : IClassVersion<global::GBX.NET.Engines.Game.CGameLeague>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameLeagueMembers1
 {
     string? Description { get; set; }
     string? FlagUrl { get; set; }
@@ -11,24 +12,27 @@ public partial interface IGameLeague : IClassVersion<global::GBX.NET.Engines.Gam
     string? Name { get; set; }
     string? Path { get; set; }
 }
-
-public partial interface IGameLeagueTMF : IGameLeague
+public partial interface IGameLeague : IClassVersion<global::GBX.NET.Engines.Game.CGameLeague>, global::GBX.NET.Interfaces.Game.IGameLeagueMembers1
 {
 }
 
-public partial interface IGameLeagueMP3 : IGameLeague
+public partial interface IGameLeagueTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameLeague>, global::GBX.NET.Interfaces.Game.IGameLeagueMembers1
 {
 }
 
-public partial interface IGameLeagueTMT : IGameLeague
+public partial interface IGameLeagueMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameLeague>, global::GBX.NET.Interfaces.Game.IGameLeagueMembers1
 {
 }
 
-public partial interface IGameLeagueMP4 : IGameLeague
+public partial interface IGameLeagueTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameLeague>, global::GBX.NET.Interfaces.Game.IGameLeagueMembers1
 {
 }
 
-public partial interface IGameLeagueTM2020 : IGameLeague
+public partial interface IGameLeagueMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameLeague>, global::GBX.NET.Interfaces.Game.IGameLeagueMembers1
+{
+}
+
+public partial interface IGameLeagueTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameLeague>, global::GBX.NET.Interfaces.Game.IGameLeagueMembers1
 {
 }
 

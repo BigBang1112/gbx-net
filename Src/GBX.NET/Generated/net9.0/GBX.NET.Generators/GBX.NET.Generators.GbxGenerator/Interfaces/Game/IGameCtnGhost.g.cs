@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnGhostMembers1 : global::GBX.NET.Interfaces.Game.IGameCtnGhost
+public interface IGameCtnGhostMembers1
 {
     string? CpuDescription { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnGhost.EKindCpu CpuKind { get; set; }
@@ -27,18 +27,18 @@ public interface IGameCtnGhostMembers1 : global::GBX.NET.Interfaces.Game.IGameCt
     bool SteeringWheelSensitivity { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnGhostMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnGhost
+public interface IGameCtnGhostMembers2
 {
     Checksum256? Validate_TitleChecksum { get; set; }
     string? Validate_TitleId { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnGhostMembers3 : global::GBX.NET.Interfaces.Game.IGameCtnGhost
+public interface IGameCtnGhostMembers3
 {
     string? SkinFile { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnGhostMembers4 : global::GBX.NET.Interfaces.Game.IGameCtnGhost
+public interface IGameCtnGhostMembers4
 {
     string? GhostAvatarName { get; set; }
     int? GhostVersion { get; set; }
@@ -46,28 +46,28 @@ public interface IGameCtnGhostMembers4 : global::GBX.NET.Interfaces.Game.IGameCt
     int? Validate_ValidationSeed { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnGhostMembers5 : global::GBX.NET.Interfaces.Game.IGameCtnGhost
+public interface IGameCtnGhostMembers5
 {
     global::GBX.NET.Engines.Game.CGameCtnGhost.Checkpoint[]? Checkpoints { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnGhostMembers6 : global::GBX.NET.Interfaces.Game.IGameCtnGhost
+public interface IGameCtnGhostMembers6
 {
     TimeInt32? RaceTime { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnGhostMembers7 : global::GBX.NET.Interfaces.Game.IGameCtnGhost
+public interface IGameCtnGhostMembers7
 {
     int? StuntScore { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnGhostMembers8 : global::GBX.NET.Interfaces.Game.IGameCtnGhost
+public interface IGameCtnGhostMembers8
 {
     Vec3 LightTrailColor { get; set; }
     int? Respawns { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnGhostMembers9 : global::GBX.NET.Interfaces.Game.IGameCtnGhost
+public interface IGameCtnGhostMembers9
 {
     global::GBX.NET.Engines.Game.CGameCtnGhost.SBadge? Badge { get; set; }
     bool HasBadges { get; set; }
@@ -76,12 +76,12 @@ public interface IGameCtnGhostMembers9 : global::GBX.NET.Interfaces.Game.IGameCt
     string? SkinCustomization { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnGhostMembers10 : global::GBX.NET.Interfaces.Game.IGameCtnGhost
+public interface IGameCtnGhostMembers10
 {
     UInt128? SecurityKey128 { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnGhostMembers11 : global::GBX.NET.Interfaces.Game.IGameCtnGhost
+public interface IGameCtnGhostMembers11
 {
     TimeInt32 EventsDuration { get; set; }
     string? GhostLogin { get; set; }
@@ -96,65 +96,62 @@ public interface IGameCtnGhostMembers11 : global::GBX.NET.Interfaces.Game.IGameC
     global::GBX.NET.Engines.Game.CGameCtnGhost.EKindOs Validate_OsKind { get; set; }
     string? Validate_RaceSettings { get; set; }
 }
-public partial interface IGameCtnGhost : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhost
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnGhostMembers12
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     string? GhostNickname { get; set; }
     Ident? PlayerModel { get; set; }
 }
-
-public partial interface IGameCtnGhostTM10 : IGameCtnGhost, global::GBX.NET.Interfaces.Game.IGameGhostTM10, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3
+public partial interface IGameCtnGhost : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhost, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
 {
 }
 
-public partial interface IGameCtnGhostTMPU : IGameCtnGhost, global::GBX.NET.Interfaces.Game.IGameGhostTMPU, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6
+public partial interface IGameCtnGhostTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhostTM10, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
 {
 }
 
-public partial interface IGameCtnGhostTMS : IGameCtnGhost, global::GBX.NET.Interfaces.Game.IGameGhostTMS, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8
+public partial interface IGameCtnGhostTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhostTMPU, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
 {
 }
 
-public partial interface IGameCtnGhostTMSX : IGameCtnGhost, global::GBX.NET.Interfaces.Game.IGameGhostTMSX, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8
+public partial interface IGameCtnGhostTMS : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhostTMS, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
 {
 }
 
-public partial interface IGameCtnGhostTMNESWC : IGameCtnGhost, global::GBX.NET.Interfaces.Game.IGameGhostTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8
+public partial interface IGameCtnGhostTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhostTMSX, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
 {
 }
 
-public partial interface IGameCtnGhostTMU : IGameCtnGhost, global::GBX.NET.Interfaces.Game.IGameGhostTMU, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers10, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11
+public partial interface IGameCtnGhostTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhostTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
 {
 }
 
-public partial interface IGameCtnGhostVSK5 : IGameCtnGhost, global::GBX.NET.Interfaces.Game.IGameGhostVSK5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers10, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11
+public partial interface IGameCtnGhostTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhostTMU, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers10, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
 {
 }
 
-public partial interface IGameCtnGhostTMF : IGameCtnGhost, global::GBX.NET.Interfaces.Game.IGameGhostTMF, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers4, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers10, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11
+public partial interface IGameCtnGhostVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhostVSK5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers10, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
+{
+}
+
+public partial interface IGameCtnGhostTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhostTMF, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers4, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers10, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
 {
     global::GBX.NET.Engines.Game.CGameCtnGhost.AlwaysOfficial? AlwaysOfficialData { get; }
 }
 
-public partial interface IGameCtnGhostMP3 : IGameCtnGhost, global::GBX.NET.Interfaces.Game.IGameGhostMP3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers1, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers4, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11
+public partial interface IGameCtnGhostMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMP3, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers1, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers4, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
 {
 }
 
-public partial interface IGameCtnGhostTMT : IGameCtnGhost, global::GBX.NET.Interfaces.Game.IGameGhostTMT, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers1, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers4, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers9, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11
+public partial interface IGameCtnGhostTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhostTMT, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers1, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers4, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers9, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
 {
 }
 
-public partial interface IGameCtnGhostMP4 : IGameCtnGhost, global::GBX.NET.Interfaces.Game.IGameGhostMP4, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers1, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers2, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers4, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers9, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11
+public partial interface IGameCtnGhostMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMP4, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers1, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers2, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers4, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers9, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
 {
 }
 
-public partial interface IGameCtnGhostTM2020 : IGameCtnGhost, global::GBX.NET.Interfaces.Game.IGameGhostTM2020, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers1, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers2, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers4, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers9, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11
+public partial interface IGameCtnGhostTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhostTM2020, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers1, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers2, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers4, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers9, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
 {
     int AppearanceVersion { get; set; }
     string? GhostClubTag { get; set; }

@@ -4,21 +4,21 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockInfoMobilMembers1<T0, T1> : global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobil where T0 : class where T1 : class
+public interface IGameCtnBlockInfoMobilMembers1<T0, T1> where T0 : class where T1 : class
 {
-    new T0? OldMobil
+    T0? OldMobil
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil)this).OldMobil);
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil)this).OldMobil = value is null ? null : value is global::GBX.NET.Engines.Scene.CSceneMobil node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new IReadOnlyList<T1>? SolidDecals
+    IReadOnlyList<T1>? SolidDecals
     {
         get => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil)this).SolidDecals is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameCtnSolidDecals, T1>(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil)this).GetSolidDecalsInterfaceReferences, true, "SolidDecals");
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil)this).SolidDecals = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameCtnSolidDecals>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameCtnSolidDecals, T1>(value, false));
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockInfoMobilMembers2<T0> : global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobil where T0 : class
+public interface IGameCtnBlockInfoMobilMembers2<T0> where T0 : class
 {
     global::GBX.NET.Engines.Plug.CPlugPrefab? PrefabFid { get; set; }
     T0? RailPath
@@ -28,7 +28,7 @@ public interface IGameCtnBlockInfoMobilMembers2<T0> : global::GBX.NET.Interfaces
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockInfoMobilMembers3<T0> : global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobil where T0 : class
+public interface IGameCtnBlockInfoMobilMembers3<T0> where T0 : class
 {
     Vec3 GeomRotation { get; set; }
     Vec3 GeomTranslation { get; set; }
@@ -44,10 +44,15 @@ public interface IGameCtnBlockInfoMobilMembers3<T0> : global::GBX.NET.Interfaces
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil)this).SolidFid = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IGameCtnBlockInfoMobil : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnBlockInfoMobilMembers4
 {
     NodeRefList<global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobilLink>? DynaLinks { get; set; }
     int NoDecalFrequency { get; set; }
+    int SolidFrequency { get; set; }
+}
+public partial interface IGameCtnBlockInfoMobil : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers4
+{
     global::GBX.NET.Interfaces.Scene.ISceneMobil? OldMobil
     {
         get => (global::GBX.NET.Interfaces.Scene.ISceneMobil?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil)this).OldMobil);
@@ -58,18 +63,17 @@ public partial interface IGameCtnBlockInfoMobil : IClassVersion<global::GBX.NET.
         get => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil)this).SolidDecals is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameCtnSolidDecals, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecals>(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil)this).GetSolidDecalsInterfaceReferences, true, "SolidDecals");
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil)this).SolidDecals = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameCtnSolidDecals>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameCtnSolidDecals, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecals>(value, false));
     }
-    int SolidFrequency { get; set; }
 }
 
-public partial interface IGameCtnBlockInfoMobilMP3 : IGameCtnBlockInfoMobil, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilMP3, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecalsMP3>
+public partial interface IGameCtnBlockInfoMobilMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilMP3, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecalsMP3>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers4
 {
 }
 
-public partial interface IGameCtnBlockInfoMobilTMT : IGameCtnBlockInfoMobil, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilTMT, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecalsTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers3<global::GBX.NET.Interfaces.Plug.IPlugSolidTMT>
+public partial interface IGameCtnBlockInfoMobilTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilTMT, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecalsTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers3<global::GBX.NET.Interfaces.Plug.IPlugSolidTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers4
 {
 }
 
-public partial interface IGameCtnBlockInfoMobilMP4 : IGameCtnBlockInfoMobil, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilMP4, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecalsMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers2<global::GBX.NET.Interfaces.Plug.IPlugPathMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers3<global::GBX.NET.Interfaces.Plug.IPlugSolidMP4>
+public partial interface IGameCtnBlockInfoMobilMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilMP4, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecalsMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers2<global::GBX.NET.Interfaces.Plug.IPlugPathMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers3<global::GBX.NET.Interfaces.Plug.IPlugSolidMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers4
 {
     global::GBX.NET.Interfaces.Plug.IPlugPathMP4? TrafficPath
     {
@@ -78,7 +82,7 @@ public partial interface IGameCtnBlockInfoMobilMP4 : IGameCtnBlockInfoMobil, glo
     }
 }
 
-public partial interface IGameCtnBlockInfoMobilTM2020 : IGameCtnBlockInfoMobil, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilTM2020, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecalsTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers2<global::GBX.NET.Interfaces.Plug.IPlugPathTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers3<global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020>
+public partial interface IGameCtnBlockInfoMobilTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoMobil>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers1<global::GBX.NET.Interfaces.Scene.ISceneMobilTM2020, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecalsTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers2<global::GBX.NET.Interfaces.Plug.IPlugPathTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers3<global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMobilMembers4
 {
     IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugRoadChunkCitizenTM2020>? CitizenRoadChunks
     {

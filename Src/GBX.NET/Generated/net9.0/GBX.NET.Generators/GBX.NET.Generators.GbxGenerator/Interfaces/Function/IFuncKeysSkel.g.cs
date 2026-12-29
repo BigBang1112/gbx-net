@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Function;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncKeysSkelMembers1<T0> : global::GBX.NET.Interfaces.Function.IFuncKeysSkel where T0 : class
+public interface IFuncKeysSkelMembers1<T0> where T0 : class
 {
     global::GBX.NET.Engines.Function.CFuncKeysSkel.Loc[][]? Locations { get; set; }
     T0? Skel
@@ -15,56 +15,49 @@ public interface IFuncKeysSkelMembers1<T0> : global::GBX.NET.Interfaces.Function
 }
 public partial interface IFuncKeysSkel : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysSkel>, global::GBX.NET.Interfaces.Function.IFuncKeys
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IFuncKeysSkelTM10 : IFuncKeysSkel, global::GBX.NET.Interfaces.Function.IFuncKeysTM10, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTM10>
+public partial interface IFuncKeysSkelTM10 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysSkel>, global::GBX.NET.Interfaces.Function.IFuncKeysTM10, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTM10>
 {
 }
 
-public partial interface IFuncKeysSkelTMPU : IFuncKeysSkel, global::GBX.NET.Interfaces.Function.IFuncKeysTMPU, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMPU>
+public partial interface IFuncKeysSkelTMPU : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysSkel>, global::GBX.NET.Interfaces.Function.IFuncKeysTMPU, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMPU>
 {
 }
 
-public partial interface IFuncKeysSkelTMSX : IFuncKeysSkel, global::GBX.NET.Interfaces.Function.IFuncKeysTMSX, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMSX>
+public partial interface IFuncKeysSkelTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysSkel>, global::GBX.NET.Interfaces.Function.IFuncKeysTMSX, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMSX>
 {
 }
 
-public partial interface IFuncKeysSkelTMNESWC : IFuncKeysSkel, global::GBX.NET.Interfaces.Function.IFuncKeysTMNESWC, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMNESWC>
+public partial interface IFuncKeysSkelTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysSkel>, global::GBX.NET.Interfaces.Function.IFuncKeysTMNESWC, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMNESWC>
 {
 }
 
-public partial interface IFuncKeysSkelTMU : IFuncKeysSkel, global::GBX.NET.Interfaces.Function.IFuncKeysTMU, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMU>
+public partial interface IFuncKeysSkelTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysSkel>, global::GBX.NET.Interfaces.Function.IFuncKeysTMU, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMU>
 {
 }
 
-public partial interface IFuncKeysSkelVSK5 : IFuncKeysSkel, global::GBX.NET.Interfaces.Function.IFuncKeysVSK5, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelVSK5>
+public partial interface IFuncKeysSkelVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysSkel>, global::GBX.NET.Interfaces.Function.IFuncKeysVSK5, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelVSK5>
 {
 }
 
-public partial interface IFuncKeysSkelTMF : IFuncKeysSkel, global::GBX.NET.Interfaces.Function.IFuncKeysTMF, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMF>
+public partial interface IFuncKeysSkelTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysSkel>, global::GBX.NET.Interfaces.Function.IFuncKeysTMF, global::GBX.NET.Interfaces.Function.IFuncKeysSkelMembers1<global::GBX.NET.Interfaces.Function.IFuncSkelTMF>
 {
 }
 
-public partial interface IFuncKeysSkelMP3 : IFuncKeysSkel, global::GBX.NET.Interfaces.Function.IFuncKeysMP3
+public partial interface IFuncKeysSkelMP3 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysSkel>, global::GBX.NET.Interfaces.Function.IFuncKeysMP3
 {
 }
 
-public partial interface IFuncKeysSkelTMT : IFuncKeysSkel, global::GBX.NET.Interfaces.Function.IFuncKeysTMT
+public partial interface IFuncKeysSkelTMT : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysSkel>, global::GBX.NET.Interfaces.Function.IFuncKeysTMT
 {
 }
 
-public partial interface IFuncKeysSkelMP4 : IFuncKeysSkel, global::GBX.NET.Interfaces.Function.IFuncKeysMP4
+public partial interface IFuncKeysSkelMP4 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysSkel>, global::GBX.NET.Interfaces.Function.IFuncKeysMP4
 {
 }
 
-public partial interface IFuncKeysSkelTM2020 : IFuncKeysSkel, global::GBX.NET.Interfaces.Function.IFuncKeysTM2020
+public partial interface IFuncKeysSkelTM2020 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysSkel>, global::GBX.NET.Interfaces.Function.IFuncKeysTM2020
 {
 }
 

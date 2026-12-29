@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugMaterialUserInstMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInst where T0 : class
+public interface IPlugMaterialUserInstMembers1<T0> where T0 : class
 {
     string? HidingGroup { get; set; }
     bool IsNatural { get; set; }
@@ -14,11 +14,12 @@ public interface IPlugMaterialUserInstMembers1<T0> : global::GBX.NET.Interfaces.
     global::GBX.NET.Engines.Plug.CPlugMaterialUserInst.ETexAddress TilingV { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugMaterialUserInstMembers2 : global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInst
+public interface IPlugMaterialUserInstMembers2
 {
     global::GBX.NET.Engines.Plug.CPlugMaterialUserInst.UserTexture[]? UserTextures { get; set; }
 }
-public partial interface IPlugMaterialUserInst : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterialUserInst>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugMaterialUserInstMembers3
 {
     string? BaseTexture { get; set; }
     int[]? CstValues { get; set; }
@@ -30,20 +31,23 @@ public partial interface IPlugMaterialUserInst : IClassVersion<global::GBX.NET.E
     global::GBX.NET.Engines.Plug.CPlugMaterialUserInst.UvAnim[]? UvAnims { get; set; }
     string[]? VisibleIds { get; set; }
 }
-
-public partial interface IPlugMaterialUserInstMP3 : IPlugMaterialUserInst
+public partial interface IPlugMaterialUserInst : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterialUserInst>, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers3
 {
 }
 
-public partial interface IPlugMaterialUserInstTMT : IPlugMaterialUserInst, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers2
+public partial interface IPlugMaterialUserInstMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterialUserInst>, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers3
 {
 }
 
-public partial interface IPlugMaterialUserInstMP4 : IPlugMaterialUserInst, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapAtlasMP4>, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers2
+public partial interface IPlugMaterialUserInstTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterialUserInst>, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers2, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers3
 {
 }
 
-public partial interface IPlugMaterialUserInstTM2020 : IPlugMaterialUserInst, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapAtlasTM2020>, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers2
+public partial interface IPlugMaterialUserInstMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterialUserInst>, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapAtlasMP4>, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers2, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers3
+{
+}
+
+public partial interface IPlugMaterialUserInstTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterialUserInst>, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapAtlasTM2020>, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers2, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMembers3
 {
     bool IsUsingGameMaterial { get; set; }
     global::GBX.NET.Engines.Plug.CPlugSurface.GameplayId SurfaceGameplayId { get; set; }

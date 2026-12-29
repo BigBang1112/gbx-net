@@ -3,61 +3,58 @@
 
 namespace GBX.NET.Interfaces.Function;
 
-public partial interface IFuncTreeRotate : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeRotate>, global::GBX.NET.Interfaces.Function.IFuncTree
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IFuncTreeRotateMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     float AngleMax { get; set; }
     float AngleMin { get; set; }
     Vec3 Axis { get; set; }
 }
-
-public partial interface IFuncTreeRotateTM10 : IFuncTreeRotate, global::GBX.NET.Interfaces.Function.IFuncTreeTM10
+public partial interface IFuncTreeRotate : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeRotate>, global::GBX.NET.Interfaces.Function.IFuncTree, global::GBX.NET.Interfaces.Function.IFuncTreeRotateMembers1
 {
 }
 
-public partial interface IFuncTreeRotateTMPU : IFuncTreeRotate, global::GBX.NET.Interfaces.Function.IFuncTreeTMPU
+public partial interface IFuncTreeRotateTM10 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeRotate>, global::GBX.NET.Interfaces.Function.IFuncTreeTM10, global::GBX.NET.Interfaces.Function.IFuncTreeRotateMembers1
 {
 }
 
-public partial interface IFuncTreeRotateTMSX : IFuncTreeRotate, global::GBX.NET.Interfaces.Function.IFuncTreeTMSX
+public partial interface IFuncTreeRotateTMPU : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeRotate>, global::GBX.NET.Interfaces.Function.IFuncTreeTMPU, global::GBX.NET.Interfaces.Function.IFuncTreeRotateMembers1
 {
 }
 
-public partial interface IFuncTreeRotateTMNESWC : IFuncTreeRotate, global::GBX.NET.Interfaces.Function.IFuncTreeTMNESWC
+public partial interface IFuncTreeRotateTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeRotate>, global::GBX.NET.Interfaces.Function.IFuncTreeTMSX, global::GBX.NET.Interfaces.Function.IFuncTreeRotateMembers1
 {
 }
 
-public partial interface IFuncTreeRotateTMU : IFuncTreeRotate, global::GBX.NET.Interfaces.Function.IFuncTreeTMU
+public partial interface IFuncTreeRotateTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeRotate>, global::GBX.NET.Interfaces.Function.IFuncTreeTMNESWC, global::GBX.NET.Interfaces.Function.IFuncTreeRotateMembers1
 {
 }
 
-public partial interface IFuncTreeRotateVSK5 : IFuncTreeRotate, global::GBX.NET.Interfaces.Function.IFuncTreeVSK5
+public partial interface IFuncTreeRotateTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeRotate>, global::GBX.NET.Interfaces.Function.IFuncTreeTMU, global::GBX.NET.Interfaces.Function.IFuncTreeRotateMembers1
 {
 }
 
-public partial interface IFuncTreeRotateTMF : IFuncTreeRotate, global::GBX.NET.Interfaces.Function.IFuncTreeTMF
+public partial interface IFuncTreeRotateVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeRotate>, global::GBX.NET.Interfaces.Function.IFuncTreeVSK5, global::GBX.NET.Interfaces.Function.IFuncTreeRotateMembers1
 {
 }
 
-public partial interface IFuncTreeRotateMP3 : IFuncTreeRotate, global::GBX.NET.Interfaces.Function.IFuncTreeMP3
+public partial interface IFuncTreeRotateTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeRotate>, global::GBX.NET.Interfaces.Function.IFuncTreeTMF, global::GBX.NET.Interfaces.Function.IFuncTreeRotateMembers1
 {
 }
 
-public partial interface IFuncTreeRotateTMT : IFuncTreeRotate, global::GBX.NET.Interfaces.Function.IFuncTreeTMT
+public partial interface IFuncTreeRotateMP3 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeRotate>, global::GBX.NET.Interfaces.Function.IFuncTreeMP3, global::GBX.NET.Interfaces.Function.IFuncTreeRotateMembers1
 {
 }
 
-public partial interface IFuncTreeRotateMP4 : IFuncTreeRotate, global::GBX.NET.Interfaces.Function.IFuncTreeMP4
+public partial interface IFuncTreeRotateTMT : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeRotate>, global::GBX.NET.Interfaces.Function.IFuncTreeTMT, global::GBX.NET.Interfaces.Function.IFuncTreeRotateMembers1
 {
 }
 
-public partial interface IFuncTreeRotateTM2020 : IFuncTreeRotate, global::GBX.NET.Interfaces.Function.IFuncTreeTM2020
+public partial interface IFuncTreeRotateMP4 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeRotate>, global::GBX.NET.Interfaces.Function.IFuncTreeMP4, global::GBX.NET.Interfaces.Function.IFuncTreeRotateMembers1
+{
+}
+
+public partial interface IFuncTreeRotateTM2020 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeRotate>, global::GBX.NET.Interfaces.Function.IFuncTreeTM2020, global::GBX.NET.Interfaces.Function.IFuncTreeRotateMembers1
 {
 }
 

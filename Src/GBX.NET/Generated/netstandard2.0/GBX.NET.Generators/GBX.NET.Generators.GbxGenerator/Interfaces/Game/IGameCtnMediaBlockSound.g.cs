@@ -4,61 +4,58 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnMediaBlockSoundMembers1 : global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSound
+public interface IGameCtnMediaBlockSoundMembers1
 {
     bool IsMusic { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnMediaBlockSoundMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSound
+public interface IGameCtnMediaBlockSoundMembers2
 {
     bool AudioToSpeech { get; set; }
     int AudioToSpeechTarget { get; set; }
     bool StopWithClip { get; set; }
 }
-public partial interface IGameCtnMediaBlockSound : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSound>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockSoundMembers3
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     bool IsLooping { get; set; }
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSound.Key>? Keys { get; set; }
     int PlayCount { get; set; }
     PackDesc? Sound { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockSoundTMSX : IGameCtnMediaBlockSound, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMSX
+public partial interface IGameCtnMediaBlockSound : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSound>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers3
 {
 }
 
-public partial interface IGameCtnMediaBlockSoundTMNESWC : IGameCtnMediaBlockSound, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMNESWC
+public partial interface IGameCtnMediaBlockSoundTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSound>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMSX, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers3
 {
 }
 
-public partial interface IGameCtnMediaBlockSoundTMU : IGameCtnMediaBlockSound, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMU
+public partial interface IGameCtnMediaBlockSoundTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSound>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers3
 {
 }
 
-public partial interface IGameCtnMediaBlockSoundVSK5 : IGameCtnMediaBlockSound, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockVSK5
+public partial interface IGameCtnMediaBlockSoundTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSound>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMU, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers3
 {
 }
 
-public partial interface IGameCtnMediaBlockSoundTMF : IGameCtnMediaBlockSound, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers1
+public partial interface IGameCtnMediaBlockSoundVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSound>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers3
 {
 }
 
-public partial interface IGameCtnMediaBlockSoundTMT : IGameCtnMediaBlockSound, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers2
+public partial interface IGameCtnMediaBlockSoundTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSound>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers3
 {
 }
 
-public partial interface IGameCtnMediaBlockSoundMP4 : IGameCtnMediaBlockSound, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers2
+public partial interface IGameCtnMediaBlockSoundTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSound>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers3
 {
 }
 
-public partial interface IGameCtnMediaBlockSoundTM2020 : IGameCtnMediaBlockSound, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers2
+public partial interface IGameCtnMediaBlockSoundMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSound>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers3
+{
+}
+
+public partial interface IGameCtnMediaBlockSoundTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSound>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSoundMembers3
 {
 }
 

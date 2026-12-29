@@ -4,22 +4,22 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSolid2ModelMembers1<T0, T1, T2, T3, T4> : global::GBX.NET.Interfaces.Plug.IPlugSolid2Model where T0 : class where T1 : class where T2 : class where T3 : class where T4 : class
+public interface IPlugSolid2ModelMembers1<T0, T1, T2, T3, T4> where T0 : class where T1 : class where T2 : class where T3 : class where T4 : class
 {
-    new IReadOnlyList<T0>? LightUserModels { get; set; }
-    new IReadOnlyList<T1>? MaterialInsts { get; set; }
-    new IReadOnlyList<T2>? Materials { get; set; }
-    new T3? Skel { get; set; }
-    new IReadOnlyList<T4>? Visuals { get; set; }
+    IReadOnlyList<T0>? LightUserModels { get; set; }
+    IReadOnlyList<T1>? MaterialInsts { get; set; }
+    IReadOnlyList<T2>? Materials { get; set; }
+    T3? Skel { get; set; }
+    IReadOnlyList<T4>? Visuals { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSolid2ModelMembers2 : global::GBX.NET.Interfaces.Plug.IPlugSolid2Model
+public interface IPlugSolid2ModelMembers2
 {
     global::GBX.NET.Engines.Plug.CPlugSolid2Model.FakeOccProj[]? FakeOccProjs { get; set; }
     byte[]? FileImageBytes { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSolid2ModelMembers3 : global::GBX.NET.Interfaces.Plug.IPlugSolid2Model
+public interface IPlugSolid2ModelMembers3
 {
     int FileVersion { get; set; }
 }
@@ -32,19 +32,19 @@ public partial interface IPlugSolid2Model : IClassVersion<global::GBX.NET.Engine
     IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugVisual>? Visuals { get; set; }
 }
 
-public partial interface IPlugSolid2ModelMP3 : IPlugSolid2Model, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugLightUserModelMP3, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMP3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3, global::GBX.NET.Interfaces.Plug.IPlugSkelMP3, global::GBX.NET.Interfaces.Plug.IPlugVisualMP3>
+public partial interface IPlugSolid2ModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid2Model>, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugLightUserModelMP3, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMP3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3, global::GBX.NET.Interfaces.Plug.IPlugSkelMP3, global::GBX.NET.Interfaces.Plug.IPlugVisualMP3>
 {
 }
 
-public partial interface IPlugSolid2ModelTMT : IPlugSolid2Model, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugLightUserModelTMT, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstTMT, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT, global::GBX.NET.Interfaces.Plug.IPlugSkelTMT, global::GBX.NET.Interfaces.Plug.IPlugVisualTMT>, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers3
+public partial interface IPlugSolid2ModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid2Model>, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugLightUserModelTMT, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstTMT, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT, global::GBX.NET.Interfaces.Plug.IPlugSkelTMT, global::GBX.NET.Interfaces.Plug.IPlugVisualTMT>, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers3
 {
 }
 
-public partial interface IPlugSolid2ModelMP4 : IPlugSolid2Model, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugLightUserModelMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugSkelMP4, global::GBX.NET.Interfaces.Plug.IPlugVisualMP4>, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers3
+public partial interface IPlugSolid2ModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid2Model>, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugLightUserModelMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugSkelMP4, global::GBX.NET.Interfaces.Plug.IPlugVisualMP4>, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers3
 {
 }
 
-public partial interface IPlugSolid2ModelTM2020 : IPlugSolid2Model, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugLightUserModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Plug.IPlugSkelTM2020, global::GBX.NET.Interfaces.Plug.IPlugVisualTM2020>, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers3
+public partial interface IPlugSolid2ModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSolid2Model>, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugLightUserModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialUserInstTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Plug.IPlugSkelTM2020, global::GBX.NET.Interfaces.Plug.IPlugVisualTM2020>, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMembers3
 {
 }
 

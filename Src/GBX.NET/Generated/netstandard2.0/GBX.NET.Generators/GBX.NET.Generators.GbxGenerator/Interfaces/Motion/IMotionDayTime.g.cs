@@ -4,66 +4,63 @@
 namespace GBX.NET.Interfaces.Motion;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMotionDayTimeMembers1<T0> : global::GBX.NET.Interfaces.Motion.IMotionDayTime where T0 : class
+public interface IMotionDayTimeMembers1<T0> where T0 : class
 {
-    new T0? DayMaterial { get; set; }
-    new T0? NightMaterial { get; set; }
+    T0? DayMaterial { get; set; }
+    T0? NightMaterial { get; set; }
 }
-public partial interface IMotionDayTime : IClassVersion<global::GBX.NET.Engines.Motion.CMotionDayTime>, global::GBX.NET.Interfaces.Motion.IMotionManaged
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMotionDayTimeMembers2
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
-    global::GBX.NET.Interfaces.Plug.IPlugMaterial? DayMaterial { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? LegacyModel { get; set; }
+}
+public partial interface IMotionDayTime : IClassVersion<global::GBX.NET.Engines.Motion.CMotionDayTime>, global::GBX.NET.Interfaces.Motion.IMotionManaged, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers2
+{
+    global::GBX.NET.Interfaces.Plug.IPlugMaterial? DayMaterial { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugMaterial? NightMaterial { get; set; }
 }
 
-public partial interface IMotionDayTimeTM10 : IMotionDayTime, global::GBX.NET.Interfaces.Motion.IMotionManagedTM10, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM10>
+public partial interface IMotionDayTimeTM10 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionDayTime>, global::GBX.NET.Interfaces.Motion.IMotionManagedTM10, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM10>, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers2
 {
 }
 
-public partial interface IMotionDayTimeTMPU : IMotionDayTime, global::GBX.NET.Interfaces.Motion.IMotionManagedTMPU, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMPU>
+public partial interface IMotionDayTimeTMPU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionDayTime>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMPU, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMPU>, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers2
 {
 }
 
-public partial interface IMotionDayTimeTMSX : IMotionDayTime, global::GBX.NET.Interfaces.Motion.IMotionManagedTMSX, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMSX>
+public partial interface IMotionDayTimeTMSX : IClassVersion<global::GBX.NET.Engines.Motion.CMotionDayTime>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMSX, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMSX>, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers2
 {
 }
 
-public partial interface IMotionDayTimeTMNESWC : IMotionDayTime, global::GBX.NET.Interfaces.Motion.IMotionManagedTMNESWC, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMNESWC>
+public partial interface IMotionDayTimeTMNESWC : IClassVersion<global::GBX.NET.Engines.Motion.CMotionDayTime>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMNESWC, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMNESWC>, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers2
 {
 }
 
-public partial interface IMotionDayTimeTMU : IMotionDayTime, global::GBX.NET.Interfaces.Motion.IMotionManagedTMU, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU>
+public partial interface IMotionDayTimeTMU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionDayTime>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMU, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU>, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers2
 {
 }
 
-public partial interface IMotionDayTimeVSK5 : IMotionDayTime, global::GBX.NET.Interfaces.Motion.IMotionManagedVSK5, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5>
+public partial interface IMotionDayTimeVSK5 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionDayTime>, global::GBX.NET.Interfaces.Motion.IMotionManagedVSK5, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5>, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers2
 {
 }
 
-public partial interface IMotionDayTimeTMF : IMotionDayTime, global::GBX.NET.Interfaces.Motion.IMotionManagedTMF, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF>
+public partial interface IMotionDayTimeTMF : IClassVersion<global::GBX.NET.Engines.Motion.CMotionDayTime>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMF, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF>, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers2
 {
 }
 
-public partial interface IMotionDayTimeMP3 : IMotionDayTime, global::GBX.NET.Interfaces.Motion.IMotionManagedMP3, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3>
+public partial interface IMotionDayTimeMP3 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionDayTime>, global::GBX.NET.Interfaces.Motion.IMotionManagedMP3, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3>, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers2
 {
 }
 
-public partial interface IMotionDayTimeTMT : IMotionDayTime, global::GBX.NET.Interfaces.Motion.IMotionManagedTMT, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>
+public partial interface IMotionDayTimeTMT : IClassVersion<global::GBX.NET.Engines.Motion.CMotionDayTime>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMT, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers2
 {
 }
 
-public partial interface IMotionDayTimeMP4 : IMotionDayTime, global::GBX.NET.Interfaces.Motion.IMotionManagedMP4, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>
+public partial interface IMotionDayTimeMP4 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionDayTime>, global::GBX.NET.Interfaces.Motion.IMotionManagedMP4, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers2
 {
 }
 
-public partial interface IMotionDayTimeTM2020 : IMotionDayTime, global::GBX.NET.Interfaces.Motion.IMotionManagedTM2020, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>
+public partial interface IMotionDayTimeTM2020 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionDayTime>, global::GBX.NET.Interfaces.Motion.IMotionManagedTM2020, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>, global::GBX.NET.Interfaces.Motion.IMotionDayTimeMembers2
 {
 }
 

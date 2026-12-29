@@ -5,56 +5,49 @@ namespace GBX.NET.Interfaces.Game;
 
 public partial interface IGameCtnBlockInfoClipHorizontal : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoClipHorizontal>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClip
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameCtnBlockInfoClipHorizontalTM10 : IGameCtnBlockInfoClipHorizontal, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTM10
+public partial interface IGameCtnBlockInfoClipHorizontalTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoClipHorizontal>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTM10
 {
 }
 
-public partial interface IGameCtnBlockInfoClipHorizontalTMPU : IGameCtnBlockInfoClipHorizontal, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMPU
+public partial interface IGameCtnBlockInfoClipHorizontalTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoClipHorizontal>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMPU
 {
 }
 
-public partial interface IGameCtnBlockInfoClipHorizontalTMSX : IGameCtnBlockInfoClipHorizontal, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMSX
+public partial interface IGameCtnBlockInfoClipHorizontalTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoClipHorizontal>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMSX
 {
 }
 
-public partial interface IGameCtnBlockInfoClipHorizontalTMNESWC : IGameCtnBlockInfoClipHorizontal, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMNESWC
+public partial interface IGameCtnBlockInfoClipHorizontalTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoClipHorizontal>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMNESWC
 {
 }
 
-public partial interface IGameCtnBlockInfoClipHorizontalTMU : IGameCtnBlockInfoClipHorizontal, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMU
+public partial interface IGameCtnBlockInfoClipHorizontalTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoClipHorizontal>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMU
 {
 }
 
-public partial interface IGameCtnBlockInfoClipHorizontalVSK5 : IGameCtnBlockInfoClipHorizontal, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipVSK5
+public partial interface IGameCtnBlockInfoClipHorizontalVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoClipHorizontal>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipVSK5
 {
 }
 
-public partial interface IGameCtnBlockInfoClipHorizontalTMF : IGameCtnBlockInfoClipHorizontal, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMF
+public partial interface IGameCtnBlockInfoClipHorizontalTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoClipHorizontal>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMF
 {
 }
 
-public partial interface IGameCtnBlockInfoClipHorizontalMP3 : IGameCtnBlockInfoClipHorizontal, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipMP3
+public partial interface IGameCtnBlockInfoClipHorizontalMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoClipHorizontal>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipMP3
 {
 }
 
-public partial interface IGameCtnBlockInfoClipHorizontalTMT : IGameCtnBlockInfoClipHorizontal, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMT
+public partial interface IGameCtnBlockInfoClipHorizontalTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoClipHorizontal>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMT
 {
 }
 
-public partial interface IGameCtnBlockInfoClipHorizontalMP4 : IGameCtnBlockInfoClipHorizontal, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipMP4
+public partial interface IGameCtnBlockInfoClipHorizontalMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoClipHorizontal>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipMP4
 {
 }
 
-public partial interface IGameCtnBlockInfoClipHorizontalTM2020 : IGameCtnBlockInfoClipHorizontal, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTM2020
+public partial interface IGameCtnBlockInfoClipHorizontalTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoClipHorizontal>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTM2020
 {
     string? HorizontalClipGroupId { get; set; }
 }

@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Function;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncTreeTranslateMembers1 : global::GBX.NET.Interfaces.Function.IFuncTreeTranslate
+public interface IFuncTreeTranslateMembers1
 {
     Vec3 EndPoint { get; set; }
     global::GBX.NET.Engines.Function.CFuncTreeTranslate.EFlags Flags { get; set; }
@@ -12,56 +12,49 @@ public interface IFuncTreeTranslateMembers1 : global::GBX.NET.Interfaces.Functio
 }
 public partial interface IFuncTreeTranslate : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeTranslate>, global::GBX.NET.Interfaces.Function.IFuncTree
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IFuncTreeTranslateTM10 : IFuncTreeTranslate, global::GBX.NET.Interfaces.Function.IFuncTreeTM10, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
+public partial interface IFuncTreeTranslateTM10 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeTranslate>, global::GBX.NET.Interfaces.Function.IFuncTreeTM10, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
 {
 }
 
-public partial interface IFuncTreeTranslateTMPU : IFuncTreeTranslate, global::GBX.NET.Interfaces.Function.IFuncTreeTMPU, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
+public partial interface IFuncTreeTranslateTMPU : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeTranslate>, global::GBX.NET.Interfaces.Function.IFuncTreeTMPU, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
 {
 }
 
-public partial interface IFuncTreeTranslateTMSX : IFuncTreeTranslate, global::GBX.NET.Interfaces.Function.IFuncTreeTMSX, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
+public partial interface IFuncTreeTranslateTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeTranslate>, global::GBX.NET.Interfaces.Function.IFuncTreeTMSX, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
 {
 }
 
-public partial interface IFuncTreeTranslateTMNESWC : IFuncTreeTranslate, global::GBX.NET.Interfaces.Function.IFuncTreeTMNESWC, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
+public partial interface IFuncTreeTranslateTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeTranslate>, global::GBX.NET.Interfaces.Function.IFuncTreeTMNESWC, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
 {
 }
 
-public partial interface IFuncTreeTranslateTMU : IFuncTreeTranslate, global::GBX.NET.Interfaces.Function.IFuncTreeTMU, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
+public partial interface IFuncTreeTranslateTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeTranslate>, global::GBX.NET.Interfaces.Function.IFuncTreeTMU, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
 {
 }
 
-public partial interface IFuncTreeTranslateVSK5 : IFuncTreeTranslate, global::GBX.NET.Interfaces.Function.IFuncTreeVSK5, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
+public partial interface IFuncTreeTranslateVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeTranslate>, global::GBX.NET.Interfaces.Function.IFuncTreeVSK5, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
 {
 }
 
-public partial interface IFuncTreeTranslateTMF : IFuncTreeTranslate, global::GBX.NET.Interfaces.Function.IFuncTreeTMF, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
+public partial interface IFuncTreeTranslateTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeTranslate>, global::GBX.NET.Interfaces.Function.IFuncTreeTMF, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
 {
 }
 
-public partial interface IFuncTreeTranslateMP3 : IFuncTreeTranslate, global::GBX.NET.Interfaces.Function.IFuncTreeMP3, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
+public partial interface IFuncTreeTranslateMP3 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeTranslate>, global::GBX.NET.Interfaces.Function.IFuncTreeMP3, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
 {
 }
 
-public partial interface IFuncTreeTranslateTMT : IFuncTreeTranslate, global::GBX.NET.Interfaces.Function.IFuncTreeTMT, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
+public partial interface IFuncTreeTranslateTMT : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeTranslate>, global::GBX.NET.Interfaces.Function.IFuncTreeTMT, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
 {
 }
 
-public partial interface IFuncTreeTranslateMP4 : IFuncTreeTranslate, global::GBX.NET.Interfaces.Function.IFuncTreeMP4, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
+public partial interface IFuncTreeTranslateMP4 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeTranslate>, global::GBX.NET.Interfaces.Function.IFuncTreeMP4, global::GBX.NET.Interfaces.Function.IFuncTreeTranslateMembers1
 {
 }
 
-public partial interface IFuncTreeTranslateTM2020 : IFuncTreeTranslate, global::GBX.NET.Interfaces.Function.IFuncTreeTM2020
+public partial interface IFuncTreeTranslateTM2020 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTreeTranslate>, global::GBX.NET.Interfaces.Function.IFuncTreeTM2020
 {
 }
 

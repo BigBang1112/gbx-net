@@ -8,8 +8,8 @@ public partial interface IVskTraffic : IClassVersion<global::GBX.NET.Engines.Vir
     IReadOnlyList<global::GBX.NET.Interfaces.VirtualSkipper.IVskTrafficPath>? Paths { get; set; }
 }
 
-public partial interface IVskTrafficVSK5 : IVskTraffic
+public partial interface IVskTrafficVSK5 : IClassVersion<global::GBX.NET.Engines.VirtualSkipper.CVskTraffic>
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.VirtualSkipper.IVskTrafficPathVSK5>? Paths { get; set; }
+    IReadOnlyList<global::GBX.NET.Interfaces.VirtualSkipper.IVskTrafficPathVSK5>? Paths { get; set; }
 }
 

@@ -3,15 +3,19 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugTrafficZoneSquares : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrafficZoneSquares>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugTrafficZoneSquaresMembers1
 {
     float BaseHeight { get; set; }
     Vec3 SquareSize { get; set; }
     Int3[]? Squares { get; set; }
     string ZoneId { get; set; }
 }
+public partial interface IPlugTrafficZoneSquares : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrafficZoneSquares>, global::GBX.NET.Interfaces.Plug.IPlugTrafficZoneSquaresMembers1
+{
+}
 
-public partial interface IPlugTrafficZoneSquaresTMT : IPlugTrafficZoneSquares
+public partial interface IPlugTrafficZoneSquaresTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrafficZoneSquares>, global::GBX.NET.Interfaces.Plug.IPlugTrafficZoneSquaresMembers1
 {
 }
 

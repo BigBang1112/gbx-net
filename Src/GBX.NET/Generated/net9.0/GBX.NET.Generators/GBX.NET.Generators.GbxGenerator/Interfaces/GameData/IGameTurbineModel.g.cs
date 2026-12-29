@@ -3,27 +3,31 @@
 
 namespace GBX.NET.Interfaces.GameData;
 
-public partial interface IGameTurbineModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameTurbineModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameTurbineModelMembers1
 {
     Iso4 Loc { get; set; }
     bool SilencerBubble_OnlyPlayerSounds { get; set; }
     float SilencerBubble_RadiusFade { get; set; }
     float SilencerBubble_RadiusMute { get; set; }
 }
-
-public partial interface IGameTurbineModelMP3 : IGameTurbineModel
+public partial interface IGameTurbineModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameTurbineModel>, global::GBX.NET.Interfaces.GameData.IGameTurbineModelMembers1
 {
 }
 
-public partial interface IGameTurbineModelTMT : IGameTurbineModel
+public partial interface IGameTurbineModelMP3 : IClassVersion<global::GBX.NET.Engines.GameData.CGameTurbineModel>, global::GBX.NET.Interfaces.GameData.IGameTurbineModelMembers1
 {
 }
 
-public partial interface IGameTurbineModelMP4 : IGameTurbineModel
+public partial interface IGameTurbineModelTMT : IClassVersion<global::GBX.NET.Engines.GameData.CGameTurbineModel>, global::GBX.NET.Interfaces.GameData.IGameTurbineModelMembers1
 {
 }
 
-public partial interface IGameTurbineModelTM2020 : IGameTurbineModel
+public partial interface IGameTurbineModelMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameTurbineModel>, global::GBX.NET.Interfaces.GameData.IGameTurbineModelMembers1
+{
+}
+
+public partial interface IGameTurbineModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameTurbineModel>, global::GBX.NET.Interfaces.GameData.IGameTurbineModelMembers1
 {
 }
 

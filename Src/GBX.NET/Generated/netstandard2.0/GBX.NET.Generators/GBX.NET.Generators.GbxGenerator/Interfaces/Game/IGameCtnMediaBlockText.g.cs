@@ -4,53 +4,50 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnMediaBlockTextMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockText where T0 : class
+public interface IGameCtnMediaBlockTextMembers1<T0> where T0 : class
 {
-    new T0? Effect { get; set; }
+    T0? Effect { get; set; }
 }
-public partial interface IGameCtnMediaBlockText : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockText>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockTextMembers2
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     Vec3 Color { get; set; }
-    global::GBX.NET.Interfaces.Control.IControlEffectSimi? Effect { get; set; }
     string? Text { get; set; }
 }
+public partial interface IGameCtnMediaBlockText : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockText>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers2
+{
+    global::GBX.NET.Interfaces.Control.IControlEffectSimi? Effect { get; set; }
+}
 
-public partial interface IGameCtnMediaBlockTextTMSX : IGameCtnMediaBlockText, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMSX, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiTMSX>
+public partial interface IGameCtnMediaBlockTextTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockText>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMSX, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiTMSX>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers2
 {
 }
 
-public partial interface IGameCtnMediaBlockTextTMNESWC : IGameCtnMediaBlockText, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiTMNESWC>
+public partial interface IGameCtnMediaBlockTextTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockText>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers2
 {
 }
 
-public partial interface IGameCtnMediaBlockTextTMU : IGameCtnMediaBlockText, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMU, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiTMU>
+public partial interface IGameCtnMediaBlockTextTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockText>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMU, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiTMU>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers2
 {
 }
 
-public partial interface IGameCtnMediaBlockTextVSK5 : IGameCtnMediaBlockText, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiVSK5>
+public partial interface IGameCtnMediaBlockTextVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockText>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers2
 {
 }
 
-public partial interface IGameCtnMediaBlockTextTMF : IGameCtnMediaBlockText, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiTMF>
+public partial interface IGameCtnMediaBlockTextTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockText>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiTMF>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers2
 {
 }
 
-public partial interface IGameCtnMediaBlockTextTMT : IGameCtnMediaBlockText, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiTMT>
+public partial interface IGameCtnMediaBlockTextTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockText>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiTMT>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers2
 {
 }
 
-public partial interface IGameCtnMediaBlockTextMP4 : IGameCtnMediaBlockText, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiMP4>
+public partial interface IGameCtnMediaBlockTextMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockText>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiMP4>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers2
 {
 }
 
-public partial interface IGameCtnMediaBlockTextTM2020 : IGameCtnMediaBlockText, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiTM2020>
+public partial interface IGameCtnMediaBlockTextTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockText>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers1<global::GBX.NET.Interfaces.Control.IControlEffectSimiTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTextMembers2
 {
 }
 

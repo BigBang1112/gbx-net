@@ -3,17 +3,21 @@
 
 namespace GBX.NET.Interfaces.GameData;
 
-public partial interface IGameManiaAppTextSet : IClassVersion<global::GBX.NET.Engines.GameData.CGameManiaAppTextSet>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameManiaAppTextSetMembers1
 {
     global::GBX.NET.Engines.Plug.CPlugFileTextScript? MainScript { get; set; }
     global::GBX.NET.Engines.GameData.CGameManiaAppTextSet.Manialink[]? Manialinks { get; set; }
 }
-
-public partial interface IGameManiaAppTextSetMP4 : IGameManiaAppTextSet
+public partial interface IGameManiaAppTextSet : IClassVersion<global::GBX.NET.Engines.GameData.CGameManiaAppTextSet>, global::GBX.NET.Interfaces.GameData.IGameManiaAppTextSetMembers1
 {
 }
 
-public partial interface IGameManiaAppTextSetTM2020 : IGameManiaAppTextSet
+public partial interface IGameManiaAppTextSetMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameManiaAppTextSet>, global::GBX.NET.Interfaces.GameData.IGameManiaAppTextSetMembers1
+{
+}
+
+public partial interface IGameManiaAppTextSetTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameManiaAppTextSet>, global::GBX.NET.Interfaces.GameData.IGameManiaAppTextSetMembers1
 {
 }
 

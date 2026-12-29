@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneFxNodMembers1<T0> : global::GBX.NET.Interfaces.Scene.ISceneFxNod where T0 : class
+public interface ISceneFxNodMembers1<T0> where T0 : class
 {
     T0? NodInput
     {
@@ -13,7 +13,7 @@ public interface ISceneFxNodMembers1<T0> : global::GBX.NET.Interfaces.Scene.ISce
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneFxNodMembers2<T0> : global::GBX.NET.Interfaces.Scene.ISceneFxNod where T0 : class
+public interface ISceneFxNodMembers2<T0> where T0 : class
 {
     IReadOnlyList<T0>? NodInputs
     {
@@ -22,9 +22,9 @@ public interface ISceneFxNodMembers2<T0> : global::GBX.NET.Interfaces.Scene.ISce
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneFxNodMembers3<T0> : global::GBX.NET.Interfaces.Scene.ISceneFxNod where T0 : class
+public interface ISceneFxNodMembers3<T0> where T0 : class
 {
-    new T0? Fx
+    T0? Fx
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Scene.CSceneFxNod)this).Fx);
         set => ((global::GBX.NET.Engines.Scene.CSceneFxNod)this).Fx = value is null ? null : value is global::GBX.NET.Engines.Scene.CSceneFx node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
@@ -39,36 +39,36 @@ public partial interface ISceneFxNod : IClassVersion<global::GBX.NET.Engines.Sce
     }
 }
 
-public partial interface ISceneFxNodTMNESWC : ISceneFxNod, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers2<global::GBX.NET.Interfaces.Scene.ISceneFxNodTMNESWC>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxTMNESWC>
+public partial interface ISceneFxNodTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxNod>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers2<global::GBX.NET.Interfaces.Scene.ISceneFxNodTMNESWC>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxTMNESWC>
 {
 }
 
-public partial interface ISceneFxNodTMU : ISceneFxNod, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers2<global::GBX.NET.Interfaces.Scene.ISceneFxNodTMU>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxTMU>
+public partial interface ISceneFxNodTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxNod>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers2<global::GBX.NET.Interfaces.Scene.ISceneFxNodTMU>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxTMU>
 {
 }
 
-public partial interface ISceneFxNodVSK5 : ISceneFxNod, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers2<global::GBX.NET.Interfaces.Scene.ISceneFxNodVSK5>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxVSK5>
+public partial interface ISceneFxNodVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxNod>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers2<global::GBX.NET.Interfaces.Scene.ISceneFxNodVSK5>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxVSK5>
 {
 }
 
-public partial interface ISceneFxNodTMF : ISceneFxNod, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers2<global::GBX.NET.Interfaces.Scene.ISceneFxNodTMF>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxTMF>
+public partial interface ISceneFxNodTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxNod>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers2<global::GBX.NET.Interfaces.Scene.ISceneFxNodTMF>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxTMF>
 {
 }
 
-public partial interface ISceneFxNodMP3 : ISceneFxNod, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers1<global::GBX.NET.Interfaces.Scene.ISceneFxNodMP3>
+public partial interface ISceneFxNodMP3 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxNod>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers1<global::GBX.NET.Interfaces.Scene.ISceneFxNodMP3>
 {
-    new global::GBX.NET.Engines.Scene.CSceneFx? Fx { get; set; }
+    global::GBX.NET.Engines.Scene.CSceneFx? Fx { get; set; }
 }
 
-public partial interface ISceneFxNodTMT : ISceneFxNod, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers1<global::GBX.NET.Interfaces.Scene.ISceneFxNodTMT>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxTMT>
-{
-}
-
-public partial interface ISceneFxNodMP4 : ISceneFxNod, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers1<global::GBX.NET.Interfaces.Scene.ISceneFxNodMP4>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxMP4>
+public partial interface ISceneFxNodTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxNod>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers1<global::GBX.NET.Interfaces.Scene.ISceneFxNodTMT>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxTMT>
 {
 }
 
-public partial interface ISceneFxNodTM2020 : ISceneFxNod, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers1<global::GBX.NET.Interfaces.Scene.ISceneFxNodTM2020>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxTM2020>
+public partial interface ISceneFxNodMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxNod>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers1<global::GBX.NET.Interfaces.Scene.ISceneFxNodMP4>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxMP4>
+{
+}
+
+public partial interface ISceneFxNodTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxNod>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers1<global::GBX.NET.Interfaces.Scene.ISceneFxNodTM2020>, global::GBX.NET.Interfaces.Scene.ISceneFxNodMembers3<global::GBX.NET.Interfaces.Scene.ISceneFxTM2020>
 {
     int FxIndex { get; set; }
 }

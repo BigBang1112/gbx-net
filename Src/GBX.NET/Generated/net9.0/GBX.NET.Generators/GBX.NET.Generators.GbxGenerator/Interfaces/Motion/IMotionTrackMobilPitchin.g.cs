@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Motion;
 
-public partial interface IMotionTrackMobilPitchin : IClassVersion<global::GBX.NET.Engines.Motion.CMotionTrackMobilPitchin>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMotionTrackMobilPitchinMembers1
 {
     float Flottaison { get; set; }
     float MaxAngle { get; set; }
@@ -14,40 +15,43 @@ public partial interface IMotionTrackMobilPitchin : IClassVersion<global::GBX.NE
     global::GBX.NET.Engines.MwFoundations.CMwNod? Sea { get; set; }
     float Tangage { get; set; }
 }
-
-public partial interface IMotionTrackMobilPitchinTM10 : IMotionTrackMobilPitchin
+public partial interface IMotionTrackMobilPitchin : IClassVersion<global::GBX.NET.Engines.Motion.CMotionTrackMobilPitchin>, global::GBX.NET.Interfaces.Motion.IMotionTrackMobilPitchinMembers1
 {
 }
 
-public partial interface IMotionTrackMobilPitchinTMPU : IMotionTrackMobilPitchin
+public partial interface IMotionTrackMobilPitchinTM10 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionTrackMobilPitchin>, global::GBX.NET.Interfaces.Motion.IMotionTrackMobilPitchinMembers1
 {
 }
 
-public partial interface IMotionTrackMobilPitchinTMSX : IMotionTrackMobilPitchin
+public partial interface IMotionTrackMobilPitchinTMPU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionTrackMobilPitchin>, global::GBX.NET.Interfaces.Motion.IMotionTrackMobilPitchinMembers1
 {
 }
 
-public partial interface IMotionTrackMobilPitchinTMNESWC : IMotionTrackMobilPitchin
+public partial interface IMotionTrackMobilPitchinTMSX : IClassVersion<global::GBX.NET.Engines.Motion.CMotionTrackMobilPitchin>, global::GBX.NET.Interfaces.Motion.IMotionTrackMobilPitchinMembers1
 {
 }
 
-public partial interface IMotionTrackMobilPitchinTMU : IMotionTrackMobilPitchin
+public partial interface IMotionTrackMobilPitchinTMNESWC : IClassVersion<global::GBX.NET.Engines.Motion.CMotionTrackMobilPitchin>, global::GBX.NET.Interfaces.Motion.IMotionTrackMobilPitchinMembers1
 {
 }
 
-public partial interface IMotionTrackMobilPitchinVSK5 : IMotionTrackMobilPitchin
+public partial interface IMotionTrackMobilPitchinTMU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionTrackMobilPitchin>, global::GBX.NET.Interfaces.Motion.IMotionTrackMobilPitchinMembers1
 {
 }
 
-public partial interface IMotionTrackMobilPitchinTMF : IMotionTrackMobilPitchin
+public partial interface IMotionTrackMobilPitchinVSK5 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionTrackMobilPitchin>, global::GBX.NET.Interfaces.Motion.IMotionTrackMobilPitchinMembers1
 {
 }
 
-public partial interface IMotionTrackMobilPitchinMP3 : IMotionTrackMobilPitchin
+public partial interface IMotionTrackMobilPitchinTMF : IClassVersion<global::GBX.NET.Engines.Motion.CMotionTrackMobilPitchin>, global::GBX.NET.Interfaces.Motion.IMotionTrackMobilPitchinMembers1
 {
 }
 
-public partial interface IMotionTrackMobilPitchinTMT : IMotionTrackMobilPitchin
+public partial interface IMotionTrackMobilPitchinMP3 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionTrackMobilPitchin>, global::GBX.NET.Interfaces.Motion.IMotionTrackMobilPitchinMembers1
+{
+}
+
+public partial interface IMotionTrackMobilPitchinTMT : IClassVersion<global::GBX.NET.Engines.Motion.CMotionTrackMobilPitchin>, global::GBX.NET.Interfaces.Motion.IMotionTrackMobilPitchinMembers1
 {
 }
 

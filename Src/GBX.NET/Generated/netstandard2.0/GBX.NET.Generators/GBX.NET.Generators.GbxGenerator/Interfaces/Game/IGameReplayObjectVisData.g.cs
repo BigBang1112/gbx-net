@@ -3,25 +3,29 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameReplayObjectVisData : IClassVersion<global::GBX.NET.Engines.Game.CGameReplayObjectVisData>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameReplayObjectVisDataMembers1
 {
     List<global::GBX.NET.Engines.Game.CGameReplayObjectVisData.ObjectVisKey>? Keys { get; set; }
     List<global::GBX.NET.Engines.Game.CGameReplayObjectVisData.ObjectVis>? VisList { get; set; }
 }
-
-public partial interface IGameReplayObjectVisDataMP3 : IGameReplayObjectVisData
+public partial interface IGameReplayObjectVisData : IClassVersion<global::GBX.NET.Engines.Game.CGameReplayObjectVisData>, global::GBX.NET.Interfaces.Game.IGameReplayObjectVisDataMembers1
 {
 }
 
-public partial interface IGameReplayObjectVisDataTMT : IGameReplayObjectVisData
+public partial interface IGameReplayObjectVisDataMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameReplayObjectVisData>, global::GBX.NET.Interfaces.Game.IGameReplayObjectVisDataMembers1
 {
 }
 
-public partial interface IGameReplayObjectVisDataMP4 : IGameReplayObjectVisData
+public partial interface IGameReplayObjectVisDataTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameReplayObjectVisData>, global::GBX.NET.Interfaces.Game.IGameReplayObjectVisDataMembers1
 {
 }
 
-public partial interface IGameReplayObjectVisDataTM2020 : IGameReplayObjectVisData
+public partial interface IGameReplayObjectVisDataMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameReplayObjectVisData>, global::GBX.NET.Interfaces.Game.IGameReplayObjectVisDataMembers1
+{
+}
+
+public partial interface IGameReplayObjectVisDataTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameReplayObjectVisData>, global::GBX.NET.Interfaces.Game.IGameReplayObjectVisDataMembers1
 {
 }
 

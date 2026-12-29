@@ -3,44 +3,48 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaClipGroup : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaClipGroup>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaClipGroupMembers1
 {
     global::System.Collections.Generic.List<global::GBX.NET.Engines.Game.CGameCtnMediaClipGroup.ClipTrigger> Clips { get; set; }
 }
-
-public partial interface IGameCtnMediaClipGroupTMSX : IGameCtnMediaClipGroup
+public partial interface IGameCtnMediaClipGroup : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaClipGroup>, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMembers1
 {
 }
 
-public partial interface IGameCtnMediaClipGroupTMNESWC : IGameCtnMediaClipGroup
+public partial interface IGameCtnMediaClipGroupTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaClipGroup>, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMembers1
 {
 }
 
-public partial interface IGameCtnMediaClipGroupTMU : IGameCtnMediaClipGroup
+public partial interface IGameCtnMediaClipGroupTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaClipGroup>, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMembers1
 {
 }
 
-public partial interface IGameCtnMediaClipGroupVSK5 : IGameCtnMediaClipGroup
+public partial interface IGameCtnMediaClipGroupTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaClipGroup>, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMembers1
 {
 }
 
-public partial interface IGameCtnMediaClipGroupTMF : IGameCtnMediaClipGroup
+public partial interface IGameCtnMediaClipGroupVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaClipGroup>, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMembers1
 {
 }
 
-public partial interface IGameCtnMediaClipGroupMP3 : IGameCtnMediaClipGroup
+public partial interface IGameCtnMediaClipGroupTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaClipGroup>, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMembers1
 {
 }
 
-public partial interface IGameCtnMediaClipGroupTMT : IGameCtnMediaClipGroup
+public partial interface IGameCtnMediaClipGroupMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaClipGroup>, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMembers1
 {
 }
 
-public partial interface IGameCtnMediaClipGroupMP4 : IGameCtnMediaClipGroup
+public partial interface IGameCtnMediaClipGroupTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaClipGroup>, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMembers1
 {
 }
 
-public partial interface IGameCtnMediaClipGroupTM2020 : IGameCtnMediaClipGroup
+public partial interface IGameCtnMediaClipGroupMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaClipGroup>, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMembers1
+{
+}
+
+public partial interface IGameCtnMediaClipGroupTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaClipGroup>, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMembers1
 {
 }
 

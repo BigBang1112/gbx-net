@@ -5,56 +5,49 @@ namespace GBX.NET.Interfaces.Hms;
 
 public partial interface IHmsZoneDynamic : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZoneDynamic>, global::GBX.NET.Interfaces.Hms.IHmsZone
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IHmsZoneDynamicTM10 : IHmsZoneDynamic, global::GBX.NET.Interfaces.Hms.IHmsZoneTM10
+public partial interface IHmsZoneDynamicTM10 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZoneDynamic>, global::GBX.NET.Interfaces.Hms.IHmsZoneTM10
 {
 }
 
-public partial interface IHmsZoneDynamicTMPU : IHmsZoneDynamic, global::GBX.NET.Interfaces.Hms.IHmsZoneTMPU
+public partial interface IHmsZoneDynamicTMPU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZoneDynamic>, global::GBX.NET.Interfaces.Hms.IHmsZoneTMPU
 {
 }
 
-public partial interface IHmsZoneDynamicTMSX : IHmsZoneDynamic, global::GBX.NET.Interfaces.Hms.IHmsZoneTMSX
+public partial interface IHmsZoneDynamicTMSX : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZoneDynamic>, global::GBX.NET.Interfaces.Hms.IHmsZoneTMSX
 {
 }
 
-public partial interface IHmsZoneDynamicTMNESWC : IHmsZoneDynamic, global::GBX.NET.Interfaces.Hms.IHmsZoneTMNESWC
+public partial interface IHmsZoneDynamicTMNESWC : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZoneDynamic>, global::GBX.NET.Interfaces.Hms.IHmsZoneTMNESWC
 {
 }
 
-public partial interface IHmsZoneDynamicTMU : IHmsZoneDynamic, global::GBX.NET.Interfaces.Hms.IHmsZoneTMU
+public partial interface IHmsZoneDynamicTMU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZoneDynamic>, global::GBX.NET.Interfaces.Hms.IHmsZoneTMU
 {
 }
 
-public partial interface IHmsZoneDynamicVSK5 : IHmsZoneDynamic, global::GBX.NET.Interfaces.Hms.IHmsZoneVSK5
+public partial interface IHmsZoneDynamicVSK5 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZoneDynamic>, global::GBX.NET.Interfaces.Hms.IHmsZoneVSK5
 {
 }
 
-public partial interface IHmsZoneDynamicTMF : IHmsZoneDynamic, global::GBX.NET.Interfaces.Hms.IHmsZoneTMF
+public partial interface IHmsZoneDynamicTMF : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZoneDynamic>, global::GBX.NET.Interfaces.Hms.IHmsZoneTMF
 {
 }
 
-public partial interface IHmsZoneDynamicMP3 : IHmsZoneDynamic, global::GBX.NET.Interfaces.Hms.IHmsZoneMP3
+public partial interface IHmsZoneDynamicMP3 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZoneDynamic>, global::GBX.NET.Interfaces.Hms.IHmsZoneMP3
 {
 }
 
-public partial interface IHmsZoneDynamicTMT : IHmsZoneDynamic, global::GBX.NET.Interfaces.Hms.IHmsZoneTMT
+public partial interface IHmsZoneDynamicTMT : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZoneDynamic>, global::GBX.NET.Interfaces.Hms.IHmsZoneTMT
 {
 }
 
-public partial interface IHmsZoneDynamicMP4 : IHmsZoneDynamic, global::GBX.NET.Interfaces.Hms.IHmsZoneMP4
+public partial interface IHmsZoneDynamicMP4 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZoneDynamic>, global::GBX.NET.Interfaces.Hms.IHmsZoneMP4
 {
 }
 
-public partial interface IHmsZoneDynamicTM2020 : IHmsZoneDynamic, global::GBX.NET.Interfaces.Hms.IHmsZoneTM2020
+public partial interface IHmsZoneDynamicTM2020 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZoneDynamic>, global::GBX.NET.Interfaces.Hms.IHmsZoneTM2020
 {
 }
 

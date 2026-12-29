@@ -3,25 +3,29 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGamePlayerProfileChunk_EditorSettings : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerProfileChunk_EditorSettingsMembers1
 {
     int MapEditorCoppersLimit { get; set; }
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings.PluginInfo[]? PluginInfos { get; set; }
 }
-
-public partial interface IGamePlayerProfileChunk_EditorSettingsMP3 : IGamePlayerProfileChunk_EditorSettings
+public partial interface IGamePlayerProfileChunk_EditorSettings : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_EditorSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_EditorSettingsTMT : IGamePlayerProfileChunk_EditorSettings
+public partial interface IGamePlayerProfileChunk_EditorSettingsMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_EditorSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_EditorSettingsMP4 : IGamePlayerProfileChunk_EditorSettings
+public partial interface IGamePlayerProfileChunk_EditorSettingsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_EditorSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_EditorSettingsTM2020 : IGamePlayerProfileChunk_EditorSettings
+public partial interface IGamePlayerProfileChunk_EditorSettingsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_EditorSettingsMembers1
+{
+}
+
+public partial interface IGamePlayerProfileChunk_EditorSettingsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_EditorSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_EditorSettingsMembers1
 {
     string[]? BlocksOfTheMonth_SeenBlocks { get; set; }
     bool BlocksOfTheMonth_ShowNotifications { get; set; }

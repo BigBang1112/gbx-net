@@ -5,20 +5,13 @@ namespace GBX.NET.Interfaces.Plug;
 
 public partial interface IPlugRoadChunkCitizen : IClassVersion<global::GBX.NET.Engines.Plug.CPlugRoadChunkCitizen>, global::GBX.NET.Interfaces.Plug.IPlugRoadChunk
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IPlugRoadChunkCitizenMP4 : IPlugRoadChunkCitizen, global::GBX.NET.Interfaces.Plug.IPlugRoadChunkMP4
+public partial interface IPlugRoadChunkCitizenMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugRoadChunkCitizen>, global::GBX.NET.Interfaces.Plug.IPlugRoadChunkMP4
 {
 }
 
-public partial interface IPlugRoadChunkCitizenTM2020 : IPlugRoadChunkCitizen, global::GBX.NET.Interfaces.Plug.IPlugRoadChunkTM2020
+public partial interface IPlugRoadChunkCitizenTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugRoadChunkCitizen>, global::GBX.NET.Interfaces.Plug.IPlugRoadChunkTM2020
 {
 }
 

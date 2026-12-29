@@ -4,30 +4,34 @@
 namespace GBX.NET.Interfaces.TrackMania;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ICtnMediaBlockEventTrackManiaMembers1 : global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockEventTrackMania
+public interface ICtnMediaBlockEventTrackManiaMembers1
 {
     global::GBX.NET.Engines.TrackMania.CCtnMediaBlockEventTrackMania.Event[]? Events { get; set; }
 }
-public partial interface ICtnMediaBlockEventTrackMania : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockEventTrackMania>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ICtnMediaBlockEventTrackManiaMembers2
 {
     TimeSingle End { get; set; }
     TimeSingle Start { get; set; }
 }
+public partial interface ICtnMediaBlockEventTrackMania : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockEventTrackMania>, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockEventTrackManiaMembers2
+{
+}
 
-public partial interface ICtnMediaBlockEventTrackManiaTMSX : ICtnMediaBlockEventTrackMania
+public partial interface ICtnMediaBlockEventTrackManiaTMSX : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockEventTrackMania>, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockEventTrackManiaMembers2
 {
     global::GBX.NET.Engines.TrackMania.CCtnMediaBlockEventTrackMania.Stunt[]? Stunts { get; set; }
 }
 
-public partial interface ICtnMediaBlockEventTrackManiaTMNESWC : ICtnMediaBlockEventTrackMania, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockEventTrackManiaMembers1
+public partial interface ICtnMediaBlockEventTrackManiaTMNESWC : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockEventTrackMania>, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockEventTrackManiaMembers1, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockEventTrackManiaMembers2
 {
 }
 
-public partial interface ICtnMediaBlockEventTrackManiaTMU : ICtnMediaBlockEventTrackMania, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockEventTrackManiaMembers1
+public partial interface ICtnMediaBlockEventTrackManiaTMU : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockEventTrackMania>, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockEventTrackManiaMembers1, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockEventTrackManiaMembers2
 {
 }
 
-public partial interface ICtnMediaBlockEventTrackManiaVSK5 : ICtnMediaBlockEventTrackMania, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockEventTrackManiaMembers1
+public partial interface ICtnMediaBlockEventTrackManiaVSK5 : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockEventTrackMania>, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockEventTrackManiaMembers1, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockEventTrackManiaMembers2
 {
 }
 

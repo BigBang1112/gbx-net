@@ -3,16 +3,20 @@
 
 namespace GBX.NET.Interfaces.TrackMania;
 
-public partial interface ITrackManiaResource : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaResource>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ITrackManiaResourceMembers1
 {
     global::GBX.NET.Engines.ShootMania.CSmArenaResource.Resource[]? Resources { get; set; }
 }
-
-public partial interface ITrackManiaResourceTMT : ITrackManiaResource
+public partial interface ITrackManiaResource : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaResource>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaResourceMembers1
 {
 }
 
-public partial interface ITrackManiaResourceMP4 : ITrackManiaResource
+public partial interface ITrackManiaResourceTMT : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaResource>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaResourceMembers1
+{
+}
+
+public partial interface ITrackManiaResourceMP4 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaResource>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaResourceMembers1
 {
 }
 

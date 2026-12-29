@@ -4,18 +4,18 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers1 : global::GBX.NET.Interfaces.Game.IGameCtnCollection
+public interface IGameCtnCollectionMembers1
 {
     float LegacyWaterFogDepthScale { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnCollection
+public interface IGameCtnCollectionMembers2
 {
     Int128 CollectionPackMask { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnCollection.Water? Water2 { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers3<T0, T1, T2> : global::GBX.NET.Interfaces.Game.IGameCtnCollection where T0 : class where T1 : class where T2 : class
+public interface IGameCtnCollectionMembers3<T0, T1, T2> where T0 : class where T1 : class where T2 : class
 {
     float BoardSquareBorder { get; set; }
     float BoardSquareHeight { get; set; }
@@ -35,7 +35,7 @@ public interface IGameCtnCollectionMembers3<T0, T1, T2> : global::GBX.NET.Interf
     float WaterFogClampAboveDist { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers4<T0, T1> : global::GBX.NET.Interfaces.Game.IGameCtnCollection where T0 : class where T1 : class
+public interface IGameCtnCollectionMembers4<T0, T1> where T0 : class where T1 : class
 {
     T0? VehicleStyles { get; set; }
     T1? WaterG_BitmapNormal { get; set; }
@@ -45,44 +45,44 @@ public interface IGameCtnCollectionMembers4<T0, T1> : global::GBX.NET.Interfaces
     float WaterG_RefracPertub { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers5<T0, T1, T2> : global::GBX.NET.Interfaces.Game.IGameCtnCollection where T0 : class where T1 : class where T2 : class
+public interface IGameCtnCollectionMembers5<T0, T1, T2> where T0 : class where T1 : class where T2 : class
 {
-    new IReadOnlyList<T0>? CompleteZoneList { get; set; }
-    new T1? DefaultDecoration { get; set; }
-    new T0? DefaultZone { get; set; }
-    new T2? IconFid { get; set; }
-    new T2? IconSmallFid { get; set; }
+    IReadOnlyList<T0>? CompleteZoneList { get; set; }
+    T1? DefaultDecoration { get; set; }
+    T0? DefaultZone { get; set; }
+    T2? IconFid { get; set; }
+    T2? IconSmallFid { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers6 : global::GBX.NET.Interfaces.Game.IGameCtnCollection
+public interface IGameCtnCollectionMembers6
 {
     global::GBX.NET.Engines.Game.CGameCtnCollection.EBackgroundShadow BackgroundShadow { get; set; }
     bool IsWaterMultiHeight { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers7 : global::GBX.NET.Interfaces.Game.IGameCtnCollection
+public interface IGameCtnCollectionMembers7
 {
     string? LongDesc { get; set; }
     Vec2 MapCoordDesc { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnCollection.EVertexLighting VertexLighting { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers8 : global::GBX.NET.Interfaces.Game.IGameCtnCollection
+public interface IGameCtnCollectionMembers8
 {
     bool HasBackgroundShadow { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers9 : global::GBX.NET.Interfaces.Game.IGameCtnCollection
+public interface IGameCtnCollectionMembers9
 {
     float WaterBottom { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers10 : global::GBX.NET.Interfaces.Game.IGameCtnCollection
+public interface IGameCtnCollectionMembers10
 {
     float WaterTop { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers11<T0> : global::GBX.NET.Interfaces.Game.IGameCtnCollection where T0 : class
+public interface IGameCtnCollectionMembers11<T0> where T0 : class
 {
     float CameraMinHeight { get; set; }
     float ColorVertexMax { get; set; }
@@ -96,22 +96,22 @@ public interface IGameCtnCollectionMembers11<T0> : global::GBX.NET.Interfaces.Ga
     float ShadowSoftSizeInWorld { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers12<T0> : global::GBX.NET.Interfaces.Game.IGameCtnCollection where T0 : class
+public interface IGameCtnCollectionMembers12<T0> where T0 : class
 {
     T0? MarksModel { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers13 : global::GBX.NET.Interfaces.Game.IGameCtnCollection
+public interface IGameCtnCollectionMembers13
 {
     bool IsWaterOutsidePlayField { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers14<T0> : global::GBX.NET.Interfaces.Game.IGameCtnCollection where T0 : class
+public interface IGameCtnCollectionMembers14<T0> where T0 : class
 {
     IReadOnlyList<T0>? ReplacementTerrainModifiers { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers15 : global::GBX.NET.Interfaces.Game.IGameCtnCollection
+public interface IGameCtnCollectionMembers15
 {
     string? DisplayName { get; set; }
     string? FolderBlockInfo { get; set; }
@@ -121,20 +121,16 @@ public interface IGameCtnCollectionMembers15 : global::GBX.NET.Interfaces.Game.I
     global::GBX.NET.Engines.Game.CGameCtnCollection.ZoneString[]? ZoneStrings { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnCollectionMembers16<T0> : global::GBX.NET.Interfaces.Game.IGameCtnCollection where T0 : class
+public interface IGameCtnCollectionMembers16<T0> where T0 : class
 {
     IReadOnlyList<T0>? ParticleEmitterModelsFids { get; set; }
 }
-public partial interface IGameCtnCollection : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollection>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnCollectionMembers17
 {
     int BlocksShadow { get; set; }
     global::GBX.NET.Id? Collection { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnCollection.ECollectionType CollectionType { get; set; }
-    IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameCtnZone>? CompleteZoneList { get; set; }
-    global::GBX.NET.Interfaces.Game.IGameCtnDecoration? DefaultDecoration { get; set; }
-    global::GBX.NET.Interfaces.Game.IGameCtnZone? DefaultZone { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? IconFid { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? IconSmallFid { get; set; }
     bool IsEditable { get; set; }
     bool NeedUnlock { get; set; }
     int SortIndex { get; set; }
@@ -142,54 +138,62 @@ public partial interface IGameCtnCollection : IClassVersion<global::GBX.NET.Engi
     float SquareSize { get; set; }
     Ident? Vehicle { get; set; }
 }
+public partial interface IGameCtnCollection : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollection>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers17
+{
+    IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameCtnZone>? CompleteZoneList { get; set; }
+    global::GBX.NET.Interfaces.Game.IGameCtnDecoration? DefaultDecoration { get; set; }
+    global::GBX.NET.Interfaces.Game.IGameCtnZone? DefaultZone { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? IconFid { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? IconSmallFid { get; set; }
+}
 
-public partial interface IGameCtnCollectionTM10 : IGameCtnCollection, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTM10, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTM10, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10>
+public partial interface IGameCtnCollectionTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollection>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTM10, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTM10, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers17
 {
 }
 
-public partial interface IGameCtnCollectionTMPU : IGameCtnCollection, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTMPU, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTMPU, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU>
+public partial interface IGameCtnCollectionTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollection>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTMPU, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTMPU, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers17
 {
 }
 
-public partial interface IGameCtnCollectionTMSX : IGameCtnCollection, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTMSX, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTMSX, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers8, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers9, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX>
+public partial interface IGameCtnCollectionTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollection>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTMSX, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTMSX, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers8, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers9, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers17
 {
     bool HasVertexLighting { get; set; }
 }
 
-public partial interface IGameCtnCollectionTMNESWC : IGameCtnCollection, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers8, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers9, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC>
+public partial interface IGameCtnCollectionTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollection>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers8, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers9, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers17
 {
 }
 
-public partial interface IGameCtnCollectionTMU : IGameCtnCollection, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTMU, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTMU, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers8, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers9, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers13, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers14<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierTMU>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15
+public partial interface IGameCtnCollectionTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollection>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTMU, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTMU, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers8, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers9, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers13, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers14<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierTMU>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers17
 {
     NodeRefList<global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel>? ParticleEmitterModelsFids { get; set; }
 }
 
-public partial interface IGameCtnCollectionVSK5 : IGameCtnCollection, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneVSK5, global::GBX.NET.Interfaces.Game.IGameCtnDecorationVSK5, global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers8, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers9, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers13, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers14<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers16<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelVSK5>
+public partial interface IGameCtnCollectionVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollection>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneVSK5, global::GBX.NET.Interfaces.Game.IGameCtnDecorationVSK5, global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers8, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers9, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers13, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers14<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers16<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers17
 {
 }
 
-public partial interface IGameCtnCollectionTMF : IGameCtnCollection, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTMF, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTMF, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers6, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers9, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers13, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers14<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierTMF>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers16<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMF>
+public partial interface IGameCtnCollectionTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollection>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTMF, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTMF, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers6, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers9, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers13, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers14<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierTMF>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers16<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMF>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers17
 {
     bool? CarCanBeDirty { get; set; }
 }
 
-public partial interface IGameCtnCollectionMP3 : IGameCtnCollection, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers1, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers2, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers3<global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMP3, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3, global::GBX.NET.Interfaces.Plug.IPlugFogMatterMP3>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneMP3, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMP3, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers6, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers13, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers14<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMP3>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers16<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP3>
+public partial interface IGameCtnCollectionMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollection>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers1, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers2, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers3<global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMP3, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3, global::GBX.NET.Interfaces.Plug.IPlugFogMatterMP3>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneMP3, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMP3, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers6, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers13, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers14<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMP3>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers16<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP3>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers17
 {
     global::GBX.NET.Engines.Scene.CSceneVehicleCarMarksModel? MarksModel { get; set; }
 }
 
-public partial interface IGameCtnCollectionTMT : IGameCtnCollection, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers1, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers2, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers3<global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Plug.IPlugFogMatterTMT>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTMT, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers6, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers12<global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelTMT>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers13, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers14<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierTMT>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers16<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT>
+public partial interface IGameCtnCollectionTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollection>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers1, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers2, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers3<global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Plug.IPlugFogMatterTMT>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTMT, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers6, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers10, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers12<global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelTMT>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers13, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers14<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierTMT>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers16<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers17
 {
 }
 
-public partial interface IGameCtnCollectionMP4 : IGameCtnCollection, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers2, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers3<global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugFogMatterMP4>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers4<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStylesMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneMP4, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers6, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers12<global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelMP4>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers14<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMP4>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers16<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4>
+public partial interface IGameCtnCollectionMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollection>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers2, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers3<global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugFogMatterMP4>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers4<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStylesMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneMP4, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers6, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers12<global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelMP4>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers14<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMP4>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers16<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers17
 {
     global::GBX.NET.Engines.Game.CGameCtnCollection.Water? Water3 { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnCollection.Water? Water4 { get; set; }
 }
 
-public partial interface IGameCtnCollectionTM2020 : IGameCtnCollection, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers3<global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugFogMatterTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers4<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStylesTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTM2020, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers6, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers12<global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers16<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020>
+public partial interface IGameCtnCollectionTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollection>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers3<global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugFogMatterTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers4<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStylesTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers5<global::GBX.NET.Interfaces.Game.IGameCtnZoneTM2020, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers6, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers7, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers11<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers12<global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksModelTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers15, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers16<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMembers17
 {
     global::GBX.NET.Interfaces.Plug.IPlugAdnRandomGenListTM2020? AdnRandomGenList { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020? BitmapDisplayControlDefaultTVProgram_155 { get; set; }

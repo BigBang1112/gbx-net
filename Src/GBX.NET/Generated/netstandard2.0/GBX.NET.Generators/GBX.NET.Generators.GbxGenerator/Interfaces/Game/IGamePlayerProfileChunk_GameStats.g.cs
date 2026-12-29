@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGamePlayerProfileChunk_GameStats : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameStats>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerProfileChunk_GameStatsMembers1
 {
     int AverageNbFinish { get; set; }
     int AverageNbReset { get; set; }
@@ -68,20 +69,23 @@ public partial interface IGamePlayerProfileChunk_GameStats : IClassVersion<globa
     int TotalTimeInSplitScreen { get; set; }
     int TotalTimePlay { get; set; }
 }
-
-public partial interface IGamePlayerProfileChunk_GameStatsMP3 : IGamePlayerProfileChunk_GameStats
+public partial interface IGamePlayerProfileChunk_GameStats : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameStats>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameStatsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_GameStatsTMT : IGamePlayerProfileChunk_GameStats
+public partial interface IGamePlayerProfileChunk_GameStatsMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameStats>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameStatsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_GameStatsMP4 : IGamePlayerProfileChunk_GameStats
+public partial interface IGamePlayerProfileChunk_GameStatsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameStats>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameStatsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_GameStatsTM2020 : IGamePlayerProfileChunk_GameStats
+public partial interface IGamePlayerProfileChunk_GameStatsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameStats>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameStatsMembers1
+{
+}
+
+public partial interface IGamePlayerProfileChunk_GameStatsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameStats>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameStatsMembers1
 {
 }
 

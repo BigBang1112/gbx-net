@@ -3,37 +3,41 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdProc : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdProc>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdProcMembers1
 {
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwCmdExp>? Arguments { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwCmdExpClassParam.ParamArchive? Parameter { get; set; }
 }
-
-public partial interface IMwCmdProcTM10 : IMwCmdProc
+public partial interface IMwCmdProc : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdProc>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdProcMembers1
 {
 }
 
-public partial interface IMwCmdProcTMPU : IMwCmdProc
+public partial interface IMwCmdProcTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdProc>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdProcMembers1
 {
 }
 
-public partial interface IMwCmdProcTMSX : IMwCmdProc
+public partial interface IMwCmdProcTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdProc>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdProcMembers1
 {
 }
 
-public partial interface IMwCmdProcTMNESWC : IMwCmdProc
+public partial interface IMwCmdProcTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdProc>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdProcMembers1
 {
 }
 
-public partial interface IMwCmdProcTMU : IMwCmdProc
+public partial interface IMwCmdProcTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdProc>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdProcMembers1
 {
 }
 
-public partial interface IMwCmdProcVSK5 : IMwCmdProc
+public partial interface IMwCmdProcTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdProc>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdProcMembers1
 {
 }
 
-public partial interface IMwCmdProcTMF : IMwCmdProc
+public partial interface IMwCmdProcVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdProc>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdProcMembers1
+{
+}
+
+public partial interface IMwCmdProcTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdProc>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdProcMembers1
 {
 }
 

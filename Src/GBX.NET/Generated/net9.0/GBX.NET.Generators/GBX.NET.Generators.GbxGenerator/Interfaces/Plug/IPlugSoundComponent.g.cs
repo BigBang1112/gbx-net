@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugSoundComponent : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundComponent>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugSoundComponentMembers1
 {
     float FadeInEndSpeedKmh { get; set; }
     float FadeInStartSpeedKmh { get; set; }
@@ -17,36 +18,39 @@ public partial interface IPlugSoundComponent : IClassVersion<global::GBX.NET.Eng
     float PitchShiftStartSpeedKmh { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? PlugFile { get; set; }
 }
-
-public partial interface IPlugSoundComponentTMSX : IPlugSoundComponent
+public partial interface IPlugSoundComponent : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundComponent>, global::GBX.NET.Interfaces.Plug.IPlugSoundComponentMembers1
 {
 }
 
-public partial interface IPlugSoundComponentTMNESWC : IPlugSoundComponent
+public partial interface IPlugSoundComponentTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundComponent>, global::GBX.NET.Interfaces.Plug.IPlugSoundComponentMembers1
 {
 }
 
-public partial interface IPlugSoundComponentTMU : IPlugSoundComponent
+public partial interface IPlugSoundComponentTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundComponent>, global::GBX.NET.Interfaces.Plug.IPlugSoundComponentMembers1
 {
 }
 
-public partial interface IPlugSoundComponentVSK5 : IPlugSoundComponent
+public partial interface IPlugSoundComponentTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundComponent>, global::GBX.NET.Interfaces.Plug.IPlugSoundComponentMembers1
 {
 }
 
-public partial interface IPlugSoundComponentTMF : IPlugSoundComponent
+public partial interface IPlugSoundComponentVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundComponent>, global::GBX.NET.Interfaces.Plug.IPlugSoundComponentMembers1
 {
 }
 
-public partial interface IPlugSoundComponentTMT : IPlugSoundComponent
+public partial interface IPlugSoundComponentTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundComponent>, global::GBX.NET.Interfaces.Plug.IPlugSoundComponentMembers1
 {
 }
 
-public partial interface IPlugSoundComponentMP4 : IPlugSoundComponent
+public partial interface IPlugSoundComponentTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundComponent>, global::GBX.NET.Interfaces.Plug.IPlugSoundComponentMembers1
 {
 }
 
-public partial interface IPlugSoundComponentTM2020 : IPlugSoundComponent
+public partial interface IPlugSoundComponentMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundComponent>, global::GBX.NET.Interfaces.Plug.IPlugSoundComponentMembers1
+{
+}
+
+public partial interface IPlugSoundComponentTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundComponent>, global::GBX.NET.Interfaces.Plug.IPlugSoundComponentMembers1
 {
 }
 

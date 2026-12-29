@@ -3,27 +3,24 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockToneMapping : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockToneMapping>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockToneMappingMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockToneMapping.Key>? Keys { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockToneMappingTMT : IGameCtnMediaBlockToneMapping, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT
+public partial interface IGameCtnMediaBlockToneMapping : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockToneMapping>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockToneMappingMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockToneMappingMP4 : IGameCtnMediaBlockToneMapping, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4
+public partial interface IGameCtnMediaBlockToneMappingTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockToneMapping>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockToneMappingMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockToneMappingTM2020 : IGameCtnMediaBlockToneMapping, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020
+public partial interface IGameCtnMediaBlockToneMappingMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockToneMapping>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockToneMappingMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockToneMappingTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockToneMapping>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockToneMappingMembers1
 {
 }
 

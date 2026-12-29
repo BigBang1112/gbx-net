@@ -4,51 +4,60 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCarPhyShapeMembers1<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyShape where T0 : class where T1 : class
+public interface IPlugVehicleCarPhyShapeMembers1<T0, T1> where T0 : class where T1 : class
 {
-    new T0? CarVsCarShape
+    T0? CarVsCarShape
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).CarVsCarShape);
         set => ((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).CarVsCarShape = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSurface node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T0? HitShape
+    T0? HitShape
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).HitShape);
         set => ((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).HitShape = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSurface node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T0? MoveShape
+    T0? MoveShape
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).MoveShape);
         set => ((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).MoveShape = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSurface node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? SurfSolid
+    T1? SurfSolid
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).SurfSolid);
         set => ((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).SurfSolid = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T0? WaterShape
+    T0? WaterShape
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).WaterShape);
         set => ((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).WaterShape = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSurface node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IPlugVehicleCarPhyShape : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehicleCarPhyShapeMembers2
 {
     float BackWheelHalfWidth { get; set; }
     float BackWheelRadius { get; set; }
     float BackWheelX { get; set; }
     float BackWheelZ { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSurface? CarVsCarShape
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugSurface?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).CarVsCarShape);
-        set => ((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).CarVsCarShape = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSurface node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     BoxAligned CarVsCarShape_Box { get; set; }
     float FrontWheelHalfWidth { get; set; }
     float FrontWheelRadius { get; set; }
     float FrontWheelX { get; set; }
     float FrontWheelZ { get; set; }
     float GroundY { get; set; }
+    float OffsetX { get; set; }
+    bool UseSimplifiedCarModel { get; set; }
+    BoxAligned VehicleBBox { get; set; }
+    Vec4[]? VolumeSpheres { get; set; }
+    global::GBX.NET.Engines.Plug.CPlugVehicleWheelPhyModel[]? Wheels { get; set; }
+}
+public partial interface IPlugVehicleCarPhyShape : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyShapeMembers2
+{
+    global::GBX.NET.Interfaces.Plug.IPlugSurface? CarVsCarShape
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugSurface?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).CarVsCarShape);
+        set => ((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).CarVsCarShape = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSurface node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
     global::GBX.NET.Interfaces.Plug.IPlugSurface? HitShape
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugSurface?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).HitShape);
@@ -59,28 +68,23 @@ public partial interface IPlugVehicleCarPhyShape : IClassVersion<global::GBX.NET
         get => (global::GBX.NET.Interfaces.Plug.IPlugSurface?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).MoveShape);
         set => ((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).MoveShape = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSurface node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    float OffsetX { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSolid? SurfSolid
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugSolid?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).SurfSolid);
         set => ((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).SurfSolid = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    bool UseSimplifiedCarModel { get; set; }
-    BoxAligned VehicleBBox { get; set; }
-    Vec4[]? VolumeSpheres { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSurface? WaterShape
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugSurface?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).WaterShape);
         set => ((global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape)this).WaterShape = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSurface node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    global::GBX.NET.Engines.Plug.CPlugVehicleWheelPhyModel[]? Wheels { get; set; }
 }
 
-public partial interface IPlugVehicleCarPhyShapeMP4 : IPlugVehicleCarPhyShape, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyShapeMembers1<global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP4, global::GBX.NET.Interfaces.Plug.IPlugSolidMP4>
+public partial interface IPlugVehicleCarPhyShapeMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyShapeMembers1<global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP4, global::GBX.NET.Interfaces.Plug.IPlugSolidMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyShapeMembers2
 {
 }
 
-public partial interface IPlugVehicleCarPhyShapeTM2020 : IPlugVehicleCarPhyShape, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyShapeMembers1<global::GBX.NET.Interfaces.Plug.IPlugSurfaceTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020>
+public partial interface IPlugVehicleCarPhyShapeTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyShapeMembers1<global::GBX.NET.Interfaces.Plug.IPlugSurfaceTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyShapeMembers2
 {
 }
 

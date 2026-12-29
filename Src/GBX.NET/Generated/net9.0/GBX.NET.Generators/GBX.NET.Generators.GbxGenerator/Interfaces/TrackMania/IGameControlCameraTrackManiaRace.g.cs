@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.TrackMania;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameControlCameraTrackManiaRaceMembers1 : global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRace
+public interface IGameControlCameraTrackManiaRaceMembers1
 {
     float CarCameraAlign { get; set; }
     float CarCameraDistance { get; set; }
@@ -20,48 +20,41 @@ public interface IGameControlCameraTrackManiaRaceMembers1 : global::GBX.NET.Inte
 }
 public partial interface IGameControlCameraTrackManiaRace : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace>, global::GBX.NET.Interfaces.Game.IGameControlCameraTarget
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameControlCameraTrackManiaRaceTMSX : IGameControlCameraTrackManiaRace, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMSX, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
+public partial interface IGameControlCameraTrackManiaRaceTMSX : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMSX, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRaceTMNESWC : IGameControlCameraTrackManiaRace, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMNESWC, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
+public partial interface IGameControlCameraTrackManiaRaceTMNESWC : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMNESWC, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRaceTMU : IGameControlCameraTrackManiaRace, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMU, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
+public partial interface IGameControlCameraTrackManiaRaceTMU : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMU, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRaceVSK5 : IGameControlCameraTrackManiaRace, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetVSK5, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
+public partial interface IGameControlCameraTrackManiaRaceVSK5 : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetVSK5, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRaceTMF : IGameControlCameraTrackManiaRace, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMF, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
+public partial interface IGameControlCameraTrackManiaRaceTMF : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMF, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRaceMP3 : IGameControlCameraTrackManiaRace, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetMP3, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
+public partial interface IGameControlCameraTrackManiaRaceMP3 : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetMP3, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRaceTMT : IGameControlCameraTrackManiaRace, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMT, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
+public partial interface IGameControlCameraTrackManiaRaceTMT : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMT, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRaceMembers1
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRaceMP4 : IGameControlCameraTrackManiaRace, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetMP4
+public partial interface IGameControlCameraTrackManiaRaceMP4 : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetMP4
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRaceTM2020 : IGameControlCameraTrackManiaRace, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTM2020
+public partial interface IGameControlCameraTrackManiaRaceTM2020 : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTM2020
 {
 }
 

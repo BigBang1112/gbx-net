@@ -4,15 +4,16 @@
 namespace GBX.NET.Interfaces.Hms;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsItemMembers1<T0> : global::GBX.NET.Interfaces.Hms.IHmsItem where T0 : class
+public interface IHmsItemMembers1<T0> where T0 : class
 {
-    new T0? Solid
+    T0? Solid
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Hms.CHmsItem)this).Solid);
         set => ((global::GBX.NET.Engines.Hms.CHmsItem)this).Solid = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IHmsItem : IClassVersion<global::GBX.NET.Engines.Hms.CHmsItem>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IHmsItemMembers2
 {
     bool BackgroundZClipCullBefore { get; set; }
     bool CanFakeShadow { get; set; }
@@ -29,11 +30,6 @@ public partial interface IHmsItem : IClassVersion<global::GBX.NET.Engines.Hms.CH
     bool LightLensFlareEnable { get; set; }
     uint ShadowCasterGroupMask { get; set; }
     uint ShadowReceiverGroupMask { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSolid? Solid
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugSolid?)(object?)(((global::GBX.NET.Engines.Hms.CHmsItem)this).Solid);
-        set => ((global::GBX.NET.Engines.Hms.CHmsItem)this).Solid = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     bool UseAccurateBBoxTest { get; set; }
     bool VIdBackground { get; set; }
     bool VIdFoliage { get; set; }
@@ -53,48 +49,56 @@ public partial interface IHmsItem : IClassVersion<global::GBX.NET.Engines.Hms.CH
     bool VIdViewDepOcclusion { get; set; }
     ushort VisibleId { get; set; }
 }
+public partial interface IHmsItem : IClassVersion<global::GBX.NET.Engines.Hms.CHmsItem>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers2
+{
+    global::GBX.NET.Interfaces.Plug.IPlugSolid? Solid
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugSolid?)(object?)(((global::GBX.NET.Engines.Hms.CHmsItem)this).Solid);
+        set => ((global::GBX.NET.Engines.Hms.CHmsItem)this).Solid = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+}
 
-public partial interface IHmsItemTM10 : IHmsItem, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTM10>
+public partial interface IHmsItemTM10 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsItem>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTM10>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers2
 {
 }
 
-public partial interface IHmsItemTMPU : IHmsItem, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTMPU>
+public partial interface IHmsItemTMPU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsItem>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTMPU>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers2
 {
 }
 
-public partial interface IHmsItemTMSX : IHmsItem, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTMSX>
+public partial interface IHmsItemTMSX : IClassVersion<global::GBX.NET.Engines.Hms.CHmsItem>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTMSX>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers2
 {
 }
 
-public partial interface IHmsItemTMNESWC : IHmsItem, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTMNESWC>
+public partial interface IHmsItemTMNESWC : IClassVersion<global::GBX.NET.Engines.Hms.CHmsItem>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTMNESWC>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers2
 {
 }
 
-public partial interface IHmsItemTMU : IHmsItem, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTMU>
+public partial interface IHmsItemTMU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsItem>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTMU>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers2
 {
 }
 
-public partial interface IHmsItemVSK5 : IHmsItem, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidVSK5>
+public partial interface IHmsItemVSK5 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsItem>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidVSK5>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers2
 {
 }
 
-public partial interface IHmsItemTMF : IHmsItem, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTMF>
+public partial interface IHmsItemTMF : IClassVersion<global::GBX.NET.Engines.Hms.CHmsItem>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTMF>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers2
 {
 }
 
-public partial interface IHmsItemMP3 : IHmsItem, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidMP3>
+public partial interface IHmsItemMP3 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsItem>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidMP3>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers2
 {
 }
 
-public partial interface IHmsItemTMT : IHmsItem, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTMT>
+public partial interface IHmsItemTMT : IClassVersion<global::GBX.NET.Engines.Hms.CHmsItem>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTMT>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers2
 {
 }
 
-public partial interface IHmsItemMP4 : IHmsItem, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidMP4>
+public partial interface IHmsItemMP4 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsItem>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidMP4>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers2
 {
 }
 
-public partial interface IHmsItemTM2020 : IHmsItem, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020>
+public partial interface IHmsItemTM2020 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsItem>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020>, global::GBX.NET.Interfaces.Hms.IHmsItemMembers2
 {
 }
 

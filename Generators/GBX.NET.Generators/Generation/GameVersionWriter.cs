@@ -49,7 +49,7 @@ internal static class GameVersionWriter
                 {
                     foreach (var error in node.MemberErrors)
                         context.ReportDiagnostic(Diagnostic.Create(MissingMember, location, node.Layout.Name, error));
-                    context.AddSource($"Interfaces/{node.Layout.File.Engine}/{node.InterfaceName}.g.cs", GameInterfaceWriter.Interfaces(node, model, symbols.ClassContract));
+                    context.AddSource($"Interfaces/{node.Layout.File.Engine}/{node.InterfaceName}.g.cs", GameInterfaceWriter.Interfaces(node, model));
                     context.AddSource($"InterfaceImplementations/{node.Layout.File.Engine}/{node.Layout.Name}.g.cs", GameInterfaceWriter.Implementation(node, model));
                 }
                 if (builders && node.HasBuilder)

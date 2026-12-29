@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationAudioMembers1<T0, T1> : global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudio where T0 : class where T1 : class
+public interface IGameCtnDecorationAudioMembers1<T0, T1> where T0 : class where T1 : class
 {
     T0? AudioBalance_Overlay_Far { get; set; }
     T0? AudioBalance_Overlay_Underground { get; set; }
@@ -32,62 +32,66 @@ public interface IGameCtnDecorationAudioMembers1<T0, T1> : global::GBX.NET.Inter
     float ReverbMinBlockDist { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationAudioMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudio
+public interface IGameCtnDecorationAudioMembers2
 {
     float SoundAttenuationInEditor { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationAudioMembers3<T0> : global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudio where T0 : class
+public interface IGameCtnDecorationAudioMembers3<T0> where T0 : class
 {
-    new T0? AudioEnvOutsideEnclosed { get; set; }
-    new T0? AudioEnvOutsideOpen { get; set; }
+    T0? AudioEnvOutsideEnclosed { get; set; }
+    T0? AudioEnvOutsideOpen { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationAudioMembers4<T0> : global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudio where T0 : class
+public interface IGameCtnDecorationAudioMembers4<T0> where T0 : class
 {
     T0? AudioBalance_TM_EvtSwimming { get; set; }
 }
-public partial interface IGameCtnDecorationAudio : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationAudio>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnDecorationAudioMembers5
 {
-    global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironment? AudioEnvOutsideEnclosed { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironment? AudioEnvOutsideOpen { get; set; }
     global::System.Collections.Generic.Dictionary<string, global::GBX.NET.NodeRef<global::GBX.NET.Engines.Plug.CPlugSound>>? Musics { get; set; }
     global::System.Collections.Generic.Dictionary<string, global::GBX.NET.NodeRef<global::GBX.NET.Engines.Plug.CPlugSound>>? Sounds { get; set; }
 }
+public partial interface IGameCtnDecorationAudio : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationAudio>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers5
+{
+    global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironment? AudioEnvOutsideEnclosed { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironment? AudioEnvOutsideOpen { get; set; }
+}
 
-public partial interface IGameCtnDecorationAudioTMSX : IGameCtnDecorationAudio, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMSX>
+public partial interface IGameCtnDecorationAudioTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationAudio>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMSX>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers5
 {
 }
 
-public partial interface IGameCtnDecorationAudioTMNESWC : IGameCtnDecorationAudio, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMNESWC>
+public partial interface IGameCtnDecorationAudioTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationAudio>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers5
 {
 }
 
-public partial interface IGameCtnDecorationAudioTMU : IGameCtnDecorationAudio, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMU>
+public partial interface IGameCtnDecorationAudioTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationAudio>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMU>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers5
 {
 }
 
-public partial interface IGameCtnDecorationAudioVSK5 : IGameCtnDecorationAudio, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentVSK5>
+public partial interface IGameCtnDecorationAudioVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationAudio>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers5
 {
 }
 
-public partial interface IGameCtnDecorationAudioTMF : IGameCtnDecorationAudio, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMF>
+public partial interface IGameCtnDecorationAudioTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationAudio>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMF>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers5
 {
 }
 
-public partial interface IGameCtnDecorationAudioMP3 : IGameCtnDecorationAudio, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers1<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMP3, global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentMP3>
+public partial interface IGameCtnDecorationAudioMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationAudio>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers1<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMP3, global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers5
 {
 }
 
-public partial interface IGameCtnDecorationAudioTMT : IGameCtnDecorationAudio, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers1<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceTMT, global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers4<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceTMT>
+public partial interface IGameCtnDecorationAudioTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationAudio>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers1<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceTMT, global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers4<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers5
 {
 }
 
-public partial interface IGameCtnDecorationAudioMP4 : IGameCtnDecorationAudio, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers1<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMP4, global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers4<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMP4>
+public partial interface IGameCtnDecorationAudioMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationAudio>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers1<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMP4, global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers4<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers5
 {
 }
 
-public partial interface IGameCtnDecorationAudioTM2020 : IGameCtnDecorationAudio, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers1<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceTM2020, global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers4<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceTM2020>
+public partial interface IGameCtnDecorationAudioTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationAudio>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers1<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceTM2020, global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers4<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMembers5
 {
     global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceTM2020? AudioBalance_SM_EvtBoost { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceTM2020? AudioBalance_SM_EvtBulletTime { get; set; }

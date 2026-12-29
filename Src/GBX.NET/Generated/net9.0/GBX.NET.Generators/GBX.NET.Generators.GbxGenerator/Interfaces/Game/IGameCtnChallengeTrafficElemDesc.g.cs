@@ -3,26 +3,30 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnChallengeTrafficElemDesc : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeTrafficElemDesc>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnChallengeTrafficElemDescMembers1
 {
     string ElemId { get; set; }
     int Faction { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnChallengeTrafficElemDesc.LegacyTrafficObject? LegacyModel { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugTrafficObjectParams? Model
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugTrafficObjectParams?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnChallengeTrafficElemDesc)this).Model);
-        set => ((global::GBX.NET.Engines.Game.CGameCtnChallengeTrafficElemDesc)this).Model = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugTrafficObjectParams node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     int ModelVersion { get; set; }
     PackDesc? PackDesc { get; set; }
     string PathId { get; set; }
     TimeInt32 TimeOffset { get; set; }
     Ident TrafficObject { get; set; }
 }
-
-public partial interface IGameCtnChallengeTrafficElemDescTMT : IGameCtnChallengeTrafficElemDesc
+public partial interface IGameCtnChallengeTrafficElemDesc : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeTrafficElemDesc>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeTrafficElemDescMembers1
 {
-    new global::GBX.NET.Interfaces.Plug.IPlugTrafficObjectParamsTMT? Model
+    global::GBX.NET.Interfaces.Plug.IPlugTrafficObjectParams? Model
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugTrafficObjectParams?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnChallengeTrafficElemDesc)this).Model);
+        set => ((global::GBX.NET.Engines.Game.CGameCtnChallengeTrafficElemDesc)this).Model = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugTrafficObjectParams node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+}
+
+public partial interface IGameCtnChallengeTrafficElemDescTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeTrafficElemDesc>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeTrafficElemDescMembers1
+{
+    global::GBX.NET.Interfaces.Plug.IPlugTrafficObjectParamsTMT? Model
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugTrafficObjectParamsTMT?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnChallengeTrafficElemDesc)this).Model);
         set => ((global::GBX.NET.Engines.Game.CGameCtnChallengeTrafficElemDesc)this).Model = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugTrafficObjectParams node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));

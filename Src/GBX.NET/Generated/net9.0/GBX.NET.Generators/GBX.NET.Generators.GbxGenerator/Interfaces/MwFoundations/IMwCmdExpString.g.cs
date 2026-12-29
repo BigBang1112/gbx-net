@@ -3,36 +3,40 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdExpString : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpString>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdExpStringMembers1
 {
     string? String { get; set; }
 }
-
-public partial interface IMwCmdExpStringTM10 : IMwCmdExpString
+public partial interface IMwCmdExpString : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpString>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringMembers1
 {
 }
 
-public partial interface IMwCmdExpStringTMPU : IMwCmdExpString
+public partial interface IMwCmdExpStringTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpString>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringMembers1
 {
 }
 
-public partial interface IMwCmdExpStringTMSX : IMwCmdExpString
+public partial interface IMwCmdExpStringTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpString>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringMembers1
 {
 }
 
-public partial interface IMwCmdExpStringTMNESWC : IMwCmdExpString
+public partial interface IMwCmdExpStringTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpString>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringMembers1
 {
 }
 
-public partial interface IMwCmdExpStringTMU : IMwCmdExpString
+public partial interface IMwCmdExpStringTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpString>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringMembers1
 {
 }
 
-public partial interface IMwCmdExpStringVSK5 : IMwCmdExpString
+public partial interface IMwCmdExpStringTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpString>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringMembers1
 {
 }
 
-public partial interface IMwCmdExpStringTMF : IMwCmdExpString
+public partial interface IMwCmdExpStringVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpString>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringMembers1
+{
+}
+
+public partial interface IMwCmdExpStringTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpString>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringMembers1
 {
 }
 

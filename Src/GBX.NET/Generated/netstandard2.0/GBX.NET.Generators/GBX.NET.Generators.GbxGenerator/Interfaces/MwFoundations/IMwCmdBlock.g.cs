@@ -3,38 +3,42 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdBlock : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlock>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdBlockMembers1
 {
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwCmdScript>? Cmds { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwCmdBlock.BlockVariable[]? ContextVariables { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwCmdBlock.BlockVariable[]? Variables { get; set; }
 }
-
-public partial interface IMwCmdBlockTM10 : IMwCmdBlock
+public partial interface IMwCmdBlock : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlock>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMembers1
 {
 }
 
-public partial interface IMwCmdBlockTMPU : IMwCmdBlock
+public partial interface IMwCmdBlockTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlock>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMembers1
 {
 }
 
-public partial interface IMwCmdBlockTMSX : IMwCmdBlock
+public partial interface IMwCmdBlockTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlock>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMembers1
 {
 }
 
-public partial interface IMwCmdBlockTMNESWC : IMwCmdBlock
+public partial interface IMwCmdBlockTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlock>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMembers1
 {
 }
 
-public partial interface IMwCmdBlockTMU : IMwCmdBlock
+public partial interface IMwCmdBlockTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlock>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMembers1
 {
 }
 
-public partial interface IMwCmdBlockVSK5 : IMwCmdBlock
+public partial interface IMwCmdBlockTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlock>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMembers1
 {
 }
 
-public partial interface IMwCmdBlockTMF : IMwCmdBlock
+public partial interface IMwCmdBlockVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlock>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMembers1
+{
+}
+
+public partial interface IMwCmdBlockTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlock>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMembers1
 {
 }
 

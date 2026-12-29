@@ -4,14 +4,14 @@
 namespace GBX.NET.Interfaces.GameData;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameObjectPhyModelMembers1<T0> : global::GBX.NET.Interfaces.GameData.IGameObjectPhyModel where T0 : class
+public interface IGameObjectPhyModelMembers1<T0> where T0 : class
 {
-    new T0? HitShapeFid { get; set; }
-    new T0? MoveShapeFid { get; set; }
-    new T0? TriggerShapeFid { get; set; }
+    T0? HitShapeFid { get; set; }
+    T0? MoveShapeFid { get; set; }
+    T0? TriggerShapeFid { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameObjectPhyModelMembers2 : global::GBX.NET.Interfaces.GameData.IGameObjectPhyModel
+public interface IGameObjectPhyModelMembers2
 {
     string? ActionModel { get; set; }
     int Armor { get; set; }
@@ -32,34 +32,38 @@ public interface IGameObjectPhyModelMembers2 : global::GBX.NET.Interfaces.GameDa
     float ThrowSpeed { get; set; }
     int TimeBeforeDome { get; set; }
 }
-public partial interface IGameObjectPhyModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectPhyModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameObjectPhyModelMembers3
 {
     global::GBX.NET.Engines.GameData.CGameActionModel?[]? Actions { get; set; }
     global::GBX.NET.Engines.Plug.CPlugDynaPointModel? DynaPointModel { get; set; }
     string? HitShape { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSurface? HitShapeFid { get; set; }
     string? MoveShape { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSurface? MoveShapeFid { get; set; }
     global::GBX.NET.Engines.GameData.CGameObjectPhyModel.EProgram? Program { get; set; }
     int TriggerActionVersion { get; set; }
     string? TriggerShape { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSurface? TriggerShapeFid { get; set; }
     global::GBX.NET.Engines.Plug.CPlugTriggerAction[]? Triggers { get; set; }
 }
+public partial interface IGameObjectPhyModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectPhyModel>, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers3
+{
+    global::GBX.NET.Interfaces.Plug.IPlugSurface? HitShapeFid { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugSurface? MoveShapeFid { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugSurface? TriggerShapeFid { get; set; }
+}
 
-public partial interface IGameObjectPhyModelMP3 : IGameObjectPhyModel, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP3>
+public partial interface IGameObjectPhyModelMP3 : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectPhyModel>, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP3>, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers3
 {
 }
 
-public partial interface IGameObjectPhyModelTMT : IGameObjectPhyModel, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSurfaceTMT>
+public partial interface IGameObjectPhyModelTMT : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectPhyModel>, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSurfaceTMT>, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers3
 {
 }
 
-public partial interface IGameObjectPhyModelMP4 : IGameObjectPhyModel, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP4>, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers2
+public partial interface IGameObjectPhyModelMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectPhyModel>, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP4>, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers2, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers3
 {
 }
 
-public partial interface IGameObjectPhyModelTM2020 : IGameObjectPhyModel, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSurfaceTM2020>, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers2
+public partial interface IGameObjectPhyModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectPhyModel>, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSurfaceTM2020>, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers2, global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMembers3
 {
     bool BumperEnabled { get; set; }
     bool MagnetEnabled { get; set; }

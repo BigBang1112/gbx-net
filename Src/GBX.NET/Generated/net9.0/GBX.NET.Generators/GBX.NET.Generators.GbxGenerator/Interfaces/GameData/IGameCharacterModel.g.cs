@@ -22,18 +22,18 @@ public partial interface IGameCharacterModel : IClassVersion<global::GBX.NET.Eng
     }
 }
 
-public partial interface IGameCharacterModelTM2020 : IGameCharacterModel
+public partial interface IGameCharacterModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameCharacterModel>
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.GameData.IGameObjectModelTM2020>? Objects
+    IReadOnlyList<global::GBX.NET.Interfaces.GameData.IGameObjectModelTM2020>? Objects
     {
         get => ((global::GBX.NET.Engines.GameData.CGameCharacterModel)this).Objects is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.GameData.CGameObjectModel, global::GBX.NET.Interfaces.GameData.IGameObjectModelTM2020>(((global::GBX.NET.Engines.GameData.CGameCharacterModel)this).GetObjectsInterfaceReferences, true, "Objects");
         set => ((global::GBX.NET.Engines.GameData.CGameCharacterModel)this).Objects = value is null ? null : new NodeRefList<global::GBX.NET.Engines.GameData.CGameObjectModel>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.GameData.CGameObjectModel, global::GBX.NET.Interfaces.GameData.IGameObjectModelTM2020>(value, false));
     }
-    new global::GBX.NET.Interfaces.Plug.IPlugCharPhyModelTM2020? PhysicsModel
+    global::GBX.NET.Interfaces.Plug.IPlugCharPhyModelTM2020? PhysicsModel
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugCharPhyModelTM2020?)(object?)(((global::GBX.NET.Engines.GameData.CGameCharacterModel)this).PhysicsModel);
         set => ((global::GBX.NET.Engines.GameData.CGameCharacterModel)this).PhysicsModel = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugCharPhyModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new global::GBX.NET.Engines.MwFoundations.CMwRefBufferSelect? VisualModel { get; set; }
+    global::GBX.NET.Engines.MwFoundations.CMwRefBufferSelect? VisualModel { get; set; }
 }
 

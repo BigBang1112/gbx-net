@@ -3,24 +3,28 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGamePlayerProfileChunk_ScriptPersistentTraits : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ScriptPersistentTraits>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerProfileChunk_ScriptPersistentTraitsMembers1
 {
     global::GBX.NET.Engines.Script.CScriptTraitsPersistent? ScriptPersistentTraits { get; set; }
 }
-
-public partial interface IGamePlayerProfileChunk_ScriptPersistentTraitsMP3 : IGamePlayerProfileChunk_ScriptPersistentTraits
+public partial interface IGamePlayerProfileChunk_ScriptPersistentTraits : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ScriptPersistentTraits>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ScriptPersistentTraitsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_ScriptPersistentTraitsTMT : IGamePlayerProfileChunk_ScriptPersistentTraits
+public partial interface IGamePlayerProfileChunk_ScriptPersistentTraitsMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ScriptPersistentTraits>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ScriptPersistentTraitsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_ScriptPersistentTraitsMP4 : IGamePlayerProfileChunk_ScriptPersistentTraits
+public partial interface IGamePlayerProfileChunk_ScriptPersistentTraitsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ScriptPersistentTraits>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ScriptPersistentTraitsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_ScriptPersistentTraitsTM2020 : IGamePlayerProfileChunk_ScriptPersistentTraits
+public partial interface IGamePlayerProfileChunk_ScriptPersistentTraitsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ScriptPersistentTraits>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ScriptPersistentTraitsMembers1
+{
+}
+
+public partial interface IGamePlayerProfileChunk_ScriptPersistentTraitsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ScriptPersistentTraits>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ScriptPersistentTraitsMembers1
 {
 }
 

@@ -3,27 +3,31 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGamePlayerProfileChunk_GlobalInterfaceSettings : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GlobalInterfaceSettings>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerProfileChunk_GlobalInterfaceSettingsMembers1
 {
     bool OpenWebLinksInSteamOverlay { get; set; }
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GlobalInterfaceSettings.SPluginSettings[]? PluginSettings { get; set; }
     bool PreferSteamScreenshots { get; set; }
     bool SynchonizeSteamWorkshopFiles { get; set; }
 }
-
-public partial interface IGamePlayerProfileChunk_GlobalInterfaceSettingsMP3 : IGamePlayerProfileChunk_GlobalInterfaceSettings
+public partial interface IGamePlayerProfileChunk_GlobalInterfaceSettings : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GlobalInterfaceSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GlobalInterfaceSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_GlobalInterfaceSettingsTMT : IGamePlayerProfileChunk_GlobalInterfaceSettings
+public partial interface IGamePlayerProfileChunk_GlobalInterfaceSettingsMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GlobalInterfaceSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GlobalInterfaceSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_GlobalInterfaceSettingsMP4 : IGamePlayerProfileChunk_GlobalInterfaceSettings
+public partial interface IGamePlayerProfileChunk_GlobalInterfaceSettingsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GlobalInterfaceSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GlobalInterfaceSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_GlobalInterfaceSettingsTM2020 : IGamePlayerProfileChunk_GlobalInterfaceSettings
+public partial interface IGamePlayerProfileChunk_GlobalInterfaceSettingsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GlobalInterfaceSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GlobalInterfaceSettingsMembers1
+{
+}
+
+public partial interface IGamePlayerProfileChunk_GlobalInterfaceSettingsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GlobalInterfaceSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GlobalInterfaceSettingsMembers1
 {
 }
 

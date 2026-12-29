@@ -3,31 +3,28 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockCameraEffectInertialTracking : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectInertialTracking>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffect
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockCameraEffectInertialTrackingMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     bool AutoFocus { get; set; }
     bool AutoZoom { get; set; }
     TimeSingle End { get; set; }
     TimeSingle Start { get; set; }
     bool Tracking { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockCameraEffectInertialTrackingTMT : IGameCtnMediaBlockCameraEffectInertialTracking, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMT
+public partial interface IGameCtnMediaBlockCameraEffectInertialTracking : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectInertialTracking>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffect, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectInertialTrackingMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraEffectInertialTrackingMP4 : IGameCtnMediaBlockCameraEffectInertialTracking, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectMP4
+public partial interface IGameCtnMediaBlockCameraEffectInertialTrackingTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectInertialTracking>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectInertialTrackingMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraEffectInertialTrackingTM2020 : IGameCtnMediaBlockCameraEffectInertialTracking, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTM2020
+public partial interface IGameCtnMediaBlockCameraEffectInertialTrackingMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectInertialTracking>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectInertialTrackingMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockCameraEffectInertialTrackingTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectInertialTracking>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectInertialTrackingMembers1
 {
 }
 

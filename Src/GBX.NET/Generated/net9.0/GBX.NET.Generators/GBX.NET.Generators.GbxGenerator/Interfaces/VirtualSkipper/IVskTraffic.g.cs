@@ -12,9 +12,9 @@ public partial interface IVskTraffic : IClassVersion<global::GBX.NET.Engines.Vir
     }
 }
 
-public partial interface IVskTrafficVSK5 : IVskTraffic
+public partial interface IVskTrafficVSK5 : IClassVersion<global::GBX.NET.Engines.VirtualSkipper.CVskTraffic>
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.VirtualSkipper.IVskTrafficPathVSK5>? Paths
+    IReadOnlyList<global::GBX.NET.Interfaces.VirtualSkipper.IVskTrafficPathVSK5>? Paths
     {
         get => ((global::GBX.NET.Engines.VirtualSkipper.CVskTraffic)this).Paths is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.VirtualSkipper.CVskTrafficPath, global::GBX.NET.Interfaces.VirtualSkipper.IVskTrafficPathVSK5>(((global::GBX.NET.Engines.VirtualSkipper.CVskTraffic)this).GetPathsInterfaceReferences, true, "Paths");
         set => ((global::GBX.NET.Engines.VirtualSkipper.CVskTraffic)this).Paths = value is null ? null : new NodeRefList<global::GBX.NET.Engines.VirtualSkipper.CVskTrafficPath>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.VirtualSkipper.CVskTrafficPath, global::GBX.NET.Interfaces.VirtualSkipper.IVskTrafficPathVSK5>(value, false));

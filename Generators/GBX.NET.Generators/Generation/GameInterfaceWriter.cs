@@ -3,7 +3,7 @@ namespace GBX.NET.Generators.Generation;
 // Writes the game version interfaces of a node and the node partial implementing them.
 internal static class GameInterfaceWriter
 {
-    public static string Interfaces(GameNodeModel node, GameVersionModel model, ImmutableArray<string> classContract)
+    public static string Interfaces(GameNodeModel node, GameVersionModel model)
     {
         var code = CodeWriter.Generated(node.InterfaceNamespace);
         var parent = model.Parent(node);
@@ -14,20 +14,16 @@ internal static class GameInterfaceWriter
             var name = node.InterfaceName + game;
             if (model.Plan.Existing.TryGetValue(node.InterfaceNamespace + "." + name, out var existing) && !existing.IsPartial)
                 throw new InvalidOperationException("Existing interface must be partial: " + existing.Key);
-            var bases = new List<string> { game.Length == 0 ? $"IClassVersion<{node.Layout.QualifiedName}>" : node.InterfaceName };
+            var bases = new List<string> { game.Length > 0 && model.InheritsCommon(node) ? node.InterfaceName : $"IClassVersion<{node.Layout.QualifiedName}>" };
             if (parent is not null && (game.Length == 0 || parent.Games.Contains(game))) bases.Add(parent.Interface(game));
             bases.AddRange(groups.Where(g => g.Games.Contains(game)).Select(g => g.Contract(game)));
             code.Open($"public partial interface {name} : " + string.Join(", ", bases));
-            if (game.Length == 0 && parent is not null)
-            {
-                foreach (var line in classContract) code.Line(line);
-            }
             foreach (var member in node.MembersFor(game))
             {
                 if (!model.OwnsProjection(node, game, member)) continue;
                 if (groups.Any(g => g.Games.Contains(game) && g.Members.Contains(member))) continue;
                 var type = model.Project(member, game);
-                var hidesInherited = game.Length > 0 && node.IsCommon(member.Name) ||
+                var hidesInherited = model.InheritsCommonMember(node, game, member.Name) ||
                     GameNodeModel.ExistingContract(model.Plan, node, game, member.Name) is not null ||
                     parent?.MemberFor(game, member.Name) is not null;
                 var declaration = $"{(hidesInherited ? "new " : "")}{type} {SyntaxOverlap.Escape(member.Name)}";
@@ -46,7 +42,7 @@ internal static class GameInterfaceWriter
             foreach (var method in node.MethodsFor(game))
             {
                 if (!model.OwnsMethod(node, game, method)) continue;
-                var common = game.Length > 0 && node.Games.All(method.Games.Contains);
+                var common = model.InheritsCommonMethod(node, game, method);
                 var returned = model.ProjectReturn(method, game);
                 if (common && returned == model.ProjectReturn(method, "")) continue;
                 var methodName = method.Declaration.Identifier.Text;
@@ -64,7 +60,7 @@ internal static class GameInterfaceWriter
         foreach (var group in groups)
         {
             code.Line("[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]");
-            code.Open($"public interface {group.Name}{group.Parameters} : {node.Interface()}" +
+            code.Open($"public interface {group.Name}{group.Parameters}" +
                 string.Concat(group.Children.Select(static (_, i) => $" where T{i} : class")));
             var game = group.Games[0];
             foreach (var member in group.Members)
@@ -72,7 +68,7 @@ internal static class GameInterfaceWriter
                 var type = model.Project(member, game);
                 var projected = type != member.Type;
                 for (var i = 0; i < group.Children.Count; i++) type = type.Replace(group.Children[i].Interface(game), "T" + i);
-                var declaration = $"{(node.IsCommon(member.Name) ? "new " : "")}{type} {SyntaxOverlap.Escape(member.Name)}";
+                var declaration = $"{type} {SyntaxOverlap.Escape(member.Name)}";
                 if (model.DefaultImplementations && projected)
                 {
                     // One body serves every game that closes this group.
@@ -113,7 +109,7 @@ internal static class GameInterfaceWriter
             {
                 if (!model.OwnsMethod(node, game, method)) continue;
                 var returned = model.ProjectReturn(method, game);
-                if (returned == method.ReturnType || game.Length > 0 && node.Games.All(method.Games.Contains) &&
+                if (returned == method.ReturnType || model.InheritsCommonMethod(node, game, method) &&
                     returned == model.ProjectReturn(method, "")) continue;
                 code.Line($"{returned} {node.Interface(game)}.{method.Declaration.Identifier.Text}({method.Parameters}) => {method.Declaration.Identifier.Text}({method.Arguments});");
             }
@@ -157,8 +153,7 @@ internal static class GameInterfaceWriter
             {
                 var own = node.Members.FirstOrDefault(m => m.Name == member.Name);
                 if (own is null || own.Owner == member.Owner || model.Project(member, game) != member.Type) continue;
-                var common = game.Length > 0 && parent.IsCommon(member.Name) && model.Project(member, "") == member.Type;
-                var contract = model.PropertyContract(parent, common ? "" : game, member);
+                var contract = model.PropertyContract(parent, game, member);
                 if (!forwarded.Add(contract + "." + member.Name)) continue;
                 var name = SyntaxOverlap.Escape(member.Name);
                 var access = $"(({parent.Layout.QualifiedName})this).{name}";

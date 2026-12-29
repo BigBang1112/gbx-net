@@ -3,12 +3,11 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnPrecalcPartParams : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnPrecalcPartParams>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnPrecalcPartParamsMembers1
 {
     uint CollGroupFlags { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSurface? CollSurf { get; set; }
     float DecalBoxDepth { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugDecalModel? DecalModel { get; set; }
     float DecalSizeBase { get; set; }
     float DecalSizeVar { get; set; }
     float FluidFriction { get; set; }
@@ -24,10 +23,15 @@ public partial interface IGameCtnPrecalcPartParams : IClassVersion<global::GBX.N
     float Restitution { get; set; }
     float TimeStep { get; set; }
 }
-
-public partial interface IGameCtnPrecalcPartParamsTMT : IGameCtnPrecalcPartParams
+public partial interface IGameCtnPrecalcPartParams : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnPrecalcPartParams>, global::GBX.NET.Interfaces.Game.IGameCtnPrecalcPartParamsMembers1
 {
-    new global::GBX.NET.Interfaces.Plug.IPlugSurfaceTMT? CollSurf { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugDecalModelTMT? DecalModel { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugSurface? CollSurf { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugDecalModel? DecalModel { get; set; }
+}
+
+public partial interface IGameCtnPrecalcPartParamsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnPrecalcPartParams>, global::GBX.NET.Interfaces.Game.IGameCtnPrecalcPartParamsMembers1
+{
+    global::GBX.NET.Interfaces.Plug.IPlugSurfaceTMT? CollSurf { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugDecalModelTMT? DecalModel { get; set; }
 }
 

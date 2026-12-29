@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnMediaShootParamsMembers1 : global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParams
+public interface IGameCtnMediaShootParamsMembers1
 {
     global::GBX.NET.Engines.Game.CGameCtnMediaShootParams.AudioEnc? AudioEncoding { get; set; }
     int DofSampleCount { get; set; }
@@ -19,11 +19,12 @@ public interface IGameCtnMediaShootParamsMembers1 : global::GBX.NET.Interfaces.G
     global::GBX.NET.Engines.Game.CGameCtnMediaShootParams.EQualityPreset WebmVideoAutoBitrate { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnMediaShootParamsMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParams
+public interface IGameCtnMediaShootParamsMembers2
 {
     global::GBX.NET.Engines.Game.CGameCtnMediaShootParams.EMotionBlur MotionBlur { get; set; }
 }
-public partial interface IGameCtnMediaShootParams : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaShootParams>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaShootParamsMembers3
 {
     bool Hq { get; set; }
     bool HqAmbientOcc { get; set; }
@@ -35,24 +36,27 @@ public partial interface IGameCtnMediaShootParams : IClassVersion<global::GBX.NE
     global::GBX.NET.Engines.Game.CGameCtnMediaShootParams.EStereo3d Stereo3d { get; set; }
     int VideoFps { get; set; }
 }
-
-public partial interface IGameCtnMediaShootParamsTMF : IGameCtnMediaShootParams
+public partial interface IGameCtnMediaShootParams : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaShootParams>, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers3
 {
 }
 
-public partial interface IGameCtnMediaShootParamsMP3 : IGameCtnMediaShootParams, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers1
+public partial interface IGameCtnMediaShootParamsTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaShootParams>, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers3
 {
 }
 
-public partial interface IGameCtnMediaShootParamsTMT : IGameCtnMediaShootParams, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers1
+public partial interface IGameCtnMediaShootParamsMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaShootParams>, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers3
 {
 }
 
-public partial interface IGameCtnMediaShootParamsMP4 : IGameCtnMediaShootParams, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers2
+public partial interface IGameCtnMediaShootParamsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaShootParams>, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers3
 {
 }
 
-public partial interface IGameCtnMediaShootParamsTM2020 : IGameCtnMediaShootParams, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers2
+public partial interface IGameCtnMediaShootParamsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaShootParams>, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers3
+{
+}
+
+public partial interface IGameCtnMediaShootParamsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaShootParams>, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaShootParamsMembers3
 {
 }
 

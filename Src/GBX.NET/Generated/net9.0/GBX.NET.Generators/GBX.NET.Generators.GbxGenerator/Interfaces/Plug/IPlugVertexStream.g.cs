@@ -4,64 +4,68 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVertexStreamMembers1 : global::GBX.NET.Interfaces.Plug.IPlugVertexStream
+public interface IPlugVertexStreamMembers1
 {
     bool CompressLocalFloat3 { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVertexStreamMembers2<T0> : global::GBX.NET.Interfaces.Plug.IPlugVertexStream where T0 : class
+public interface IPlugVertexStreamMembers2<T0> where T0 : class
 {
-    new T0? StreamModel
+    T0? StreamModel
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVertexStream)this).StreamModel);
         set => ((global::GBX.NET.Engines.Plug.CPlugVertexStream)this).StreamModel = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugVertexStream node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IPlugVertexStream : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVertexStream>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVertexStreamMembers3
 {
     global::GBX.NET.Engines.Plug.CPlugVertexStream.DataDecl[]? DataDecls { get; set; }
     uint Flags { get; set; }
+    int VertexCount { get; set; }
+}
+public partial interface IPlugVertexStream : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVertexStream>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers3
+{
     global::GBX.NET.Interfaces.Plug.IPlugVertexStream? StreamModel
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugVertexStream?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVertexStream)this).StreamModel);
         set => ((global::GBX.NET.Engines.Plug.CPlugVertexStream)this).StreamModel = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugVertexStream node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    int VertexCount { get; set; }
 }
 
-public partial interface IPlugVertexStreamTMSX : IPlugVertexStream, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamTMSX>
+public partial interface IPlugVertexStreamTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVertexStream>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamTMSX>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers3
 {
 }
 
-public partial interface IPlugVertexStreamTMNESWC : IPlugVertexStream, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamTMNESWC>
+public partial interface IPlugVertexStreamTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVertexStream>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers3
 {
 }
 
-public partial interface IPlugVertexStreamTMU : IPlugVertexStream, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamTMU>
+public partial interface IPlugVertexStreamTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVertexStream>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamTMU>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers3
 {
 }
 
-public partial interface IPlugVertexStreamVSK5 : IPlugVertexStream, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamVSK5>
+public partial interface IPlugVertexStreamVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVertexStream>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamVSK5>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers3
 {
 }
 
-public partial interface IPlugVertexStreamTMF : IPlugVertexStream, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamTMF>
+public partial interface IPlugVertexStreamTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVertexStream>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamTMF>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers3
 {
 }
 
-public partial interface IPlugVertexStreamMP3 : IPlugVertexStream, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers1, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMP3>
+public partial interface IPlugVertexStreamMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVertexStream>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers1, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMP3>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers3
 {
 }
 
-public partial interface IPlugVertexStreamTMT : IPlugVertexStream, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamTMT>
+public partial interface IPlugVertexStreamTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVertexStream>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamTMT>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers3
 {
 }
 
-public partial interface IPlugVertexStreamMP4 : IPlugVertexStream, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers1, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMP4>
+public partial interface IPlugVertexStreamMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVertexStream>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers1, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMP4>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers3
 {
 }
 
-public partial interface IPlugVertexStreamTM2020 : IPlugVertexStream, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers1, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamTM2020>
+public partial interface IPlugVertexStreamTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVertexStream>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers1, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers2<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVertexStreamMembers3
 {
 }
 

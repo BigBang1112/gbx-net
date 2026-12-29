@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockUnitInfoMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfo where T0 : class
+public interface IGameCtnBlockUnitInfoMembers1<T0> where T0 : class
 {
     T0? BottomClip { get; set; }
     Direction? BottomClipDir { get; set; }
@@ -12,7 +12,7 @@ public interface IGameCtnBlockUnitInfoMembers1<T0> : global::GBX.NET.Interfaces.
     Direction? TopClipDir { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockUnitInfoMembers2<T0> : global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfo where T0 : class
+public interface IGameCtnBlockUnitInfoMembers2<T0> where T0 : class
 {
     T0? PylonEast { get; set; }
     T0? PylonNorth { get; set; }
@@ -20,83 +20,87 @@ public interface IGameCtnBlockUnitInfoMembers2<T0> : global::GBX.NET.Interfaces.
     T0? PylonWest { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockUnitInfoMembers3<T0> : global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfo where T0 : class
+public interface IGameCtnBlockUnitInfoMembers3<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? Clips { get; set; }
+    IReadOnlyList<T0>? Clips { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockUnitInfoMembers4 : global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfo
+public interface IGameCtnBlockUnitInfoMembers4
 {
     int AcceptPylons { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockUnitInfoMembers5 : global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfo
+public interface IGameCtnBlockUnitInfoMembers5
 {
     bool Underground { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockUnitInfoMembers6<T0> : global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfo where T0 : class
+public interface IGameCtnBlockUnitInfoMembers6<T0> where T0 : class
 {
     global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo.ReplacementDir MultiDir { get; set; }
     T0? ReplacementBlockInfo { get; set; }
     string? ReplacementId { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockUnitInfoMembers7 : global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfo
+public interface IGameCtnBlockUnitInfoMembers7
 {
     string? TerrainModifierId { get; set; }
 }
-public partial interface IGameCtnBlockUnitInfo : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnBlockUnitInfoMembers8
 {
-    IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClip>? Clips { get; set; }
     Direction Dir { get; set; }
     int Frontier { get; set; }
     int PlacePylons { get; set; }
     Int3 RelativeOffset { get; set; }
     string? Surface { get; set; }
 }
+public partial interface IGameCtnBlockUnitInfo : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers8
+{
+    IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClip>? Clips { get; set; }
+}
 
-public partial interface IGameCtnBlockUnitInfoTM10 : IGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTM10>
+public partial interface IGameCtnBlockUnitInfoTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTM10>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers8
 {
 }
 
-public partial interface IGameCtnBlockUnitInfoTMPU : IGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMPU>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5
+public partial interface IGameCtnBlockUnitInfoTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMPU>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers8
 {
 }
 
-public partial interface IGameCtnBlockUnitInfoTMSX : IGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMSX>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers6<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMSX>
+public partial interface IGameCtnBlockUnitInfoTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMSX>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers6<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMSX>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers8
 {
 }
 
-public partial interface IGameCtnBlockUnitInfoTMNESWC : IGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers6<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMNESWC>
+public partial interface IGameCtnBlockUnitInfoTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers6<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers8
 {
 }
 
-public partial interface IGameCtnBlockUnitInfoTMU : IGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMU>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers6<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMU>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7
+public partial interface IGameCtnBlockUnitInfoTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMU>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers6<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMU>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers8
 {
 }
 
-public partial interface IGameCtnBlockUnitInfoVSK5 : IGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers6<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7
+public partial interface IGameCtnBlockUnitInfoVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers6<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers8
 {
 }
 
-public partial interface IGameCtnBlockUnitInfoTMF : IGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMF>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers6<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMF>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7
+public partial interface IGameCtnBlockUnitInfoTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMF>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers6<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMF>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers8
 {
 }
 
-public partial interface IGameCtnBlockUnitInfoMP3 : IGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipMP3>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers2<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoPylonMP3>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipMP3>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7
+public partial interface IGameCtnBlockUnitInfoMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipMP3>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers2<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoPylonMP3>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipMP3>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers8
 {
 }
 
-public partial interface IGameCtnBlockUnitInfoTMT : IGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers2<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoPylonTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7
+public partial interface IGameCtnBlockUnitInfoTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers2<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoPylonTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers8
 {
 }
 
-public partial interface IGameCtnBlockUnitInfoMP4 : IGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers2<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoPylonMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7
+public partial interface IGameCtnBlockUnitInfoMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers2<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoPylonMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers8
 {
 }
 
-public partial interface IGameCtnBlockUnitInfoTM2020 : IGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers2<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoPylonTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7
+public partial interface IGameCtnBlockUnitInfoTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers2<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoPylonTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers3<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers4, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers5, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers7, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMembers8
 {
     IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTM2020>? ClipsBottom { get; set; }
     IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoClipTM2020>? ClipsEast { get; set; }

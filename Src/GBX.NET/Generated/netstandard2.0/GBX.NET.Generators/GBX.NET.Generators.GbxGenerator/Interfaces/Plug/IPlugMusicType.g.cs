@@ -5,58 +5,51 @@ namespace GBX.NET.Interfaces.Plug;
 
 public partial interface IPlugMusicType : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusicType>, global::GBX.NET.Interfaces.Plug.IPlugSound
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IPlugMusicTypeTM10 : IPlugMusicType, global::GBX.NET.Interfaces.Plug.IPlugSoundTM10
+public partial interface IPlugMusicTypeTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusicType>, global::GBX.NET.Interfaces.Plug.IPlugSoundTM10
 {
     new bool IsLooping { get; set; }
 }
 
-public partial interface IPlugMusicTypeTMPU : IPlugMusicType, global::GBX.NET.Interfaces.Plug.IPlugSoundTMPU
+public partial interface IPlugMusicTypeTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusicType>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMPU
 {
     new bool IsLooping { get; set; }
 }
 
-public partial interface IPlugMusicTypeTMSX : IPlugMusicType, global::GBX.NET.Interfaces.Plug.IPlugSoundTMSX
+public partial interface IPlugMusicTypeTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusicType>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMSX
 {
 }
 
-public partial interface IPlugMusicTypeTMNESWC : IPlugMusicType, global::GBX.NET.Interfaces.Plug.IPlugSoundTMNESWC
+public partial interface IPlugMusicTypeTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusicType>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMNESWC
 {
 }
 
-public partial interface IPlugMusicTypeTMU : IPlugMusicType, global::GBX.NET.Interfaces.Plug.IPlugSoundTMU
+public partial interface IPlugMusicTypeTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusicType>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMU
 {
 }
 
-public partial interface IPlugMusicTypeVSK5 : IPlugMusicType, global::GBX.NET.Interfaces.Plug.IPlugSoundVSK5
+public partial interface IPlugMusicTypeVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusicType>, global::GBX.NET.Interfaces.Plug.IPlugSoundVSK5
 {
 }
 
-public partial interface IPlugMusicTypeTMF : IPlugMusicType, global::GBX.NET.Interfaces.Plug.IPlugSoundTMF
+public partial interface IPlugMusicTypeTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusicType>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMF
 {
 }
 
-public partial interface IPlugMusicTypeMP3 : IPlugMusicType, global::GBX.NET.Interfaces.Plug.IPlugSoundMP3
+public partial interface IPlugMusicTypeMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusicType>, global::GBX.NET.Interfaces.Plug.IPlugSoundMP3
 {
 }
 
-public partial interface IPlugMusicTypeTMT : IPlugMusicType, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT
+public partial interface IPlugMusicTypeTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusicType>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT
 {
 }
 
-public partial interface IPlugMusicTypeMP4 : IPlugMusicType, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4
+public partial interface IPlugMusicTypeMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusicType>, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4
 {
 }
 
-public partial interface IPlugMusicTypeTM2020 : IPlugMusicType, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020
+public partial interface IPlugMusicTypeTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusicType>, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020
 {
 }
 

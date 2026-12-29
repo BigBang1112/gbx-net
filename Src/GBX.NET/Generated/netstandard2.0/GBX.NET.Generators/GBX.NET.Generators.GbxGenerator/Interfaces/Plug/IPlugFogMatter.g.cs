@@ -7,19 +7,19 @@ public partial interface IPlugFogMatter : IClassVersion<global::GBX.NET.Engines.
 {
 }
 
-public partial interface IPlugFogMatterMP3 : IPlugFogMatter
+public partial interface IPlugFogMatterMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFogMatter>
 {
 }
 
-public partial interface IPlugFogMatterTMT : IPlugFogMatter
+public partial interface IPlugFogMatterTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFogMatter>
 {
 }
 
-public partial interface IPlugFogMatterMP4 : IPlugFogMatter
+public partial interface IPlugFogMatterMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFogMatter>
 {
 }
 
-public partial interface IPlugFogMatterTM2020 : IPlugFogMatter
+public partial interface IPlugFogMatterTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFogMatter>
 {
 }
 

@@ -7,39 +7,39 @@ public partial interface IPlugIndexBuffer : IClassVersion<global::GBX.NET.Engine
 {
 }
 
-public partial interface IPlugIndexBufferTMSX : IPlugIndexBuffer
+public partial interface IPlugIndexBufferTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugIndexBuffer>
 {
 }
 
-public partial interface IPlugIndexBufferTMNESWC : IPlugIndexBuffer
+public partial interface IPlugIndexBufferTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugIndexBuffer>
 {
 }
 
-public partial interface IPlugIndexBufferTMU : IPlugIndexBuffer
+public partial interface IPlugIndexBufferTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugIndexBuffer>
 {
 }
 
-public partial interface IPlugIndexBufferVSK5 : IPlugIndexBuffer
+public partial interface IPlugIndexBufferVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugIndexBuffer>
 {
 }
 
-public partial interface IPlugIndexBufferTMF : IPlugIndexBuffer
+public partial interface IPlugIndexBufferTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugIndexBuffer>
 {
 }
 
-public partial interface IPlugIndexBufferMP3 : IPlugIndexBuffer
+public partial interface IPlugIndexBufferMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugIndexBuffer>
 {
 }
 
-public partial interface IPlugIndexBufferTMT : IPlugIndexBuffer
+public partial interface IPlugIndexBufferTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugIndexBuffer>
 {
 }
 
-public partial interface IPlugIndexBufferMP4 : IPlugIndexBuffer
+public partial interface IPlugIndexBufferMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugIndexBuffer>
 {
 }
 
-public partial interface IPlugIndexBufferTM2020 : IPlugIndexBuffer
+public partial interface IPlugIndexBufferTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugIndexBuffer>
 {
 }
 

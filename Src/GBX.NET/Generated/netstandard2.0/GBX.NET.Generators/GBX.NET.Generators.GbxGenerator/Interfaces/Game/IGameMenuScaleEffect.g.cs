@@ -3,15 +3,9 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameMenuScaleEffect : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuScaleEffect>, global::GBX.NET.Interfaces.Control.IControlEffect
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameMenuScaleEffectMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     bool AllowDecalage { get; set; }
     bool AllowHideBeforeEffect { get; set; }
     float DownBorderScale { get; set; }
@@ -25,32 +19,35 @@ public partial interface IGameMenuScaleEffect : IClassVersion<global::GBX.NET.En
     float Shift { get; set; }
     float UpBorderScale { get; set; }
 }
-
-public partial interface IGameMenuScaleEffectTMSX : IGameMenuScaleEffect, global::GBX.NET.Interfaces.Control.IControlEffectTMSX
+public partial interface IGameMenuScaleEffect : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuScaleEffect>, global::GBX.NET.Interfaces.Control.IControlEffect, global::GBX.NET.Interfaces.Game.IGameMenuScaleEffectMembers1
 {
 }
 
-public partial interface IGameMenuScaleEffectTMNESWC : IGameMenuScaleEffect, global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC
+public partial interface IGameMenuScaleEffectTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuScaleEffect>, global::GBX.NET.Interfaces.Control.IControlEffectTMSX, global::GBX.NET.Interfaces.Game.IGameMenuScaleEffectMembers1
 {
 }
 
-public partial interface IGameMenuScaleEffectTMU : IGameMenuScaleEffect, global::GBX.NET.Interfaces.Control.IControlEffectTMU
+public partial interface IGameMenuScaleEffectTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuScaleEffect>, global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC, global::GBX.NET.Interfaces.Game.IGameMenuScaleEffectMembers1
 {
 }
 
-public partial interface IGameMenuScaleEffectVSK5 : IGameMenuScaleEffect, global::GBX.NET.Interfaces.Control.IControlEffectVSK5
+public partial interface IGameMenuScaleEffectTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuScaleEffect>, global::GBX.NET.Interfaces.Control.IControlEffectTMU, global::GBX.NET.Interfaces.Game.IGameMenuScaleEffectMembers1
 {
 }
 
-public partial interface IGameMenuScaleEffectTMF : IGameMenuScaleEffect, global::GBX.NET.Interfaces.Control.IControlEffectTMF
+public partial interface IGameMenuScaleEffectVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuScaleEffect>, global::GBX.NET.Interfaces.Control.IControlEffectVSK5, global::GBX.NET.Interfaces.Game.IGameMenuScaleEffectMembers1
 {
 }
 
-public partial interface IGameMenuScaleEffectTMT : IGameMenuScaleEffect, global::GBX.NET.Interfaces.Control.IControlEffectTMT
+public partial interface IGameMenuScaleEffectTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuScaleEffect>, global::GBX.NET.Interfaces.Control.IControlEffectTMF, global::GBX.NET.Interfaces.Game.IGameMenuScaleEffectMembers1
 {
 }
 
-public partial interface IGameMenuScaleEffectMP4 : IGameMenuScaleEffect, global::GBX.NET.Interfaces.Control.IControlEffectMP4
+public partial interface IGameMenuScaleEffectTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuScaleEffect>, global::GBX.NET.Interfaces.Control.IControlEffectTMT, global::GBX.NET.Interfaces.Game.IGameMenuScaleEffectMembers1
+{
+}
+
+public partial interface IGameMenuScaleEffectMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuScaleEffect>, global::GBX.NET.Interfaces.Control.IControlEffectMP4, global::GBX.NET.Interfaces.Game.IGameMenuScaleEffectMembers1
 {
 }
 

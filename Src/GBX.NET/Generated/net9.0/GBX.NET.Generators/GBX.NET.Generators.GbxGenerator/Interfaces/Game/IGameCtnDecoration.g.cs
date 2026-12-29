@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameCtnDecoration where T0 : class
+public interface IGameCtnDecorationMembers1<T0> where T0 : class
 {
     string? DecorationZoneFrontierId { get; set; }
     bool IsWaterOutsidePlayField { get; set; }
@@ -16,12 +16,12 @@ public interface IGameCtnDecorationMembers1<T0> : global::GBX.NET.Interfaces.Gam
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnDecoration
+public interface IGameCtnDecorationMembers2
 {
     global::GBX.NET.Engines.Game.CGameCtnDecorationMaterialModifiers? DecoMaterialModifiers { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationMembers3<T0> : global::GBX.NET.Interfaces.Game.IGameCtnDecoration where T0 : class
+public interface IGameCtnDecorationMembers3<T0> where T0 : class
 {
     T0? DecoratorSolidWarp
     {
@@ -30,7 +30,7 @@ public interface IGameCtnDecorationMembers3<T0> : global::GBX.NET.Interfaces.Gam
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationMembers4<T0, T1, T2> : global::GBX.NET.Interfaces.Game.IGameCtnDecoration where T0 : class where T1 : class where T2 : class
+public interface IGameCtnDecorationMembers4<T0, T1, T2> where T0 : class where T1 : class where T2 : class
 {
     T0? DecoAudio
     {
@@ -49,7 +49,7 @@ public interface IGameCtnDecorationMembers4<T0, T1, T2> : global::GBX.NET.Interf
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationMembers5<T0> : global::GBX.NET.Interfaces.Game.IGameCtnDecoration where T0 : class
+public interface IGameCtnDecorationMembers5<T0> where T0 : class
 {
     T0? DecoAudioAmbient
     {
@@ -58,7 +58,7 @@ public interface IGameCtnDecorationMembers5<T0> : global::GBX.NET.Interfaces.Gam
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationMembers6<T0> : global::GBX.NET.Interfaces.Game.IGameCtnDecoration where T0 : class
+public interface IGameCtnDecorationMembers6<T0> where T0 : class
 {
     T0? TerrainModifierBase
     {
@@ -73,56 +73,49 @@ public interface IGameCtnDecorationMembers6<T0> : global::GBX.NET.Interfaces.Gam
 }
 public partial interface IGameCtnDecoration : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecoration>, global::GBX.NET.Interfaces.GameData.IGameCtnCollector
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameCtnDecorationTM10 : IGameCtnDecoration, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTM10
+public partial interface IGameCtnDecorationTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecoration>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTM10
 {
 }
 
-public partial interface IGameCtnDecorationTMPU : IGameCtnDecoration, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMPU
+public partial interface IGameCtnDecorationTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecoration>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMPU
 {
 }
 
-public partial interface IGameCtnDecorationTMSX : IGameCtnDecoration, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMSX, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioTMSX, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodTMSX, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeTMSX>
+public partial interface IGameCtnDecorationTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecoration>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMSX, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioTMSX, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodTMSX, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeTMSX>
 {
 }
 
-public partial interface IGameCtnDecorationTMNESWC : IGameCtnDecoration, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeTMNESWC>
+public partial interface IGameCtnDecorationTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecoration>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeTMNESWC>
 {
 }
 
-public partial interface IGameCtnDecorationTMU : IGameCtnDecoration, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMU, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidTMU>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioTMU, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodTMU, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeTMU>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers6<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierTMU>
+public partial interface IGameCtnDecorationTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecoration>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMU, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidTMU>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioTMU, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodTMU, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeTMU>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers6<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierTMU>
 {
 }
 
-public partial interface IGameCtnDecorationVSK5 : IGameCtnDecoration, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorVSK5, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioVSK5, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodVSK5, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers6<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierVSK5>
+public partial interface IGameCtnDecorationVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecoration>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorVSK5, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioVSK5, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodVSK5, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers6<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierVSK5>
 {
 }
 
-public partial interface IGameCtnDecorationTMF : IGameCtnDecoration, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMF, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidTMF>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioTMF, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodTMF, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeTMF>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers6<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierTMF>
+public partial interface IGameCtnDecorationTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecoration>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMF, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidTMF>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioTMF, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodTMF, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeTMF>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers6<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierTMF>
 {
 }
 
-public partial interface IGameCtnDecorationMP3 : IGameCtnDecoration, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorMP3, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMP3, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMP3, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers6<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMP3>
+public partial interface IGameCtnDecorationMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecoration>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorMP3, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMP3, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMP3, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers6<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMP3>
 {
 }
 
-public partial interface IGameCtnDecorationTMT : IGameCtnDecoration, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMT, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioTMT, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodTMT, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers5<global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers6<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierTMT>
+public partial interface IGameCtnDecorationTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecoration>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMT, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioTMT, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodTMT, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers5<global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers6<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierTMT>
 {
 }
 
-public partial interface IGameCtnDecorationMP4 : IGameCtnDecoration, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorMP4, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMP4, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMP4, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers5<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers6<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMP4>
+public partial interface IGameCtnDecorationMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecoration>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorMP4, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioMP4, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMP4, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers5<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers6<global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMP4>
 {
 }
 
-public partial interface IGameCtnDecorationTM2020 : IGameCtnDecoration, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTM2020, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioTM2020, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodTM2020, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers5<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>
+public partial interface IGameCtnDecorationTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecoration>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTM2020, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers3<global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers4<global::GBX.NET.Interfaces.Game.IGameCtnDecorationAudioTM2020, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodTM2020, global::GBX.NET.Interfaces.Game.IGameCtnDecorationSizeTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMembers5<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>
 {
     global::GBX.NET.Interfaces.Game.IGameCtnChallengeTM2020? DecoMap
     {

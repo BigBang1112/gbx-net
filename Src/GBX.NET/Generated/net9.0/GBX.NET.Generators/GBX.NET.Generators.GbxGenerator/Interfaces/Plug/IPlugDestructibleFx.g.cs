@@ -7,7 +7,7 @@ public partial interface IPlugDestructibleFx : IClassVersion<global::GBX.NET.Eng
 {
 }
 
-public partial interface IPlugDestructibleFxTM2020 : IPlugDestructibleFx
+public partial interface IPlugDestructibleFxTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDestructibleFx>
 {
 }
 

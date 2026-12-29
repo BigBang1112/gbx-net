@@ -3,25 +3,29 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCampaignPlayerScores : IClassVersion<global::GBX.NET.Engines.Game.CGameCampaignPlayerScores>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCampaignPlayerScoresMembers1
 {
     string? CampaignId { get; set; }
     global::GBX.NET.Engines.Game.CGameCampaignPlayerScores.SGameModeScores[]? GameModeScores { get; set; }
 }
-
-public partial interface IGameCampaignPlayerScoresTMF : IGameCampaignPlayerScores
+public partial interface IGameCampaignPlayerScores : IClassVersion<global::GBX.NET.Engines.Game.CGameCampaignPlayerScores>, global::GBX.NET.Interfaces.Game.IGameCampaignPlayerScoresMembers1
 {
 }
 
-public partial interface IGameCampaignPlayerScoresMP3 : IGameCampaignPlayerScores
+public partial interface IGameCampaignPlayerScoresTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCampaignPlayerScores>, global::GBX.NET.Interfaces.Game.IGameCampaignPlayerScoresMembers1
 {
 }
 
-public partial interface IGameCampaignPlayerScoresTMT : IGameCampaignPlayerScores
+public partial interface IGameCampaignPlayerScoresMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCampaignPlayerScores>, global::GBX.NET.Interfaces.Game.IGameCampaignPlayerScoresMembers1
 {
 }
 
-public partial interface IGameCampaignPlayerScoresMP4 : IGameCampaignPlayerScores
+public partial interface IGameCampaignPlayerScoresTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCampaignPlayerScores>, global::GBX.NET.Interfaces.Game.IGameCampaignPlayerScoresMembers1
+{
+}
+
+public partial interface IGameCampaignPlayerScoresMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCampaignPlayerScores>, global::GBX.NET.Interfaces.Game.IGameCampaignPlayerScoresMembers1
 {
 }
 

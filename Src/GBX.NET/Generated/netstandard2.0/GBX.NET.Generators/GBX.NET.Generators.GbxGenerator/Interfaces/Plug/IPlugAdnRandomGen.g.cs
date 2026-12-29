@@ -7,11 +7,11 @@ public partial interface IPlugAdnRandomGen : IClassVersion<global::GBX.NET.Engin
 {
 }
 
-public partial interface IPlugAdnRandomGenMP4 : IPlugAdnRandomGen
+public partial interface IPlugAdnRandomGenMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAdnRandomGen>
 {
 }
 
-public partial interface IPlugAdnRandomGenTM2020 : IPlugAdnRandomGen
+public partial interface IPlugAdnRandomGenTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAdnRandomGen>
 {
 }
 

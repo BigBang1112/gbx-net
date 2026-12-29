@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCameraRace3ModelMembers1 : global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace3Model
+public interface IPlugVehicleCameraRace3ModelMembers1
 {
     float AirSpawn_VelY0 { get; set; }
     float AirSpawn_VelY1 { get; set; }
@@ -12,15 +12,9 @@ public interface IPlugVehicleCameraRace3ModelMembers1 : global::GBX.NET.Interfac
     float HelicopterCameraSlerpRoll { get; set; }
     float VehiclePitchCoef { get; set; }
 }
-public partial interface IPlugVehicleCameraRace3Model : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRace3Model>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModel
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehicleCameraRace3ModelMembers2
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     float ConstantFlyingLookDownFactor { get; set; }
     float DefaultFov { get; set; }
     float EventBurningLookAtFactorDelta { get; set; }
@@ -94,20 +88,23 @@ public partial interface IPlugVehicleCameraRace3Model : IClassVersion<global::GB
     int StateFlyingRadiusTimeUp { get; set; }
     float Up { get; set; }
 }
-
-public partial interface IPlugVehicleCameraRace3ModelMP3 : IPlugVehicleCameraRace3Model
+public partial interface IPlugVehicleCameraRace3Model : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRace3Model>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModel, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace3ModelMembers2
 {
 }
 
-public partial interface IPlugVehicleCameraRace3ModelTMT : IPlugVehicleCameraRace3Model, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTMT
+public partial interface IPlugVehicleCameraRace3ModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRace3Model>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace3ModelMembers2
 {
 }
 
-public partial interface IPlugVehicleCameraRace3ModelMP4 : IPlugVehicleCameraRace3Model, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace3ModelMembers1
+public partial interface IPlugVehicleCameraRace3ModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRace3Model>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTMT, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace3ModelMembers2
 {
 }
 
-public partial interface IPlugVehicleCameraRace3ModelTM2020 : IPlugVehicleCameraRace3Model, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace3ModelMembers1
+public partial interface IPlugVehicleCameraRace3ModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRace3Model>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace3ModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace3ModelMembers2
+{
+}
+
+public partial interface IPlugVehicleCameraRace3ModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRace3Model>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace3ModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace3ModelMembers2
 {
 }
 

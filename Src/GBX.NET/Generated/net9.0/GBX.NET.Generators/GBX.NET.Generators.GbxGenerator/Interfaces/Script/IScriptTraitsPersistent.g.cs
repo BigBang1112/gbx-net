@@ -7,19 +7,19 @@ public partial interface IScriptTraitsPersistent : IClassVersion<global::GBX.NET
 {
 }
 
-public partial interface IScriptTraitsPersistentMP3 : IScriptTraitsPersistent
+public partial interface IScriptTraitsPersistentMP3 : IClassVersion<global::GBX.NET.Engines.Script.CScriptTraitsPersistent>
 {
 }
 
-public partial interface IScriptTraitsPersistentTMT : IScriptTraitsPersistent
+public partial interface IScriptTraitsPersistentTMT : IClassVersion<global::GBX.NET.Engines.Script.CScriptTraitsPersistent>
 {
 }
 
-public partial interface IScriptTraitsPersistentMP4 : IScriptTraitsPersistent
+public partial interface IScriptTraitsPersistentMP4 : IClassVersion<global::GBX.NET.Engines.Script.CScriptTraitsPersistent>
 {
 }
 
-public partial interface IScriptTraitsPersistentTM2020 : IScriptTraitsPersistent
+public partial interface IScriptTraitsPersistentTM2020 : IClassVersion<global::GBX.NET.Engines.Script.CScriptTraitsPersistent>
 {
 }
 

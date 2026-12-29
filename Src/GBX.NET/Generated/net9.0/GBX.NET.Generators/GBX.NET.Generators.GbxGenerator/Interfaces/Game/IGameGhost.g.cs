@@ -4,60 +4,64 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameGhostMembers1 : global::GBX.NET.Interfaces.Game.IGameGhost
+public interface IGameGhostMembers1
 {
     uint? SavedMobilClassId { get; set; }
 }
-public partial interface IGameGhost : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameGhostMembers2
 {
     global::GBX.NET.Engines.Game.CGameGhost.Data SampleData { get; }
 }
-
-public partial interface IGameGhostTM10 : IGameGhost
+public partial interface IGameGhost : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMembers2
 {
 }
 
-public partial interface IGameGhostTMPU : IGameGhost
+public partial interface IGameGhostTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMembers2
 {
 }
 
-public partial interface IGameGhostTMS : IGameGhost, global::GBX.NET.Interfaces.Game.IGameGhostMembers1
+public partial interface IGameGhostTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMembers2
 {
 }
 
-public partial interface IGameGhostTMSX : IGameGhost, global::GBX.NET.Interfaces.Game.IGameGhostMembers1
+public partial interface IGameGhostTMS : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMembers1, global::GBX.NET.Interfaces.Game.IGameGhostMembers2
 {
 }
 
-public partial interface IGameGhostTMNESWC : IGameGhost, global::GBX.NET.Interfaces.Game.IGameGhostMembers1
+public partial interface IGameGhostTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMembers1, global::GBX.NET.Interfaces.Game.IGameGhostMembers2
 {
 }
 
-public partial interface IGameGhostTMU : IGameGhost
+public partial interface IGameGhostTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMembers1, global::GBX.NET.Interfaces.Game.IGameGhostMembers2
 {
 }
 
-public partial interface IGameGhostVSK5 : IGameGhost
+public partial interface IGameGhostTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMembers2
 {
 }
 
-public partial interface IGameGhostTMF : IGameGhost
+public partial interface IGameGhostVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMembers2
 {
 }
 
-public partial interface IGameGhostMP3 : IGameGhost
+public partial interface IGameGhostTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMembers2
 {
 }
 
-public partial interface IGameGhostTMT : IGameGhost
+public partial interface IGameGhostMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMembers2
 {
 }
 
-public partial interface IGameGhostMP4 : IGameGhost
+public partial interface IGameGhostTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMembers2
 {
 }
 
-public partial interface IGameGhostTM2020 : IGameGhost
+public partial interface IGameGhostMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMembers2
+{
+}
+
+public partial interface IGameGhostTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameGhost>, global::GBX.NET.Interfaces.Game.IGameGhostMembers2
 {
 }
 

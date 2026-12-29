@@ -4,41 +4,45 @@
 namespace GBX.NET.Interfaces.GameData;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameObjectModelMembers1<T0, T1, T2> : global::GBX.NET.Interfaces.GameData.IGameObjectModel where T0 : class where T1 : class where T2 : class
+public interface IGameObjectModelMembers1<T0, T1, T2> where T0 : class where T1 : class where T2 : class
 {
-    new T0? Phy
+    T0? Phy
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.GameData.CGameObjectModel)this).Phy);
         set => ((global::GBX.NET.Engines.GameData.CGameObjectModel)this).Phy = value is null ? null : value is global::GBX.NET.Engines.GameData.CGameObjectPhyModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? SlaveHealDome
+    T1? SlaveHealDome
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.GameData.CGameObjectModel)this).SlaveHealDome);
         set => ((global::GBX.NET.Engines.GameData.CGameObjectModel)this).SlaveHealDome = value is null ? null : value is global::GBX.NET.Engines.GameData.CGameObjectModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? SlaveShieldDome
+    T1? SlaveShieldDome
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.GameData.CGameObjectModel)this).SlaveShieldDome);
         set => ((global::GBX.NET.Engines.GameData.CGameObjectModel)this).SlaveShieldDome = value is null ? null : value is global::GBX.NET.Engines.GameData.CGameObjectModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T2? Vis
+    T2? Vis
     {
         get => (T2?)(object?)(((global::GBX.NET.Engines.GameData.CGameObjectModel)this).Vis);
         set => ((global::GBX.NET.Engines.GameData.CGameObjectModel)this).Vis = value is null ? null : value is global::GBX.NET.Engines.GameData.CGameObjectVisModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IGameObjectModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameObjectModelMembers2
 {
     string? InventoryDescription { get; set; }
     global::GBX.NET.Engines.GameData.CGameObjectModel.EGameInventoryItemClass InventoryItemClass { get; set; }
     string? InventoryName { get; set; }
     int? InventoryOccupation { get; set; }
+    string? ScriptId { get; set; }
+}
+public partial interface IGameObjectModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectModel>, global::GBX.NET.Interfaces.GameData.IGameObjectModelMembers2
+{
     global::GBX.NET.Interfaces.GameData.IGameObjectPhyModel? Phy
     {
         get => (global::GBX.NET.Interfaces.GameData.IGameObjectPhyModel?)(object?)(((global::GBX.NET.Engines.GameData.CGameObjectModel)this).Phy);
         set => ((global::GBX.NET.Engines.GameData.CGameObjectModel)this).Phy = value is null ? null : value is global::GBX.NET.Engines.GameData.CGameObjectPhyModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    string? ScriptId { get; set; }
     global::GBX.NET.Interfaces.GameData.IGameObjectModel? SlaveHealDome
     {
         get => (global::GBX.NET.Interfaces.GameData.IGameObjectModel?)(object?)(((global::GBX.NET.Engines.GameData.CGameObjectModel)this).SlaveHealDome);
@@ -56,11 +60,11 @@ public partial interface IGameObjectModel : IClassVersion<global::GBX.NET.Engine
     }
 }
 
-public partial interface IGameObjectModelMP4 : IGameObjectModel, global::GBX.NET.Interfaces.GameData.IGameObjectModelMembers1<global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMP4, global::GBX.NET.Interfaces.GameData.IGameObjectModelMP4, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMP4>
+public partial interface IGameObjectModelMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectModel>, global::GBX.NET.Interfaces.GameData.IGameObjectModelMembers1<global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelMP4, global::GBX.NET.Interfaces.GameData.IGameObjectModelMP4, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMP4>, global::GBX.NET.Interfaces.GameData.IGameObjectModelMembers2
 {
 }
 
-public partial interface IGameObjectModelTM2020 : IGameObjectModel, global::GBX.NET.Interfaces.GameData.IGameObjectModelMembers1<global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelTM2020, global::GBX.NET.Interfaces.GameData.IGameObjectModelTM2020, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelTM2020>
+public partial interface IGameObjectModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectModel>, global::GBX.NET.Interfaces.GameData.IGameObjectModelMembers1<global::GBX.NET.Interfaces.GameData.IGameObjectPhyModelTM2020, global::GBX.NET.Interfaces.GameData.IGameObjectModelTM2020, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelTM2020>, global::GBX.NET.Interfaces.GameData.IGameObjectModelMembers2
 {
 }
 

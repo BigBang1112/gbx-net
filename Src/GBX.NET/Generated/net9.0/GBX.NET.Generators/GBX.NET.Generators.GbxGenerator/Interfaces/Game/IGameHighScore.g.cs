@@ -4,11 +4,12 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameHighScoreMembers1 : global::GBX.NET.Interfaces.Game.IGameHighScore
+public interface IGameHighScoreMembers1
 {
     string? GhostUrl { get; set; }
 }
-public partial interface IGameHighScore : IClassVersion<global::GBX.NET.Engines.Game.CGameHighScore>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameHighScoreMembers2
 {
     int Count { get; set; }
     string? Name { get; set; }
@@ -16,20 +17,23 @@ public partial interface IGameHighScore : IClassVersion<global::GBX.NET.Engines.
     string? Score { get; set; }
     int Time { get; set; }
 }
-
-public partial interface IGameHighScoreTMF : IGameHighScore
+public partial interface IGameHighScore : IClassVersion<global::GBX.NET.Engines.Game.CGameHighScore>, global::GBX.NET.Interfaces.Game.IGameHighScoreMembers2
 {
 }
 
-public partial interface IGameHighScoreMP3 : IGameHighScore, global::GBX.NET.Interfaces.Game.IGameHighScoreMembers1
+public partial interface IGameHighScoreTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameHighScore>, global::GBX.NET.Interfaces.Game.IGameHighScoreMembers2
 {
 }
 
-public partial interface IGameHighScoreTMT : IGameHighScore, global::GBX.NET.Interfaces.Game.IGameHighScoreMembers1
+public partial interface IGameHighScoreMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameHighScore>, global::GBX.NET.Interfaces.Game.IGameHighScoreMembers1, global::GBX.NET.Interfaces.Game.IGameHighScoreMembers2
 {
 }
 
-public partial interface IGameHighScoreMP4 : IGameHighScore, global::GBX.NET.Interfaces.Game.IGameHighScoreMembers1
+public partial interface IGameHighScoreTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameHighScore>, global::GBX.NET.Interfaces.Game.IGameHighScoreMembers1, global::GBX.NET.Interfaces.Game.IGameHighScoreMembers2
+{
+}
+
+public partial interface IGameHighScoreMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameHighScore>, global::GBX.NET.Interfaces.Game.IGameHighScoreMembers1, global::GBX.NET.Interfaces.Game.IGameHighScoreMembers2
 {
 }
 

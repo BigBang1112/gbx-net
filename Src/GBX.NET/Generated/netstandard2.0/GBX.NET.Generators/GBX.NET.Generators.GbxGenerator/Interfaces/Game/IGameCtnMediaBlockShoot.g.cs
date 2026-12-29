@@ -3,28 +3,25 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockShoot : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockShoot>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockShootMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     TimeSingle End { get; set; }
     TimeSingle Start { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockShootTMT : IGameCtnMediaBlockShoot, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT
+public partial interface IGameCtnMediaBlockShoot : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockShoot>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockShootMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockShootMP4 : IGameCtnMediaBlockShoot, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4
+public partial interface IGameCtnMediaBlockShootTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockShoot>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockShootMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockShootTM2020 : IGameCtnMediaBlockShoot, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020
+public partial interface IGameCtnMediaBlockShootMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockShoot>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockShootMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockShootTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockShoot>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockShootMembers1
 {
 }
 

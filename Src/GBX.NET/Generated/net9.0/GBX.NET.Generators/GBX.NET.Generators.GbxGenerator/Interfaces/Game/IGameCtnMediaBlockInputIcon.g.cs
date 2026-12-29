@@ -3,30 +3,27 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockInputIcon : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockInputIcon>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockInputIconMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     string? Action { get; set; }
     Vec3 Color { get; set; }
+    bool NameShade { get; set; }
+    int[]? Pulses { get; set; }
+    bool ShowActionName { get; set; }
+}
+public partial interface IGameCtnMediaBlockInputIcon : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockInputIcon>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockInputIconMembers1
+{
     global::GBX.NET.Interfaces.Control.IControlEffectSimi? Effect
     {
         get => (global::GBX.NET.Interfaces.Control.IControlEffectSimi?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnMediaBlockInputIcon)this).Effect);
         set => ((global::GBX.NET.Engines.Game.CGameCtnMediaBlockInputIcon)this).Effect = value is null ? null : value is global::GBX.NET.Engines.Control.CControlEffectSimi node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    bool NameShade { get; set; }
-    int[]? Pulses { get; set; }
-    bool ShowActionName { get; set; }
 }
 
-public partial interface IGameCtnMediaBlockInputIconTM2020 : IGameCtnMediaBlockInputIcon, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020
+public partial interface IGameCtnMediaBlockInputIconTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockInputIcon>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockInputIconMembers1
 {
-    new global::GBX.NET.Interfaces.Control.IControlEffectSimiTM2020? Effect
+    global::GBX.NET.Interfaces.Control.IControlEffectSimiTM2020? Effect
     {
         get => (global::GBX.NET.Interfaces.Control.IControlEffectSimiTM2020?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnMediaBlockInputIcon)this).Effect);
         set => ((global::GBX.NET.Engines.Game.CGameCtnMediaBlockInputIcon)this).Effect = value is null ? null : value is global::GBX.NET.Engines.Control.CControlEffectSimi node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));

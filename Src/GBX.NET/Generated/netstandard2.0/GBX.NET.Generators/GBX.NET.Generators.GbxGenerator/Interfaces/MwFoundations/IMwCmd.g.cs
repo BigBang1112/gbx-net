@@ -7,43 +7,43 @@ public partial interface IMwCmd : IClassVersion<global::GBX.NET.Engines.MwFounda
 {
 }
 
-public partial interface IMwCmdTM10 : IMwCmd
+public partial interface IMwCmdTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmd>
 {
 }
 
-public partial interface IMwCmdTMPU : IMwCmd
+public partial interface IMwCmdTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmd>
 {
 }
 
-public partial interface IMwCmdTMSX : IMwCmd
+public partial interface IMwCmdTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmd>
 {
 }
 
-public partial interface IMwCmdTMNESWC : IMwCmd
+public partial interface IMwCmdTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmd>
 {
 }
 
-public partial interface IMwCmdTMU : IMwCmd
+public partial interface IMwCmdTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmd>
 {
 }
 
-public partial interface IMwCmdVSK5 : IMwCmd
+public partial interface IMwCmdVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmd>
 {
 }
 
-public partial interface IMwCmdTMF : IMwCmd
+public partial interface IMwCmdTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmd>
 {
 }
 
-public partial interface IMwCmdMP3 : IMwCmd
+public partial interface IMwCmdMP3 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmd>
 {
 }
 
-public partial interface IMwCmdTMT : IMwCmd
+public partial interface IMwCmdTMT : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmd>
 {
 }
 
-public partial interface IMwCmdMP4 : IMwCmd
+public partial interface IMwCmdMP4 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmd>
 {
 }
 

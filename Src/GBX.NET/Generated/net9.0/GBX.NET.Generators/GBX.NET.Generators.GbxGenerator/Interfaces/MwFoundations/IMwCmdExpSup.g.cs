@@ -5,36 +5,29 @@ namespace GBX.NET.Interfaces.MwFoundations;
 
 public partial interface IMwCmdExpSup : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpSup>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolBin
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IMwCmdExpSupTM10 : IMwCmdExpSup, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolBinTM10
+public partial interface IMwCmdExpSupTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpSup>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolBinTM10
 {
 }
 
-public partial interface IMwCmdExpSupTMPU : IMwCmdExpSup, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolBinTMPU
+public partial interface IMwCmdExpSupTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpSup>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolBinTMPU
 {
 }
 
-public partial interface IMwCmdExpSupTMSX : IMwCmdExpSup, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolBinTMSX
+public partial interface IMwCmdExpSupTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpSup>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolBinTMSX
 {
 }
 
-public partial interface IMwCmdExpSupTMNESWC : IMwCmdExpSup, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolBinTMNESWC
+public partial interface IMwCmdExpSupTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpSup>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolBinTMNESWC
 {
 }
 
-public partial interface IMwCmdExpSupTMU : IMwCmdExpSup, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolBinTMU
+public partial interface IMwCmdExpSupTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpSup>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolBinTMU
 {
 }
 
-public partial interface IMwCmdExpSupTMF : IMwCmdExpSup, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolBinTMF
+public partial interface IMwCmdExpSupTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpSup>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolBinTMF
 {
 }
 

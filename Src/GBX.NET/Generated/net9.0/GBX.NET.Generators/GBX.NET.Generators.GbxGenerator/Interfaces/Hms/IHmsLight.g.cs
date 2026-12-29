@@ -4,19 +4,19 @@
 namespace GBX.NET.Interfaces.Hms;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsLightMembers1<T0, T1> : global::GBX.NET.Interfaces.Hms.IHmsLight where T0 : class where T1 : class
+public interface IHmsLightMembers1<T0, T1> where T0 : class where T1 : class
 {
-    new T0? BitmapFlare
+    T0? BitmapFlare
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Hms.CHmsLight)this).BitmapFlare);
         set => ((global::GBX.NET.Engines.Hms.CHmsLight)this).BitmapFlare = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T0? BitmapSprite
+    T0? BitmapSprite
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Hms.CHmsLight)this).BitmapSprite);
         set => ((global::GBX.NET.Engines.Hms.CHmsLight)this).BitmapSprite = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? MainGxLight
+    T1? MainGxLight
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Hms.CHmsLight)this).MainGxLight);
         set => ((global::GBX.NET.Engines.Hms.CHmsLight)this).MainGxLight = value is null ? null : value is global::GBX.NET.Engines.Graphic.GxLight node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
@@ -41,47 +41,47 @@ public partial interface IHmsLight : IClassVersion<global::GBX.NET.Engines.Hms.C
     }
 }
 
-public partial interface IHmsLightTM10 : IHmsLight, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10, global::GBX.NET.Interfaces.Graphic.IGxLightTM10>
+public partial interface IHmsLightTM10 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLight>, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10, global::GBX.NET.Interfaces.Graphic.IGxLightTM10>
 {
 }
 
-public partial interface IHmsLightTMPU : IHmsLight, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU, global::GBX.NET.Interfaces.Graphic.IGxLightTMPU>
+public partial interface IHmsLightTMPU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLight>, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU, global::GBX.NET.Interfaces.Graphic.IGxLightTMPU>
 {
 }
 
-public partial interface IHmsLightTMSX : IHmsLight, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX, global::GBX.NET.Interfaces.Graphic.IGxLightTMSX>
+public partial interface IHmsLightTMSX : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLight>, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX, global::GBX.NET.Interfaces.Graphic.IGxLightTMSX>
 {
 }
 
-public partial interface IHmsLightTMNESWC : IHmsLight, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC, global::GBX.NET.Interfaces.Graphic.IGxLightTMNESWC>
+public partial interface IHmsLightTMNESWC : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLight>, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC, global::GBX.NET.Interfaces.Graphic.IGxLightTMNESWC>
 {
 }
 
-public partial interface IHmsLightTMU : IHmsLight, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU, global::GBX.NET.Interfaces.Graphic.IGxLightTMU>
+public partial interface IHmsLightTMU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLight>, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU, global::GBX.NET.Interfaces.Graphic.IGxLightTMU>
 {
 }
 
-public partial interface IHmsLightVSK5 : IHmsLight, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5, global::GBX.NET.Interfaces.Graphic.IGxLightVSK5>
+public partial interface IHmsLightVSK5 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLight>, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5, global::GBX.NET.Interfaces.Graphic.IGxLightVSK5>
 {
 }
 
-public partial interface IHmsLightTMF : IHmsLight, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF, global::GBX.NET.Interfaces.Graphic.IGxLightTMF>
+public partial interface IHmsLightTMF : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLight>, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF, global::GBX.NET.Interfaces.Graphic.IGxLightTMF>
 {
 }
 
-public partial interface IHmsLightMP3 : IHmsLight, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3, global::GBX.NET.Interfaces.Graphic.IGxLightMP3>
+public partial interface IHmsLightMP3 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLight>, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3, global::GBX.NET.Interfaces.Graphic.IGxLightMP3>
 {
 }
 
-public partial interface IHmsLightTMT : IHmsLight, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Graphic.IGxLightTMT>
+public partial interface IHmsLightTMT : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLight>, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Graphic.IGxLightTMT>
 {
 }
 
-public partial interface IHmsLightMP4 : IHmsLight, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Graphic.IGxLightMP4>
+public partial interface IHmsLightMP4 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLight>, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Graphic.IGxLightMP4>
 {
 }
 
-public partial interface IHmsLightTM2020 : IHmsLight, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Graphic.IGxLightTM2020>
+public partial interface IHmsLightTM2020 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLight>, global::GBX.NET.Interfaces.Hms.IHmsLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Graphic.IGxLightTM2020>
 {
 }
 

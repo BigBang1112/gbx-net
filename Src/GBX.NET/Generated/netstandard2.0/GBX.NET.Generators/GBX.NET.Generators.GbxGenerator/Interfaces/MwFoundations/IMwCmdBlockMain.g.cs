@@ -3,43 +3,40 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdBlockMain : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdBlockMainMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? Methods { get; set; }
 }
-
-public partial interface IMwCmdBlockMainTM10 : IMwCmdBlockMain, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTM10
+public partial interface IMwCmdBlockMain : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlock, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainMembers1
 {
 }
 
-public partial interface IMwCmdBlockMainTMPU : IMwCmdBlockMain, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMPU
+public partial interface IMwCmdBlockMainTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTM10, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainMembers1
 {
 }
 
-public partial interface IMwCmdBlockMainTMSX : IMwCmdBlockMain, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMSX
+public partial interface IMwCmdBlockMainTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMPU, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainMembers1
 {
 }
 
-public partial interface IMwCmdBlockMainTMNESWC : IMwCmdBlockMain, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMNESWC
+public partial interface IMwCmdBlockMainTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMSX, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainMembers1
 {
 }
 
-public partial interface IMwCmdBlockMainTMU : IMwCmdBlockMain, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMU
+public partial interface IMwCmdBlockMainTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMNESWC, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainMembers1
 {
 }
 
-public partial interface IMwCmdBlockMainVSK5 : IMwCmdBlockMain, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockVSK5
+public partial interface IMwCmdBlockMainTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMU, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainMembers1
 {
 }
 
-public partial interface IMwCmdBlockMainTMF : IMwCmdBlockMain, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMF
+public partial interface IMwCmdBlockMainVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockVSK5, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainMembers1
+{
+}
+
+public partial interface IMwCmdBlockMainTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMF, global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainMembers1
 {
 }
 

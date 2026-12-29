@@ -4,54 +4,51 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnMediaBlockGhostMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhost where T0 : class
+public interface IGameCtnMediaBlockGhostMembers1<T0> where T0 : class
 {
-    new T0? GhostModel
+    T0? GhostModel
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost)this).GhostModel);
         set => ((global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost)this).GhostModel = value is null ? null : value is global::GBX.NET.Engines.Game.CGameCtnGhost node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnMediaBlockGhostMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhost
+public interface IGameCtnMediaBlockGhostMembers2
 {
     bool ForceHue { get; set; }
     bool ForceLight { get; set; }
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost.Key>? Keys { get; set; }
     bool NoDamage { get; set; }
 }
-public partial interface IGameCtnMediaBlockGhost : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockGhostMembers3
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
+    float StartOffset { get; set; }
+}
+public partial interface IGameCtnMediaBlockGhost : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers3
+{
     global::GBX.NET.Interfaces.Game.IGameCtnGhost? GhostModel
     {
         get => (global::GBX.NET.Interfaces.Game.IGameCtnGhost?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost)this).GhostModel);
         set => ((global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost)this).GhostModel = value is null ? null : value is global::GBX.NET.Engines.Game.CGameCtnGhost node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    float StartOffset { get; set; }
 }
 
-public partial interface IGameCtnMediaBlockGhostTMF : IGameCtnMediaBlockGhost, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostTMF>
+public partial interface IGameCtnMediaBlockGhostTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostTMF>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers3
 {
     TimeSingle End { get; set; }
     TimeSingle Start { get; set; }
 }
 
-public partial interface IGameCtnMediaBlockGhostTMT : IGameCtnMediaBlockGhost, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostTMT>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers2
+public partial interface IGameCtnMediaBlockGhostTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostTMT>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers3
 {
 }
 
-public partial interface IGameCtnMediaBlockGhostMP4 : IGameCtnMediaBlockGhost, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostMP4>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers2
+public partial interface IGameCtnMediaBlockGhostMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostMP4>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers3
 {
 }
 
-public partial interface IGameCtnMediaBlockGhostTM2020 : IGameCtnMediaBlockGhost, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers2
+public partial interface IGameCtnMediaBlockGhostTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMembers3
 {
     float TrailIntensity { get; set; }
 }

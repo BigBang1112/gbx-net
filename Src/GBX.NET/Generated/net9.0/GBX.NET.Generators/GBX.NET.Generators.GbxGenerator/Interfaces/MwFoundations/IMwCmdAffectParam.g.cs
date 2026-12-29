@@ -3,37 +3,41 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdAffectParam : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParam>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdAffectParamMembers1
 {
     global::GBX.NET.Engines.MwFoundations.CMwCmdExpClassParam.ParamArchive? Parameter { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwCmdExp? Value { get; set; }
 }
-
-public partial interface IMwCmdAffectParamTM10 : IMwCmdAffectParam
+public partial interface IMwCmdAffectParam : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamMembers1
 {
 }
 
-public partial interface IMwCmdAffectParamTMPU : IMwCmdAffectParam
+public partial interface IMwCmdAffectParamTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamMembers1
 {
 }
 
-public partial interface IMwCmdAffectParamTMSX : IMwCmdAffectParam
+public partial interface IMwCmdAffectParamTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamMembers1
 {
 }
 
-public partial interface IMwCmdAffectParamTMNESWC : IMwCmdAffectParam
+public partial interface IMwCmdAffectParamTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamMembers1
 {
 }
 
-public partial interface IMwCmdAffectParamTMU : IMwCmdAffectParam
+public partial interface IMwCmdAffectParamTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamMembers1
 {
 }
 
-public partial interface IMwCmdAffectParamVSK5 : IMwCmdAffectParam
+public partial interface IMwCmdAffectParamTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamMembers1
 {
 }
 
-public partial interface IMwCmdAffectParamTMF : IMwCmdAffectParam
+public partial interface IMwCmdAffectParamVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamMembers1
+{
+}
+
+public partial interface IMwCmdAffectParamTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamMembers1
 {
 }
 

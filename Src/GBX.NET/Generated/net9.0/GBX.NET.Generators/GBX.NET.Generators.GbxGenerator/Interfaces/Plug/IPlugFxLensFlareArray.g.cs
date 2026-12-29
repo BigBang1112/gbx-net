@@ -4,34 +4,38 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugFxLensFlareArrayMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugFxLensFlareArray where T0 : class
+public interface IPlugFxLensFlareArrayMembers1<T0> where T0 : class
 {
-    new T0? Bitmap
+    T0? Bitmap
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugFxLensFlareArray)this).Bitmap);
         set => ((global::GBX.NET.Engines.Plug.CPlugFxLensFlareArray)this).Bitmap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IPlugFxLensFlareArray : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLensFlareArray>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugFxLensFlareArrayMembers2
+{
+    global::GBX.NET.Engines.Plug.CPlugFxLensDirtGen[]? LensDirtGens { get; set; }
+    global::GBX.NET.Engines.Plug.CPlugFxLensFlareArray.LensFlare[]? LensFlares { get; set; }
+}
+public partial interface IPlugFxLensFlareArray : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLensFlareArray>, global::GBX.NET.Interfaces.Plug.IPlugFxLensFlareArrayMembers2
 {
     global::GBX.NET.Interfaces.Plug.IPlugBitmap? Bitmap
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugFxLensFlareArray)this).Bitmap);
         set => ((global::GBX.NET.Engines.Plug.CPlugFxLensFlareArray)this).Bitmap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    global::GBX.NET.Engines.Plug.CPlugFxLensDirtGen[]? LensDirtGens { get; set; }
-    global::GBX.NET.Engines.Plug.CPlugFxLensFlareArray.LensFlare[]? LensFlares { get; set; }
 }
 
-public partial interface IPlugFxLensFlareArrayTMT : IPlugFxLensFlareArray, global::GBX.NET.Interfaces.Plug.IPlugFxLensFlareArrayMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>
+public partial interface IPlugFxLensFlareArrayTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLensFlareArray>, global::GBX.NET.Interfaces.Plug.IPlugFxLensFlareArrayMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Plug.IPlugFxLensFlareArrayMembers2
 {
 }
 
-public partial interface IPlugFxLensFlareArrayMP4 : IPlugFxLensFlareArray, global::GBX.NET.Interfaces.Plug.IPlugFxLensFlareArrayMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>
+public partial interface IPlugFxLensFlareArrayMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLensFlareArray>, global::GBX.NET.Interfaces.Plug.IPlugFxLensFlareArrayMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Plug.IPlugFxLensFlareArrayMembers2
 {
 }
 
-public partial interface IPlugFxLensFlareArrayTM2020 : IPlugFxLensFlareArray, global::GBX.NET.Interfaces.Plug.IPlugFxLensFlareArrayMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>
+public partial interface IPlugFxLensFlareArrayTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxLensFlareArray>, global::GBX.NET.Interfaces.Plug.IPlugFxLensFlareArrayMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Plug.IPlugFxLensFlareArrayMembers2
 {
 }
 

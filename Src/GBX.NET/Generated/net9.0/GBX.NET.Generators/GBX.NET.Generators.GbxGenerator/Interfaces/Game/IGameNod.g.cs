@@ -3,52 +3,56 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameNod : IClassVersion<global::GBX.NET.Engines.Game.CGameNod>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameNodMembers1
 {
     string? Name { get; set; }
 }
-
-public partial interface IGameNodTM10 : IGameNod
+public partial interface IGameNod : IClassVersion<global::GBX.NET.Engines.Game.CGameNod>, global::GBX.NET.Interfaces.Game.IGameNodMembers1
 {
 }
 
-public partial interface IGameNodTMPU : IGameNod
+public partial interface IGameNodTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameNod>, global::GBX.NET.Interfaces.Game.IGameNodMembers1
 {
 }
 
-public partial interface IGameNodTMSX : IGameNod
+public partial interface IGameNodTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameNod>, global::GBX.NET.Interfaces.Game.IGameNodMembers1
 {
 }
 
-public partial interface IGameNodTMNESWC : IGameNod
+public partial interface IGameNodTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameNod>, global::GBX.NET.Interfaces.Game.IGameNodMembers1
 {
 }
 
-public partial interface IGameNodTMU : IGameNod
+public partial interface IGameNodTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameNod>, global::GBX.NET.Interfaces.Game.IGameNodMembers1
 {
 }
 
-public partial interface IGameNodVSK5 : IGameNod
+public partial interface IGameNodTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameNod>, global::GBX.NET.Interfaces.Game.IGameNodMembers1
 {
 }
 
-public partial interface IGameNodTMF : IGameNod
+public partial interface IGameNodVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameNod>, global::GBX.NET.Interfaces.Game.IGameNodMembers1
 {
 }
 
-public partial interface IGameNodMP3 : IGameNod
+public partial interface IGameNodTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameNod>, global::GBX.NET.Interfaces.Game.IGameNodMembers1
 {
 }
 
-public partial interface IGameNodTMT : IGameNod
+public partial interface IGameNodMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameNod>, global::GBX.NET.Interfaces.Game.IGameNodMembers1
 {
 }
 
-public partial interface IGameNodMP4 : IGameNod
+public partial interface IGameNodTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameNod>, global::GBX.NET.Interfaces.Game.IGameNodMembers1
 {
 }
 
-public partial interface IGameNodTM2020 : IGameNod
+public partial interface IGameNodMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameNod>, global::GBX.NET.Interfaces.Game.IGameNodMembers1
+{
+}
+
+public partial interface IGameNodTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameNod>, global::GBX.NET.Interfaces.Game.IGameNodMembers1
 {
 }
 

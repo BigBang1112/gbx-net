@@ -3,60 +3,70 @@
 
 namespace GBX.NET.Interfaces.Graphic;
 
-public partial interface IGxLightFrustum : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightFrustum>, global::GBX.NET.Interfaces.Graphic.IGxLightBall
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGxLightFrustumMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     uint Flags { get; set; }
+}
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGxLightFrustumMembers2
+{
     global::GBX.NET.Engines.Graphic.GxLightFrustum.FrustumData Frustum { get; set; }
 }
-
-public partial interface IGxLightFrustumTM10 : IGxLightFrustum, global::GBX.NET.Interfaces.Graphic.IGxLightBallTM10
+public partial interface IGxLightFrustum : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightFrustum>, global::GBX.NET.Interfaces.Graphic.IGxLightBall, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers2
 {
 }
 
-public partial interface IGxLightFrustumTMPU : IGxLightFrustum, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMPU
+public partial interface IGxLightFrustumTM10 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightFrustum>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTM10, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers2
 {
 }
 
-public partial interface IGxLightFrustumTMSX : IGxLightFrustum, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMSX
+public partial interface IGxLightFrustumTMPU : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightFrustum>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMPU, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers2
 {
 }
 
-public partial interface IGxLightFrustumTMNESWC : IGxLightFrustum, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMNESWC
+public partial interface IGxLightFrustumTMSX : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightFrustum>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMSX, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers2
 {
+    new uint Flags { get; set; }
 }
 
-public partial interface IGxLightFrustumTMU : IGxLightFrustum, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMU
+public partial interface IGxLightFrustumTMNESWC : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightFrustum>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMNESWC, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers2
 {
+    new uint Flags { get; set; }
 }
 
-public partial interface IGxLightFrustumVSK5 : IGxLightFrustum, global::GBX.NET.Interfaces.Graphic.IGxLightBallVSK5
+public partial interface IGxLightFrustumTMU : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightFrustum>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMU, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers2
 {
+    new uint Flags { get; set; }
 }
 
-public partial interface IGxLightFrustumTMF : IGxLightFrustum, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMF
+public partial interface IGxLightFrustumVSK5 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightFrustum>, global::GBX.NET.Interfaces.Graphic.IGxLightBallVSK5, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers2
 {
+    new uint Flags { get; set; }
 }
 
-public partial interface IGxLightFrustumMP3 : IGxLightFrustum, global::GBX.NET.Interfaces.Graphic.IGxLightBallMP3
+public partial interface IGxLightFrustumTMF : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightFrustum>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMF, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers2
 {
+    new uint Flags { get; set; }
 }
 
-public partial interface IGxLightFrustumTMT : IGxLightFrustum, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMT
+public partial interface IGxLightFrustumMP3 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightFrustum>, global::GBX.NET.Interfaces.Graphic.IGxLightBallMP3, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers2
 {
+    new uint Flags { get; set; }
 }
 
-public partial interface IGxLightFrustumMP4 : IGxLightFrustum, global::GBX.NET.Interfaces.Graphic.IGxLightBallMP4
+public partial interface IGxLightFrustumTMT : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightFrustum>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMT, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers2
 {
+    new uint Flags { get; set; }
 }
 
-public partial interface IGxLightFrustumTM2020 : IGxLightFrustum, global::GBX.NET.Interfaces.Graphic.IGxLightBallTM2020
+public partial interface IGxLightFrustumMP4 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightFrustum>, global::GBX.NET.Interfaces.Graphic.IGxLightBallMP4, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers2
 {
+    new uint Flags { get; set; }
+}
+
+public partial interface IGxLightFrustumTM2020 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightFrustum>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTM2020, global::GBX.NET.Interfaces.Graphic.IGxLightFrustumMembers2
+{
+    new uint Flags { get; set; }
 }
 

@@ -4,79 +4,83 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVisualMembers1 : global::GBX.NET.Interfaces.Plug.IPlugVisual
+public interface IPlugVisualMembers1
 {
     global::GBX.NET.Engines.Plug.CPlugVisual.Morph[] Morphs { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVisualMembers2 : global::GBX.NET.Interfaces.Plug.IPlugVisual
+public interface IPlugVisualMembers2
 {
     bool IsInverse { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVisualMembers3 : global::GBX.NET.Interfaces.Plug.IPlugVisual
+public interface IPlugVisualMembers3
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? FuncVisual { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVisualMembers4 : global::GBX.NET.Interfaces.Plug.IPlugVisual
+public interface IPlugVisualMembers4
 {
     float NPatchTessLevel { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVisualMembers5 : global::GBX.NET.Interfaces.Plug.IPlugVisual
+public interface IPlugVisualMembers5
 {
     global::GBX.NET.Engines.Plug.CPlugVisual.Split[] Splits { get; set; }
 }
-public partial interface IPlugVisual : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVisualMembers6
 {
     Int3[] SubVisuals { get; set; }
     string? VisualId { get; set; }
 }
-
-public partial interface IPlugVisualTM10 : IPlugVisual, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3
+public partial interface IPlugVisual : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual>, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers6
 {
 }
 
-public partial interface IPlugVisualTMPU : IPlugVisual, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4
+public partial interface IPlugVisualTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual>, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers6
 {
 }
 
-public partial interface IPlugVisualTMSX : IPlugVisual, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5
+public partial interface IPlugVisualTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual>, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers6
+{
+}
+
+public partial interface IPlugVisualTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual>, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers6
 {
     IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugVertexStreamTMSX> VertexStreams { get; set; }
 }
 
-public partial interface IPlugVisualTMNESWC : IPlugVisual, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5
+public partial interface IPlugVisualTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual>, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers6
 {
 }
 
-public partial interface IPlugVisualTMU : IPlugVisual, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5
+public partial interface IPlugVisualTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual>, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers6
 {
 }
 
-public partial interface IPlugVisualVSK5 : IPlugVisual, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5
+public partial interface IPlugVisualVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual>, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers6
 {
 }
 
-public partial interface IPlugVisualTMF : IPlugVisual, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5
+public partial interface IPlugVisualTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual>, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers6
 {
     global::GBX.NET.Engines.Plug.CPlugVisual.BitmapElemToPack[] BitmapElemToPacks { get; set; }
 }
 
-public partial interface IPlugVisualMP3 : IPlugVisual, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers1, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5
+public partial interface IPlugVisualMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual>, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers1, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers6
 {
 }
 
-public partial interface IPlugVisualTMT : IPlugVisual, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers1, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5
+public partial interface IPlugVisualTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual>, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers1, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers6
 {
 }
 
-public partial interface IPlugVisualMP4 : IPlugVisual, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers1, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5
+public partial interface IPlugVisualMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual>, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers1, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers3, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers6
 {
 }
 
-public partial interface IPlugVisualTM2020 : IPlugVisual, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers1, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5
+public partial interface IPlugVisualTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual>, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers1, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers4, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers5, global::GBX.NET.Interfaces.Plug.IPlugVisualMembers6
 {
 }
 

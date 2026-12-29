@@ -3,34 +3,38 @@
 
 namespace GBX.NET.Interfaces.Graphic;
 
-public partial interface IGxFogBlender : IClassVersion<global::GBX.NET.Engines.Graphic.GxFogBlender>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGxFogBlenderMembers1
 {
     bool Enabled { get; set; }
     List<global::GBX.NET.Engines.Graphic.GxFogBlender.Key>? Keys { get; set; }
     int LegacyMode { get; set; }
 }
-
-public partial interface IGxFogBlenderVSK5 : IGxFogBlender
+public partial interface IGxFogBlender : IClassVersion<global::GBX.NET.Engines.Graphic.GxFogBlender>, global::GBX.NET.Interfaces.Graphic.IGxFogBlenderMembers1
 {
 }
 
-public partial interface IGxFogBlenderTMF : IGxFogBlender
+public partial interface IGxFogBlenderVSK5 : IClassVersion<global::GBX.NET.Engines.Graphic.GxFogBlender>, global::GBX.NET.Interfaces.Graphic.IGxFogBlenderMembers1
 {
 }
 
-public partial interface IGxFogBlenderMP3 : IGxFogBlender
+public partial interface IGxFogBlenderTMF : IClassVersion<global::GBX.NET.Engines.Graphic.GxFogBlender>, global::GBX.NET.Interfaces.Graphic.IGxFogBlenderMembers1
 {
 }
 
-public partial interface IGxFogBlenderTMT : IGxFogBlender
+public partial interface IGxFogBlenderMP3 : IClassVersion<global::GBX.NET.Engines.Graphic.GxFogBlender>, global::GBX.NET.Interfaces.Graphic.IGxFogBlenderMembers1
 {
 }
 
-public partial interface IGxFogBlenderMP4 : IGxFogBlender
+public partial interface IGxFogBlenderTMT : IClassVersion<global::GBX.NET.Engines.Graphic.GxFogBlender>, global::GBX.NET.Interfaces.Graphic.IGxFogBlenderMembers1
 {
 }
 
-public partial interface IGxFogBlenderTM2020 : IGxFogBlender
+public partial interface IGxFogBlenderMP4 : IClassVersion<global::GBX.NET.Engines.Graphic.GxFogBlender>, global::GBX.NET.Interfaces.Graphic.IGxFogBlenderMembers1
+{
+}
+
+public partial interface IGxFogBlenderTM2020 : IClassVersion<global::GBX.NET.Engines.Graphic.GxFogBlender>, global::GBX.NET.Interfaces.Graphic.IGxFogBlenderMembers1
 {
 }
 

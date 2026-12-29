@@ -4,19 +4,19 @@
 namespace GBX.NET.Interfaces.Motion;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMotionShaderMembers1<T0, T1, T2> : global::GBX.NET.Interfaces.Motion.IMotionShader where T0 : class where T1 : class where T2 : class
+public interface IMotionShaderMembers1<T0, T1, T2> where T0 : class where T1 : class where T2 : class
 {
-    new T0? FuncShader
+    T0? FuncShader
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Motion.CMotionShader)this).FuncShader);
         set => ((global::GBX.NET.Engines.Motion.CMotionShader)this).FuncShader = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? Material
+    T1? Material
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Motion.CMotionShader)this).Material);
         set => ((global::GBX.NET.Engines.Motion.CMotionShader)this).Material = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugMaterial node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T2? Shader
+    T2? Shader
     {
         get => (T2?)(object?)(((global::GBX.NET.Engines.Motion.CMotionShader)this).Shader);
         set => ((global::GBX.NET.Engines.Motion.CMotionShader)this).Shader = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
@@ -41,43 +41,43 @@ public partial interface IMotionShader : IClassVersion<global::GBX.NET.Engines.M
     }
 }
 
-public partial interface IMotionShaderTM10 : IMotionShader, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTM10, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM10, global::GBX.NET.Interfaces.Plug.IPlugShaderTM10>
+public partial interface IMotionShaderTM10 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionShader>, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTM10, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM10, global::GBX.NET.Interfaces.Plug.IPlugShaderTM10>
 {
 }
 
-public partial interface IMotionShaderTMPU : IMotionShader, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMPU, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMPU, global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>
+public partial interface IMotionShaderTMPU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionShader>, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMPU, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMPU, global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>
 {
 }
 
-public partial interface IMotionShaderTMSX : IMotionShader, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMSX, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMSX, global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>
+public partial interface IMotionShaderTMSX : IClassVersion<global::GBX.NET.Engines.Motion.CMotionShader>, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMSX, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMSX, global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>
 {
 }
 
-public partial interface IMotionShaderTMNESWC : IMotionShader, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>
+public partial interface IMotionShaderTMNESWC : IClassVersion<global::GBX.NET.Engines.Motion.CMotionShader>, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>
 {
 }
 
-public partial interface IMotionShaderTMU : IMotionShader, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMU, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU, global::GBX.NET.Interfaces.Plug.IPlugShaderTMU>
+public partial interface IMotionShaderTMU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionShader>, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMU, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU, global::GBX.NET.Interfaces.Plug.IPlugShaderTMU>
 {
 }
 
-public partial interface IMotionShaderVSK5 : IMotionShader, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderVSK5, global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5, global::GBX.NET.Interfaces.Plug.IPlugShaderVSK5>
+public partial interface IMotionShaderVSK5 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionShader>, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderVSK5, global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5, global::GBX.NET.Interfaces.Plug.IPlugShaderVSK5>
 {
 }
 
-public partial interface IMotionShaderTMF : IMotionShader, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMF, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF, global::GBX.NET.Interfaces.Plug.IPlugShaderTMF>
+public partial interface IMotionShaderTMF : IClassVersion<global::GBX.NET.Engines.Motion.CMotionShader>, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMF, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF, global::GBX.NET.Interfaces.Plug.IPlugShaderTMF>
 {
 }
 
-public partial interface IMotionShaderMP3 : IMotionShader, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderMP3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3, global::GBX.NET.Interfaces.Plug.IPlugShaderMP3>
+public partial interface IMotionShaderMP3 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionShader>, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderMP3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3, global::GBX.NET.Interfaces.Plug.IPlugShaderMP3>
 {
 }
 
-public partial interface IMotionShaderTMT : IMotionShader, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMT, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT, global::GBX.NET.Interfaces.Plug.IPlugShaderTMT>
+public partial interface IMotionShaderTMT : IClassVersion<global::GBX.NET.Engines.Motion.CMotionShader>, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMT, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT, global::GBX.NET.Interfaces.Plug.IPlugShaderTMT>
 {
 }
 
-public partial interface IMotionShaderMP4 : IMotionShader, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugShaderMP4>
+public partial interface IMotionShaderMP4 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionShader>, global::GBX.NET.Interfaces.Motion.IMotionShaderMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugShaderMP4>
 {
 }
 

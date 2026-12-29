@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Function;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncShaderLayerUVMembers1<T0> : global::GBX.NET.Interfaces.Function.IFuncShaderLayerUV where T0 : class
+public interface IFuncShaderLayerUVMembers1<T0> where T0 : class
 {
     T0? BitmapCopy
     {
@@ -16,7 +16,7 @@ public interface IFuncShaderLayerUVMembers1<T0> : global::GBX.NET.Interfaces.Fun
     bool EnableSmoothBlend { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncShaderLayerUVMembers2 : global::GBX.NET.Interfaces.Function.IFuncShaderLayerUV
+public interface IFuncShaderLayerUVMembers2
 {
     float AngleEnd { get; set; }
     float AngleStart { get; set; }
@@ -26,7 +26,7 @@ public interface IFuncShaderLayerUVMembers2 : global::GBX.NET.Interfaces.Functio
     Vec2 Scale { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncShaderLayerUVMembers3 : global::GBX.NET.Interfaces.Function.IFuncShaderLayerUV
+public interface IFuncShaderLayerUVMembers3
 {
     uint WriteFlags { get; set; }
     bool WriteW { get; set; }
@@ -35,25 +35,19 @@ public interface IFuncShaderLayerUVMembers3 : global::GBX.NET.Interfaces.Functio
     bool WriteZ { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncShaderLayerUVMembers4 : global::GBX.NET.Interfaces.Function.IFuncShaderLayerUV
+public interface IFuncShaderLayerUVMembers4
 {
     int NbSubTexturePerColumn { get; set; }
     bool TopToBottom { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncShaderLayerUVMembers5 : global::GBX.NET.Interfaces.Function.IFuncShaderLayerUV
+public interface IFuncShaderLayerUVMembers5
 {
     float Angle { get; set; }
 }
-public partial interface IFuncShaderLayerUV : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaderLayerUV>, global::GBX.NET.Interfaces.Function.IFuncShader
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IFuncShaderLayerUVMembers6
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     Vec2 Amplitude { get; set; }
     Vec2 Base { get; set; }
     bool EnablePingPong { get; set; }
@@ -62,48 +56,51 @@ public partial interface IFuncShaderLayerUV : IClassVersion<global::GBX.NET.Engi
     string LayerName { get; set; }
     global::GBX.NET.Engines.Function.CFuncShaderLayerUV.EType SignalType { get; set; }
 }
-
-public partial interface IFuncShaderLayerUVTM10 : IFuncShaderLayerUV, global::GBX.NET.Interfaces.Function.IFuncShaderTM10, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2
+public partial interface IFuncShaderLayerUV : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaderLayerUV>, global::GBX.NET.Interfaces.Function.IFuncShader, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers6
 {
 }
 
-public partial interface IFuncShaderLayerUVTMPU : IFuncShaderLayerUV, global::GBX.NET.Interfaces.Function.IFuncShaderTMPU, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2
+public partial interface IFuncShaderLayerUVTM10 : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaderLayerUV>, global::GBX.NET.Interfaces.Function.IFuncShaderTM10, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers6
 {
 }
 
-public partial interface IFuncShaderLayerUVTMSX : IFuncShaderLayerUV, global::GBX.NET.Interfaces.Function.IFuncShaderTMSX, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2
+public partial interface IFuncShaderLayerUVTMPU : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaderLayerUV>, global::GBX.NET.Interfaces.Function.IFuncShaderTMPU, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers6
 {
 }
 
-public partial interface IFuncShaderLayerUVTMNESWC : IFuncShaderLayerUV, global::GBX.NET.Interfaces.Function.IFuncShaderTMNESWC, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2
+public partial interface IFuncShaderLayerUVTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaderLayerUV>, global::GBX.NET.Interfaces.Function.IFuncShaderTMSX, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers6
 {
 }
 
-public partial interface IFuncShaderLayerUVTMU : IFuncShaderLayerUV, global::GBX.NET.Interfaces.Function.IFuncShaderTMU
+public partial interface IFuncShaderLayerUVTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaderLayerUV>, global::GBX.NET.Interfaces.Function.IFuncShaderTMNESWC, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers6
 {
 }
 
-public partial interface IFuncShaderLayerUVVSK5 : IFuncShaderLayerUV, global::GBX.NET.Interfaces.Function.IFuncShaderVSK5, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2
+public partial interface IFuncShaderLayerUVTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaderLayerUV>, global::GBX.NET.Interfaces.Function.IFuncShaderTMU, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers6
 {
 }
 
-public partial interface IFuncShaderLayerUVTMF : IFuncShaderLayerUV, global::GBX.NET.Interfaces.Function.IFuncShaderTMF, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers3, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers4
+public partial interface IFuncShaderLayerUVVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaderLayerUV>, global::GBX.NET.Interfaces.Function.IFuncShaderVSK5, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers6
 {
 }
 
-public partial interface IFuncShaderLayerUVMP3 : IFuncShaderLayerUV, global::GBX.NET.Interfaces.Function.IFuncShaderMP3, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers3, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers4
+public partial interface IFuncShaderLayerUVTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaderLayerUV>, global::GBX.NET.Interfaces.Function.IFuncShaderTMF, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers3, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers4, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers6
 {
 }
 
-public partial interface IFuncShaderLayerUVTMT : IFuncShaderLayerUV, global::GBX.NET.Interfaces.Function.IFuncShaderTMT, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers3, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers4, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers5
+public partial interface IFuncShaderLayerUVMP3 : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaderLayerUV>, global::GBX.NET.Interfaces.Function.IFuncShaderMP3, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers3, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers4, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers6
 {
 }
 
-public partial interface IFuncShaderLayerUVMP4 : IFuncShaderLayerUV, global::GBX.NET.Interfaces.Function.IFuncShaderMP4, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers3, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers4, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers5
+public partial interface IFuncShaderLayerUVTMT : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaderLayerUV>, global::GBX.NET.Interfaces.Function.IFuncShaderTMT, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers3, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers4, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers5, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers6
 {
 }
 
-public partial interface IFuncShaderLayerUVTM2020 : IFuncShaderLayerUV, global::GBX.NET.Interfaces.Function.IFuncShaderTM2020, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers4, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers5
+public partial interface IFuncShaderLayerUVMP4 : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaderLayerUV>, global::GBX.NET.Interfaces.Function.IFuncShaderMP4, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers3, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers4, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers5, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers6
+{
+}
+
+public partial interface IFuncShaderLayerUVTM2020 : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaderLayerUV>, global::GBX.NET.Interfaces.Function.IFuncShaderTM2020, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers2, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers4, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers5, global::GBX.NET.Interfaces.Function.IFuncShaderLayerUVMembers6
 {
 }
 

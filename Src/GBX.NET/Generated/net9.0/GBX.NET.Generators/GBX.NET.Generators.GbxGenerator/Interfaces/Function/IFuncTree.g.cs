@@ -5,56 +5,49 @@ namespace GBX.NET.Interfaces.Function;
 
 public partial interface IFuncTree : IClassVersion<global::GBX.NET.Engines.Function.CFuncTree>, global::GBX.NET.Interfaces.Function.IFuncPlug
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IFuncTreeTM10 : IFuncTree, global::GBX.NET.Interfaces.Function.IFuncPlugTM10
+public partial interface IFuncTreeTM10 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTree>, global::GBX.NET.Interfaces.Function.IFuncPlugTM10
 {
 }
 
-public partial interface IFuncTreeTMPU : IFuncTree, global::GBX.NET.Interfaces.Function.IFuncPlugTMPU
+public partial interface IFuncTreeTMPU : IClassVersion<global::GBX.NET.Engines.Function.CFuncTree>, global::GBX.NET.Interfaces.Function.IFuncPlugTMPU
 {
 }
 
-public partial interface IFuncTreeTMSX : IFuncTree, global::GBX.NET.Interfaces.Function.IFuncPlugTMSX
+public partial interface IFuncTreeTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncTree>, global::GBX.NET.Interfaces.Function.IFuncPlugTMSX
 {
 }
 
-public partial interface IFuncTreeTMNESWC : IFuncTree, global::GBX.NET.Interfaces.Function.IFuncPlugTMNESWC
+public partial interface IFuncTreeTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncTree>, global::GBX.NET.Interfaces.Function.IFuncPlugTMNESWC
 {
 }
 
-public partial interface IFuncTreeTMU : IFuncTree, global::GBX.NET.Interfaces.Function.IFuncPlugTMU
+public partial interface IFuncTreeTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncTree>, global::GBX.NET.Interfaces.Function.IFuncPlugTMU
 {
 }
 
-public partial interface IFuncTreeVSK5 : IFuncTree, global::GBX.NET.Interfaces.Function.IFuncPlugVSK5
+public partial interface IFuncTreeVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTree>, global::GBX.NET.Interfaces.Function.IFuncPlugVSK5
 {
 }
 
-public partial interface IFuncTreeTMF : IFuncTree, global::GBX.NET.Interfaces.Function.IFuncPlugTMF
+public partial interface IFuncTreeTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncTree>, global::GBX.NET.Interfaces.Function.IFuncPlugTMF
 {
 }
 
-public partial interface IFuncTreeMP3 : IFuncTree, global::GBX.NET.Interfaces.Function.IFuncPlugMP3
+public partial interface IFuncTreeMP3 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTree>, global::GBX.NET.Interfaces.Function.IFuncPlugMP3
 {
 }
 
-public partial interface IFuncTreeTMT : IFuncTree, global::GBX.NET.Interfaces.Function.IFuncPlugTMT
+public partial interface IFuncTreeTMT : IClassVersion<global::GBX.NET.Engines.Function.CFuncTree>, global::GBX.NET.Interfaces.Function.IFuncPlugTMT
 {
 }
 
-public partial interface IFuncTreeMP4 : IFuncTree, global::GBX.NET.Interfaces.Function.IFuncPlugMP4
+public partial interface IFuncTreeMP4 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTree>, global::GBX.NET.Interfaces.Function.IFuncPlugMP4
 {
 }
 
-public partial interface IFuncTreeTM2020 : IFuncTree, global::GBX.NET.Interfaces.Function.IFuncPlugTM2020
+public partial interface IFuncTreeTM2020 : IClassVersion<global::GBX.NET.Engines.Function.CFuncTree>, global::GBX.NET.Interfaces.Function.IFuncPlugTM2020
 {
 }
 

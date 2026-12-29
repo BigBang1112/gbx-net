@@ -4,9 +4,9 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileChunk_InputBindingsConfigMembers1<T0> : global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_InputBindingsConfig where T0 : class
+public interface IGamePlayerProfileChunk_InputBindingsConfigMembers1<T0> where T0 : class
 {
-    new T0? Config
+    T0? Config
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_InputBindingsConfig)this).Config);
         set => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_InputBindingsConfig)this).Config = value is null ? null : value is global::GBX.NET.Engines.Input.CInputBindingsConfig node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
@@ -21,19 +21,19 @@ public partial interface IGamePlayerProfileChunk_InputBindingsConfig : IClassVer
     }
 }
 
-public partial interface IGamePlayerProfileChunk_InputBindingsConfigMP3 : IGamePlayerProfileChunk_InputBindingsConfig, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_InputBindingsConfigMembers1<global::GBX.NET.Interfaces.Input.IInputBindingsConfigMP3>
+public partial interface IGamePlayerProfileChunk_InputBindingsConfigMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_InputBindingsConfig>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_InputBindingsConfigMembers1<global::GBX.NET.Interfaces.Input.IInputBindingsConfigMP3>
 {
 }
 
-public partial interface IGamePlayerProfileChunk_InputBindingsConfigTMT : IGamePlayerProfileChunk_InputBindingsConfig, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_InputBindingsConfigMembers1<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMT>
+public partial interface IGamePlayerProfileChunk_InputBindingsConfigTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_InputBindingsConfig>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_InputBindingsConfigMembers1<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMT>
 {
 }
 
-public partial interface IGamePlayerProfileChunk_InputBindingsConfigMP4 : IGamePlayerProfileChunk_InputBindingsConfig, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_InputBindingsConfigMembers1<global::GBX.NET.Interfaces.Input.IInputBindingsConfigMP4>
+public partial interface IGamePlayerProfileChunk_InputBindingsConfigMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_InputBindingsConfig>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_InputBindingsConfigMembers1<global::GBX.NET.Interfaces.Input.IInputBindingsConfigMP4>
 {
 }
 
-public partial interface IGamePlayerProfileChunk_InputBindingsConfigTM2020 : IGamePlayerProfileChunk_InputBindingsConfig, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_InputBindingsConfigMembers1<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTM2020>
+public partial interface IGamePlayerProfileChunk_InputBindingsConfigTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_InputBindingsConfig>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_InputBindingsConfigMembers1<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTM2020>
 {
 }
 

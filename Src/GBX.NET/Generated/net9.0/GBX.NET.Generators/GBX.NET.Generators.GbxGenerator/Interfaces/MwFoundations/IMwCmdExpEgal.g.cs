@@ -3,44 +3,41 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdExpEgal : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEgal>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBool
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdExpEgalMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::GBX.NET.Engines.MwFoundations.CMwCmdExp? Value1 { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwCmdExp? Value2 { get; set; }
 }
-
-public partial interface IMwCmdExpEgalTM10 : IMwCmdExpEgal, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolTM10
+public partial interface IMwCmdExpEgal : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEgal>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBool, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEgalMembers1
 {
 }
 
-public partial interface IMwCmdExpEgalTMPU : IMwCmdExpEgal, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolTMPU
+public partial interface IMwCmdExpEgalTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEgal>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolTM10, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEgalMembers1
 {
 }
 
-public partial interface IMwCmdExpEgalTMSX : IMwCmdExpEgal, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolTMSX
+public partial interface IMwCmdExpEgalTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEgal>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolTMPU, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEgalMembers1
 {
 }
 
-public partial interface IMwCmdExpEgalTMNESWC : IMwCmdExpEgal, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolTMNESWC
+public partial interface IMwCmdExpEgalTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEgal>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolTMSX, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEgalMembers1
 {
 }
 
-public partial interface IMwCmdExpEgalTMU : IMwCmdExpEgal, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolTMU
+public partial interface IMwCmdExpEgalTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEgal>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolTMNESWC, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEgalMembers1
 {
 }
 
-public partial interface IMwCmdExpEgalVSK5 : IMwCmdExpEgal
+public partial interface IMwCmdExpEgalTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEgal>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolTMU, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEgalMembers1
 {
 }
 
-public partial interface IMwCmdExpEgalTMF : IMwCmdExpEgal, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolTMF
+public partial interface IMwCmdExpEgalVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEgal>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEgalMembers1
+{
+}
+
+public partial interface IMwCmdExpEgalTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEgal>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpBoolTMF, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEgalMembers1
 {
 }
 

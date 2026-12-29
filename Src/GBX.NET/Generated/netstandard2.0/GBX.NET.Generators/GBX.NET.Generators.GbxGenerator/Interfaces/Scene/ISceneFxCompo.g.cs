@@ -5,52 +5,45 @@ namespace GBX.NET.Interfaces.Scene;
 
 public partial interface ISceneFxCompo : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxCompo>, global::GBX.NET.Interfaces.Scene.ISceneFx
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ISceneFxCompoTM10 : ISceneFxCompo, global::GBX.NET.Interfaces.Scene.ISceneFxTM10
+public partial interface ISceneFxCompoTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxCompo>, global::GBX.NET.Interfaces.Scene.ISceneFxTM10
 {
 }
 
-public partial interface ISceneFxCompoTMPU : ISceneFxCompo, global::GBX.NET.Interfaces.Scene.ISceneFxTMPU
+public partial interface ISceneFxCompoTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxCompo>, global::GBX.NET.Interfaces.Scene.ISceneFxTMPU
 {
 }
 
-public partial interface ISceneFxCompoTMSX : ISceneFxCompo, global::GBX.NET.Interfaces.Scene.ISceneFxTMSX
+public partial interface ISceneFxCompoTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxCompo>, global::GBX.NET.Interfaces.Scene.ISceneFxTMSX
 {
 }
 
-public partial interface ISceneFxCompoTMNESWC : ISceneFxCompo, global::GBX.NET.Interfaces.Scene.ISceneFxTMNESWC
+public partial interface ISceneFxCompoTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxCompo>, global::GBX.NET.Interfaces.Scene.ISceneFxTMNESWC
 {
 }
 
-public partial interface ISceneFxCompoTMU : ISceneFxCompo, global::GBX.NET.Interfaces.Scene.ISceneFxTMU
+public partial interface ISceneFxCompoTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxCompo>, global::GBX.NET.Interfaces.Scene.ISceneFxTMU
 {
 }
 
-public partial interface ISceneFxCompoVSK5 : ISceneFxCompo, global::GBX.NET.Interfaces.Scene.ISceneFxVSK5
+public partial interface ISceneFxCompoVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxCompo>, global::GBX.NET.Interfaces.Scene.ISceneFxVSK5
 {
 }
 
-public partial interface ISceneFxCompoTMF : ISceneFxCompo, global::GBX.NET.Interfaces.Scene.ISceneFxTMF
+public partial interface ISceneFxCompoTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxCompo>, global::GBX.NET.Interfaces.Scene.ISceneFxTMF
 {
 }
 
-public partial interface ISceneFxCompoTMT : ISceneFxCompo, global::GBX.NET.Interfaces.Scene.ISceneFxTMT
+public partial interface ISceneFxCompoTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxCompo>, global::GBX.NET.Interfaces.Scene.ISceneFxTMT
 {
 }
 
-public partial interface ISceneFxCompoMP4 : ISceneFxCompo, global::GBX.NET.Interfaces.Scene.ISceneFxMP4
+public partial interface ISceneFxCompoMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxCompo>, global::GBX.NET.Interfaces.Scene.ISceneFxMP4
 {
 }
 
-public partial interface ISceneFxCompoTM2020 : ISceneFxCompo, global::GBX.NET.Interfaces.Scene.ISceneFxTM2020
+public partial interface ISceneFxCompoTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxCompo>, global::GBX.NET.Interfaces.Scene.ISceneFxTM2020
 {
 }
 

@@ -3,15 +3,19 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugSpawnModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSpawnModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugSpawnModelMembers1
 {
     Vec3 DefaultGravitySpawn { get; set; }
     Iso4 Loc { get; set; }
     TimeInt32 TorqueDuration { get; set; }
     float TorqueX { get; set; }
 }
+public partial interface IPlugSpawnModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSpawnModel>, global::GBX.NET.Interfaces.Plug.IPlugSpawnModelMembers1
+{
+}
 
-public partial interface IPlugSpawnModelTM2020 : IPlugSpawnModel
+public partial interface IPlugSpawnModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSpawnModel>, global::GBX.NET.Interfaces.Plug.IPlugSpawnModelMembers1
 {
 }
 

@@ -3,44 +3,48 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugPointsInSphereOpt : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPointsInSphereOpt>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugPointsInSphereOptMembers1
 {
     global::GBX.NET.Engines.Plug.CPlugPointsInSphereOpt.Pack[]? Packs { get; set; }
 }
-
-public partial interface IPlugPointsInSphereOptTMSX : IPlugPointsInSphereOpt
+public partial interface IPlugPointsInSphereOpt : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPointsInSphereOpt>, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMembers1
 {
 }
 
-public partial interface IPlugPointsInSphereOptTMNESWC : IPlugPointsInSphereOpt
+public partial interface IPlugPointsInSphereOptTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPointsInSphereOpt>, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMembers1
 {
 }
 
-public partial interface IPlugPointsInSphereOptTMU : IPlugPointsInSphereOpt
+public partial interface IPlugPointsInSphereOptTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPointsInSphereOpt>, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMembers1
 {
 }
 
-public partial interface IPlugPointsInSphereOptVSK5 : IPlugPointsInSphereOpt
+public partial interface IPlugPointsInSphereOptTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPointsInSphereOpt>, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMembers1
 {
 }
 
-public partial interface IPlugPointsInSphereOptTMF : IPlugPointsInSphereOpt
+public partial interface IPlugPointsInSphereOptVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPointsInSphereOpt>, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMembers1
 {
 }
 
-public partial interface IPlugPointsInSphereOptMP3 : IPlugPointsInSphereOpt
+public partial interface IPlugPointsInSphereOptTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPointsInSphereOpt>, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMembers1
 {
 }
 
-public partial interface IPlugPointsInSphereOptTMT : IPlugPointsInSphereOpt
+public partial interface IPlugPointsInSphereOptMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPointsInSphereOpt>, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMembers1
 {
 }
 
-public partial interface IPlugPointsInSphereOptMP4 : IPlugPointsInSphereOpt
+public partial interface IPlugPointsInSphereOptTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPointsInSphereOpt>, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMembers1
 {
 }
 
-public partial interface IPlugPointsInSphereOptTM2020 : IPlugPointsInSphereOpt
+public partial interface IPlugPointsInSphereOptMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPointsInSphereOpt>, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMembers1
+{
+}
+
+public partial interface IPlugPointsInSphereOptTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPointsInSphereOpt>, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMembers1
 {
 }
 

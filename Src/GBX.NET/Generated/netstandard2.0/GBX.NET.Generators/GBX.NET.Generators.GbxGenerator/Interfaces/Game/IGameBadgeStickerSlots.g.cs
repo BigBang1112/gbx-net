@@ -3,23 +3,27 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameBadgeStickerSlots : IClassVersion<global::GBX.NET.Engines.Game.CGameBadgeStickerSlots>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameBadgeStickerSlotsMembers1
 {
     global::GBX.NET.Engines.Game.CGameBadgeStickerSlots.StickerMeshSlotLocation[]? StickerMeshSlotLocations { get; set; }
     global::GBX.NET.Engines.Game.CGameBadgeStickerSlots.StickerMeshSlot[]? StickerMeshSlots { get; set; }
     global::GBX.NET.Engines.Game.CGameBadgeStickerSlots.StickerMesh[]? StickerMeshes { get; set; }
     global::GBX.NET.Engines.Game.CGameBadgeStickerSlots.StickerSlot[]? StickerSlots { get; set; }
 }
-
-public partial interface IGameBadgeStickerSlotsTMT : IGameBadgeStickerSlots
+public partial interface IGameBadgeStickerSlots : IClassVersion<global::GBX.NET.Engines.Game.CGameBadgeStickerSlots>, global::GBX.NET.Interfaces.Game.IGameBadgeStickerSlotsMembers1
 {
 }
 
-public partial interface IGameBadgeStickerSlotsMP4 : IGameBadgeStickerSlots
+public partial interface IGameBadgeStickerSlotsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameBadgeStickerSlots>, global::GBX.NET.Interfaces.Game.IGameBadgeStickerSlotsMembers1
 {
 }
 
-public partial interface IGameBadgeStickerSlotsTM2020 : IGameBadgeStickerSlots
+public partial interface IGameBadgeStickerSlotsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameBadgeStickerSlots>, global::GBX.NET.Interfaces.Game.IGameBadgeStickerSlotsMembers1
+{
+}
+
+public partial interface IGameBadgeStickerSlotsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameBadgeStickerSlots>, global::GBX.NET.Interfaces.Game.IGameBadgeStickerSlotsMembers1
 {
 }
 

@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnChallengeParametersMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameCtnChallengeParameters where T0 : class
+public interface IGameCtnChallengeParametersMembers1<T0> where T0 : class
 {
     bool IsValidatedForScriptModes { get; set; }
     string? MapStyle { get; set; }
@@ -12,17 +12,18 @@ public interface IGameCtnChallengeParametersMembers1<T0> : global::GBX.NET.Inter
     T0? RaceValidateGhost { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnChallengeParametersMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnChallengeParameters
+public interface IGameCtnChallengeParametersMembers2
 {
     int[]? Items { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnChallengeParametersMembers3 : global::GBX.NET.Interfaces.Game.IGameCtnChallengeParameters
+public interface IGameCtnChallengeParametersMembers3
 {
     int? AuthorScore { get; set; }
     TimeInt32 TimeLimit { get; set; }
 }
-public partial interface IGameCtnChallengeParameters : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeParameters>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnChallengeParametersMembers4
 {
     TimeInt32? AuthorTime { get; set; }
     TimeInt32? BronzeTime { get; set; }
@@ -30,48 +31,51 @@ public partial interface IGameCtnChallengeParameters : IClassVersion<global::GBX
     TimeInt32? SilverTime { get; set; }
     string? Tip { get; set; }
 }
-
-public partial interface IGameCtnChallengeParametersTM10 : IGameCtnChallengeParameters
+public partial interface IGameCtnChallengeParameters : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeParameters>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers4
 {
 }
 
-public partial interface IGameCtnChallengeParametersTMPU : IGameCtnChallengeParameters
+public partial interface IGameCtnChallengeParametersTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeParameters>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers4
 {
 }
 
-public partial interface IGameCtnChallengeParametersTMSX : IGameCtnChallengeParameters, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers2, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3
+public partial interface IGameCtnChallengeParametersTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeParameters>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers4
 {
 }
 
-public partial interface IGameCtnChallengeParametersTMNESWC : IGameCtnChallengeParameters, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers2, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3
+public partial interface IGameCtnChallengeParametersTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeParameters>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers2, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers4
 {
 }
 
-public partial interface IGameCtnChallengeParametersTMU : IGameCtnChallengeParameters, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers2, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3
+public partial interface IGameCtnChallengeParametersTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeParameters>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers2, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers4
 {
 }
 
-public partial interface IGameCtnChallengeParametersVSK5 : IGameCtnChallengeParameters, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers2, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3
+public partial interface IGameCtnChallengeParametersTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeParameters>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers2, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers4
 {
 }
 
-public partial interface IGameCtnChallengeParametersTMF : IGameCtnChallengeParameters, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3
+public partial interface IGameCtnChallengeParametersVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeParameters>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers2, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers4
 {
 }
 
-public partial interface IGameCtnChallengeParametersMP3 : IGameCtnChallengeParameters, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostMP3>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3
+public partial interface IGameCtnChallengeParametersTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeParameters>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers4
 {
 }
 
-public partial interface IGameCtnChallengeParametersTMT : IGameCtnChallengeParameters, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostTMT>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3
+public partial interface IGameCtnChallengeParametersMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeParameters>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostMP3>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers4
 {
 }
 
-public partial interface IGameCtnChallengeParametersMP4 : IGameCtnChallengeParameters, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostMP4>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3
+public partial interface IGameCtnChallengeParametersTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeParameters>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostTMT>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers4
 {
 }
 
-public partial interface IGameCtnChallengeParametersTM2020 : IGameCtnChallengeParameters, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3
+public partial interface IGameCtnChallengeParametersMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeParameters>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostMP4>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers4
+{
+}
+
+public partial interface IGameCtnChallengeParametersTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnChallengeParameters>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers1<global::GBX.NET.Interfaces.Game.IGameCtnGhostTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers3, global::GBX.NET.Interfaces.Game.IGameCtnChallengeParametersMembers4
 {
 }
 

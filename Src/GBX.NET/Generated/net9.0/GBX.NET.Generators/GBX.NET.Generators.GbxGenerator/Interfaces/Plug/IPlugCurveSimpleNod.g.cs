@@ -5,56 +5,49 @@ namespace GBX.NET.Interfaces.Plug;
 
 public partial interface IPlugCurveSimpleNod : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCurveSimpleNod>, global::GBX.NET.Interfaces.Function.IFuncKeysReal
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IPlugCurveSimpleNodTM10 : IPlugCurveSimpleNod, global::GBX.NET.Interfaces.Function.IFuncKeysRealTM10
+public partial interface IPlugCurveSimpleNodTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCurveSimpleNod>, global::GBX.NET.Interfaces.Function.IFuncKeysRealTM10
 {
 }
 
-public partial interface IPlugCurveSimpleNodTMPU : IPlugCurveSimpleNod, global::GBX.NET.Interfaces.Function.IFuncKeysRealTMPU
+public partial interface IPlugCurveSimpleNodTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCurveSimpleNod>, global::GBX.NET.Interfaces.Function.IFuncKeysRealTMPU
 {
 }
 
-public partial interface IPlugCurveSimpleNodTMSX : IPlugCurveSimpleNod, global::GBX.NET.Interfaces.Function.IFuncKeysRealTMSX
+public partial interface IPlugCurveSimpleNodTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCurveSimpleNod>, global::GBX.NET.Interfaces.Function.IFuncKeysRealTMSX
 {
 }
 
-public partial interface IPlugCurveSimpleNodTMNESWC : IPlugCurveSimpleNod, global::GBX.NET.Interfaces.Function.IFuncKeysRealTMNESWC
+public partial interface IPlugCurveSimpleNodTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCurveSimpleNod>, global::GBX.NET.Interfaces.Function.IFuncKeysRealTMNESWC
 {
 }
 
-public partial interface IPlugCurveSimpleNodTMU : IPlugCurveSimpleNod, global::GBX.NET.Interfaces.Function.IFuncKeysRealTMU
+public partial interface IPlugCurveSimpleNodTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCurveSimpleNod>, global::GBX.NET.Interfaces.Function.IFuncKeysRealTMU
 {
 }
 
-public partial interface IPlugCurveSimpleNodVSK5 : IPlugCurveSimpleNod, global::GBX.NET.Interfaces.Function.IFuncKeysRealVSK5
+public partial interface IPlugCurveSimpleNodVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCurveSimpleNod>, global::GBX.NET.Interfaces.Function.IFuncKeysRealVSK5
 {
 }
 
-public partial interface IPlugCurveSimpleNodTMF : IPlugCurveSimpleNod, global::GBX.NET.Interfaces.Function.IFuncKeysRealTMF
+public partial interface IPlugCurveSimpleNodTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCurveSimpleNod>, global::GBX.NET.Interfaces.Function.IFuncKeysRealTMF
 {
 }
 
-public partial interface IPlugCurveSimpleNodMP3 : IPlugCurveSimpleNod, global::GBX.NET.Interfaces.Function.IFuncKeysRealMP3
+public partial interface IPlugCurveSimpleNodMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCurveSimpleNod>, global::GBX.NET.Interfaces.Function.IFuncKeysRealMP3
 {
 }
 
-public partial interface IPlugCurveSimpleNodTMT : IPlugCurveSimpleNod, global::GBX.NET.Interfaces.Function.IFuncKeysRealTMT
+public partial interface IPlugCurveSimpleNodTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCurveSimpleNod>, global::GBX.NET.Interfaces.Function.IFuncKeysRealTMT
 {
 }
 
-public partial interface IPlugCurveSimpleNodMP4 : IPlugCurveSimpleNod, global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4
+public partial interface IPlugCurveSimpleNodMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCurveSimpleNod>, global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4
 {
 }
 
-public partial interface IPlugCurveSimpleNodTM2020 : IPlugCurveSimpleNod, global::GBX.NET.Interfaces.Function.IFuncKeysRealTM2020
+public partial interface IPlugCurveSimpleNodTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCurveSimpleNod>, global::GBX.NET.Interfaces.Function.IFuncKeysRealTM2020
 {
     global::GBX.NET.PlugCurve Curve { get; set; }
 }

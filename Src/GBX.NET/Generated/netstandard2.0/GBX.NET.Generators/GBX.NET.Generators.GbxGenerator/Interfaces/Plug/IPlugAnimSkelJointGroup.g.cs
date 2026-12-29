@@ -3,20 +3,24 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugAnimSkelJointGroup : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimSkelJointGroup>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugAnimSkelJointGroupMembers1
 {
     int JointCount { get; set; }
     string[]? JointNames { get; set; }
     float[]? JointWeights { get; set; }
     string? Name { get; set; }
 }
+public partial interface IPlugAnimSkelJointGroup : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimSkelJointGroup>, global::GBX.NET.Interfaces.Plug.IPlugAnimSkelJointGroupMembers1
+{
+}
 
-public partial interface IPlugAnimSkelJointGroupMP4 : IPlugAnimSkelJointGroup
+public partial interface IPlugAnimSkelJointGroupMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimSkelJointGroup>, global::GBX.NET.Interfaces.Plug.IPlugAnimSkelJointGroupMembers1
 {
     int LegacyNameCount { get; set; }
 }
 
-public partial interface IPlugAnimSkelJointGroupTM2020 : IPlugAnimSkelJointGroup
+public partial interface IPlugAnimSkelJointGroupTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimSkelJointGroup>, global::GBX.NET.Interfaces.Plug.IPlugAnimSkelJointGroupMembers1
 {
     ulong Hash { get; set; }
     Int2[]? Ranges { get; set; }

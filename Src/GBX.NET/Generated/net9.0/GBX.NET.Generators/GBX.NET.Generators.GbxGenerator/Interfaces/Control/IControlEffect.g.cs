@@ -7,47 +7,47 @@ public partial interface IControlEffect : IClassVersion<global::GBX.NET.Engines.
 {
 }
 
-public partial interface IControlEffectTM10 : IControlEffect
+public partial interface IControlEffectTM10 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffect>
 {
 }
 
-public partial interface IControlEffectTMPU : IControlEffect
+public partial interface IControlEffectTMPU : IClassVersion<global::GBX.NET.Engines.Control.CControlEffect>
 {
 }
 
-public partial interface IControlEffectTMSX : IControlEffect
+public partial interface IControlEffectTMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlEffect>
 {
 }
 
-public partial interface IControlEffectTMNESWC : IControlEffect
+public partial interface IControlEffectTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlEffect>
 {
 }
 
-public partial interface IControlEffectTMU : IControlEffect
+public partial interface IControlEffectTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlEffect>
 {
 }
 
-public partial interface IControlEffectVSK5 : IControlEffect
+public partial interface IControlEffectVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffect>
 {
 }
 
-public partial interface IControlEffectTMF : IControlEffect
+public partial interface IControlEffectTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlEffect>
 {
 }
 
-public partial interface IControlEffectMP3 : IControlEffect
+public partial interface IControlEffectMP3 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffect>
 {
 }
 
-public partial interface IControlEffectTMT : IControlEffect
+public partial interface IControlEffectTMT : IClassVersion<global::GBX.NET.Engines.Control.CControlEffect>
 {
 }
 
-public partial interface IControlEffectMP4 : IControlEffect
+public partial interface IControlEffectMP4 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffect>
 {
 }
 
-public partial interface IControlEffectTM2020 : IControlEffect
+public partial interface IControlEffectTM2020 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffect>
 {
 }
 

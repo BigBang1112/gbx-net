@@ -3,18 +3,22 @@
 
 namespace GBX.NET.Interfaces.GameData;
 
-public partial interface IGameBlockItem : IClassVersion<global::GBX.NET.Engines.GameData.CGameBlockItem>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameBlockItemMembers1
 {
     global::GBX.NET.Id ArchetypeBlockInfoCollectionId { get; set; }
     string ArchetypeBlockInfoId { get; set; }
     global::System.Collections.Generic.List<global::GBX.NET.Engines.GameData.CGameBlockItem.Mobil> CustomizedVariants { get; set; }
 }
-
-public partial interface IGameBlockItemMP4 : IGameBlockItem
+public partial interface IGameBlockItem : IClassVersion<global::GBX.NET.Engines.GameData.CGameBlockItem>, global::GBX.NET.Interfaces.GameData.IGameBlockItemMembers1
 {
 }
 
-public partial interface IGameBlockItemTM2020 : IGameBlockItem
+public partial interface IGameBlockItemMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameBlockItem>, global::GBX.NET.Interfaces.GameData.IGameBlockItemMembers1
+{
+}
+
+public partial interface IGameBlockItemTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameBlockItem>, global::GBX.NET.Interfaces.GameData.IGameBlockItemMembers1
 {
 }
 

@@ -3,47 +3,44 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockCameraPath : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraPath>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCamera
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockCameraPathMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraPath.Key>? Keys { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockCameraPathTMSX : IGameCtnMediaBlockCameraPath, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMSX
+public partial interface IGameCtnMediaBlockCameraPath : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraPath>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCamera, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraPathMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraPathTMNESWC : IGameCtnMediaBlockCameraPath, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMNESWC
+public partial interface IGameCtnMediaBlockCameraPathTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraPath>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMSX, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraPathMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraPathTMU : IGameCtnMediaBlockCameraPath, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMU
+public partial interface IGameCtnMediaBlockCameraPathTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraPath>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraPathMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraPathVSK5 : IGameCtnMediaBlockCameraPath, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraVSK5
+public partial interface IGameCtnMediaBlockCameraPathTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraPath>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMU, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraPathMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraPathTMF : IGameCtnMediaBlockCameraPath, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMF
+public partial interface IGameCtnMediaBlockCameraPathVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraPath>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraPathMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraPathTMT : IGameCtnMediaBlockCameraPath, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMT
+public partial interface IGameCtnMediaBlockCameraPathTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraPath>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraPathMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraPathMP4 : IGameCtnMediaBlockCameraPath, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraMP4
+public partial interface IGameCtnMediaBlockCameraPathTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraPath>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraPathMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraPathTM2020 : IGameCtnMediaBlockCameraPath, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTM2020
+public partial interface IGameCtnMediaBlockCameraPathMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraPath>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraPathMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockCameraPathTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraPath>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraPathMembers1
 {
 }
 

@@ -7,11 +7,11 @@ public partial interface IPlugEntRecordData : IClassVersion<global::GBX.NET.Engi
 {
 }
 
-public partial interface IPlugEntRecordDataMP4 : IPlugEntRecordData
+public partial interface IPlugEntRecordDataMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugEntRecordData>
 {
 }
 
-public partial interface IPlugEntRecordDataTM2020 : IPlugEntRecordData
+public partial interface IPlugEntRecordDataTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugEntRecordData>
 {
 }
 

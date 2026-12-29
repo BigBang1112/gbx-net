@@ -5,56 +5,49 @@ namespace GBX.NET.Interfaces.Game;
 
 public partial interface IGameCtnBlockInfoFlat : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoFlat>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfo
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameCtnBlockInfoFlatTM10 : IGameCtnBlockInfoFlat, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTM10
+public partial interface IGameCtnBlockInfoFlatTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoFlat>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTM10
 {
 }
 
-public partial interface IGameCtnBlockInfoFlatTMPU : IGameCtnBlockInfoFlat, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMPU
+public partial interface IGameCtnBlockInfoFlatTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoFlat>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMPU
 {
 }
 
-public partial interface IGameCtnBlockInfoFlatTMSX : IGameCtnBlockInfoFlat, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMSX
+public partial interface IGameCtnBlockInfoFlatTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoFlat>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMSX
 {
 }
 
-public partial interface IGameCtnBlockInfoFlatTMNESWC : IGameCtnBlockInfoFlat, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMNESWC
+public partial interface IGameCtnBlockInfoFlatTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoFlat>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMNESWC
 {
 }
 
-public partial interface IGameCtnBlockInfoFlatTMU : IGameCtnBlockInfoFlat, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMU
+public partial interface IGameCtnBlockInfoFlatTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoFlat>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMU
 {
 }
 
-public partial interface IGameCtnBlockInfoFlatVSK5 : IGameCtnBlockInfoFlat, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVSK5
+public partial interface IGameCtnBlockInfoFlatVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoFlat>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVSK5
 {
 }
 
-public partial interface IGameCtnBlockInfoFlatTMF : IGameCtnBlockInfoFlat, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMF
+public partial interface IGameCtnBlockInfoFlatTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoFlat>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMF
 {
 }
 
-public partial interface IGameCtnBlockInfoFlatMP3 : IGameCtnBlockInfoFlat, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMP3
+public partial interface IGameCtnBlockInfoFlatMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoFlat>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMP3
 {
 }
 
-public partial interface IGameCtnBlockInfoFlatTMT : IGameCtnBlockInfoFlat, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMT
+public partial interface IGameCtnBlockInfoFlatTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoFlat>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTMT
 {
 }
 
-public partial interface IGameCtnBlockInfoFlatMP4 : IGameCtnBlockInfoFlat, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMP4
+public partial interface IGameCtnBlockInfoFlatMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoFlat>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoMP4
 {
 }
 
-public partial interface IGameCtnBlockInfoFlatTM2020 : IGameCtnBlockInfoFlat, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTM2020
+public partial interface IGameCtnBlockInfoFlatTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoFlat>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTM2020
 {
 }
 

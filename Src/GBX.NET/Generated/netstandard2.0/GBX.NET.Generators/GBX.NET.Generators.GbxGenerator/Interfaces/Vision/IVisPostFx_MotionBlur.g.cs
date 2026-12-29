@@ -4,12 +4,12 @@
 namespace GBX.NET.Interfaces.Vision;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IVisPostFx_MotionBlurMembers1 : global::GBX.NET.Interfaces.Vision.IVisPostFx_MotionBlur
+public interface IVisPostFx_MotionBlurMembers1
 {
     int Technique { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IVisPostFx_MotionBlurMembers2 : global::GBX.NET.Interfaces.Vision.IVisPostFx_MotionBlur
+public interface IVisPostFx_MotionBlurMembers2
 {
     bool T2_DelayShadows { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? T2_Fid_PHlsl_MotionLenCmp { get; set; }
@@ -18,44 +18,37 @@ public interface IVisPostFx_MotionBlurMembers2 : global::GBX.NET.Interfaces.Visi
 }
 public partial interface IVisPostFx_MotionBlur : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_MotionBlur>, global::GBX.NET.Interfaces.Scene.ISceneFxCompo
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IVisPostFx_MotionBlurTM10 : IVisPostFx_MotionBlur, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10, global::GBX.NET.Interfaces.Vision.IVisPostFx_MotionBlurMembers1
+public partial interface IVisPostFx_MotionBlurTM10 : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_MotionBlur>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10, global::GBX.NET.Interfaces.Vision.IVisPostFx_MotionBlurMembers1
 {
 }
 
-public partial interface IVisPostFx_MotionBlurTMPU : IVisPostFx_MotionBlur, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU
+public partial interface IVisPostFx_MotionBlurTMPU : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_MotionBlur>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU
 {
 }
 
-public partial interface IVisPostFx_MotionBlurTMSX : IVisPostFx_MotionBlur, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX
+public partial interface IVisPostFx_MotionBlurTMSX : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_MotionBlur>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX
 {
 }
 
-public partial interface IVisPostFx_MotionBlurTMU : IVisPostFx_MotionBlur, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMU, global::GBX.NET.Interfaces.Vision.IVisPostFx_MotionBlurMembers1, global::GBX.NET.Interfaces.Vision.IVisPostFx_MotionBlurMembers2
+public partial interface IVisPostFx_MotionBlurTMU : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_MotionBlur>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMU, global::GBX.NET.Interfaces.Vision.IVisPostFx_MotionBlurMembers1, global::GBX.NET.Interfaces.Vision.IVisPostFx_MotionBlurMembers2
 {
 }
 
-public partial interface IVisPostFx_MotionBlurTMF : IVisPostFx_MotionBlur, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF, global::GBX.NET.Interfaces.Vision.IVisPostFx_MotionBlurMembers1, global::GBX.NET.Interfaces.Vision.IVisPostFx_MotionBlurMembers2
+public partial interface IVisPostFx_MotionBlurTMF : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_MotionBlur>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF, global::GBX.NET.Interfaces.Vision.IVisPostFx_MotionBlurMembers1, global::GBX.NET.Interfaces.Vision.IVisPostFx_MotionBlurMembers2
 {
 }
 
-public partial interface IVisPostFx_MotionBlurTMT : IVisPostFx_MotionBlur, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT
+public partial interface IVisPostFx_MotionBlurTMT : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_MotionBlur>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT
 {
 }
 
-public partial interface IVisPostFx_MotionBlurMP4 : IVisPostFx_MotionBlur, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4
+public partial interface IVisPostFx_MotionBlurMP4 : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_MotionBlur>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4
 {
 }
 
-public partial interface IVisPostFx_MotionBlurTM2020 : IVisPostFx_MotionBlur, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM2020
+public partial interface IVisPostFx_MotionBlurTM2020 : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_MotionBlur>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM2020
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? T3_BitmapDepth { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? T3_BitmapMotion { get; set; }

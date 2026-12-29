@@ -4,13 +4,13 @@
 namespace GBX.NET.Interfaces.Control;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers1 : global::GBX.NET.Interfaces.Control.IControlStyle
+public interface IControlStyleMembers1
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? FocusGainedScript { get; set; }
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? FocusLostScript { get; set; }
+    global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? FocusGainedScript { get; set; }
+    global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? FocusLostScript { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers2 : global::GBX.NET.Interfaces.Control.IControlStyle
+public interface IControlStyleMembers2
 {
     Vec4 Color { get; set; }
     Vec4 EditableColor { get; set; }
@@ -19,7 +19,7 @@ public interface IControlStyleMembers2 : global::GBX.NET.Interfaces.Control.ICon
     global::GBX.NET.Engines.Plug.CPlugFont? GrayedFont { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers3<T0> : global::GBX.NET.Interfaces.Control.IControlStyle where T0 : class
+public interface IControlStyleMembers3<T0> where T0 : class
 {
     T0? FocusAreaShader { get; set; }
     T0? FocusAreaShaderReadOnly { get; set; }
@@ -30,25 +30,25 @@ public interface IControlStyleMembers3<T0> : global::GBX.NET.Interfaces.Control.
     float SliderWidth { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers4<T0> : global::GBX.NET.Interfaces.Control.IControlStyle where T0 : class
+public interface IControlStyleMembers4<T0> where T0 : class
 {
-    new T0? FocusGainedScript { get; set; }
-    new T0? FocusLostScript { get; set; }
+    T0? FocusGainedScript { get; set; }
+    T0? FocusLostScript { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers5<T0, T1, T2, T3> : global::GBX.NET.Interfaces.Control.IControlStyle where T0 : class where T1 : class where T2 : class where T3 : class
+public interface IControlStyleMembers5<T0, T1, T2, T3> where T0 : class where T1 : class where T2 : class where T3 : class
 {
-    new T0? DefaultShader { get; set; }
-    new T1? EntrySound { get; set; }
-    new T2? EnumForceIcons { get; set; }
-    new T0? EnumListShader { get; set; }
-    new T1? EnumSound { get; set; }
-    new T3? FocusAreaSolid { get; set; }
-    new T1? FocusSound { get; set; }
-    new T1? SliderSound { get; set; }
+    T0? DefaultShader { get; set; }
+    T1? EntrySound { get; set; }
+    T2? EnumForceIcons { get; set; }
+    T0? EnumListShader { get; set; }
+    T1? EnumSound { get; set; }
+    T3? FocusAreaSolid { get; set; }
+    T1? FocusSound { get; set; }
+    T1? SliderSound { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers6<T0, T1> : global::GBX.NET.Interfaces.Control.IControlStyle where T0 : class where T1 : class
+public interface IControlStyleMembers6<T0, T1> where T0 : class where T1 : class
 {
     T0? ActionSound { get; set; }
     T1? ButtonDefaultIcons { get; set; }
@@ -56,29 +56,29 @@ public interface IControlStyleMembers6<T0, T1> : global::GBX.NET.Interfaces.Cont
     float ButtonIconWidth { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers7 : global::GBX.NET.Interfaces.Control.IControlStyle
+public interface IControlStyleMembers7
 {
     global::GBX.NET.Engines.Plug.CPlugFont? Font { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers8 : global::GBX.NET.Interfaces.Control.IControlStyle
+public interface IControlStyleMembers8
 {
     string? ButtonDefaultIconId { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers9<T0> : global::GBX.NET.Interfaces.Control.IControlStyle where T0 : class
+public interface IControlStyleMembers9<T0> where T0 : class
 {
     Vec4 TimeLineRulerColorBig { get; set; }
     Vec4 TimeLineRulerColorSmall { get; set; }
     T0? TimeLineShaderBackground { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers10 : global::GBX.NET.Interfaces.Control.IControlStyle
+public interface IControlStyleMembers10
 {
     Vec4 QuadLinesColor { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers11 : global::GBX.NET.Interfaces.Control.IControlStyle
+public interface IControlStyleMembers11
 {
     Vec4 QuadGradientColor0 { get; set; }
     Vec4 QuadGradientColor1 { get; set; }
@@ -90,12 +90,12 @@ public interface IControlStyleMembers11 : global::GBX.NET.Interfaces.Control.ICo
     Vec2 Quad_UvTopLeft { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers12<T0> : global::GBX.NET.Interfaces.Control.IControlStyle where T0 : class
+public interface IControlStyleMembers12<T0> where T0 : class
 {
     T0? FocusAreaShaderFocused { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers13<T0> : global::GBX.NET.Interfaces.Control.IControlStyle where T0 : class
+public interface IControlStyleMembers13<T0> where T0 : class
 {
     T0? EffectMaster { get; set; }
     float FocusAreaZOffset { get; set; }
@@ -104,12 +104,12 @@ public interface IControlStyleMembers13<T0> : global::GBX.NET.Interfaces.Control
     float Skew { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers14<T0> : global::GBX.NET.Interfaces.Control.IControlStyle where T0 : class
+public interface IControlStyleMembers14<T0> where T0 : class
 {
     T0? ActionBackSound { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlStyleMembers15<T0, T1> : global::GBX.NET.Interfaces.Control.IControlStyle where T0 : class where T1 : class
+public interface IControlStyleMembers15<T0, T1> where T0 : class where T1 : class
 {
     T0? FocusAreaMaterial { get; set; }
     T0? FocusAreaMaterialFocused { get; set; }
@@ -122,74 +122,78 @@ public interface IControlStyleMembers15<T0, T1> : global::GBX.NET.Interfaces.Con
     T1? SliderCursorIcons { get; set; }
     float SliderCursorWidth { get; set; }
 }
-public partial interface IControlStyle : IClassVersion<global::GBX.NET.Engines.Control.CControlStyle>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IControlStyleMembers16
 {
-    global::GBX.NET.Interfaces.Plug.IPlugShader? DefaultShader { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSound? EntrySound { get; set; }
     int EnumForceDisplayType { get; set; }
-    global::GBX.NET.Interfaces.Function.IFuncEnum? EnumForceIcons { get; set; }
     float EnumIconHeight { get; set; }
     float EnumIconWidth { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugShader? EnumListShader { get; set; }
     int EnumMaxElemCount { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSound? EnumSound { get; set; }
     bool FitTextSize { get; set; }
     bool FocusAreaEnable { get; set; }
     float FocusAreaMinHeight { get; set; }
     float FocusAreaMinWidth { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSolid? FocusAreaSolid { get; set; }
     float FocusAreaXMargin { get; set; }
     float FocusAreaYMargin { get; set; }
+}
+public partial interface IControlStyle : IClassVersion<global::GBX.NET.Engines.Control.CControlStyle>, global::GBX.NET.Interfaces.Control.IControlStyleMembers16
+{
+    global::GBX.NET.Interfaces.Plug.IPlugShader? DefaultShader { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugSound? EntrySound { get; set; }
+    global::GBX.NET.Interfaces.Function.IFuncEnum? EnumForceIcons { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugShader? EnumListShader { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugSound? EnumSound { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugSolid? FocusAreaSolid { get; set; }
     global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMain? FocusGainedScript { get; set; }
     global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMain? FocusLostScript { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSound? FocusSound { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSound? SliderSound { get; set; }
 }
 
-public partial interface IControlStyleTM10 : IControlStyle, global::GBX.NET.Interfaces.Control.IControlStyleMembers2, global::GBX.NET.Interfaces.Control.IControlStyleMembers3<global::GBX.NET.Interfaces.Plug.IPlugShaderTM10>, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTM10>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTM10, global::GBX.NET.Interfaces.Plug.IPlugSoundTM10, global::GBX.NET.Interfaces.Function.IFuncEnumTM10, global::GBX.NET.Interfaces.Plug.IPlugSolidTM10>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTM10, global::GBX.NET.Interfaces.Function.IFuncEnumTM10>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7
+public partial interface IControlStyleTM10 : IClassVersion<global::GBX.NET.Engines.Control.CControlStyle>, global::GBX.NET.Interfaces.Control.IControlStyleMembers2, global::GBX.NET.Interfaces.Control.IControlStyleMembers3<global::GBX.NET.Interfaces.Plug.IPlugShaderTM10>, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTM10>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTM10, global::GBX.NET.Interfaces.Plug.IPlugSoundTM10, global::GBX.NET.Interfaces.Function.IFuncEnumTM10, global::GBX.NET.Interfaces.Plug.IPlugSolidTM10>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTM10, global::GBX.NET.Interfaces.Function.IFuncEnumTM10>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers16
 {
 }
 
-public partial interface IControlStyleTMPU : IControlStyle, global::GBX.NET.Interfaces.Control.IControlStyleMembers2, global::GBX.NET.Interfaces.Control.IControlStyleMembers3<global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMPU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU, global::GBX.NET.Interfaces.Plug.IPlugSoundTMPU, global::GBX.NET.Interfaces.Function.IFuncEnumTMPU, global::GBX.NET.Interfaces.Plug.IPlugSolidTMPU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTMPU, global::GBX.NET.Interfaces.Function.IFuncEnumTMPU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers9<global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11
+public partial interface IControlStyleTMPU : IClassVersion<global::GBX.NET.Engines.Control.CControlStyle>, global::GBX.NET.Interfaces.Control.IControlStyleMembers2, global::GBX.NET.Interfaces.Control.IControlStyleMembers3<global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMPU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU, global::GBX.NET.Interfaces.Plug.IPlugSoundTMPU, global::GBX.NET.Interfaces.Function.IFuncEnumTMPU, global::GBX.NET.Interfaces.Plug.IPlugSolidTMPU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTMPU, global::GBX.NET.Interfaces.Function.IFuncEnumTMPU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers9<global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers16
 {
     string? CharAttributes { get; set; }
     string? EditableCharAttributes { get; set; }
     string? GrayedCharAttributes { get; set; }
 }
 
-public partial interface IControlStyleTMSX : IControlStyle, global::GBX.NET.Interfaces.Control.IControlStyleMembers3<global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX, global::GBX.NET.Interfaces.Plug.IPlugSoundTMSX, global::GBX.NET.Interfaces.Function.IFuncEnumTMSX, global::GBX.NET.Interfaces.Plug.IPlugSolidTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTMSX, global::GBX.NET.Interfaces.Function.IFuncEnumTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleMembers9<global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers12<global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterTMSX>
+public partial interface IControlStyleTMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlStyle>, global::GBX.NET.Interfaces.Control.IControlStyleMembers3<global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX, global::GBX.NET.Interfaces.Plug.IPlugSoundTMSX, global::GBX.NET.Interfaces.Function.IFuncEnumTMSX, global::GBX.NET.Interfaces.Plug.IPlugSolidTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTMSX, global::GBX.NET.Interfaces.Function.IFuncEnumTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleMembers9<global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers12<global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterTMSX>, global::GBX.NET.Interfaces.Control.IControlStyleMembers16
 {
 }
 
-public partial interface IControlStyleTMNESWC : IControlStyle, global::GBX.NET.Interfaces.Control.IControlStyleMembers3<global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugSoundTMNESWC, global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugSolidTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTMNESWC, global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleMembers9<global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers12<global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterTMNESWC>
+public partial interface IControlStyleTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlStyle>, global::GBX.NET.Interfaces.Control.IControlStyleMembers3<global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugSoundTMNESWC, global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugSolidTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTMNESWC, global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleMembers9<global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers12<global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterTMNESWC>, global::GBX.NET.Interfaces.Control.IControlStyleMembers16
 {
 }
 
-public partial interface IControlStyleTMU : IControlStyle, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTMU, global::GBX.NET.Interfaces.Plug.IPlugSoundTMU, global::GBX.NET.Interfaces.Function.IFuncEnumTMU, global::GBX.NET.Interfaces.Plug.IPlugSolidTMU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTMU, global::GBX.NET.Interfaces.Function.IFuncEnumTMU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterTMU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU, global::GBX.NET.Interfaces.Function.IFuncEnumTMU>
+public partial interface IControlStyleTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlStyle>, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTMU, global::GBX.NET.Interfaces.Plug.IPlugSoundTMU, global::GBX.NET.Interfaces.Function.IFuncEnumTMU, global::GBX.NET.Interfaces.Plug.IPlugSolidTMU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTMU, global::GBX.NET.Interfaces.Function.IFuncEnumTMU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterTMU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU, global::GBX.NET.Interfaces.Function.IFuncEnumTMU>, global::GBX.NET.Interfaces.Control.IControlStyleMembers16
 {
 }
 
-public partial interface IControlStyleVSK5 : IControlStyle, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainVSK5>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderVSK5, global::GBX.NET.Interfaces.Plug.IPlugSoundVSK5, global::GBX.NET.Interfaces.Function.IFuncEnumVSK5, global::GBX.NET.Interfaces.Plug.IPlugSolidVSK5>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundVSK5, global::GBX.NET.Interfaces.Function.IFuncEnumVSK5>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterVSK5>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5, global::GBX.NET.Interfaces.Function.IFuncEnumVSK5>
+public partial interface IControlStyleVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlStyle>, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainVSK5>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderVSK5, global::GBX.NET.Interfaces.Plug.IPlugSoundVSK5, global::GBX.NET.Interfaces.Function.IFuncEnumVSK5, global::GBX.NET.Interfaces.Plug.IPlugSolidVSK5>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundVSK5, global::GBX.NET.Interfaces.Function.IFuncEnumVSK5>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterVSK5>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5, global::GBX.NET.Interfaces.Function.IFuncEnumVSK5>, global::GBX.NET.Interfaces.Control.IControlStyleMembers16
 {
 }
 
-public partial interface IControlStyleTMF : IControlStyle, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMF>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTMF, global::GBX.NET.Interfaces.Plug.IPlugSoundTMF, global::GBX.NET.Interfaces.Function.IFuncEnumTMF, global::GBX.NET.Interfaces.Plug.IPlugSolidTMF>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTMF, global::GBX.NET.Interfaces.Function.IFuncEnumTMF>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers8, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterTMF>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF, global::GBX.NET.Interfaces.Function.IFuncEnumTMF>
+public partial interface IControlStyleTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlStyle>, global::GBX.NET.Interfaces.Control.IControlStyleMembers4<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMF>, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTMF, global::GBX.NET.Interfaces.Plug.IPlugSoundTMF, global::GBX.NET.Interfaces.Function.IFuncEnumTMF, global::GBX.NET.Interfaces.Plug.IPlugSolidTMF>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTMF, global::GBX.NET.Interfaces.Function.IFuncEnumTMF>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers8, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterTMF>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF, global::GBX.NET.Interfaces.Function.IFuncEnumTMF>, global::GBX.NET.Interfaces.Control.IControlStyleMembers16
 {
 }
 
-public partial interface IControlStyleMP3 : IControlStyle, global::GBX.NET.Interfaces.Control.IControlStyleMembers1, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderMP3, global::GBX.NET.Interfaces.Plug.IPlugSoundMP3, global::GBX.NET.Interfaces.Function.IFuncEnumMP3, global::GBX.NET.Interfaces.Plug.IPlugSolidMP3>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterMP3>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3, global::GBX.NET.Interfaces.Function.IFuncEnumMP3>
+public partial interface IControlStyleMP3 : IClassVersion<global::GBX.NET.Engines.Control.CControlStyle>, global::GBX.NET.Interfaces.Control.IControlStyleMembers1, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderMP3, global::GBX.NET.Interfaces.Plug.IPlugSoundMP3, global::GBX.NET.Interfaces.Function.IFuncEnumMP3, global::GBX.NET.Interfaces.Plug.IPlugSolidMP3>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterMP3>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3, global::GBX.NET.Interfaces.Function.IFuncEnumMP3>, global::GBX.NET.Interfaces.Control.IControlStyleMembers16
 {
 }
 
-public partial interface IControlStyleTMT : IControlStyle, global::GBX.NET.Interfaces.Control.IControlStyleMembers1, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT, global::GBX.NET.Interfaces.Function.IFuncEnumTMT, global::GBX.NET.Interfaces.Plug.IPlugSolidTMT>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTMT, global::GBX.NET.Interfaces.Function.IFuncEnumTMT>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers8, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterTMT>, global::GBX.NET.Interfaces.Control.IControlStyleMembers14<global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT, global::GBX.NET.Interfaces.Function.IFuncEnumTMT>
+public partial interface IControlStyleTMT : IClassVersion<global::GBX.NET.Engines.Control.CControlStyle>, global::GBX.NET.Interfaces.Control.IControlStyleMembers1, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT, global::GBX.NET.Interfaces.Function.IFuncEnumTMT, global::GBX.NET.Interfaces.Plug.IPlugSolidTMT>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTMT, global::GBX.NET.Interfaces.Function.IFuncEnumTMT>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers8, global::GBX.NET.Interfaces.Control.IControlStyleMembers10, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterTMT>, global::GBX.NET.Interfaces.Control.IControlStyleMembers14<global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT, global::GBX.NET.Interfaces.Function.IFuncEnumTMT>, global::GBX.NET.Interfaces.Control.IControlStyleMembers16
 {
 }
 
-public partial interface IControlStyleMP4 : IControlStyle, global::GBX.NET.Interfaces.Control.IControlStyleMembers1, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4, global::GBX.NET.Interfaces.Function.IFuncEnumMP4, global::GBX.NET.Interfaces.Plug.IPlugSolidMP4>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4, global::GBX.NET.Interfaces.Function.IFuncEnumMP4>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers8, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterMP4>, global::GBX.NET.Interfaces.Control.IControlStyleMembers14<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Function.IFuncEnumMP4>
+public partial interface IControlStyleMP4 : IClassVersion<global::GBX.NET.Engines.Control.CControlStyle>, global::GBX.NET.Interfaces.Control.IControlStyleMembers1, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4, global::GBX.NET.Interfaces.Function.IFuncEnumMP4, global::GBX.NET.Interfaces.Plug.IPlugSolidMP4>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4, global::GBX.NET.Interfaces.Function.IFuncEnumMP4>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers8, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterMP4>, global::GBX.NET.Interfaces.Control.IControlStyleMembers14<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Function.IFuncEnumMP4>, global::GBX.NET.Interfaces.Control.IControlStyleMembers16
 {
 }
 
-public partial interface IControlStyleTM2020 : IControlStyle, global::GBX.NET.Interfaces.Control.IControlStyleMembers1, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020, global::GBX.NET.Interfaces.Function.IFuncEnumTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020, global::GBX.NET.Interfaces.Function.IFuncEnumTM2020>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers8, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterTM2020>, global::GBX.NET.Interfaces.Control.IControlStyleMembers14<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Function.IFuncEnumTM2020>
+public partial interface IControlStyleTM2020 : IClassVersion<global::GBX.NET.Engines.Control.CControlStyle>, global::GBX.NET.Interfaces.Control.IControlStyleMembers1, global::GBX.NET.Interfaces.Control.IControlStyleMembers5<global::GBX.NET.Interfaces.Plug.IPlugShaderTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020, global::GBX.NET.Interfaces.Function.IFuncEnumTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020>, global::GBX.NET.Interfaces.Control.IControlStyleMembers6<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020, global::GBX.NET.Interfaces.Function.IFuncEnumTM2020>, global::GBX.NET.Interfaces.Control.IControlStyleMembers7, global::GBX.NET.Interfaces.Control.IControlStyleMembers8, global::GBX.NET.Interfaces.Control.IControlStyleMembers11, global::GBX.NET.Interfaces.Control.IControlStyleMembers13<global::GBX.NET.Interfaces.Control.IControlEffectMasterTM2020>, global::GBX.NET.Interfaces.Control.IControlStyleMembers14<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>, global::GBX.NET.Interfaces.Control.IControlStyleMembers15<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Function.IFuncEnumTM2020>, global::GBX.NET.Interfaces.Control.IControlStyleMembers16
 {
 }
 

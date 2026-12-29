@@ -4,23 +4,17 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnMediaBlockEntityMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockEntity where T0 : class
+public interface IGameCtnMediaBlockEntityMembers1<T0> where T0 : class
 {
-    new T0? RecordData
+    T0? RecordData
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnMediaBlockEntity)this).RecordData);
         set => ((global::GBX.NET.Engines.Game.CGameCtnMediaBlockEntity)this).RecordData = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugEntRecordData node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IGameCtnMediaBlockEntity : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockEntity>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockEntityMembers2
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     Vec3? AppearanceColor { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnMediaBlockEntity.SBadge? Badge { get; set; }
     bool ForceHue { get; set; }
@@ -30,23 +24,26 @@ public partial interface IGameCtnMediaBlockEntity : IClassVersion<global::GBX.NE
     bool NoDamage { get; set; }
     int[]? NoticeRecords { get; set; }
     Ident PlayerModel { get; set; }
+    List<PackDesc>? SkinNames { get; set; }
+    TimeSingle StartOffset { get; set; }
+}
+public partial interface IGameCtnMediaBlockEntity : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockEntity>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockEntityMembers2
+{
     global::GBX.NET.Interfaces.Plug.IPlugEntRecordData? RecordData
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugEntRecordData?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnMediaBlockEntity)this).RecordData);
         set => ((global::GBX.NET.Engines.Game.CGameCtnMediaBlockEntity)this).RecordData = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugEntRecordData node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    List<PackDesc>? SkinNames { get; set; }
-    TimeSingle StartOffset { get; set; }
 }
 
-public partial interface IGameCtnMediaBlockEntityMP4 : IGameCtnMediaBlockEntity, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockEntityMembers1<global::GBX.NET.Interfaces.Plug.IPlugEntRecordDataMP4>
+public partial interface IGameCtnMediaBlockEntityMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockEntity>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockEntityMembers1<global::GBX.NET.Interfaces.Plug.IPlugEntRecordDataMP4>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockEntityMembers2
 {
     TimeSingle? End { get; set; }
     global::GBX.NET.Vec3 LightTrailColor { get; set; }
     TimeSingle? Start { get; set; }
 }
 
-public partial interface IGameCtnMediaBlockEntityTM2020 : IGameCtnMediaBlockEntity, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockEntityMembers1<global::GBX.NET.Interfaces.Plug.IPlugEntRecordDataTM2020>
+public partial interface IGameCtnMediaBlockEntityTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockEntity>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockEntityMembers1<global::GBX.NET.Interfaces.Plug.IPlugEntRecordDataTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockEntityMembers2
 {
     int AppearanceArchiveVersion { get; set; }
     string? GhostName { get; set; }

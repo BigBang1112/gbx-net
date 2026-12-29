@@ -4,18 +4,18 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IScene2dMembers1<T0> : global::GBX.NET.Interfaces.Scene.IScene2d where T0 : class
+public interface IScene2dMembers1<T0> where T0 : class
 {
-    new T0? Sector { get; set; }
+    T0? Sector { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IScene2dMembers2 : global::GBX.NET.Interfaces.Scene.IScene2d
+public interface IScene2dMembers2
 {
     global::GBX.NET.Engines.Scene.CSceneLayout.SceneLoc[]? MobilLocations { get; set; }
     global::GBX.NET.Engines.Scene.CSceneLayout.SceneMobil[]? Mobils { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IScene2dMembers3<T0, T1> : global::GBX.NET.Interfaces.Scene.IScene2d where T0 : class where T1 : class
+public interface IScene2dMembers3<T0, T1> where T0 : class where T1 : class
 {
     global::GBX.NET.Engines.Scene.CSceneLayout.SceneLoc[]? CameraLocations { get; set; }
     IReadOnlyList<T0>? Cameras { get; set; }
@@ -24,60 +24,57 @@ public interface IScene2dMembers3<T0, T1> : global::GBX.NET.Interfaces.Scene.ISc
     global::GBX.NET.Engines.Scene.CSceneLayout.SceneLoc[]? SoundLocations { get; set; }
     IReadOnlyList<T0>? Sounds { get; set; }
 }
-public partial interface IScene2d : IClassVersion<global::GBX.NET.Engines.Scene.CScene2d>, global::GBX.NET.Interfaces.Scene.IScene
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IScene2dMembers4
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     Rect Overlay { get; set; }
+}
+public partial interface IScene2d : IClassVersion<global::GBX.NET.Engines.Scene.CScene2d>, global::GBX.NET.Interfaces.Scene.IScene, global::GBX.NET.Interfaces.Scene.IScene2dMembers4
+{
     global::GBX.NET.Interfaces.Scene.ISceneSector? Sector { get; set; }
 }
 
-public partial interface IScene2dTM10 : IScene2d, global::GBX.NET.Interfaces.Scene.ISceneTM10, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTM10>
+public partial interface IScene2dTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CScene2d>, global::GBX.NET.Interfaces.Scene.ISceneTM10, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTM10>, global::GBX.NET.Interfaces.Scene.IScene2dMembers4
 {
 }
 
-public partial interface IScene2dTMPU : IScene2d, global::GBX.NET.Interfaces.Scene.ISceneTMPU, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTMPU>
+public partial interface IScene2dTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CScene2d>, global::GBX.NET.Interfaces.Scene.ISceneTMPU, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTMPU>, global::GBX.NET.Interfaces.Scene.IScene2dMembers4
 {
 }
 
-public partial interface IScene2dTMSX : IScene2d, global::GBX.NET.Interfaces.Scene.ISceneTMSX, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTMSX>
+public partial interface IScene2dTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CScene2d>, global::GBX.NET.Interfaces.Scene.ISceneTMSX, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTMSX>, global::GBX.NET.Interfaces.Scene.IScene2dMembers4
 {
 }
 
-public partial interface IScene2dTMNESWC : IScene2d, global::GBX.NET.Interfaces.Scene.ISceneTMNESWC, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTMNESWC>
+public partial interface IScene2dTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CScene2d>, global::GBX.NET.Interfaces.Scene.ISceneTMNESWC, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTMNESWC>, global::GBX.NET.Interfaces.Scene.IScene2dMembers4
 {
 }
 
-public partial interface IScene2dTMU : IScene2d, global::GBX.NET.Interfaces.Scene.ISceneTMU, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTMU>, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectTMU, global::GBX.NET.Interfaces.Scene.ISceneLightTMU>
+public partial interface IScene2dTMU : IClassVersion<global::GBX.NET.Engines.Scene.CScene2d>, global::GBX.NET.Interfaces.Scene.ISceneTMU, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTMU>, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectTMU, global::GBX.NET.Interfaces.Scene.ISceneLightTMU>, global::GBX.NET.Interfaces.Scene.IScene2dMembers4
 {
 }
 
-public partial interface IScene2dVSK5 : IScene2d, global::GBX.NET.Interfaces.Scene.ISceneVSK5, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorVSK5>, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectVSK5, global::GBX.NET.Interfaces.Scene.ISceneLightVSK5>
+public partial interface IScene2dVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CScene2d>, global::GBX.NET.Interfaces.Scene.ISceneVSK5, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorVSK5>, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectVSK5, global::GBX.NET.Interfaces.Scene.ISceneLightVSK5>, global::GBX.NET.Interfaces.Scene.IScene2dMembers4
 {
 }
 
-public partial interface IScene2dTMF : IScene2d, global::GBX.NET.Interfaces.Scene.ISceneTMF, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTMF>, global::GBX.NET.Interfaces.Scene.IScene2dMembers2, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectTMF, global::GBX.NET.Interfaces.Scene.ISceneLightTMF>
+public partial interface IScene2dTMF : IClassVersion<global::GBX.NET.Engines.Scene.CScene2d>, global::GBX.NET.Interfaces.Scene.ISceneTMF, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTMF>, global::GBX.NET.Interfaces.Scene.IScene2dMembers2, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectTMF, global::GBX.NET.Interfaces.Scene.ISceneLightTMF>, global::GBX.NET.Interfaces.Scene.IScene2dMembers4
 {
 }
 
-public partial interface IScene2dMP3 : IScene2d, global::GBX.NET.Interfaces.Scene.ISceneMP3, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorMP3>, global::GBX.NET.Interfaces.Scene.IScene2dMembers2, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectMP3, global::GBX.NET.Interfaces.Scene.ISceneLightMP3>
+public partial interface IScene2dMP3 : IClassVersion<global::GBX.NET.Engines.Scene.CScene2d>, global::GBX.NET.Interfaces.Scene.ISceneMP3, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorMP3>, global::GBX.NET.Interfaces.Scene.IScene2dMembers2, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectMP3, global::GBX.NET.Interfaces.Scene.ISceneLightMP3>, global::GBX.NET.Interfaces.Scene.IScene2dMembers4
 {
 }
 
-public partial interface IScene2dTMT : IScene2d, global::GBX.NET.Interfaces.Scene.ISceneTMT, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTMT>, global::GBX.NET.Interfaces.Scene.IScene2dMembers2, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectTMT, global::GBX.NET.Interfaces.Scene.ISceneLightTMT>
+public partial interface IScene2dTMT : IClassVersion<global::GBX.NET.Engines.Scene.CScene2d>, global::GBX.NET.Interfaces.Scene.ISceneTMT, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTMT>, global::GBX.NET.Interfaces.Scene.IScene2dMembers2, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectTMT, global::GBX.NET.Interfaces.Scene.ISceneLightTMT>, global::GBX.NET.Interfaces.Scene.IScene2dMembers4
 {
 }
 
-public partial interface IScene2dMP4 : IScene2d, global::GBX.NET.Interfaces.Scene.ISceneMP4, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorMP4>, global::GBX.NET.Interfaces.Scene.IScene2dMembers2, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectMP4, global::GBX.NET.Interfaces.Scene.ISceneLightMP4>
+public partial interface IScene2dMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CScene2d>, global::GBX.NET.Interfaces.Scene.ISceneMP4, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorMP4>, global::GBX.NET.Interfaces.Scene.IScene2dMembers2, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectMP4, global::GBX.NET.Interfaces.Scene.ISceneLightMP4>, global::GBX.NET.Interfaces.Scene.IScene2dMembers4
 {
 }
 
-public partial interface IScene2dTM2020 : IScene2d, global::GBX.NET.Interfaces.Scene.ISceneTM2020, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTM2020>, global::GBX.NET.Interfaces.Scene.IScene2dMembers2, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectTM2020, global::GBX.NET.Interfaces.Scene.ISceneLightTM2020>
+public partial interface IScene2dTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CScene2d>, global::GBX.NET.Interfaces.Scene.ISceneTM2020, global::GBX.NET.Interfaces.Scene.IScene2dMembers1<global::GBX.NET.Interfaces.Scene.ISceneSectorTM2020>, global::GBX.NET.Interfaces.Scene.IScene2dMembers2, global::GBX.NET.Interfaces.Scene.IScene2dMembers3<global::GBX.NET.Interfaces.Scene.ISceneObjectTM2020, global::GBX.NET.Interfaces.Scene.ISceneLightTM2020>, global::GBX.NET.Interfaces.Scene.IScene2dMembers4
 {
 }
 

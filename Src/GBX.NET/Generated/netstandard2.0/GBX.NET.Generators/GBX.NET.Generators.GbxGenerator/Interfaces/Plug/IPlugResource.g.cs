@@ -3,20 +3,24 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugResource : IClassVersion<global::GBX.NET.Engines.Plug.CPlugResource>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugResourceMembers1
 {
     global::GBX.NET.Engines.Plug.CPlugModelShading.FidId[]? Resources { get; set; }
 }
-
-public partial interface IPlugResourceTMT : IPlugResource
+public partial interface IPlugResource : IClassVersion<global::GBX.NET.Engines.Plug.CPlugResource>, global::GBX.NET.Interfaces.Plug.IPlugResourceMembers1
 {
 }
 
-public partial interface IPlugResourceMP4 : IPlugResource
+public partial interface IPlugResourceTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugResource>, global::GBX.NET.Interfaces.Plug.IPlugResourceMembers1
 {
 }
 
-public partial interface IPlugResourceTM2020 : IPlugResource
+public partial interface IPlugResourceMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugResource>, global::GBX.NET.Interfaces.Plug.IPlugResourceMembers1
+{
+}
+
+public partial interface IPlugResourceTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugResource>, global::GBX.NET.Interfaces.Plug.IPlugResourceMembers1
 {
 }
 

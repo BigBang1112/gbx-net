@@ -7,19 +7,19 @@ public partial interface IPlugParticleSplashModel : IClassVersion<global::GBX.NE
 {
 }
 
-public partial interface IPlugParticleSplashModelMP3 : IPlugParticleSplashModel
+public partial interface IPlugParticleSplashModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleSplashModel>
 {
 }
 
-public partial interface IPlugParticleSplashModelTMT : IPlugParticleSplashModel
+public partial interface IPlugParticleSplashModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleSplashModel>
 {
 }
 
-public partial interface IPlugParticleSplashModelMP4 : IPlugParticleSplashModel
+public partial interface IPlugParticleSplashModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleSplashModel>
 {
 }
 
-public partial interface IPlugParticleSplashModelTM2020 : IPlugParticleSplashModel
+public partial interface IPlugParticleSplashModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleSplashModel>
 {
 }
 

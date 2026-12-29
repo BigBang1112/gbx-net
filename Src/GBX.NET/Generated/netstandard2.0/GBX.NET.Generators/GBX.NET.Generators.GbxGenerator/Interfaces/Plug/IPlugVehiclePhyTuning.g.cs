@@ -4,36 +4,40 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehiclePhyTuningMembers1 : global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuning
+public interface IPlugVehiclePhyTuningMembers1
 {
     bool InTuningCycle { get; set; }
 }
-public partial interface IPlugVehiclePhyTuning : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehiclePhyTuning>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehiclePhyTuningMembers2
 {
     string Name { get; set; }
 }
-
-public partial interface IPlugVehiclePhyTuningVSK5 : IPlugVehiclePhyTuning
+public partial interface IPlugVehiclePhyTuning : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehiclePhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers2
 {
 }
 
-public partial interface IPlugVehiclePhyTuningTMF : IPlugVehiclePhyTuning
+public partial interface IPlugVehiclePhyTuningVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehiclePhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers2
 {
 }
 
-public partial interface IPlugVehiclePhyTuningMP3 : IPlugVehiclePhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers1
+public partial interface IPlugVehiclePhyTuningTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehiclePhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers2
 {
 }
 
-public partial interface IPlugVehiclePhyTuningTMT : IPlugVehiclePhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers1
+public partial interface IPlugVehiclePhyTuningMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehiclePhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers2
 {
 }
 
-public partial interface IPlugVehiclePhyTuningMP4 : IPlugVehiclePhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers1
+public partial interface IPlugVehiclePhyTuningTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehiclePhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers2
 {
 }
 
-public partial interface IPlugVehiclePhyTuningTM2020 : IPlugVehiclePhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers1
+public partial interface IPlugVehiclePhyTuningMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehiclePhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers2
+{
+}
+
+public partial interface IPlugVehiclePhyTuningTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehiclePhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers2
 {
 }
 

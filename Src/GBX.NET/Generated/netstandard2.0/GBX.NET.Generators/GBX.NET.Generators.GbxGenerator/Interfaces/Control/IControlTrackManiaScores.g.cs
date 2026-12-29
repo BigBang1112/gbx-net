@@ -3,15 +3,9 @@
 
 namespace GBX.NET.Interfaces.Control;
 
-public partial interface IControlTrackManiaScores : IClassVersion<global::GBX.NET.Engines.Control.CControlTrackManiaScores>, global::GBX.NET.Interfaces.Control.IControlFrame
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IControlTrackManiaScoresMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     bool AlternativeOnClickPlayer { get; set; }
     bool CenterChkpts { get; set; }
     bool CenterFame { get; set; }
@@ -22,18 +16,14 @@ public partial interface IControlTrackManiaScores : IClassVersion<global::GBX.NE
     bool CenterSpectator { get; set; }
     bool CenterTime { get; set; }
     float FameIconWidth { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? FameStarBitmap { get; set; }
     float FameWidth { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? LadderBitmap { get; set; }
     float LadderIconWidth { get; set; }
     float LadderScoreWidth { get; set; }
     float MaxLineHeight { get; set; }
-    global::GBX.NET.Interfaces.Scene.ISceneMessageHandler? MessageHandler { get; set; }
     float MinLineHeight { get; set; }
     float NbCheckpointsWidth { get; set; }
     bool OnlyArrivedPlayers { get; set; }
     float PosWidth { get; set; }
-    global::GBX.NET.Interfaces.Function.IFuncEnum? ReadyFuncEnum { get; set; }
     string? ReadyFuncEnumId { get; set; }
     float ReadyIconWidth { get; set; }
     float ScoreWidth { get; set; }
@@ -55,19 +45,12 @@ public partial interface IControlTrackManiaScores : IClassVersion<global::GBX.NE
     float ScrollingVehicleFrustrumHalfDiagYShiftRatio { get; set; }
     float ScrollingVehicleLength { get; set; }
     float ScrollingVehicleShift { get; set; }
-    global::GBX.NET.Interfaces.Function.IFuncEnum? SpectatorEnum { get; set; }
     string? SpectatorEnumId { get; set; }
     float SpectatorIconWidth { get; set; }
     float StuntsScoreWidth { get; set; }
-    global::GBX.NET.Interfaces.Control.IControlStyle? Style { get; set; }
-    string? StyleId { get; set; }
-    global::GBX.NET.Interfaces.Control.IControlStyle? StyleLine { get; set; }
-    global::GBX.NET.Interfaces.Control.IControlStyle? StyleLineHighlight { get; set; }
     string? StyleLineHighlightId { get; set; }
     string? StyleLineId { get; set; }
-    global::GBX.NET.Interfaces.Control.IControlStyle? StyleLineTitle { get; set; }
     string? StyleLineTitleId { get; set; }
-    global::GBX.NET.Interfaces.Control.IControlStyle? StyleListLine { get; set; }
     string? StyleListLineId { get; set; }
     int TeamMode_ColumnCount { get; set; }
     bool TeamMode_DivSize { get; set; }
@@ -95,23 +78,30 @@ public partial interface IControlTrackManiaScores : IClassVersion<global::GBX.NE
     bool WithTwoColumns { get; set; }
     bool WithWinner { get; set; }
 }
-
-public partial interface IControlTrackManiaScoresTMNESWC : IControlTrackManiaScores, global::GBX.NET.Interfaces.Control.IControlFrameTMNESWC
+public partial interface IControlTrackManiaScores : IClassVersion<global::GBX.NET.Engines.Control.CControlTrackManiaScores>, global::GBX.NET.Interfaces.Control.IControlFrame, global::GBX.NET.Interfaces.Control.IControlTrackManiaScoresMembers1
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMNESWC? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC? FameStarBitmap { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC? LadderBitmap { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerTMNESWC? MessageHandler { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>? ObjectLink { get; set; }
-    new global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC? ReadyFuncEnum { get; set; }
-    new global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC? SpectatorEnum { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? Style { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleLine { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleLineHighlight { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleLineTitle { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleListLine { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? FameStarBitmap { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? LadderBitmap { get; set; }
+    global::GBX.NET.Interfaces.Scene.ISceneMessageHandler? MessageHandler { get; set; }
+    global::GBX.NET.Interfaces.Function.IFuncEnum? ReadyFuncEnum { get; set; }
+    global::GBX.NET.Interfaces.Function.IFuncEnum? SpectatorEnum { get; set; }
+    global::GBX.NET.Interfaces.Control.IControlStyle? Style { get; set; }
+    string? StyleId { get; set; }
+    global::GBX.NET.Interfaces.Control.IControlStyle? StyleLine { get; set; }
+    global::GBX.NET.Interfaces.Control.IControlStyle? StyleLineHighlight { get; set; }
+    global::GBX.NET.Interfaces.Control.IControlStyle? StyleLineTitle { get; set; }
+    global::GBX.NET.Interfaces.Control.IControlStyle? StyleListLine { get; set; }
+}
+
+public partial interface IControlTrackManiaScoresTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlTrackManiaScores>, global::GBX.NET.Interfaces.Control.IControlFrameTMNESWC, global::GBX.NET.Interfaces.Control.IControlTrackManiaScoresMembers1
+{
+    global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC? FameStarBitmap { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC? LadderBitmap { get; set; }
+    global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC? ReadyFuncEnum { get; set; }
+    global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC? SpectatorEnum { get; set; }
+    global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleLine { get; set; }
+    global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleLineHighlight { get; set; }
+    global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleLineTitle { get; set; }
+    global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleListLine { get; set; }
 }
 

@@ -3,15 +3,9 @@
 
 namespace GBX.NET.Interfaces.Control;
 
-public partial interface IControlTrackManiaScores : IClassVersion<global::GBX.NET.Engines.Control.CControlTrackManiaScores>, global::GBX.NET.Interfaces.Control.IControlFrame
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IControlTrackManiaScoresMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     bool AlternativeOnClickPlayer { get; set; }
     bool CenterChkpts { get; set; }
     bool CenterFame { get; set; }
@@ -22,34 +16,14 @@ public partial interface IControlTrackManiaScores : IClassVersion<global::GBX.NE
     bool CenterSpectator { get; set; }
     bool CenterTime { get; set; }
     float FameIconWidth { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? FameStarBitmap
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).FameStarBitmap);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).FameStarBitmap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     float FameWidth { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? LadderBitmap
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).LadderBitmap);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).LadderBitmap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     float LadderIconWidth { get; set; }
     float LadderScoreWidth { get; set; }
     float MaxLineHeight { get; set; }
-    global::GBX.NET.Interfaces.Scene.ISceneMessageHandler? MessageHandler
-    {
-        get => (global::GBX.NET.Interfaces.Scene.ISceneMessageHandler?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).MessageHandler);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).MessageHandler = value is null ? null : value is global::GBX.NET.Engines.Scene.CSceneMessageHandler node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     float MinLineHeight { get; set; }
     float NbCheckpointsWidth { get; set; }
     bool OnlyArrivedPlayers { get; set; }
     float PosWidth { get; set; }
-    global::GBX.NET.Interfaces.Function.IFuncEnum? ReadyFuncEnum
-    {
-        get => (global::GBX.NET.Interfaces.Function.IFuncEnum?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).ReadyFuncEnum);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).ReadyFuncEnum = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncEnum node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     string? ReadyFuncEnumId { get; set; }
     float ReadyIconWidth { get; set; }
     float ScoreWidth { get; set; }
@@ -71,43 +45,12 @@ public partial interface IControlTrackManiaScores : IClassVersion<global::GBX.NE
     float ScrollingVehicleFrustrumHalfDiagYShiftRatio { get; set; }
     float ScrollingVehicleLength { get; set; }
     float ScrollingVehicleShift { get; set; }
-    global::GBX.NET.Interfaces.Function.IFuncEnum? SpectatorEnum
-    {
-        get => (global::GBX.NET.Interfaces.Function.IFuncEnum?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).SpectatorEnum);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).SpectatorEnum = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncEnum node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     string? SpectatorEnumId { get; set; }
     float SpectatorIconWidth { get; set; }
     float StuntsScoreWidth { get; set; }
-    global::GBX.NET.Interfaces.Control.IControlStyle? Style
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyle?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).Style);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).Style = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    string? StyleId { get; set; }
-    global::GBX.NET.Interfaces.Control.IControlStyle? StyleLine
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyle?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLine);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLine = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    global::GBX.NET.Interfaces.Control.IControlStyle? StyleLineHighlight
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyle?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLineHighlight);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLineHighlight = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     string? StyleLineHighlightId { get; set; }
     string? StyleLineId { get; set; }
-    global::GBX.NET.Interfaces.Control.IControlStyle? StyleLineTitle
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyle?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLineTitle);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLineTitle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     string? StyleLineTitleId { get; set; }
-    global::GBX.NET.Interfaces.Control.IControlStyle? StyleListLine
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyle?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleListLine);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleListLine = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     string? StyleListLineId { get; set; }
     int TeamMode_ColumnCount { get; set; }
     bool TeamMode_DivSize { get; set; }
@@ -135,80 +78,99 @@ public partial interface IControlTrackManiaScores : IClassVersion<global::GBX.NE
     bool WithTwoColumns { get; set; }
     bool WithWinner { get; set; }
 }
-
-public partial interface IControlTrackManiaScoresTMNESWC : IControlTrackManiaScores, global::GBX.NET.Interfaces.Control.IControlFrameTMNESWC
+public partial interface IControlTrackManiaScores : IClassVersion<global::GBX.NET.Engines.Control.CControlTrackManiaScores>, global::GBX.NET.Interfaces.Control.IControlFrame, global::GBX.NET.Interfaces.Control.IControlTrackManiaScoresMembers1
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMNESWC? CreateScript
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? FameStarBitmap
     {
-        get => (global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).CreateScript);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).CreateScript = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).FameStarBitmap);
+        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).FameStarBitmap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC? FameStarBitmap
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? LadderBitmap
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).LadderBitmap);
+        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).LadderBitmap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Scene.ISceneMessageHandler? MessageHandler
+    {
+        get => (global::GBX.NET.Interfaces.Scene.ISceneMessageHandler?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).MessageHandler);
+        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).MessageHandler = value is null ? null : value is global::GBX.NET.Engines.Scene.CSceneMessageHandler node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Function.IFuncEnum? ReadyFuncEnum
+    {
+        get => (global::GBX.NET.Interfaces.Function.IFuncEnum?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).ReadyFuncEnum);
+        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).ReadyFuncEnum = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncEnum node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Function.IFuncEnum? SpectatorEnum
+    {
+        get => (global::GBX.NET.Interfaces.Function.IFuncEnum?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).SpectatorEnum);
+        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).SpectatorEnum = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncEnum node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Control.IControlStyle? Style
+    {
+        get => (global::GBX.NET.Interfaces.Control.IControlStyle?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).Style);
+        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).Style = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    string? StyleId { get; set; }
+    global::GBX.NET.Interfaces.Control.IControlStyle? StyleLine
+    {
+        get => (global::GBX.NET.Interfaces.Control.IControlStyle?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLine);
+        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLine = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Control.IControlStyle? StyleLineHighlight
+    {
+        get => (global::GBX.NET.Interfaces.Control.IControlStyle?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLineHighlight);
+        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLineHighlight = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Control.IControlStyle? StyleLineTitle
+    {
+        get => (global::GBX.NET.Interfaces.Control.IControlStyle?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLineTitle);
+        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLineTitle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Control.IControlStyle? StyleListLine
+    {
+        get => (global::GBX.NET.Interfaces.Control.IControlStyle?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleListLine);
+        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleListLine = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+}
+
+public partial interface IControlTrackManiaScoresTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlTrackManiaScores>, global::GBX.NET.Interfaces.Control.IControlFrameTMNESWC, global::GBX.NET.Interfaces.Control.IControlTrackManiaScoresMembers1
+{
+    global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC? FameStarBitmap
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).FameStarBitmap);
         set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).FameStarBitmap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC? LadderBitmap
+    global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC? LadderBitmap
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).LadderBitmap);
         set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).LadderBitmap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC? Layout
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).Layout);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).Layout = value is null ? null : value is global::GBX.NET.Engines.Control.CControlLayout node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? LegacyStyle
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).LegacyStyle);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).LegacyStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerTMNESWC? MessageHandler
-    {
-        get => (global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).MessageHandler);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).MessageHandler = value is null ? null : value is global::GBX.NET.Engines.Scene.CSceneMessageHandler node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).Motion);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>(value, false));
-    }
-    new global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC? ReadyFuncEnum
+    global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC? ReadyFuncEnum
     {
         get => (global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).ReadyFuncEnum);
         set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).ReadyFuncEnum = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncEnum node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC? SpectatorEnum
+    global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC? SpectatorEnum
     {
         get => (global::GBX.NET.Interfaces.Function.IFuncEnumTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).SpectatorEnum);
         set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).SpectatorEnum = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncEnum node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? Style
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).Style);
-        set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).Style = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleLine
+    global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleLine
     {
         get => (global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLine);
         set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLine = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleLineHighlight
+    global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleLineHighlight
     {
         get => (global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLineHighlight);
         set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLineHighlight = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleLineTitle
+    global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleLineTitle
     {
         get => (global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLineTitle);
         set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleLineTitle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleListLine
+    global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? StyleListLine
     {
         get => (global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC?)(object?)(((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleListLine);
         set => ((global::GBX.NET.Engines.Control.CControlTrackManiaScores)this).StyleListLine = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));

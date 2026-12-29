@@ -4,21 +4,22 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAnchoredObjectMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObject where T0 : class
+public interface IGameCtnAnchoredObjectMembers1<T0> where T0 : class
 {
-    new T0? WaypointSpecialProperty { get; set; }
+    T0? WaypointSpecialProperty { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAnchoredObjectMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObject
+public interface IGameCtnAnchoredObjectMembers2
 {
     global::GBX.NET.PackDesc? PackDesc { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAnchoredObjectMembers3 : global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObject
+public interface IGameCtnAnchoredObjectMembers3
 {
     float Scale { get; set; }
 }
-public partial interface IGameCtnAnchoredObject : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnAnchoredObject>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnAnchoredObjectMembers4
 {
     Vec3 AbsolutePositionInMap { get; set; }
     string? AnchorTreeId { get; set; }
@@ -27,23 +28,26 @@ public partial interface IGameCtnAnchoredObject : IClassVersion<global::GBX.NET.
     short Flags { get; set; }
     Ident ItemModel { get; set; }
     Vec3 PivotPosition { get; set; }
-    global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialProperty? WaypointSpecialProperty { get; set; }
     Vec3 YawPitchRoll { get; set; }
 }
+public partial interface IGameCtnAnchoredObject : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnAnchoredObject>, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers4
+{
+    global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialProperty? WaypointSpecialProperty { get; set; }
+}
 
-public partial interface IGameCtnAnchoredObjectMP3 : IGameCtnAnchoredObject, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers1<global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialPropertyMP3>
+public partial interface IGameCtnAnchoredObjectMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnAnchoredObject>, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers1<global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialPropertyMP3>, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers4
 {
 }
 
-public partial interface IGameCtnAnchoredObjectTMT : IGameCtnAnchoredObject, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers1<global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialPropertyTMT>, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers3
+public partial interface IGameCtnAnchoredObjectTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnAnchoredObject>, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers1<global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialPropertyTMT>, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers3, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers4
 {
 }
 
-public partial interface IGameCtnAnchoredObjectMP4 : IGameCtnAnchoredObject, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers1<global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialPropertyMP4>, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers2, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers3
+public partial interface IGameCtnAnchoredObjectMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnAnchoredObject>, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers1<global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialPropertyMP4>, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers2, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers3, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers4
 {
 }
 
-public partial interface IGameCtnAnchoredObjectTM2020 : IGameCtnAnchoredObject, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers1<global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialPropertyTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers2, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers3
+public partial interface IGameCtnAnchoredObjectTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnAnchoredObject>, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers1<global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialPropertyTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers2, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers3, global::GBX.NET.Interfaces.Game.IGameCtnAnchoredObjectMembers4
 {
     BoxAligned BoundingBox { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnAnchoredObject.ScriptParameter[]? ScriptParameters { get; set; }

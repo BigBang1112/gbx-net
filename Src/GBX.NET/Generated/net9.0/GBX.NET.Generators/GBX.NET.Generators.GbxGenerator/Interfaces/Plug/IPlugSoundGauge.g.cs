@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSoundGaugeMembers1 : global::GBX.NET.Interfaces.Plug.IPlugSoundGauge
+public interface IPlugSoundGaugeMembers1
 {
     float FadeInDuration { get; set; }
     float FadeOutDuration { get; set; }
@@ -61,56 +61,49 @@ public interface IPlugSoundGaugeMembers1 : global::GBX.NET.Interfaces.Plug.IPlug
 }
 public partial interface IPlugSoundGauge : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundGauge>, global::GBX.NET.Interfaces.Plug.IPlugSound
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IPlugSoundGaugeTM10 : IPlugSoundGauge, global::GBX.NET.Interfaces.Plug.IPlugSoundTM10
+public partial interface IPlugSoundGaugeTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundGauge>, global::GBX.NET.Interfaces.Plug.IPlugSoundTM10
 {
 }
 
-public partial interface IPlugSoundGaugeTMPU : IPlugSoundGauge, global::GBX.NET.Interfaces.Plug.IPlugSoundTMPU
+public partial interface IPlugSoundGaugeTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundGauge>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMPU
 {
 }
 
-public partial interface IPlugSoundGaugeTMSX : IPlugSoundGauge, global::GBX.NET.Interfaces.Plug.IPlugSoundTMSX
+public partial interface IPlugSoundGaugeTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundGauge>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMSX
 {
 }
 
-public partial interface IPlugSoundGaugeTMNESWC : IPlugSoundGauge, global::GBX.NET.Interfaces.Plug.IPlugSoundTMNESWC
+public partial interface IPlugSoundGaugeTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundGauge>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMNESWC
 {
 }
 
-public partial interface IPlugSoundGaugeTMU : IPlugSoundGauge, global::GBX.NET.Interfaces.Plug.IPlugSoundTMU
+public partial interface IPlugSoundGaugeTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundGauge>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMU
 {
 }
 
-public partial interface IPlugSoundGaugeVSK5 : IPlugSoundGauge, global::GBX.NET.Interfaces.Plug.IPlugSoundVSK5
+public partial interface IPlugSoundGaugeVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundGauge>, global::GBX.NET.Interfaces.Plug.IPlugSoundVSK5
 {
 }
 
-public partial interface IPlugSoundGaugeTMF : IPlugSoundGauge, global::GBX.NET.Interfaces.Plug.IPlugSoundTMF
+public partial interface IPlugSoundGaugeTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundGauge>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMF
 {
 }
 
-public partial interface IPlugSoundGaugeMP3 : IPlugSoundGauge, global::GBX.NET.Interfaces.Plug.IPlugSoundMP3
+public partial interface IPlugSoundGaugeMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundGauge>, global::GBX.NET.Interfaces.Plug.IPlugSoundMP3
 {
 }
 
-public partial interface IPlugSoundGaugeTMT : IPlugSoundGauge, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundGaugeMembers1
+public partial interface IPlugSoundGaugeTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundGauge>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundGaugeMembers1
 {
 }
 
-public partial interface IPlugSoundGaugeMP4 : IPlugSoundGauge, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundGaugeMembers1
+public partial interface IPlugSoundGaugeMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundGauge>, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundGaugeMembers1
 {
 }
 
-public partial interface IPlugSoundGaugeTM2020 : IPlugSoundGauge, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundGaugeMembers1
+public partial interface IPlugSoundGaugeTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundGauge>, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundGaugeMembers1
 {
 }
 

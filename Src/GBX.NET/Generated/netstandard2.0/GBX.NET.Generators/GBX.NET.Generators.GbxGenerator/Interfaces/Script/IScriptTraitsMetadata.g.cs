@@ -7,19 +7,19 @@ public partial interface IScriptTraitsMetadata : IClassVersion<global::GBX.NET.E
 {
 }
 
-public partial interface IScriptTraitsMetadataMP3 : IScriptTraitsMetadata
+public partial interface IScriptTraitsMetadataMP3 : IClassVersion<global::GBX.NET.Engines.Script.CScriptTraitsMetadata>
 {
 }
 
-public partial interface IScriptTraitsMetadataTMT : IScriptTraitsMetadata
+public partial interface IScriptTraitsMetadataTMT : IClassVersion<global::GBX.NET.Engines.Script.CScriptTraitsMetadata>
 {
 }
 
-public partial interface IScriptTraitsMetadataMP4 : IScriptTraitsMetadata
+public partial interface IScriptTraitsMetadataMP4 : IClassVersion<global::GBX.NET.Engines.Script.CScriptTraitsMetadata>
 {
 }
 
-public partial interface IScriptTraitsMetadataTM2020 : IScriptTraitsMetadata
+public partial interface IScriptTraitsMetadataTM2020 : IClassVersion<global::GBX.NET.Engines.Script.CScriptTraitsMetadata>
 {
 }
 

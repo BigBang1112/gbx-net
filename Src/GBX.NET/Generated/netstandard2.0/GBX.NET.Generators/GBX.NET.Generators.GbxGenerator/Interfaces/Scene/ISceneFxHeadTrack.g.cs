@@ -5,36 +5,29 @@ namespace GBX.NET.Interfaces.Scene;
 
 public partial interface ISceneFxHeadTrack : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxHeadTrack>, global::GBX.NET.Interfaces.Scene.ISceneFxCompo
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ISceneFxHeadTrackTM10 : ISceneFxHeadTrack, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10
+public partial interface ISceneFxHeadTrackTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxHeadTrack>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10
 {
 }
 
-public partial interface ISceneFxHeadTrackTMPU : ISceneFxHeadTrack, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU
+public partial interface ISceneFxHeadTrackTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxHeadTrack>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU
 {
 }
 
-public partial interface ISceneFxHeadTrackTMSX : ISceneFxHeadTrack, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX
+public partial interface ISceneFxHeadTrackTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxHeadTrack>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX
 {
 }
 
-public partial interface ISceneFxHeadTrackTMF : ISceneFxHeadTrack, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF
+public partial interface ISceneFxHeadTrackTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxHeadTrack>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF
 {
 }
 
-public partial interface ISceneFxHeadTrackTMT : ISceneFxHeadTrack, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT
+public partial interface ISceneFxHeadTrackTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxHeadTrack>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT
 {
 }
 
-public partial interface ISceneFxHeadTrackMP4 : ISceneFxHeadTrack, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4
+public partial interface ISceneFxHeadTrackMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxHeadTrack>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4
 {
 }
 

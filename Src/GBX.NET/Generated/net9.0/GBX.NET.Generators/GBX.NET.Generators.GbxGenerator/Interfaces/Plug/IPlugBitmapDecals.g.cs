@@ -4,37 +4,41 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapDecalsMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugBitmapDecals where T0 : class
+public interface IPlugBitmapDecalsMembers1<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? DecalModels
+    IReadOnlyList<T0>? DecalModels
     {
         get => ((global::GBX.NET.Engines.Plug.CPlugBitmapDecals)this).DecalModels is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugDecalModel, T0>(((global::GBX.NET.Engines.Plug.CPlugBitmapDecals)this).GetDecalModelsInterfaceReferences, true, "DecalModels");
         set => ((global::GBX.NET.Engines.Plug.CPlugBitmapDecals)this).DecalModels = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugDecalModel>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugDecalModel, T0>(value, false));
     }
 }
-public partial interface IPlugBitmapDecals : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapDecals>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugBitmapDecalsMembers2
+{
+    global::GBX.NET.Engines.Plug.CPlugBitmapDecals.DecalSet[]? DecalSets { get; set; }
+}
+public partial interface IPlugBitmapDecals : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapDecals>, global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMembers2
 {
     IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugDecalModel>? DecalModels
     {
         get => ((global::GBX.NET.Engines.Plug.CPlugBitmapDecals)this).DecalModels is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugDecalModel, global::GBX.NET.Interfaces.Plug.IPlugDecalModel>(((global::GBX.NET.Engines.Plug.CPlugBitmapDecals)this).GetDecalModelsInterfaceReferences, true, "DecalModels");
         set => ((global::GBX.NET.Engines.Plug.CPlugBitmapDecals)this).DecalModels = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugDecalModel>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugDecalModel, global::GBX.NET.Interfaces.Plug.IPlugDecalModel>(value, false));
     }
-    global::GBX.NET.Engines.Plug.CPlugBitmapDecals.DecalSet[]? DecalSets { get; set; }
 }
 
-public partial interface IPlugBitmapDecalsMP3 : IPlugBitmapDecals, global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecalModelMP3>
+public partial interface IPlugBitmapDecalsMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapDecals>, global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecalModelMP3>, global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMembers2
 {
 }
 
-public partial interface IPlugBitmapDecalsTMT : IPlugBitmapDecals, global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecalModelTMT>
+public partial interface IPlugBitmapDecalsTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapDecals>, global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecalModelTMT>, global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMembers2
 {
 }
 
-public partial interface IPlugBitmapDecalsMP4 : IPlugBitmapDecals, global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecalModelMP4>
+public partial interface IPlugBitmapDecalsMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapDecals>, global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecalModelMP4>, global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMembers2
 {
 }
 
-public partial interface IPlugBitmapDecalsTM2020 : IPlugBitmapDecals, global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecalModelTM2020>
+public partial interface IPlugBitmapDecalsTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapDecals>, global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecalModelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMembers2
 {
     string? MatterId { get; set; }
 }

@@ -4,23 +4,23 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileMembers1 : global::GBX.NET.Interfaces.Game.IGamePlayerProfile
+public interface IGamePlayerProfileMembers1
 {
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk[]? OldProfileChunks { get; set; }
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk[]? ProfileChunks { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileMembers2 : global::GBX.NET.Interfaces.Game.IGamePlayerProfile
+public interface IGamePlayerProfileMembers2
 {
     byte[]? OnlineSupportKey { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileMembers3 : global::GBX.NET.Interfaces.Game.IGamePlayerProfile
+public interface IGamePlayerProfileMembers3
 {
     string? OnlineLogin { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileMembers4<T0> : global::GBX.NET.Interfaces.Game.IGamePlayerProfile where T0 : class
+public interface IGamePlayerProfileMembers4<T0> where T0 : class
 {
     T0? BindingsForCompatConfig
     {
@@ -30,19 +30,19 @@ public interface IGamePlayerProfileMembers4<T0> : global::GBX.NET.Interfaces.Gam
     global::GBX.NET.Engines.Game.CGamePlayerProfile.ChallengeOpponent[]? ChallengeOpponents { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileMembers5 : global::GBX.NET.Interfaces.Game.IGamePlayerProfile
+public interface IGamePlayerProfileMembers5
 {
     string? NickName { get; set; }
     bool UnlockAllCheat { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileMembers6 : global::GBX.NET.Interfaces.Game.IGamePlayerProfile
+public interface IGamePlayerProfileMembers6
 {
     string? ProfileId { get; set; }
     string? ProfileName { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileMembers7 : global::GBX.NET.Interfaces.Game.IGamePlayerProfile
+public interface IGamePlayerProfileMembers7
 {
     global::GBX.NET.Engines.Game.CGameBuddy[]? Buddies { get; set; }
     string? CurrentSoloPlaylistName { get; set; }
@@ -51,7 +51,7 @@ public interface IGamePlayerProfileMembers7 : global::GBX.NET.Interfaces.Game.IG
     bool RememberOnlinePassword { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileMembers8 : global::GBX.NET.Interfaces.Game.IGamePlayerProfile
+public interface IGamePlayerProfileMembers8
 {
     bool AllowDownload { get; set; }
     bool EnableAvatars { get; set; }
@@ -59,12 +59,12 @@ public interface IGamePlayerProfileMembers8 : global::GBX.NET.Interfaces.Game.IG
     bool ShowEditorHelp { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileMembers9 : global::GBX.NET.Interfaces.Game.IGamePlayerProfile
+public interface IGamePlayerProfileMembers9
 {
     byte MaxPlayerCount { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileMembers10 : global::GBX.NET.Interfaces.Game.IGamePlayerProfile
+public interface IGamePlayerProfileMembers10
 {
     int? BindingsForCompatVersion { get; set; }
     string? Description { get; set; }
@@ -77,12 +77,12 @@ public interface IGamePlayerProfileMembers10 : global::GBX.NET.Interfaces.Game.I
     Vec3 TrailColor { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileMembers11 : global::GBX.NET.Interfaces.Game.IGamePlayerProfile
+public interface IGamePlayerProfileMembers11
 {
     global::GBX.NET.Engines.Game.CGamePlayerProfile.CampaignUnlock[]? CampaignUnlocks { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileMembers12<T0, T1> : global::GBX.NET.Interfaces.Game.IGamePlayerProfile where T0 : class where T1 : class
+public interface IGamePlayerProfileMembers12<T0, T1> where T0 : class where T1 : class
 {
     bool AutoConnect { get; set; }
     T0? BindingsConfig
@@ -121,33 +121,33 @@ public partial interface IGamePlayerProfile : IClassVersion<global::GBX.NET.Engi
 {
 }
 
-public partial interface IGamePlayerProfileTM10 : IGamePlayerProfile, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers2, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers3, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTM10>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers5, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6
+public partial interface IGamePlayerProfileTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfile>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers2, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers3, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTM10>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers5, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6
 {
 }
 
-public partial interface IGamePlayerProfileTMPU : IGamePlayerProfile, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMPU>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers5, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers8, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers9
+public partial interface IGamePlayerProfileTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfile>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMPU>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers5, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers8, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers9
 {
 }
 
-public partial interface IGamePlayerProfileTMSX : IGamePlayerProfile, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMSX>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers5, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers8, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers10
+public partial interface IGamePlayerProfileTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfile>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMSX>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers5, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers8, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers10
 {
 }
 
-public partial interface IGamePlayerProfileTMNESWC : IGamePlayerProfile, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers3, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMNESWC>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers5, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers7, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers8, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers10
+public partial interface IGamePlayerProfileTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfile>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers3, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMNESWC>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers5, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers7, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers8, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers10
 {
     string? OnlinePassword { get; set; }
 }
 
-public partial interface IGamePlayerProfileTMU : IGamePlayerProfile, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMU>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers11
+public partial interface IGamePlayerProfileTMU : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfile>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMU>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers11
 {
 }
 
-public partial interface IGamePlayerProfileVSK5 : IGamePlayerProfile, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers3, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigVSK5>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers5, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers7, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers8, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers9, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers10, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers11, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers12<global::GBX.NET.Interfaces.Input.IInputBindingsConfigVSK5, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageVSK5>
+public partial interface IGamePlayerProfileVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfile>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers3, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigVSK5>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers5, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers7, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers8, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers9, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers10, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers11, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers12<global::GBX.NET.Interfaces.Input.IInputBindingsConfigVSK5, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageVSK5>
 {
     string? LegacyOnlineValidationCode { get; set; }
 }
 
-public partial interface IGamePlayerProfileTMF : IGamePlayerProfile, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers2, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers3, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMF>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers5, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers7, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers8, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers9, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers10, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers11, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers12<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMF, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageTMF>
+public partial interface IGamePlayerProfileTMF : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfile>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers2, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers3, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers4<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMF>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers5, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers7, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers8, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers9, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers10, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers11, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers12<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMF, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageTMF>
 {
     bool AskForAccountConversion { get; set; }
     bool AskOpponents { get; set; }
@@ -196,19 +196,19 @@ public partial interface IGamePlayerProfileTMF : IGamePlayerProfile, global::GBX
     int[]? TagDisplayList { get; set; }
 }
 
-public partial interface IGamePlayerProfileMP3 : IGamePlayerProfile, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers2, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers3, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6
+public partial interface IGamePlayerProfileMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfile>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers2, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers3, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6
 {
 }
 
-public partial interface IGamePlayerProfileTMT : IGamePlayerProfile, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6
+public partial interface IGamePlayerProfileTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfile>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6
 {
 }
 
-public partial interface IGamePlayerProfileMP4 : IGamePlayerProfile, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers2, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers3, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6
+public partial interface IGamePlayerProfileMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfile>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers2, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers3, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6
 {
 }
 
-public partial interface IGamePlayerProfileTM2020 : IGamePlayerProfile, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6
+public partial interface IGamePlayerProfileTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfile>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileMembers6
 {
 }
 

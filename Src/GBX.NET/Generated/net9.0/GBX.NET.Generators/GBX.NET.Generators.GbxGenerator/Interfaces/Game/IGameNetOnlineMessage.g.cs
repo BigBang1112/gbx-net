@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameNetOnlineMessage : IClassVersion<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameNetOnlineMessageMembers1
 {
     DateTime? Date { get; set; }
     int Donation { get; set; }
@@ -12,32 +13,35 @@ public partial interface IGameNetOnlineMessage : IClassVersion<global::GBX.NET.E
     string? SenderLogin { get; set; }
     string? Subject { get; set; }
 }
-
-public partial interface IGameNetOnlineMessageTMU : IGameNetOnlineMessage
+public partial interface IGameNetOnlineMessage : IClassVersion<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageMembers1
 {
 }
 
-public partial interface IGameNetOnlineMessageVSK5 : IGameNetOnlineMessage
+public partial interface IGameNetOnlineMessageTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageMembers1
 {
 }
 
-public partial interface IGameNetOnlineMessageTMF : IGameNetOnlineMessage
+public partial interface IGameNetOnlineMessageVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageMembers1
 {
 }
 
-public partial interface IGameNetOnlineMessageMP3 : IGameNetOnlineMessage
+public partial interface IGameNetOnlineMessageTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageMembers1
 {
 }
 
-public partial interface IGameNetOnlineMessageTMT : IGameNetOnlineMessage
+public partial interface IGameNetOnlineMessageMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageMembers1
 {
 }
 
-public partial interface IGameNetOnlineMessageMP4 : IGameNetOnlineMessage
+public partial interface IGameNetOnlineMessageTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageMembers1
 {
 }
 
-public partial interface IGameNetOnlineMessageTM2020 : IGameNetOnlineMessage
+public partial interface IGameNetOnlineMessageMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageMembers1
+{
+}
+
+public partial interface IGameNetOnlineMessageTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageMembers1
 {
 }
 

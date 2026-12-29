@@ -4,66 +4,70 @@
 namespace GBX.NET.Interfaces.Hms;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsSoundSourceMembers1<T0> : global::GBX.NET.Interfaces.Hms.IHmsSoundSource where T0 : class
+public interface IHmsSoundSourceMembers1<T0> where T0 : class
 {
-    new T0? PlugSound
+    T0? PlugSound
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Hms.CHmsSoundSource)this).PlugSound);
         set => ((global::GBX.NET.Engines.Hms.CHmsSoundSource)this).PlugSound = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsSoundSourceMembers2 : global::GBX.NET.Interfaces.Hms.IHmsSoundSource
+public interface IHmsSoundSourceMembers2
 {
     Vec3 VolumicSize { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsSoundSourceMembers3 : global::GBX.NET.Interfaces.Hms.IHmsSoundSource
+public interface IHmsSoundSourceMembers3
 {
     float PriorityAdjustement { get; set; }
     float RpmOrSpeed { get; set; }
     bool UseLowQuality { get; set; }
 }
-public partial interface IHmsSoundSource : IClassVersion<global::GBX.NET.Engines.Hms.CHmsSoundSource>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IHmsSoundSourceMembers4
 {
     float Pitch { get; set; }
+    float Volume { get; set; }
+}
+public partial interface IHmsSoundSource : IClassVersion<global::GBX.NET.Engines.Hms.CHmsSoundSource>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers4
+{
     global::GBX.NET.Interfaces.Plug.IPlugSound? PlugSound
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugSound?)(object?)(((global::GBX.NET.Engines.Hms.CHmsSoundSource)this).PlugSound);
         set => ((global::GBX.NET.Engines.Hms.CHmsSoundSource)this).PlugSound = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    float Volume { get; set; }
 }
 
-public partial interface IHmsSoundSourceTM10 : IHmsSoundSource, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTM10>
+public partial interface IHmsSoundSourceTM10 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsSoundSource>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTM10>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers4
 {
 }
 
-public partial interface IHmsSoundSourceTMPU : IHmsSoundSource, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMPU>
+public partial interface IHmsSoundSourceTMPU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsSoundSource>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMPU>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers4
 {
 }
 
-public partial interface IHmsSoundSourceTMSX : IHmsSoundSource, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMSX>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers3
+public partial interface IHmsSoundSourceTMSX : IClassVersion<global::GBX.NET.Engines.Hms.CHmsSoundSource>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMSX>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers3, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers4
 {
 }
 
-public partial interface IHmsSoundSourceTMNESWC : IHmsSoundSource, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMNESWC>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers2, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers3
+public partial interface IHmsSoundSourceTMNESWC : IClassVersion<global::GBX.NET.Engines.Hms.CHmsSoundSource>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMNESWC>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers2, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers3, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers4
 {
 }
 
-public partial interface IHmsSoundSourceTMU : IHmsSoundSource, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMU>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers2, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers3
+public partial interface IHmsSoundSourceTMU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsSoundSource>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMU>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers2, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers3, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers4
 {
 }
 
-public partial interface IHmsSoundSourceVSK5 : IHmsSoundSource, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundVSK5>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers2, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers3
+public partial interface IHmsSoundSourceVSK5 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsSoundSource>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundVSK5>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers2, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers3, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers4
 {
 }
 
-public partial interface IHmsSoundSourceTMF : IHmsSoundSource, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMF>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers2, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers3
+public partial interface IHmsSoundSourceTMF : IClassVersion<global::GBX.NET.Engines.Hms.CHmsSoundSource>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMF>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers2, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers3, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers4
 {
 }
 
-public partial interface IHmsSoundSourceMP3 : IHmsSoundSource, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP3>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers2, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers3
+public partial interface IHmsSoundSourceMP3 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsSoundSource>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP3>, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers2, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers3, global::GBX.NET.Interfaces.Hms.IHmsSoundSourceMembers4
 {
 }
 

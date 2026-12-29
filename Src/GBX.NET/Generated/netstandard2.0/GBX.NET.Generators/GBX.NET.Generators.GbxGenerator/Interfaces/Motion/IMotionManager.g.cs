@@ -7,39 +7,39 @@ public partial interface IMotionManager : IClassVersion<global::GBX.NET.Engines.
 {
 }
 
-public partial interface IMotionManagerTM10 : IMotionManager
+public partial interface IMotionManagerTM10 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionManager>
 {
 }
 
-public partial interface IMotionManagerTMPU : IMotionManager
+public partial interface IMotionManagerTMPU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionManager>
 {
 }
 
-public partial interface IMotionManagerTMSX : IMotionManager
+public partial interface IMotionManagerTMSX : IClassVersion<global::GBX.NET.Engines.Motion.CMotionManager>
 {
 }
 
-public partial interface IMotionManagerTMNESWC : IMotionManager
+public partial interface IMotionManagerTMNESWC : IClassVersion<global::GBX.NET.Engines.Motion.CMotionManager>
 {
 }
 
-public partial interface IMotionManagerTMU : IMotionManager
+public partial interface IMotionManagerTMU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionManager>
 {
 }
 
-public partial interface IMotionManagerVSK5 : IMotionManager
+public partial interface IMotionManagerVSK5 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionManager>
 {
 }
 
-public partial interface IMotionManagerTMF : IMotionManager
+public partial interface IMotionManagerTMF : IClassVersion<global::GBX.NET.Engines.Motion.CMotionManager>
 {
 }
 
-public partial interface IMotionManagerMP3 : IMotionManager
+public partial interface IMotionManagerMP3 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionManager>
 {
 }
 
-public partial interface IMotionManagerTMT : IMotionManager
+public partial interface IMotionManagerTMT : IClassVersion<global::GBX.NET.Engines.Motion.CMotionManager>
 {
 }
 

@@ -3,12 +3,16 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugMediaClipList : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMediaClipList>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugMediaClipListMembers1
 {
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? MediaClipFids { get; set; }
 }
+public partial interface IPlugMediaClipList : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMediaClipList>, global::GBX.NET.Interfaces.Plug.IPlugMediaClipListMembers1
+{
+}
 
-public partial interface IPlugMediaClipListTM2020 : IPlugMediaClipList
+public partial interface IPlugMediaClipListTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMediaClipList>, global::GBX.NET.Interfaces.Plug.IPlugMediaClipListMembers1
 {
 }
 

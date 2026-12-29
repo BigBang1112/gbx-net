@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugLightUserModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLightUserModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugLightUserModelMembers1
 {
     Vec3 Color { get; set; }
     float Distance { get; set; }
@@ -16,20 +17,23 @@ public partial interface IPlugLightUserModel : IClassVersion<global::GBX.NET.Eng
     float SpotInnerAngle { get; set; }
     float SpotOuterAngle { get; set; }
 }
-
-public partial interface IPlugLightUserModelMP3 : IPlugLightUserModel
+public partial interface IPlugLightUserModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLightUserModel>, global::GBX.NET.Interfaces.Plug.IPlugLightUserModelMembers1
 {
 }
 
-public partial interface IPlugLightUserModelTMT : IPlugLightUserModel
+public partial interface IPlugLightUserModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLightUserModel>, global::GBX.NET.Interfaces.Plug.IPlugLightUserModelMembers1
 {
 }
 
-public partial interface IPlugLightUserModelMP4 : IPlugLightUserModel
+public partial interface IPlugLightUserModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLightUserModel>, global::GBX.NET.Interfaces.Plug.IPlugLightUserModelMembers1
 {
 }
 
-public partial interface IPlugLightUserModelTM2020 : IPlugLightUserModel
+public partial interface IPlugLightUserModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLightUserModel>, global::GBX.NET.Interfaces.Plug.IPlugLightUserModelMembers1
+{
+}
+
+public partial interface IPlugLightUserModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLightUserModel>, global::GBX.NET.Interfaces.Plug.IPlugLightUserModelMembers1
 {
 }
 

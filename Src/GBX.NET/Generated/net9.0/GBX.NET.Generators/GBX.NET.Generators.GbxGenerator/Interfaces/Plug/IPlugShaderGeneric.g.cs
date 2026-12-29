@@ -3,224 +3,56 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugShaderGeneric : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderGeneric>, global::GBX.NET.Interfaces.Plug.IPlugShader
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugShaderGenericMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::GBX.NET.Engines.Plug.CPlugShaderGeneric.SMaterial? Material { get; set; }
 }
-
-public partial interface IPlugShaderGenericTM10 : IPlugShaderGeneric, global::GBX.NET.Interfaces.Plug.IPlugShaderTM10
+public partial interface IPlugShaderGeneric : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderGeneric>, global::GBX.NET.Interfaces.Plug.IPlugShader, global::GBX.NET.Interfaces.Plug.IPlugShaderGenericMembers1
 {
-    new global::GBX.NET.Interfaces.Function.IFuncShaderTM10? FuncShader
-    {
-        get => (global::GBX.NET.Interfaces.Function.IFuncShaderTM10?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugShaderPassTM10>? Passes
-    {
-        get => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTM10>(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).GetPassesInterfaceReferences, true, "Passes");
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugShaderPass>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTM10>(value, false));
-    }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTM10? SolidWiredApply
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTM10?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmapApply node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
 }
 
-public partial interface IPlugShaderGenericTMPU : IPlugShaderGeneric, global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU
+public partial interface IPlugShaderGenericTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderGeneric>, global::GBX.NET.Interfaces.Plug.IPlugShaderTM10, global::GBX.NET.Interfaces.Plug.IPlugShaderGenericMembers1
 {
-    new global::GBX.NET.Interfaces.Function.IFuncShaderTMPU? FuncShader
-    {
-        get => (global::GBX.NET.Interfaces.Function.IFuncShaderTMPU?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMPU>? Passes
-    {
-        get => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMPU>(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).GetPassesInterfaceReferences, true, "Passes");
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugShaderPass>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMPU>(value, false));
-    }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTMPU? SolidWiredApply
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTMPU?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmapApply node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
 }
 
-public partial interface IPlugShaderGenericTMSX : IPlugShaderGeneric, global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX
+public partial interface IPlugShaderGenericTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderGeneric>, global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU, global::GBX.NET.Interfaces.Plug.IPlugShaderGenericMembers1
 {
-    new global::GBX.NET.Interfaces.Function.IFuncShaderTMSX? FuncShader
-    {
-        get => (global::GBX.NET.Interfaces.Function.IFuncShaderTMSX?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMSX>? Passes
-    {
-        get => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMSX>(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).GetPassesInterfaceReferences, true, "Passes");
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugShaderPass>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMSX>(value, false));
-    }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTMSX? SolidWiredApply
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTMSX?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmapApply node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
 }
 
-public partial interface IPlugShaderGenericTMNESWC : IPlugShaderGeneric, global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC
+public partial interface IPlugShaderGenericTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderGeneric>, global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX, global::GBX.NET.Interfaces.Plug.IPlugShaderGenericMembers1
 {
-    new global::GBX.NET.Interfaces.Function.IFuncShaderTMNESWC? FuncShader
-    {
-        get => (global::GBX.NET.Interfaces.Function.IFuncShaderTMNESWC?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMNESWC>? Passes
-    {
-        get => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMNESWC>(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).GetPassesInterfaceReferences, true, "Passes");
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugShaderPass>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMNESWC>(value, false));
-    }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTMNESWC? SolidWiredApply
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTMNESWC?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmapApply node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
 }
 
-public partial interface IPlugShaderGenericTMU : IPlugShaderGeneric, global::GBX.NET.Interfaces.Plug.IPlugShaderTMU
+public partial interface IPlugShaderGenericTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderGeneric>, global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugShaderGenericMembers1
 {
-    new global::GBX.NET.Interfaces.Function.IFuncShaderTMU? FuncShader
-    {
-        get => (global::GBX.NET.Interfaces.Function.IFuncShaderTMU?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMU>? Passes
-    {
-        get => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMU>(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).GetPassesInterfaceReferences, true, "Passes");
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugShaderPass>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMU>(value, false));
-    }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTMU? SolidWiredApply
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTMU?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmapApply node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
 }
 
-public partial interface IPlugShaderGenericVSK5 : IPlugShaderGeneric, global::GBX.NET.Interfaces.Plug.IPlugShaderVSK5
+public partial interface IPlugShaderGenericTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderGeneric>, global::GBX.NET.Interfaces.Plug.IPlugShaderTMU, global::GBX.NET.Interfaces.Plug.IPlugShaderGenericMembers1
 {
-    new global::GBX.NET.Interfaces.Function.IFuncShaderVSK5? FuncShader
-    {
-        get => (global::GBX.NET.Interfaces.Function.IFuncShaderVSK5?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugShaderPassVSK5>? Passes
-    {
-        get => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassVSK5>(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).GetPassesInterfaceReferences, true, "Passes");
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugShaderPass>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassVSK5>(value, false));
-    }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyVSK5? SolidWiredApply
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyVSK5?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmapApply node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
 }
 
-public partial interface IPlugShaderGenericTMF : IPlugShaderGeneric, global::GBX.NET.Interfaces.Plug.IPlugShaderTMF
+public partial interface IPlugShaderGenericVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderGeneric>, global::GBX.NET.Interfaces.Plug.IPlugShaderVSK5, global::GBX.NET.Interfaces.Plug.IPlugShaderGenericMembers1
 {
-    new global::GBX.NET.Interfaces.Function.IFuncShaderTMF? FuncShader
-    {
-        get => (global::GBX.NET.Interfaces.Function.IFuncShaderTMF?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMF>? Passes
-    {
-        get => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMF>(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).GetPassesInterfaceReferences, true, "Passes");
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugShaderPass>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMF>(value, false));
-    }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTMF? SolidWiredApply
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTMF?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmapApply node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
 }
 
-public partial interface IPlugShaderGenericMP3 : IPlugShaderGeneric, global::GBX.NET.Interfaces.Plug.IPlugShaderMP3
+public partial interface IPlugShaderGenericTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderGeneric>, global::GBX.NET.Interfaces.Plug.IPlugShaderTMF, global::GBX.NET.Interfaces.Plug.IPlugShaderGenericMembers1
 {
-    new global::GBX.NET.Interfaces.Function.IFuncShaderMP3? FuncShader
-    {
-        get => (global::GBX.NET.Interfaces.Function.IFuncShaderMP3?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugShaderPassMP3>? Passes
-    {
-        get => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMP3>(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).GetPassesInterfaceReferences, true, "Passes");
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugShaderPass>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMP3>(value, false));
-    }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyMP3? SolidWiredApply
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyMP3?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmapApply node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
 }
 
-public partial interface IPlugShaderGenericTMT : IPlugShaderGeneric, global::GBX.NET.Interfaces.Plug.IPlugShaderTMT
+public partial interface IPlugShaderGenericMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderGeneric>, global::GBX.NET.Interfaces.Plug.IPlugShaderMP3, global::GBX.NET.Interfaces.Plug.IPlugShaderGenericMembers1
 {
-    new global::GBX.NET.Interfaces.Function.IFuncShaderTMT? FuncShader
-    {
-        get => (global::GBX.NET.Interfaces.Function.IFuncShaderTMT?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMT>? Passes
-    {
-        get => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMT>(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).GetPassesInterfaceReferences, true, "Passes");
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugShaderPass>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTMT>(value, false));
-    }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTMT? SolidWiredApply
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTMT?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmapApply node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
 }
 
-public partial interface IPlugShaderGenericMP4 : IPlugShaderGeneric, global::GBX.NET.Interfaces.Plug.IPlugShaderMP4
+public partial interface IPlugShaderGenericTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderGeneric>, global::GBX.NET.Interfaces.Plug.IPlugShaderTMT, global::GBX.NET.Interfaces.Plug.IPlugShaderGenericMembers1
 {
-    new global::GBX.NET.Interfaces.Function.IFuncShaderMP4? FuncShader
-    {
-        get => (global::GBX.NET.Interfaces.Function.IFuncShaderMP4?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugShaderPassMP4>? Passes
-    {
-        get => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMP4>(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).GetPassesInterfaceReferences, true, "Passes");
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugShaderPass>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMP4>(value, false));
-    }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyMP4? SolidWiredApply
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyMP4?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmapApply node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
 }
 
-public partial interface IPlugShaderGenericTM2020 : IPlugShaderGeneric, global::GBX.NET.Interfaces.Plug.IPlugShaderTM2020
+public partial interface IPlugShaderGenericMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderGeneric>, global::GBX.NET.Interfaces.Plug.IPlugShaderMP4, global::GBX.NET.Interfaces.Plug.IPlugShaderGenericMembers1
 {
-    new global::GBX.NET.Interfaces.Function.IFuncShaderTM2020? FuncShader
-    {
-        get => (global::GBX.NET.Interfaces.Function.IFuncShaderTM2020?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).FuncShader = value is null ? null : value is global::GBX.NET.Engines.Function.CFuncShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugShaderPassTM2020>? Passes
-    {
-        get => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTM2020>(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).GetPassesInterfaceReferences, true, "Passes");
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).Passes = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugShaderPass>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassTM2020>(value, false));
-    }
-    new global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTM2020? SolidWiredApply
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmapApplyTM2020?)(object?)(((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply);
-        set => ((global::GBX.NET.Engines.Plug.CPlugShaderGeneric)this).SolidWiredApply = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmapApply node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
+}
+
+public partial interface IPlugShaderGenericTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderGeneric>, global::GBX.NET.Interfaces.Plug.IPlugShaderTM2020, global::GBX.NET.Interfaces.Plug.IPlugShaderGenericMembers1
+{
 }
 

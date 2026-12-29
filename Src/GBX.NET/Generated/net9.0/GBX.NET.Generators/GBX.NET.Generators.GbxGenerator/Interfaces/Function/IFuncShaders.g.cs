@@ -4,9 +4,9 @@
 namespace GBX.NET.Interfaces.Function;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncShadersMembers1<T0> : global::GBX.NET.Interfaces.Function.IFuncShaders where T0 : class
+public interface IFuncShadersMembers1<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? FuncShaders
+    IReadOnlyList<T0>? FuncShaders
     {
         get => ((global::GBX.NET.Engines.Function.CFuncShaders)this).FuncShaders is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Function.CFuncShader, T0>(((global::GBX.NET.Engines.Function.CFuncShaders)this).GetFuncShadersInterfaceReferences, true, "FuncShaders");
         set => ((global::GBX.NET.Engines.Function.CFuncShaders)this).FuncShaders = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Function.CFuncShader>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Function.CFuncShader, T0>(value, false));
@@ -14,13 +14,6 @@ public interface IFuncShadersMembers1<T0> : global::GBX.NET.Interfaces.Function.
 }
 public partial interface IFuncShaders : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaders>, global::GBX.NET.Interfaces.Function.IFuncShader
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     IReadOnlyList<global::GBX.NET.Interfaces.Function.IFuncShader>? FuncShaders
     {
         get => ((global::GBX.NET.Engines.Function.CFuncShaders)this).FuncShaders is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Function.CFuncShader, global::GBX.NET.Interfaces.Function.IFuncShader>(((global::GBX.NET.Engines.Function.CFuncShaders)this).GetFuncShadersInterfaceReferences, true, "FuncShaders");
@@ -28,47 +21,47 @@ public partial interface IFuncShaders : IClassVersion<global::GBX.NET.Engines.Fu
     }
 }
 
-public partial interface IFuncShadersTM10 : IFuncShaders, global::GBX.NET.Interfaces.Function.IFuncShaderTM10, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTM10>
+public partial interface IFuncShadersTM10 : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaders>, global::GBX.NET.Interfaces.Function.IFuncShaderTM10, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTM10>
 {
 }
 
-public partial interface IFuncShadersTMPU : IFuncShaders, global::GBX.NET.Interfaces.Function.IFuncShaderTMPU, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMPU>
+public partial interface IFuncShadersTMPU : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaders>, global::GBX.NET.Interfaces.Function.IFuncShaderTMPU, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMPU>
 {
 }
 
-public partial interface IFuncShadersTMSX : IFuncShaders, global::GBX.NET.Interfaces.Function.IFuncShaderTMSX, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMSX>
+public partial interface IFuncShadersTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaders>, global::GBX.NET.Interfaces.Function.IFuncShaderTMSX, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMSX>
 {
 }
 
-public partial interface IFuncShadersTMNESWC : IFuncShaders, global::GBX.NET.Interfaces.Function.IFuncShaderTMNESWC, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMNESWC>
+public partial interface IFuncShadersTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaders>, global::GBX.NET.Interfaces.Function.IFuncShaderTMNESWC, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMNESWC>
 {
 }
 
-public partial interface IFuncShadersTMU : IFuncShaders, global::GBX.NET.Interfaces.Function.IFuncShaderTMU, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMU>
+public partial interface IFuncShadersTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaders>, global::GBX.NET.Interfaces.Function.IFuncShaderTMU, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMU>
 {
 }
 
-public partial interface IFuncShadersVSK5 : IFuncShaders, global::GBX.NET.Interfaces.Function.IFuncShaderVSK5, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderVSK5>
+public partial interface IFuncShadersVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaders>, global::GBX.NET.Interfaces.Function.IFuncShaderVSK5, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderVSK5>
 {
 }
 
-public partial interface IFuncShadersTMF : IFuncShaders, global::GBX.NET.Interfaces.Function.IFuncShaderTMF, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMF>
+public partial interface IFuncShadersTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaders>, global::GBX.NET.Interfaces.Function.IFuncShaderTMF, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMF>
 {
 }
 
-public partial interface IFuncShadersMP3 : IFuncShaders, global::GBX.NET.Interfaces.Function.IFuncShaderMP3, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderMP3>
+public partial interface IFuncShadersMP3 : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaders>, global::GBX.NET.Interfaces.Function.IFuncShaderMP3, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderMP3>
 {
 }
 
-public partial interface IFuncShadersTMT : IFuncShaders, global::GBX.NET.Interfaces.Function.IFuncShaderTMT, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMT>
+public partial interface IFuncShadersTMT : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaders>, global::GBX.NET.Interfaces.Function.IFuncShaderTMT, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTMT>
 {
 }
 
-public partial interface IFuncShadersMP4 : IFuncShaders, global::GBX.NET.Interfaces.Function.IFuncShaderMP4, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderMP4>
+public partial interface IFuncShadersMP4 : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaders>, global::GBX.NET.Interfaces.Function.IFuncShaderMP4, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderMP4>
 {
 }
 
-public partial interface IFuncShadersTM2020 : IFuncShaders, global::GBX.NET.Interfaces.Function.IFuncShaderTM2020, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTM2020>
+public partial interface IFuncShadersTM2020 : IClassVersion<global::GBX.NET.Engines.Function.CFuncShaders>, global::GBX.NET.Interfaces.Function.IFuncShaderTM2020, global::GBX.NET.Interfaces.Function.IFuncShadersMembers1<global::GBX.NET.Interfaces.Function.IFuncShaderTM2020>
 {
 }
 

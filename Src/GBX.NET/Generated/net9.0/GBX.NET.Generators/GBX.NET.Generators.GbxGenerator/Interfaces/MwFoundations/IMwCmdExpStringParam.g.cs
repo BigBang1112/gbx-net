@@ -3,43 +3,40 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdExpStringParam : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpStringParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpString
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdExpStringParamMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::GBX.NET.Engines.MwFoundations.CMwCmdExpClassParam.ParamArchive? Parameter { get; set; }
 }
-
-public partial interface IMwCmdExpStringParamTM10 : IMwCmdExpStringParam, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTM10
+public partial interface IMwCmdExpStringParam : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpStringParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpString, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringParamMembers1
 {
 }
 
-public partial interface IMwCmdExpStringParamTMPU : IMwCmdExpStringParam, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMPU
+public partial interface IMwCmdExpStringParamTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpStringParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTM10, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringParamMembers1
 {
 }
 
-public partial interface IMwCmdExpStringParamTMSX : IMwCmdExpStringParam, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMSX
+public partial interface IMwCmdExpStringParamTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpStringParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMPU, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringParamMembers1
 {
 }
 
-public partial interface IMwCmdExpStringParamTMNESWC : IMwCmdExpStringParam, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMNESWC
+public partial interface IMwCmdExpStringParamTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpStringParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMSX, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringParamMembers1
 {
 }
 
-public partial interface IMwCmdExpStringParamTMU : IMwCmdExpStringParam, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMU
+public partial interface IMwCmdExpStringParamTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpStringParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMNESWC, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringParamMembers1
 {
 }
 
-public partial interface IMwCmdExpStringParamVSK5 : IMwCmdExpStringParam, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringVSK5
+public partial interface IMwCmdExpStringParamTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpStringParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMU, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringParamMembers1
 {
 }
 
-public partial interface IMwCmdExpStringParamTMF : IMwCmdExpStringParam, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMF
+public partial interface IMwCmdExpStringParamVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpStringParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringVSK5, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringParamMembers1
+{
+}
+
+public partial interface IMwCmdExpStringParamTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpStringParam>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMF, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringParamMembers1
 {
 }
 

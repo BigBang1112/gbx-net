@@ -7,19 +7,19 @@ public partial interface IPlugFxHdrScales_Tech3 : IClassVersion<global::GBX.NET.
 {
 }
 
-public partial interface IPlugFxHdrScales_Tech3MP3 : IPlugFxHdrScales_Tech3
+public partial interface IPlugFxHdrScales_Tech3MP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxHdrScales_Tech3>
 {
 }
 
-public partial interface IPlugFxHdrScales_Tech3TMT : IPlugFxHdrScales_Tech3
+public partial interface IPlugFxHdrScales_Tech3TMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxHdrScales_Tech3>
 {
 }
 
-public partial interface IPlugFxHdrScales_Tech3MP4 : IPlugFxHdrScales_Tech3
+public partial interface IPlugFxHdrScales_Tech3MP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxHdrScales_Tech3>
 {
 }
 
-public partial interface IPlugFxHdrScales_Tech3TM2020 : IPlugFxHdrScales_Tech3
+public partial interface IPlugFxHdrScales_Tech3TM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFxHdrScales_Tech3>
 {
 }
 

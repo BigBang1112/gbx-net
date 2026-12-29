@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneMobilLeavesMembers1<T0> : global::GBX.NET.Interfaces.Scene.ISceneMobilLeaves where T0 : class
+public interface ISceneMobilLeavesMembers1<T0> where T0 : class
 {
     float Curvature { get; set; }
     float FarZ { get; set; }
@@ -30,162 +30,49 @@ public interface ISceneMobilLeavesMembers1<T0> : global::GBX.NET.Interfaces.Scen
 }
 public partial interface ISceneMobilLeaves : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilLeaves>, global::GBX.NET.Interfaces.Scene.ISceneMobil
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ISceneMobilLeavesTM10 : ISceneMobilLeaves, global::GBX.NET.Interfaces.Scene.ISceneMobilTM10, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTM10>
+public partial interface ISceneMobilLeavesTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilLeaves>, global::GBX.NET.Interfaces.Scene.ISceneMobilTM10, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTM10>
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTM10? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTM10?)(object?)(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion);
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>(value, false));
-    }
 }
 
-public partial interface ISceneMobilLeavesTMPU : ISceneMobilLeaves, global::GBX.NET.Interfaces.Scene.ISceneMobilTMPU, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>
+public partial interface ISceneMobilLeavesTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilLeaves>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMPU, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMPU? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTMPU?)(object?)(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion);
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>(value, false));
-    }
 }
 
-public partial interface ISceneMobilLeavesTMSX : ISceneMobilLeaves, global::GBX.NET.Interfaces.Scene.ISceneMobilTMSX, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>
+public partial interface ISceneMobilLeavesTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilLeaves>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMSX, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMSX? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTMSX?)(object?)(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion);
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>(value, false));
-    }
 }
 
-public partial interface ISceneMobilLeavesTMNESWC : ISceneMobilLeaves, global::GBX.NET.Interfaces.Scene.ISceneMobilTMNESWC, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>
+public partial interface ISceneMobilLeavesTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilLeaves>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMNESWC, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTMNESWC?)(object?)(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion);
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>(value, false));
-    }
 }
 
-public partial interface ISceneMobilLeavesTMU : ISceneMobilLeaves, global::GBX.NET.Interfaces.Scene.ISceneMobilTMU, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMU>
+public partial interface ISceneMobilLeavesTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilLeaves>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMU, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMU>
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMU? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTMU?)(object?)(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion);
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>(value, false));
-    }
 }
 
-public partial interface ISceneMobilLeavesVSK5 : ISceneMobilLeaves, global::GBX.NET.Interfaces.Scene.ISceneMobilVSK5, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderVSK5>
+public partial interface ISceneMobilLeavesVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilLeaves>, global::GBX.NET.Interfaces.Scene.ISceneMobilVSK5, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderVSK5>
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionVSK5? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionVSK5?)(object?)(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion);
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>(value, false));
-    }
 }
 
-public partial interface ISceneMobilLeavesTMF : ISceneMobilLeaves, global::GBX.NET.Interfaces.Scene.ISceneMobilTMF, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMF>
+public partial interface ISceneMobilLeavesTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilLeaves>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMF, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMF>
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMF? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTMF?)(object?)(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion);
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>(value, false));
-    }
 }
 
-public partial interface ISceneMobilLeavesMP3 : ISceneMobilLeaves, global::GBX.NET.Interfaces.Scene.ISceneMobilMP3, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderMP3>
+public partial interface ISceneMobilLeavesMP3 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilLeaves>, global::GBX.NET.Interfaces.Scene.ISceneMobilMP3, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderMP3>
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionMP3? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionMP3?)(object?)(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion);
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>(value, false));
-    }
 }
 
-public partial interface ISceneMobilLeavesTMT : ISceneMobilLeaves, global::GBX.NET.Interfaces.Scene.ISceneMobilTMT, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMT>
+public partial interface ISceneMobilLeavesTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilLeaves>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMT, global::GBX.NET.Interfaces.Scene.ISceneMobilLeavesMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMT>
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMT? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTMT?)(object?)(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion);
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>(value, false));
-    }
 }
 
-public partial interface ISceneMobilLeavesMP4 : ISceneMobilLeaves, global::GBX.NET.Interfaces.Scene.ISceneMobilMP4
+public partial interface ISceneMobilLeavesMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilLeaves>, global::GBX.NET.Interfaces.Scene.ISceneMobilMP4
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionMP4? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionMP4?)(object?)(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion);
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>(value, false));
-    }
 }
 
-public partial interface ISceneMobilLeavesTM2020 : ISceneMobilLeaves, global::GBX.NET.Interfaces.Scene.ISceneMobilTM2020
+public partial interface ISceneMobilLeavesTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilLeaves>, global::GBX.NET.Interfaces.Scene.ISceneMobilTM2020
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTM2020? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTM2020?)(object?)(((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion);
-        set => ((global::GBX.NET.Engines.Scene.CSceneMobilLeaves)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>? ObjectLink { get; set; }
 }
 

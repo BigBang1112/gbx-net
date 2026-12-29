@@ -3,16 +3,20 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameUserFileList : IClassVersion<global::GBX.NET.Engines.Game.CGameUserFileList>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameUserFileListMembers1
 {
     global::GBX.NET.Engines.Game.CGameUserFileList.FileInfo[]? Files { get; set; }
 }
-
-public partial interface IGameUserFileListTMT : IGameUserFileList
+public partial interface IGameUserFileList : IClassVersion<global::GBX.NET.Engines.Game.CGameUserFileList>, global::GBX.NET.Interfaces.Game.IGameUserFileListMembers1
 {
 }
 
-public partial interface IGameUserFileListMP4 : IGameUserFileList
+public partial interface IGameUserFileListTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameUserFileList>, global::GBX.NET.Interfaces.Game.IGameUserFileListMembers1
+{
+}
+
+public partial interface IGameUserFileListMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameUserFileList>, global::GBX.NET.Interfaces.Game.IGameUserFileListMembers1
 {
 }
 

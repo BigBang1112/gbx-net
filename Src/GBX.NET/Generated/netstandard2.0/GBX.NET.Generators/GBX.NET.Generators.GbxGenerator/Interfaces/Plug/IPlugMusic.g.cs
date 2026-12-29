@@ -4,63 +4,56 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugMusicMembers1 : global::GBX.NET.Interfaces.Plug.IPlugMusic
+public interface IPlugMusicMembers1
 {
     string? RootFolder { get; set; }
     global::GBX.NET.Engines.Plug.CPlugFileText? Settings { get; set; }
 }
 public partial interface IPlugMusic : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusic>, global::GBX.NET.Interfaces.Plug.IPlugMusicType
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IPlugMusicTM10 : IPlugMusic, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTM10
+public partial interface IPlugMusicTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusic>, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTM10
 {
 }
 
-public partial interface IPlugMusicTMPU : IPlugMusic, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTMPU
+public partial interface IPlugMusicTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusic>, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTMPU
 {
 }
 
-public partial interface IPlugMusicTMSX : IPlugMusic, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTMSX
+public partial interface IPlugMusicTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusic>, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTMSX
 {
 }
 
-public partial interface IPlugMusicTMNESWC : IPlugMusic, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTMNESWC
+public partial interface IPlugMusicTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusic>, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTMNESWC
 {
 }
 
-public partial interface IPlugMusicTMU : IPlugMusic, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTMU
+public partial interface IPlugMusicTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusic>, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTMU
 {
 }
 
-public partial interface IPlugMusicVSK5 : IPlugMusic, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeVSK5
+public partial interface IPlugMusicVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusic>, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeVSK5
 {
 }
 
-public partial interface IPlugMusicTMF : IPlugMusic, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTMF
+public partial interface IPlugMusicTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusic>, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTMF
 {
 }
 
-public partial interface IPlugMusicMP3 : IPlugMusic, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeMP3
+public partial interface IPlugMusicMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusic>, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeMP3
 {
 }
 
-public partial interface IPlugMusicTMT : IPlugMusic, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTMT, global::GBX.NET.Interfaces.Plug.IPlugMusicMembers1
+public partial interface IPlugMusicTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusic>, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTMT, global::GBX.NET.Interfaces.Plug.IPlugMusicMembers1
 {
 }
 
-public partial interface IPlugMusicMP4 : IPlugMusic, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeMP4, global::GBX.NET.Interfaces.Plug.IPlugMusicMembers1
+public partial interface IPlugMusicMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusic>, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeMP4, global::GBX.NET.Interfaces.Plug.IPlugMusicMembers1
 {
 }
 
-public partial interface IPlugMusicTM2020 : IPlugMusic, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTM2020, global::GBX.NET.Interfaces.Plug.IPlugMusicMembers1
+public partial interface IPlugMusicTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMusic>, global::GBX.NET.Interfaces.Plug.IPlugMusicTypeTM2020, global::GBX.NET.Interfaces.Plug.IPlugMusicMembers1
 {
 }
 

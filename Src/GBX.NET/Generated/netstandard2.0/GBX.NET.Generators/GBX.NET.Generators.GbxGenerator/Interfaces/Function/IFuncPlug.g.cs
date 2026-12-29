@@ -4,70 +4,67 @@
 namespace GBX.NET.Interfaces.Function;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncPlugMembers1 : global::GBX.NET.Interfaces.Function.IFuncPlug
+public interface IFuncPlugMembers1
 {
     string? InputValId { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncPlugMembers2 : global::GBX.NET.Interfaces.Function.IFuncPlug
+public interface IFuncPlugMembers2
 {
     bool RandomizePhase { get; set; }
 }
-public partial interface IFuncPlug : IClassVersion<global::GBX.NET.Engines.Function.CFuncPlug>, global::GBX.NET.Interfaces.Function.IFunc
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IFuncPlugMembers3
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     bool AutoCreateMotion { get; set; }
     float Period { get; set; }
     float Phase { get; set; }
 }
-
-public partial interface IFuncPlugTM10 : IFuncPlug, global::GBX.NET.Interfaces.Function.IFuncTM10
+public partial interface IFuncPlug : IClassVersion<global::GBX.NET.Engines.Function.CFuncPlug>, global::GBX.NET.Interfaces.Function.IFunc, global::GBX.NET.Interfaces.Function.IFuncPlugMembers3
 {
 }
 
-public partial interface IFuncPlugTMPU : IFuncPlug, global::GBX.NET.Interfaces.Function.IFuncTMPU, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2
+public partial interface IFuncPlugTM10 : IClassVersion<global::GBX.NET.Engines.Function.CFuncPlug>, global::GBX.NET.Interfaces.Function.IFuncTM10, global::GBX.NET.Interfaces.Function.IFuncPlugMembers3
 {
 }
 
-public partial interface IFuncPlugTMSX : IFuncPlug, global::GBX.NET.Interfaces.Function.IFuncTMSX, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2
+public partial interface IFuncPlugTMPU : IClassVersion<global::GBX.NET.Engines.Function.CFuncPlug>, global::GBX.NET.Interfaces.Function.IFuncTMPU, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2, global::GBX.NET.Interfaces.Function.IFuncPlugMembers3
 {
 }
 
-public partial interface IFuncPlugTMNESWC : IFuncPlug, global::GBX.NET.Interfaces.Function.IFuncTMNESWC, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2
+public partial interface IFuncPlugTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncPlug>, global::GBX.NET.Interfaces.Function.IFuncTMSX, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2, global::GBX.NET.Interfaces.Function.IFuncPlugMembers3
 {
 }
 
-public partial interface IFuncPlugTMU : IFuncPlug, global::GBX.NET.Interfaces.Function.IFuncTMU, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2
+public partial interface IFuncPlugTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncPlug>, global::GBX.NET.Interfaces.Function.IFuncTMNESWC, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2, global::GBX.NET.Interfaces.Function.IFuncPlugMembers3
 {
 }
 
-public partial interface IFuncPlugVSK5 : IFuncPlug, global::GBX.NET.Interfaces.Function.IFuncVSK5, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2
+public partial interface IFuncPlugTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncPlug>, global::GBX.NET.Interfaces.Function.IFuncTMU, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2, global::GBX.NET.Interfaces.Function.IFuncPlugMembers3
 {
 }
 
-public partial interface IFuncPlugTMF : IFuncPlug, global::GBX.NET.Interfaces.Function.IFuncTMF, global::GBX.NET.Interfaces.Function.IFuncPlugMembers1, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2
+public partial interface IFuncPlugVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncPlug>, global::GBX.NET.Interfaces.Function.IFuncVSK5, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2, global::GBX.NET.Interfaces.Function.IFuncPlugMembers3
 {
 }
 
-public partial interface IFuncPlugMP3 : IFuncPlug, global::GBX.NET.Interfaces.Function.IFuncMP3, global::GBX.NET.Interfaces.Function.IFuncPlugMembers1, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2
+public partial interface IFuncPlugTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncPlug>, global::GBX.NET.Interfaces.Function.IFuncTMF, global::GBX.NET.Interfaces.Function.IFuncPlugMembers1, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2, global::GBX.NET.Interfaces.Function.IFuncPlugMembers3
 {
 }
 
-public partial interface IFuncPlugTMT : IFuncPlug, global::GBX.NET.Interfaces.Function.IFuncTMT, global::GBX.NET.Interfaces.Function.IFuncPlugMembers1, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2
+public partial interface IFuncPlugMP3 : IClassVersion<global::GBX.NET.Engines.Function.CFuncPlug>, global::GBX.NET.Interfaces.Function.IFuncMP3, global::GBX.NET.Interfaces.Function.IFuncPlugMembers1, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2, global::GBX.NET.Interfaces.Function.IFuncPlugMembers3
 {
 }
 
-public partial interface IFuncPlugMP4 : IFuncPlug, global::GBX.NET.Interfaces.Function.IFuncMP4, global::GBX.NET.Interfaces.Function.IFuncPlugMembers1, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2
+public partial interface IFuncPlugTMT : IClassVersion<global::GBX.NET.Engines.Function.CFuncPlug>, global::GBX.NET.Interfaces.Function.IFuncTMT, global::GBX.NET.Interfaces.Function.IFuncPlugMembers1, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2, global::GBX.NET.Interfaces.Function.IFuncPlugMembers3
 {
 }
 
-public partial interface IFuncPlugTM2020 : IFuncPlug, global::GBX.NET.Interfaces.Function.IFuncTM2020, global::GBX.NET.Interfaces.Function.IFuncPlugMembers1, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2
+public partial interface IFuncPlugMP4 : IClassVersion<global::GBX.NET.Engines.Function.CFuncPlug>, global::GBX.NET.Interfaces.Function.IFuncMP4, global::GBX.NET.Interfaces.Function.IFuncPlugMembers1, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2, global::GBX.NET.Interfaces.Function.IFuncPlugMembers3
+{
+}
+
+public partial interface IFuncPlugTM2020 : IClassVersion<global::GBX.NET.Engines.Function.CFuncPlug>, global::GBX.NET.Interfaces.Function.IFuncTM2020, global::GBX.NET.Interfaces.Function.IFuncPlugMembers1, global::GBX.NET.Interfaces.Function.IFuncPlugMembers2, global::GBX.NET.Interfaces.Function.IFuncPlugMembers3
 {
 }
 

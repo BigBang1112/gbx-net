@@ -3,15 +3,19 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugTrafficPathSquares : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrafficPathSquares>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugTrafficPathSquaresMembers1
 {
     float BaseHeight { get; set; }
     string PathId { get; set; }
     Vec3 SquareSize { get; set; }
     Int3[]? Squares { get; set; }
 }
+public partial interface IPlugTrafficPathSquares : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrafficPathSquares>, global::GBX.NET.Interfaces.Plug.IPlugTrafficPathSquaresMembers1
+{
+}
 
-public partial interface IPlugTrafficPathSquaresTMT : IPlugTrafficPathSquares
+public partial interface IPlugTrafficPathSquaresTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrafficPathSquares>, global::GBX.NET.Interfaces.Plug.IPlugTrafficPathSquaresMembers1
 {
 }
 

@@ -3,24 +3,28 @@
 
 namespace GBX.NET.Interfaces.TrackMania;
 
-public partial interface IGamePlayerProfileChunk_TrackManiaSettings : IClassVersion<global::GBX.NET.Engines.TrackMania.CGamePlayerProfileChunk_TrackManiaSettings>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerProfileChunk_TrackManiaSettingsMembers1
 {
     int ServerParametersVersion { get; set; }
 }
-
-public partial interface IGamePlayerProfileChunk_TrackManiaSettingsMP3 : IGamePlayerProfileChunk_TrackManiaSettings
+public partial interface IGamePlayerProfileChunk_TrackManiaSettings : IClassVersion<global::GBX.NET.Engines.TrackMania.CGamePlayerProfileChunk_TrackManiaSettings>, global::GBX.NET.Interfaces.TrackMania.IGamePlayerProfileChunk_TrackManiaSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_TrackManiaSettingsTMT : IGamePlayerProfileChunk_TrackManiaSettings
+public partial interface IGamePlayerProfileChunk_TrackManiaSettingsMP3 : IClassVersion<global::GBX.NET.Engines.TrackMania.CGamePlayerProfileChunk_TrackManiaSettings>, global::GBX.NET.Interfaces.TrackMania.IGamePlayerProfileChunk_TrackManiaSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_TrackManiaSettingsMP4 : IGamePlayerProfileChunk_TrackManiaSettings
+public partial interface IGamePlayerProfileChunk_TrackManiaSettingsTMT : IClassVersion<global::GBX.NET.Engines.TrackMania.CGamePlayerProfileChunk_TrackManiaSettings>, global::GBX.NET.Interfaces.TrackMania.IGamePlayerProfileChunk_TrackManiaSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_TrackManiaSettingsTM2020 : IGamePlayerProfileChunk_TrackManiaSettings
+public partial interface IGamePlayerProfileChunk_TrackManiaSettingsMP4 : IClassVersion<global::GBX.NET.Engines.TrackMania.CGamePlayerProfileChunk_TrackManiaSettings>, global::GBX.NET.Interfaces.TrackMania.IGamePlayerProfileChunk_TrackManiaSettingsMembers1
+{
+}
+
+public partial interface IGamePlayerProfileChunk_TrackManiaSettingsTM2020 : IClassVersion<global::GBX.NET.Engines.TrackMania.CGamePlayerProfileChunk_TrackManiaSettings>, global::GBX.NET.Interfaces.TrackMania.IGamePlayerProfileChunk_TrackManiaSettingsMembers1
 {
 }
 

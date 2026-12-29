@@ -10,10 +10,10 @@ public partial interface IGameCharacterModel : IClassVersion<global::GBX.NET.Eng
     global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferSelect? VisualModel { get; set; }
 }
 
-public partial interface IGameCharacterModelTM2020 : IGameCharacterModel
+public partial interface IGameCharacterModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameCharacterModel>
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.GameData.IGameObjectModelTM2020>? Objects { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugCharPhyModelTM2020? PhysicsModel { get; set; }
-    new global::GBX.NET.Engines.MwFoundations.CMwRefBufferSelect? VisualModel { get; set; }
+    IReadOnlyList<global::GBX.NET.Interfaces.GameData.IGameObjectModelTM2020>? Objects { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugCharPhyModelTM2020? PhysicsModel { get; set; }
+    global::GBX.NET.Engines.MwFoundations.CMwRefBufferSelect? VisualModel { get; set; }
 }
 

@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugParticleEmitterSubModelMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModel where T0 : class
+public interface IPlugParticleEmitterSubModelMembers1<T0> where T0 : class
 {
     string? MeshRef { get; set; }
     T0? Solid2Model
@@ -14,12 +14,12 @@ public interface IPlugParticleEmitterSubModelMembers1<T0> : global::GBX.NET.Inte
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugParticleEmitterSubModelMembers2 : global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModel
+public interface IPlugParticleEmitterSubModelMembers2
 {
     bool MultiState_IsAsyncLink { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugParticleEmitterSubModelMembers3<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModel where T0 : class where T1 : class
+public interface IPlugParticleEmitterSubModelMembers3<T0, T1> where T0 : class where T1 : class
 {
     int CircularTrailVertPerPartCount { get; set; }
     bool ColorBirthUseIntensity { get; set; }
@@ -82,21 +82,21 @@ public interface IPlugParticleEmitterSubModelMembers3<T0, T1> : global::GBX.NET.
     float WeightBirthVariation { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugParticleEmitterSubModelMembers4<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModel where T0 : class where T1 : class
+public interface IPlugParticleEmitterSubModelMembers4<T0, T1> where T0 : class where T1 : class
 {
-    new T0? Material
+    T0? Material
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugParticleEmitterSubModel)this).Material);
         set => ((global::GBX.NET.Engines.Plug.CPlugParticleEmitterSubModel)this).Material = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugMaterial node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? Shader
+    T1? Shader
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Plug.CPlugParticleEmitterSubModel)this).Shader);
         set => ((global::GBX.NET.Engines.Plug.CPlugParticleEmitterSubModel)this).Shader = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugParticleEmitterSubModelMembers5 : global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModel
+public interface IPlugParticleEmitterSubModelMembers5
 {
     float BeamLengthSpeedScale { get; set; }
     float CollisionBounce { get; set; }
@@ -126,35 +126,35 @@ public partial interface IPlugParticleEmitterSubModel : IClassVersion<global::GB
     }
 }
 
-public partial interface IPlugParticleEmitterSubModelTMSX : IPlugParticleEmitterSubModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers3<global::GBX.NET.Interfaces.Function.IFuncColorGradientTMSX, global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMSX>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMSX, global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>
+public partial interface IPlugParticleEmitterSubModelTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterSubModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers3<global::GBX.NET.Interfaces.Function.IFuncColorGradientTMSX, global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMSX>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMSX, global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>
 {
 }
 
-public partial interface IPlugParticleEmitterSubModelTMNESWC : IPlugParticleEmitterSubModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers3<global::GBX.NET.Interfaces.Function.IFuncColorGradientTMNESWC, global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>
+public partial interface IPlugParticleEmitterSubModelTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterSubModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers3<global::GBX.NET.Interfaces.Function.IFuncColorGradientTMNESWC, global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>
 {
 }
 
-public partial interface IPlugParticleEmitterSubModelVSK5 : IPlugParticleEmitterSubModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers3<global::GBX.NET.Interfaces.Function.IFuncColorGradientVSK5, global::GBX.NET.Interfaces.Function.IFuncEnvelopeVSK5>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5, global::GBX.NET.Interfaces.Plug.IPlugShaderVSK5>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers5
+public partial interface IPlugParticleEmitterSubModelVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterSubModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers3<global::GBX.NET.Interfaces.Function.IFuncColorGradientVSK5, global::GBX.NET.Interfaces.Function.IFuncEnvelopeVSK5>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5, global::GBX.NET.Interfaces.Plug.IPlugShaderVSK5>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers5
 {
 }
 
-public partial interface IPlugParticleEmitterSubModelTMF : IPlugParticleEmitterSubModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers3<global::GBX.NET.Interfaces.Function.IFuncColorGradientTMF, global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMF>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF, global::GBX.NET.Interfaces.Plug.IPlugShaderTMF>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers5
+public partial interface IPlugParticleEmitterSubModelTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterSubModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers3<global::GBX.NET.Interfaces.Function.IFuncColorGradientTMF, global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMF>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF, global::GBX.NET.Interfaces.Plug.IPlugShaderTMF>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers5
 {
 }
 
-public partial interface IPlugParticleEmitterSubModelMP3 : IPlugParticleEmitterSubModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP3>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3, global::GBX.NET.Interfaces.Plug.IPlugShaderMP3>
+public partial interface IPlugParticleEmitterSubModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterSubModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP3>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3, global::GBX.NET.Interfaces.Plug.IPlugShaderMP3>
 {
 }
 
-public partial interface IPlugParticleEmitterSubModelTMT : IPlugParticleEmitterSubModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTMT>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT, global::GBX.NET.Interfaces.Plug.IPlugShaderTMT>
+public partial interface IPlugParticleEmitterSubModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterSubModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTMT>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT, global::GBX.NET.Interfaces.Plug.IPlugShaderTMT>
 {
 }
 
-public partial interface IPlugParticleEmitterSubModelMP4 : IPlugParticleEmitterSubModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP4>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugShaderMP4>
+public partial interface IPlugParticleEmitterSubModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterSubModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP4>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugShaderMP4>
 {
 }
 
-public partial interface IPlugParticleEmitterSubModelTM2020 : IPlugParticleEmitterSubModel, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Plug.IPlugShaderTM2020>
+public partial interface IPlugParticleEmitterSubModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleEmitterSubModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterSubModelMembers4<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Plug.IPlugShaderTM2020>
 {
 }
 

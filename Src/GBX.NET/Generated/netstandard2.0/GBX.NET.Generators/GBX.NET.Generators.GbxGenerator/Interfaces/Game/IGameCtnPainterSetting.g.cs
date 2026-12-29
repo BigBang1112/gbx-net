@@ -4,48 +4,52 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnPainterSettingMembers1<T0, T1> : global::GBX.NET.Interfaces.Game.IGameCtnPainterSetting where T0 : class where T1 : class
+public interface IGameCtnPainterSettingMembers1<T0, T1> where T0 : class where T1 : class
 {
     T0? FxBloom_FidFuncIntensAtHdrNorm { get; set; }
     T1? MaterialFillColor { get; set; }
     T1? MaterialLayerModulate { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnPainterSettingMembers2<T0, T1, T2, T3> : global::GBX.NET.Interfaces.Game.IGameCtnPainterSetting where T0 : class where T1 : class where T2 : class where T3 : class
+public interface IGameCtnPainterSettingMembers2<T0, T1, T2, T3> where T0 : class where T1 : class where T2 : class where T3 : class
 {
-    new T0? BitmapBrushFade { get; set; }
-    new T0? BitmapStickerFade { get; set; }
-    new T1? Camera { get; set; }
-    new T2? MaterialLayerBlend { get; set; }
-    new T2? MaterialPaint { get; set; }
-    new T3? Remapping { get; set; }
+    T0? BitmapBrushFade { get; set; }
+    T0? BitmapStickerFade { get; set; }
+    T1? Camera { get; set; }
+    T2? MaterialLayerBlend { get; set; }
+    T2? MaterialPaint { get; set; }
+    T3? Remapping { get; set; }
 }
-public partial interface IGameCtnPainterSetting : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnPainterSetting>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnPainterSettingMembers3
+{
+    bool CameraBottomClipGeometry { get; set; }
+    float CameraBottomIn_m1p1 { get; set; }
+    global::GBX.NET.Engines.Plug.CPlugFileImg? ImageSubObjectAllIcon { get; set; }
+    float MouseZDeltaRot { get; set; }
+    float MouseZDeltaScale { get; set; }
+    string? RemapFolder { get; set; }
+    NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? ScenesFids { get; set; }
+}
+public partial interface IGameCtnPainterSetting : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnPainterSetting>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers3
 {
     global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapBrushFade { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapStickerFade { get; set; }
     global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3d? Camera { get; set; }
-    bool CameraBottomClipGeometry { get; set; }
-    float CameraBottomIn_m1p1 { get; set; }
-    global::GBX.NET.Engines.Plug.CPlugFileImg? ImageSubObjectAllIcon { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugMaterial? MaterialLayerBlend { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugMaterial? MaterialPaint { get; set; }
-    float MouseZDeltaRot { get; set; }
-    float MouseZDeltaScale { get; set; }
-    string? RemapFolder { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugGameSkin? Remapping { get; set; }
-    NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? ScenesFids { get; set; }
 }
 
-public partial interface IGameCtnPainterSettingTMU : IGameCtnPainterSetting, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU, global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3dTMU, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU, global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMU>
+public partial interface IGameCtnPainterSettingTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnPainterSetting>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU, global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3dTMU, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU, global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMU>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers3
 {
 }
 
-public partial interface IGameCtnPainterSettingMP4 : IGameCtnPainterSetting, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3dMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>
+public partial interface IGameCtnPainterSettingMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnPainterSetting>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3dMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers3
 {
 }
 
-public partial interface IGameCtnPainterSettingTM2020 : IGameCtnPainterSetting, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3dTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020>
+public partial interface IGameCtnPainterSettingTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnPainterSetting>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3dTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers3
 {
     global::GBX.NET.Interfaces.Plug.IPlugShaderTM2020? ShaderRasterAlphaMask { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugShaderTM2020? ShaderRasterRgbMask { get; set; }

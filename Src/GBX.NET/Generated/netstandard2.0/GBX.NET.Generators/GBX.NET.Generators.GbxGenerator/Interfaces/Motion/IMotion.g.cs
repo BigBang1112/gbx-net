@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Motion;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMotionMembers1 : global::GBX.NET.Interfaces.Motion.IMotion
+public interface IMotionMembers1
 {
     string? Name { get; set; }
 }
@@ -12,47 +12,47 @@ public partial interface IMotion : IClassVersion<global::GBX.NET.Engines.Motion.
 {
 }
 
-public partial interface IMotionTM10 : IMotion
+public partial interface IMotionTM10 : IClassVersion<global::GBX.NET.Engines.Motion.CMotion>
 {
 }
 
-public partial interface IMotionTMPU : IMotion
+public partial interface IMotionTMPU : IClassVersion<global::GBX.NET.Engines.Motion.CMotion>
 {
 }
 
-public partial interface IMotionTMSX : IMotion, global::GBX.NET.Interfaces.Motion.IMotionMembers1
+public partial interface IMotionTMSX : IClassVersion<global::GBX.NET.Engines.Motion.CMotion>, global::GBX.NET.Interfaces.Motion.IMotionMembers1
 {
 }
 
-public partial interface IMotionTMNESWC : IMotion, global::GBX.NET.Interfaces.Motion.IMotionMembers1
+public partial interface IMotionTMNESWC : IClassVersion<global::GBX.NET.Engines.Motion.CMotion>, global::GBX.NET.Interfaces.Motion.IMotionMembers1
 {
 }
 
-public partial interface IMotionTMU : IMotion, global::GBX.NET.Interfaces.Motion.IMotionMembers1
+public partial interface IMotionTMU : IClassVersion<global::GBX.NET.Engines.Motion.CMotion>, global::GBX.NET.Interfaces.Motion.IMotionMembers1
 {
 }
 
-public partial interface IMotionVSK5 : IMotion, global::GBX.NET.Interfaces.Motion.IMotionMembers1
+public partial interface IMotionVSK5 : IClassVersion<global::GBX.NET.Engines.Motion.CMotion>, global::GBX.NET.Interfaces.Motion.IMotionMembers1
 {
 }
 
-public partial interface IMotionTMF : IMotion, global::GBX.NET.Interfaces.Motion.IMotionMembers1
+public partial interface IMotionTMF : IClassVersion<global::GBX.NET.Engines.Motion.CMotion>, global::GBX.NET.Interfaces.Motion.IMotionMembers1
 {
 }
 
-public partial interface IMotionMP3 : IMotion, global::GBX.NET.Interfaces.Motion.IMotionMembers1
+public partial interface IMotionMP3 : IClassVersion<global::GBX.NET.Engines.Motion.CMotion>, global::GBX.NET.Interfaces.Motion.IMotionMembers1
 {
 }
 
-public partial interface IMotionTMT : IMotion, global::GBX.NET.Interfaces.Motion.IMotionMembers1
+public partial interface IMotionTMT : IClassVersion<global::GBX.NET.Engines.Motion.CMotion>, global::GBX.NET.Interfaces.Motion.IMotionMembers1
 {
 }
 
-public partial interface IMotionMP4 : IMotion, global::GBX.NET.Interfaces.Motion.IMotionMembers1
+public partial interface IMotionMP4 : IClassVersion<global::GBX.NET.Engines.Motion.CMotion>, global::GBX.NET.Interfaces.Motion.IMotionMembers1
 {
 }
 
-public partial interface IMotionTM2020 : IMotion
+public partial interface IMotionTM2020 : IClassVersion<global::GBX.NET.Engines.Motion.CMotion>
 {
 }
 

@@ -4,30 +4,30 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugMaterialMembers1 : global::GBX.NET.Interfaces.Plug.IPlugMaterial
+public interface IPlugMaterialMembers1
 {
     string[]? DefaultSkippedBitmapLayers { get; set; }
     float PreLightGenScale { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugMaterialMembers2 : global::GBX.NET.Interfaces.Plug.IPlugMaterial
+public interface IPlugMaterialMembers2
 {
     global::GBX.NET.Engines.Plug.CPlugMaterial_VertexIndex? MaterialVertexIndex { get; set; }
     global::GBX.NET.Engines.Plug.CPlugMaterial.ShadingDesc? Shading { get; set; }
     string[]? WaterIds { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugMaterialMembers3 : global::GBX.NET.Interfaces.Plug.IPlugMaterial
+public interface IPlugMaterialMembers3
 {
     byte LegacySurfaceMaterialType { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugMaterialMembers4 : global::GBX.NET.Interfaces.Plug.IPlugMaterial
+public interface IPlugMaterialMembers4
 {
     uint Flags { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugMaterialMembers5<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugMaterial where T0 : class where T1 : class
+public interface IPlugMaterialMembers5<T0, T1> where T0 : class where T1 : class
 {
     T0? MaterialCustom
     {
@@ -40,55 +40,59 @@ public interface IPlugMaterialMembers5<T0, T1> : global::GBX.NET.Interfaces.Plug
         set => ((global::GBX.NET.Engines.Plug.CPlugMaterial)this).MaterialModel = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugMaterial node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IPlugMaterial : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterial>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugMaterialMembers6
 {
     global::GBX.NET.Engines.Plug.CPlugMaterial.DeviceMat[]? DeviceMaterials { get; set; }
     global::GBX.NET.Engines.Plug.CPlugMaterialFx? MaterialFx { get; set; }
     ushort SurfaceFlags { get; set; }
     global::GBX.NET.Engines.Plug.CPlugSurface.MaterialId SurfaceId { get; set; }
 }
-
-public partial interface IPlugMaterialTM10 : IPlugMaterial, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers3
+public partial interface IPlugMaterial : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterial>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers6
 {
 }
 
-public partial interface IPlugMaterialTMPU : IPlugMaterial, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers3
+public partial interface IPlugMaterialTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterial>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers6
 {
 }
 
-public partial interface IPlugMaterialTMSX : IPlugMaterial, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomTMSX, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMSX>
+public partial interface IPlugMaterialTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterial>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers6
 {
 }
 
-public partial interface IPlugMaterialTMNESWC : IPlugMaterial, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMNESWC>
+public partial interface IPlugMaterialTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterial>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomTMSX, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMSX>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers6
 {
 }
 
-public partial interface IPlugMaterialTMU : IPlugMaterial, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomTMU, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU>
+public partial interface IPlugMaterialTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterial>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers6
 {
 }
 
-public partial interface IPlugMaterialVSK5 : IPlugMaterial, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomVSK5, global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5>
+public partial interface IPlugMaterialTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterial>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomTMU, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers6
 {
 }
 
-public partial interface IPlugMaterialTMF : IPlugMaterial, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomTMF, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF>
+public partial interface IPlugMaterialVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterial>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomVSK5, global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers6
 {
 }
 
-public partial interface IPlugMaterialMP3 : IPlugMaterial, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomMP3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3>
+public partial interface IPlugMaterialTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterial>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomTMF, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers6
 {
 }
 
-public partial interface IPlugMaterialTMT : IPlugMaterial, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomTMT, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>
+public partial interface IPlugMaterialMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterial>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomMP3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers6
 {
 }
 
-public partial interface IPlugMaterialMP4 : IPlugMaterial, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers2, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>
+public partial interface IPlugMaterialTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterial>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomTMT, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers6
 {
 }
 
-public partial interface IPlugMaterialTM2020 : IPlugMaterial, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers2, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>
+public partial interface IPlugMaterialMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterial>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers2, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers6
+{
+}
+
+public partial interface IPlugMaterialTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugMaterial>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers1, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers2, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers5<global::GBX.NET.Interfaces.Plug.IPlugMaterialCustomTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>, global::GBX.NET.Interfaces.Plug.IPlugMaterialMembers6
 {
     NodeRefList<global::GBX.NET.Engines.Plug.CPlugMaterialColorTargetTable>? ColorTargetTables { get; set; }
     global::GBX.NET.Engines.Plug.CPlugSurface.GameplayId GameplayId { get; set; }

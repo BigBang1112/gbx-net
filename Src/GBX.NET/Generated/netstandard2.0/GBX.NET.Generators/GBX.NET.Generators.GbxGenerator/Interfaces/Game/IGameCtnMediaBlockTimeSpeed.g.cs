@@ -3,27 +3,24 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockTimeSpeed : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTimeSpeed>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockTimeSpeedMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTimeSpeed.Key>? Keys { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockTimeSpeedTMF : IGameCtnMediaBlockTimeSpeed, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF
+public partial interface IGameCtnMediaBlockTimeSpeed : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTimeSpeed>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTimeSpeedMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTimeSpeedTMT : IGameCtnMediaBlockTimeSpeed, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT
+public partial interface IGameCtnMediaBlockTimeSpeedTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTimeSpeed>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTimeSpeedMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTimeSpeedTM2020 : IGameCtnMediaBlockTimeSpeed, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020
+public partial interface IGameCtnMediaBlockTimeSpeedTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTimeSpeed>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTimeSpeedMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockTimeSpeedTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTimeSpeed>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTimeSpeedMembers1
 {
 }
 

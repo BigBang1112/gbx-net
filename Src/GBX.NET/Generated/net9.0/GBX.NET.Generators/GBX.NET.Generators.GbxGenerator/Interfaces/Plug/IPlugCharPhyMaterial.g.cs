@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugCharPhyMaterial : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyMaterial>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugCharPhyMaterialMembers1
 {
     float AccelMax { get; set; }
     float BlowHorizontalCoef { get; set; }
@@ -18,16 +19,19 @@ public partial interface IPlugCharPhyMaterial : IClassVersion<global::GBX.NET.En
     global::GBX.NET.Engines.Plug.CPlugSurface.MaterialId SurfaceMaterialId { get; set; }
     bool WallJumpable { get; set; }
 }
-
-public partial interface IPlugCharPhyMaterialTMT : IPlugCharPhyMaterial
+public partial interface IPlugCharPhyMaterial : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyMaterial>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialMembers1
 {
 }
 
-public partial interface IPlugCharPhyMaterialMP4 : IPlugCharPhyMaterial
+public partial interface IPlugCharPhyMaterialTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyMaterial>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialMembers1
 {
 }
 
-public partial interface IPlugCharPhyMaterialTM2020 : IPlugCharPhyMaterial
+public partial interface IPlugCharPhyMaterialMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyMaterial>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialMembers1
+{
+}
+
+public partial interface IPlugCharPhyMaterialTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyMaterial>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialMembers1
 {
 }
 

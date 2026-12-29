@@ -21,6 +21,20 @@ internal sealed class GameVersionModel(GenerationPlan plan, Dictionary<string, G
     public GameNodeModel? Parent(GameNodeModel node) => node.Layout.BaseName is not null &&
         Nodes.TryGetValue(node.Layout.BaseName, out var parent) && parent.Games.Count > 0 ? parent : null;
 
+    // A game interface stands apart from the common one, so that the interfaces
+    // of a deep hierarchy do not multiply for each game. Trimming follows every
+    // path between them. Nodes with handwritten interfaces keep the inheritance,
+    // as their game interfaces rely on the common contract.
+    public bool InheritsCommon(GameNodeModel node)
+        => node.Views.Any(game => Plan.Existing.ContainsKey(node.InterfaceNamespace + "." + node.InterfaceName + game));
+
+    // The game view inherits a declaration of this member from the common view.
+    public bool InheritsCommonMember(GameNodeModel node, string game, string member)
+        => game.Length > 0 && InheritsCommon(node) && node.IsCommon(member);
+
+    public bool InheritsCommonMethod(GameNodeModel node, string game, GameMethod method)
+        => game.Length > 0 && InheritsCommon(node) && node.Games.All(method.Games.Contains);
+
     public List<InterfaceMemberGroup> InterfaceGroups(GameNodeModel node)
     {
         if (!interfaceGroups.TryGetValue(node.Layout.Name, out var groups))
@@ -58,7 +72,7 @@ internal sealed class GameVersionModel(GenerationPlan plan, Dictionary<string, G
     public bool OwnsProjection(GameNodeModel node, string game, GameMember member)
     {
         if (ExistingProperty(node, game, member) || InheritedProperty(node, game, member)) return false;
-        return !(game.Length > 0 && node.IsCommon(member.Name) && Project(member, game) == Project(member, ""));
+        return !(InheritsCommonMember(node, game, member.Name) && Project(member, game) == Project(member, ""));
     }
 
     public bool OwnsMethod(GameNodeModel node, string game, GameMethod method)
@@ -75,7 +89,7 @@ internal sealed class GameVersionModel(GenerationPlan plan, Dictionary<string, G
     public bool InheritedProperty(GameNodeModel node, string game, GameMember member)
     {
         if (Parent(node) is not { } parent ||
-            game.Length > 0 && (!parent.Games.Contains(game) || node.IsCommon(member.Name))) return false;
+            game.Length > 0 && (!parent.Games.Contains(game) || InheritsCommonMember(node, game, member.Name))) return false;
         var inherited = parent.MemberFor(game, member.Name);
         if (GameNodeModel.ExistingContract(Plan, parent, game, member.Name) is { } existing &&
             (SyntaxOverlap.Normalize(GameNodeModel.Qualify(existing.Type.ToString(), member.Owner, Plan)) !=
@@ -88,7 +102,7 @@ internal sealed class GameVersionModel(GenerationPlan plan, Dictionary<string, G
     private bool InheritedMethod(GameNodeModel node, string game, GameMethod method)
     {
         if (Parent(node) is not { } parent ||
-            game.Length > 0 && (!parent.Games.Contains(game) || node.Games.All(method.Games.Contains))) return false;
+            game.Length > 0 && (!parent.Games.Contains(game) || InheritsCommonMethod(node, game, method))) return false;
         return parent.MethodsFor(game).Any(m => m.Owner == method.Owner && m.Declaration == method.Declaration &&
             ProjectReturn(m, game) == ProjectReturn(method, game));
     }
@@ -101,7 +115,7 @@ internal sealed class GameVersionModel(GenerationPlan plan, Dictionary<string, G
     // The interface that declares the member for this view.
     public string PropertyContract(GameNodeModel node, string game, GameMember member)
     {
-        if (game.Length > 0 && node.IsCommon(member.Name) && Project(member, game) == Project(member, ""))
+        if (InheritsCommonMember(node, game, member.Name) && Project(member, game) == Project(member, ""))
             game = "";
         if (InheritedProperty(node, game, member))
             return PropertyContract(Nodes[node.Layout.BaseName!], game, member);

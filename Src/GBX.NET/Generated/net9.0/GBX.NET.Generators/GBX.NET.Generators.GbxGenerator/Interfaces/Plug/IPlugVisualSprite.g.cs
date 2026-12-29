@@ -4,13 +4,13 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVisualSpriteMembers1 : global::GBX.NET.Interfaces.Plug.IPlugVisualSprite
+public interface IPlugVisualSpriteMembers1
 {
     Rect[]? AtlasTexCoords { get; set; }
     global::GBX.NET.Engines.Plug.CPlugSpriteParam? SpriteParam { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVisualSpriteMembers2 : global::GBX.NET.Interfaces.Plug.IPlugVisualSprite
+public interface IPlugVisualSpriteMembers2
 {
     bool RadiusInScreen { get; set; }
     global::GBX.NET.Engines.Plug.CPlugVisualSprite.ERenderMode RenderMode { get; set; }
@@ -20,7 +20,7 @@ public interface IPlugVisualSpriteMembers2 : global::GBX.NET.Interfaces.Plug.IPl
     bool UseTextureAtlas { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVisualSpriteMembers3 : global::GBX.NET.Interfaces.Plug.IPlugVisualSprite
+public interface IPlugVisualSpriteMembers3
 {
     ushort AtlasGridCountU { get; set; }
     ushort AtlasGridCountV { get; set; }
@@ -29,56 +29,49 @@ public interface IPlugVisualSpriteMembers3 : global::GBX.NET.Interfaces.Plug.IPl
 }
 public partial interface IPlugVisualSprite : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualSprite>, global::GBX.NET.Interfaces.Plug.IPlugVisual3D
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IPlugVisualSpriteTM10 : IPlugVisualSprite, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTM10, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2
+public partial interface IPlugVisualSpriteTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualSprite>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTM10, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2
 {
 }
 
-public partial interface IPlugVisualSpriteTMPU : IPlugVisualSprite, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMPU, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2
+public partial interface IPlugVisualSpriteTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualSprite>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMPU, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2
 {
 }
 
-public partial interface IPlugVisualSpriteTMSX : IPlugVisualSprite, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMSX, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers3
+public partial interface IPlugVisualSpriteTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualSprite>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMSX, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers3
 {
 }
 
-public partial interface IPlugVisualSpriteTMNESWC : IPlugVisualSprite, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers3
+public partial interface IPlugVisualSpriteTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualSprite>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers3
 {
 }
 
-public partial interface IPlugVisualSpriteTMU : IPlugVisualSprite, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMU, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers3
+public partial interface IPlugVisualSpriteTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualSprite>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMU, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers3
 {
 }
 
-public partial interface IPlugVisualSpriteVSK5 : IPlugVisualSprite, global::GBX.NET.Interfaces.Plug.IPlugVisual3DVSK5, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers3
+public partial interface IPlugVisualSpriteVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualSprite>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DVSK5, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers3
 {
 }
 
-public partial interface IPlugVisualSpriteTMF : IPlugVisualSprite, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMF, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers3
+public partial interface IPlugVisualSpriteTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualSprite>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMF, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers2, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers3
 {
 }
 
-public partial interface IPlugVisualSpriteMP3 : IPlugVisualSprite, global::GBX.NET.Interfaces.Plug.IPlugVisual3DMP3, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers1
+public partial interface IPlugVisualSpriteMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualSprite>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DMP3, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers1
 {
 }
 
-public partial interface IPlugVisualSpriteTMT : IPlugVisualSprite, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMT, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers1
+public partial interface IPlugVisualSpriteTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualSprite>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTMT, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers1
 {
 }
 
-public partial interface IPlugVisualSpriteMP4 : IPlugVisualSprite, global::GBX.NET.Interfaces.Plug.IPlugVisual3DMP4, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers1
+public partial interface IPlugVisualSpriteMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualSprite>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DMP4, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers1
 {
 }
 
-public partial interface IPlugVisualSpriteTM2020 : IPlugVisualSprite, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTM2020, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers1
+public partial interface IPlugVisualSpriteTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisualSprite>, global::GBX.NET.Interfaces.Plug.IPlugVisual3DTM2020, global::GBX.NET.Interfaces.Plug.IPlugVisualSpriteMembers1
 {
 }
 

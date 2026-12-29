@@ -3,38 +3,42 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdExpVec3 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpVec3>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdExpVec3Members1
 {
     global::GBX.NET.Engines.MwFoundations.CMwCmdExp? Exp1 { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwCmdExp? Exp2 { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwCmdExp? Exp3 { get; set; }
 }
-
-public partial interface IMwCmdExpVec3TM10 : IMwCmdExpVec3
+public partial interface IMwCmdExpVec3 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpVec3>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpVec3Members1
 {
 }
 
-public partial interface IMwCmdExpVec3TMPU : IMwCmdExpVec3
+public partial interface IMwCmdExpVec3TM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpVec3>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpVec3Members1
 {
 }
 
-public partial interface IMwCmdExpVec3TMSX : IMwCmdExpVec3
+public partial interface IMwCmdExpVec3TMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpVec3>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpVec3Members1
 {
 }
 
-public partial interface IMwCmdExpVec3TMNESWC : IMwCmdExpVec3
+public partial interface IMwCmdExpVec3TMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpVec3>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpVec3Members1
 {
 }
 
-public partial interface IMwCmdExpVec3TMU : IMwCmdExpVec3
+public partial interface IMwCmdExpVec3TMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpVec3>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpVec3Members1
 {
 }
 
-public partial interface IMwCmdExpVec3VSK5 : IMwCmdExpVec3
+public partial interface IMwCmdExpVec3TMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpVec3>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpVec3Members1
 {
 }
 
-public partial interface IMwCmdExpVec3TMF : IMwCmdExpVec3
+public partial interface IMwCmdExpVec3VSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpVec3>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpVec3Members1
+{
+}
+
+public partial interface IMwCmdExpVec3TMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpVec3>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpVec3Members1
 {
 }
 

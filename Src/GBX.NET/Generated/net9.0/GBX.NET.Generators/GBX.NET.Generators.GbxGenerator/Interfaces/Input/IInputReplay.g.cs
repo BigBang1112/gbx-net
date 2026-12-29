@@ -3,26 +3,30 @@
 
 namespace GBX.NET.Interfaces.Input;
 
-public partial interface IInputReplay : IClassVersion<global::GBX.NET.Engines.Input.CInputReplay>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IInputReplayMembers1
 {
     string[]? ActionIds { get; set; }
     global::GBX.NET.Engines.Input.CInputReplay.Event[]? Events { get; set; }
     uint MaxEventCount { get; set; }
 }
-
-public partial interface IInputReplayMP3 : IInputReplay
+public partial interface IInputReplay : IClassVersion<global::GBX.NET.Engines.Input.CInputReplay>, global::GBX.NET.Interfaces.Input.IInputReplayMembers1
 {
 }
 
-public partial interface IInputReplayTMT : IInputReplay
+public partial interface IInputReplayMP3 : IClassVersion<global::GBX.NET.Engines.Input.CInputReplay>, global::GBX.NET.Interfaces.Input.IInputReplayMembers1
 {
 }
 
-public partial interface IInputReplayMP4 : IInputReplay
+public partial interface IInputReplayTMT : IClassVersion<global::GBX.NET.Engines.Input.CInputReplay>, global::GBX.NET.Interfaces.Input.IInputReplayMembers1
 {
 }
 
-public partial interface IInputReplayTM2020 : IInputReplay
+public partial interface IInputReplayMP4 : IClassVersion<global::GBX.NET.Engines.Input.CInputReplay>, global::GBX.NET.Interfaces.Input.IInputReplayMembers1
+{
+}
+
+public partial interface IInputReplayTM2020 : IClassVersion<global::GBX.NET.Engines.Input.CInputReplay>, global::GBX.NET.Interfaces.Input.IInputReplayMembers1
 {
 }
 

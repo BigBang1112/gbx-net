@@ -4,16 +4,17 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugTurretMembers1<T0, T1, T2, T3, T4, T5> : global::GBX.NET.Interfaces.Plug.IPlugTurret where T0 : class where T1 : class where T2 : class where T3 : class where T4 : class where T5 : class
+public interface IPlugTurretMembers1<T0, T1, T2, T3, T4, T5> where T0 : class where T1 : class where T2 : class where T3 : class where T4 : class where T5 : class
 {
-    new T0? BulletModel { get; set; }
-    new T1? Mesh { get; set; }
-    new T2? OnFireParticle { get; set; }
-    new T3? Shape { get; set; }
-    new T4? Skel { get; set; }
-    new T5? VisEntFx { get; set; }
+    T0? BulletModel { get; set; }
+    T1? Mesh { get; set; }
+    T2? OnFireParticle { get; set; }
+    T3? Shape { get; set; }
+    T4? Skel { get; set; }
+    T5? VisEntFx { get; set; }
 }
-public partial interface IPlugTurret : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTurret>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugTurretMembers2
 {
     float AimAnticipation { get; set; }
     float AimDetectFOVDeg { get; set; }
@@ -24,7 +25,6 @@ public partial interface IPlugTurret : IClassVersion<global::GBX.NET.Engines.Plu
     int AimFireTargetChangeDelayMs { get; set; }
     int AimKeepAimingDurationMs { get; set; }
     float AimMaxTrackDist { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBulletModel? BulletModel { get; set; }
     string? BulletModelRef { get; set; }
     int FirePeriodMs { get; set; }
     float FixedAngleMaxDeg { get; set; }
@@ -50,24 +50,28 @@ public partial interface IPlugTurret : IClassVersion<global::GBX.NET.Engines.Plu
     int LifeArmorMax { get; set; }
     int LifeDisabledDuration { get; set; }
     global::GBX.NET.Engines.Plug.CPlugTurret.EOnArmorEmtpy LifeOnArmorEmtpy { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSolid2Model? Mesh { get; set; }
     string? MeshRef { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? OnFireParticle { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? RotateSound1 { get; set; }
     string? RotateSound1Ref { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSurface? Shape { get; set; }
     string? ShapeRef { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSkel? Skel { get; set; }
     string? SkelRef { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModel? VisEntFx { get; set; }
     string? VisEntFxRef { get; set; }
 }
+public partial interface IPlugTurret : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTurret>, global::GBX.NET.Interfaces.Plug.IPlugTurretMembers2
+{
+    global::GBX.NET.Interfaces.Plug.IPlugBulletModel? BulletModel { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugSolid2Model? Mesh { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? OnFireParticle { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugSurface? Shape { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugSkel? Skel { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModel? VisEntFx { get; set; }
+}
 
-public partial interface IPlugTurretMP4 : IPlugTurret, global::GBX.NET.Interfaces.Plug.IPlugTurretMembers1<global::GBX.NET.Interfaces.Plug.IPlugBulletModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP4, global::GBX.NET.Interfaces.Plug.IPlugSkelMP4, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelMP4>
+public partial interface IPlugTurretMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTurret>, global::GBX.NET.Interfaces.Plug.IPlugTurretMembers1<global::GBX.NET.Interfaces.Plug.IPlugBulletModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP4, global::GBX.NET.Interfaces.Plug.IPlugSkelMP4, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelMP4>, global::GBX.NET.Interfaces.Plug.IPlugTurretMembers2
 {
 }
 
-public partial interface IPlugTurretTM2020 : IPlugTurret, global::GBX.NET.Interfaces.Plug.IPlugTurretMembers1<global::GBX.NET.Interfaces.Plug.IPlugBulletModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSurfaceTM2020, global::GBX.NET.Interfaces.Plug.IPlugSkelTM2020, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelTM2020>
+public partial interface IPlugTurretTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTurret>, global::GBX.NET.Interfaces.Plug.IPlugTurretMembers1<global::GBX.NET.Interfaces.Plug.IPlugBulletModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSurfaceTM2020, global::GBX.NET.Interfaces.Plug.IPlugSkelTM2020, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugTurretMembers2
 {
 }
 

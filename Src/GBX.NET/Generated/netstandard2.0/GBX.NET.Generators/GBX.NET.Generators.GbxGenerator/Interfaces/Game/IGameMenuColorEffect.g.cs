@@ -3,15 +3,9 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameMenuColorEffect : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuColorEffect>, global::GBX.NET.Interfaces.Control.IControlEffect
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameMenuColorEffectMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::GBX.NET.Engines.Game.CGameMenuColorEffect.ColorBeam[]? ColorBeams { get; set; }
     bool ForceFirstColorWord { get; set; }
     bool ForceNoMove { get; set; }
@@ -24,32 +18,35 @@ public partial interface IGameMenuColorEffect : IClassVersion<global::GBX.NET.En
     float LastInterWidth { get; set; }
     int PeriodMs { get; set; }
 }
-
-public partial interface IGameMenuColorEffectTMSX : IGameMenuColorEffect, global::GBX.NET.Interfaces.Control.IControlEffectTMSX
+public partial interface IGameMenuColorEffect : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuColorEffect>, global::GBX.NET.Interfaces.Control.IControlEffect, global::GBX.NET.Interfaces.Game.IGameMenuColorEffectMembers1
 {
 }
 
-public partial interface IGameMenuColorEffectTMNESWC : IGameMenuColorEffect, global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC
+public partial interface IGameMenuColorEffectTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuColorEffect>, global::GBX.NET.Interfaces.Control.IControlEffectTMSX, global::GBX.NET.Interfaces.Game.IGameMenuColorEffectMembers1
 {
 }
 
-public partial interface IGameMenuColorEffectTMU : IGameMenuColorEffect, global::GBX.NET.Interfaces.Control.IControlEffectTMU
+public partial interface IGameMenuColorEffectTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuColorEffect>, global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC, global::GBX.NET.Interfaces.Game.IGameMenuColorEffectMembers1
 {
 }
 
-public partial interface IGameMenuColorEffectVSK5 : IGameMenuColorEffect, global::GBX.NET.Interfaces.Control.IControlEffectVSK5
+public partial interface IGameMenuColorEffectTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuColorEffect>, global::GBX.NET.Interfaces.Control.IControlEffectTMU, global::GBX.NET.Interfaces.Game.IGameMenuColorEffectMembers1
 {
 }
 
-public partial interface IGameMenuColorEffectTMF : IGameMenuColorEffect, global::GBX.NET.Interfaces.Control.IControlEffectTMF
+public partial interface IGameMenuColorEffectVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuColorEffect>, global::GBX.NET.Interfaces.Control.IControlEffectVSK5, global::GBX.NET.Interfaces.Game.IGameMenuColorEffectMembers1
 {
 }
 
-public partial interface IGameMenuColorEffectTMT : IGameMenuColorEffect, global::GBX.NET.Interfaces.Control.IControlEffectTMT
+public partial interface IGameMenuColorEffectTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuColorEffect>, global::GBX.NET.Interfaces.Control.IControlEffectTMF, global::GBX.NET.Interfaces.Game.IGameMenuColorEffectMembers1
 {
 }
 
-public partial interface IGameMenuColorEffectMP4 : IGameMenuColorEffect, global::GBX.NET.Interfaces.Control.IControlEffectMP4
+public partial interface IGameMenuColorEffectTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuColorEffect>, global::GBX.NET.Interfaces.Control.IControlEffectTMT, global::GBX.NET.Interfaces.Game.IGameMenuColorEffectMembers1
+{
+}
+
+public partial interface IGameMenuColorEffectMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameMenuColorEffect>, global::GBX.NET.Interfaces.Control.IControlEffectMP4, global::GBX.NET.Interfaces.Game.IGameMenuColorEffectMembers1
 {
 }
 

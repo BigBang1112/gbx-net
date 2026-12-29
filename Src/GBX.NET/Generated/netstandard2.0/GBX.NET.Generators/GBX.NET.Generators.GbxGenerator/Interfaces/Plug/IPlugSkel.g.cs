@@ -7,19 +7,19 @@ public partial interface IPlugSkel : IClassVersion<global::GBX.NET.Engines.Plug.
 {
 }
 
-public partial interface IPlugSkelMP3 : IPlugSkel
+public partial interface IPlugSkelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSkel>
 {
 }
 
-public partial interface IPlugSkelTMT : IPlugSkel
+public partial interface IPlugSkelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSkel>
 {
 }
 
-public partial interface IPlugSkelMP4 : IPlugSkel
+public partial interface IPlugSkelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSkel>
 {
 }
 
-public partial interface IPlugSkelTM2020 : IPlugSkel
+public partial interface IPlugSkelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSkel>
 {
 }
 

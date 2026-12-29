@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameManiaPlanetMembers1<T0, T1> : global::GBX.NET.Interfaces.Game.IGameManiaPlanet where T0 : class where T1 : class
+public interface IGameManiaPlanetMembers1<T0, T1> where T0 : class where T1 : class
 {
     T0? CoverFlowDesc
     {
@@ -21,52 +21,45 @@ public interface IGameManiaPlanetMembers1<T0, T1> : global::GBX.NET.Interfaces.G
 }
 public partial interface IGameManiaPlanet : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaPlanet>, global::GBX.NET.Interfaces.Game.IGameCtnApp
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameManiaPlanetTM10 : IGameManiaPlanet, global::GBX.NET.Interfaces.Game.IGameCtnAppTM10
+public partial interface IGameManiaPlanetTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaPlanet>, global::GBX.NET.Interfaces.Game.IGameCtnAppTM10
 {
 }
 
-public partial interface IGameManiaPlanetTMPU : IGameManiaPlanet, global::GBX.NET.Interfaces.Game.IGameCtnAppTMPU
+public partial interface IGameManiaPlanetTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaPlanet>, global::GBX.NET.Interfaces.Game.IGameCtnAppTMPU
 {
 }
 
-public partial interface IGameManiaPlanetTMSX : IGameManiaPlanet, global::GBX.NET.Interfaces.Game.IGameCtnAppTMSX
+public partial interface IGameManiaPlanetTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaPlanet>, global::GBX.NET.Interfaces.Game.IGameCtnAppTMSX
 {
 }
 
-public partial interface IGameManiaPlanetTMNESWC : IGameManiaPlanet, global::GBX.NET.Interfaces.Game.IGameCtnAppTMNESWC
+public partial interface IGameManiaPlanetTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaPlanet>, global::GBX.NET.Interfaces.Game.IGameCtnAppTMNESWC
 {
 }
 
-public partial interface IGameManiaPlanetTMU : IGameManiaPlanet, global::GBX.NET.Interfaces.Game.IGameCtnAppTMU
+public partial interface IGameManiaPlanetTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaPlanet>, global::GBX.NET.Interfaces.Game.IGameCtnAppTMU
 {
 }
 
-public partial interface IGameManiaPlanetVSK5 : IGameManiaPlanet, global::GBX.NET.Interfaces.Game.IGameCtnAppVSK5
+public partial interface IGameManiaPlanetVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaPlanet>, global::GBX.NET.Interfaces.Game.IGameCtnAppVSK5
 {
 }
 
-public partial interface IGameManiaPlanetTMF : IGameManiaPlanet, global::GBX.NET.Interfaces.Game.IGameCtnAppTMF
+public partial interface IGameManiaPlanetTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaPlanet>, global::GBX.NET.Interfaces.Game.IGameCtnAppTMF
 {
 }
 
-public partial interface IGameManiaPlanetTMT : IGameManiaPlanet, global::GBX.NET.Interfaces.Game.IGameCtnAppTMT, global::GBX.NET.Interfaces.Game.IGameManiaPlanetMembers1<global::GBX.NET.Interfaces.Game.IGameCoverFlowDescTMT, global::GBX.NET.Interfaces.Control.IControlStyleSheetTMT>
+public partial interface IGameManiaPlanetTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaPlanet>, global::GBX.NET.Interfaces.Game.IGameCtnAppTMT, global::GBX.NET.Interfaces.Game.IGameManiaPlanetMembers1<global::GBX.NET.Interfaces.Game.IGameCoverFlowDescTMT, global::GBX.NET.Interfaces.Control.IControlStyleSheetTMT>
 {
 }
 
-public partial interface IGameManiaPlanetMP4 : IGameManiaPlanet, global::GBX.NET.Interfaces.Game.IGameCtnAppMP4, global::GBX.NET.Interfaces.Game.IGameManiaPlanetMembers1<global::GBX.NET.Interfaces.Game.IGameCoverFlowDescMP4, global::GBX.NET.Interfaces.Control.IControlStyleSheetMP4>
+public partial interface IGameManiaPlanetMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaPlanet>, global::GBX.NET.Interfaces.Game.IGameCtnAppMP4, global::GBX.NET.Interfaces.Game.IGameManiaPlanetMembers1<global::GBX.NET.Interfaces.Game.IGameCoverFlowDescMP4, global::GBX.NET.Interfaces.Control.IControlStyleSheetMP4>
 {
 }
 
-public partial interface IGameManiaPlanetTM2020 : IGameManiaPlanet, global::GBX.NET.Interfaces.Game.IGameCtnAppTM2020, global::GBX.NET.Interfaces.Game.IGameManiaPlanetMembers1<global::GBX.NET.Interfaces.Game.IGameCoverFlowDescTM2020, global::GBX.NET.Interfaces.Control.IControlStyleSheetTM2020>
+public partial interface IGameManiaPlanetTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaPlanet>, global::GBX.NET.Interfaces.Game.IGameCtnAppTM2020, global::GBX.NET.Interfaces.Game.IGameManiaPlanetMembers1<global::GBX.NET.Interfaces.Game.IGameCoverFlowDescTM2020, global::GBX.NET.Interfaces.Control.IControlStyleSheetTM2020>
 {
 }
 
