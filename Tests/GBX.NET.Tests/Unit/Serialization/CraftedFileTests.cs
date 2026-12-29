@@ -455,6 +455,43 @@ public class CraftedFileTests
     }
 
     [Test]
+    [Arguments(0)] // Stored size is lower than the real one
+    [Arguments(1_000_000)]
+    public async Task ZlibData_OverMaxDataSize_Throws(int storedSize)
+    {
+        using var compressed = new MemoryStream();
+        Gbx.ZLib.Compress(new MemoryStream(new byte[1_000_000]), compressed);
+        using var stream = Payload(w =>
+        {
+            w.Write(storedSize);
+            w.Write((int)compressed.Length);
+            w.Write(compressed.ToArray());
+        });
+        using var reader = new GbxReader(stream, new GbxReadSettings { MaxDataSize = 500_000 });
+
+        // Decompressed later, when the settings are no longer around
+        var data = reader.ReadZlibData();
+
+        await Assert.That(() => data.OpenDecompressedReader()).Throws<LengthLimitException>();
+    }
+
+    [Test]
+    [Arguments(0)]
+    [Arguments(1_000)]
+    [Arguments(200_000)]
+    public async Task ZlibData_DifferentStoredSize_DecompressesAll(int storedSize)
+    {
+        var random = new byte[200_000];
+        new Random(1).NextBytes(random);
+        using var compressed = new MemoryStream();
+        Gbx.ZLib.Compress(new MemoryStream(random), compressed);
+
+        using var reader = new ZlibData(storedSize, compressed.ToArray(), exception: null).OpenDecompressedReader();
+
+        await Assert.That(reader.ReadToEnd().AsSpan().SequenceEqual(random)).IsTrue();
+    }
+
+    [Test]
     [Arguments(0)]
     [Arguments(1)]
     [Arguments(1024)]

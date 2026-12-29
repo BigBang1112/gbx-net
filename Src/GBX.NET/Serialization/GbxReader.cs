@@ -1331,7 +1331,7 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
     {
         var uncompressedSize = ReadInt32();
         var data = ReadData();
-        return new ZlibData(uncompressedSize, data, exception: null);
+        return new ZlibData(uncompressedSize, data, exception: null) { MaxDataSize = Settings.MaxDataSize };
     }
 
     public ZlibData ReadZlibData(IReadableWritable readableWritable, int version = 0)
@@ -1341,7 +1341,7 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
 
         try
         {
-            using var rBuffer = ZlibData.OpenDecompressedReader(uncompressedSize, data, referenceReader: this);
+            using var rBuffer = ZlibData.OpenDecompressedReader(uncompressedSize, data, Settings.MaxDataSize, referenceReader: this);
             using var rwBuffer = new GbxReaderWriter(rBuffer);
             readableWritable.ReadWrite(rwBuffer, version);
 
@@ -1350,11 +1350,11 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
                 throw new InvalidDataException($"Not all zlib data was read: {rBuffer.BaseStream.Position} / {uncompressedSize} bytes read.");
             }
 
-            return new ZlibData(uncompressedSize, data, exception: null) { Parsed = true };
+            return new ZlibData(uncompressedSize, data, exception: null) { Parsed = true, MaxDataSize = Settings.MaxDataSize };
         }
         catch (Exception ex)
         {
-            return new ZlibData(uncompressedSize, data, ex) { Parsed = true };
+            return new ZlibData(uncompressedSize, data, ex) { Parsed = true, MaxDataSize = Settings.MaxDataSize };
         }
     }
 
@@ -1365,7 +1365,7 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
 
         try
         {
-            using var rBuffer = ZlibData.OpenDecompressedReader(uncompressedSize, data, referenceReader: this);
+            using var rBuffer = ZlibData.OpenDecompressedReader(uncompressedSize, data, Settings.MaxDataSize, referenceReader: this);
 
             action(rBuffer);
 
@@ -1374,11 +1374,11 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
                 throw new InvalidDataException($"Not all zlib data was read: {rBuffer.BaseStream.Position} / {uncompressedSize} bytes read.");
             }
 
-            return new ZlibData(uncompressedSize, data, exception: null) { Parsed = true };
+            return new ZlibData(uncompressedSize, data, exception: null) { Parsed = true, MaxDataSize = Settings.MaxDataSize };
         }
         catch (Exception ex)
         {
-            return new ZlibData(uncompressedSize, data, ex) { Parsed = true };
+            return new ZlibData(uncompressedSize, data, ex) { Parsed = true, MaxDataSize = Settings.MaxDataSize };
         }
     }
 
