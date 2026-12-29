@@ -109,4 +109,21 @@ public class ManagedMD5Tests
             await Assert.That(actual).IsEquivalentTo(expected, CollectionOrdering.Matching);
         }
     }
+
+    [Test]
+    [Arguments("Vehicles\\Car.Gbx", 1)]
+    [Arguments("\u017dlu\u0165ou\u010dk\u00fd k\u016f\u0148", 1)]
+    [Arguments("\u30c8\u30e9\u30c3\u30af", 1)] // Three bytes for each character
+    [Arguments("0123456789ABCDEF", 16)]
+    [Arguments("0123456789ABCDEF", 17)] // Too long for the stack
+    [Arguments("0123456789ABCDEF", 100_000)]
+    public async Task Compute136_AnyLength_StartsWithByteCount(string part, int repeat)
+    {
+        var text = string.Concat(Enumerable.Repeat(part, repeat));
+        var bytes = System.Text.Encoding.UTF8.GetBytes(text.ToLowerInvariant());
+        byte[] expected = [(byte)bytes.Length, .. System.Security.Cryptography.MD5.HashData(bytes)];
+
+        // The two digits of every byte are swapped
+        await Assert.That(MD5.Compute136(text)).IsEqualTo(string.Concat(expected.Select(x => $"{x & 15:X}{x >> 4:X}")));
+    }
 }
