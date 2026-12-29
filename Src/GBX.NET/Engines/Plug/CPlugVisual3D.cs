@@ -9,6 +9,7 @@ public partial class CPlugVisual3D
     private static void ReadWriteVertices(CPlugVisual3D n, GbxReaderWriter rw, bool legacy)
     {
         if (n.Count < 0) throw new InvalidDataException("Vertex count cannot be negative.");
+        rw.Reader?.EnsureValidLength(n.Count);
         if (rw.Reader is not null) n.Vertices = new Vertex[n.Count];
         if (n.Vertices.Length != n.Count) throw new InvalidDataException("Vertex count does not match the geometry header.");
 

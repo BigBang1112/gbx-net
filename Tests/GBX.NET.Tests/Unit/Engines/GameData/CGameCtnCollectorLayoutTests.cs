@@ -201,6 +201,34 @@ public class CGameCtnCollectorLayoutTests
     }
 
     [Test]
+    public async Task Ident_ChangedCollection_KeepsIdEmpty()
+    {
+        static byte[] IdentPayload(int collection) => Payload(writer => writer.Write(new Ident("", collection, "Author")));
+
+        var node = new CGameCtnCollector { Name = "New Item" };
+        var chunk = new CGameCtnCollector.Chunk2E00100B();
+        Read(IdentPayload(12), node, chunk);
+
+        node.Ident = node.Ident with { Collection = new Id(10003) };
+
+        await Assert.That(node.Ident.Id).IsEqualTo("");
+        await Assert.That(node.Name).IsEqualTo("New Item");
+        await RoundTrip(IdentPayload(10003), node, chunk);
+    }
+
+    [Test]
+    [Arguments("Name")]
+    [Arguments("Other")]
+    public async Task Ident_AssignedToNewCollector_StoresId(string id)
+    {
+        var node = new CGameCtnCollector { Name = "Name" };
+
+        node.Ident = new Ident(id, 26, "Author");
+
+        await RoundTrip(Payload(writer => writer.Write(new Ident(id, 26, "Author"))), node, new CGameCtnCollector.Chunk2E00100B());
+    }
+
+    [Test]
     public async Task Constructor_DefaultsAndChunkAttributes_MatchVerifiedMetadata()
     {
         var node = new CGameCtnCollector();

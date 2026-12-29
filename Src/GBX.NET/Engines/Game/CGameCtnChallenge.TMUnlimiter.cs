@@ -565,7 +565,7 @@ public partial class CGameCtnChallenge
                 }
             }
 
-            var legacyScripts = new CGameCtnMediaClip.TMUnlimiter.LegacyScript[r.ReadInt32()];
+            var legacyScripts = new CGameCtnMediaClip.TMUnlimiter.LegacyScript[r.ReadCount()];
             for (var i = 0; i < legacyScripts.Length; i++)
             {
                 legacyScripts[i] = new CGameCtnMediaClip.TMUnlimiter.LegacyScript
@@ -575,7 +575,7 @@ public partial class CGameCtnChallenge
                 };
             }
 
-            var parameterSets = new CGameCtnMediaClip.TMUnlimiter.LegacyParameterSet[r.ReadInt32()];
+            var parameterSets = new CGameCtnMediaClip.TMUnlimiter.LegacyParameterSet[r.ReadCount()];
             for (var i = 0; i < parameterSets.Length; i++)
             {
                 parameterSets[i] = new CGameCtnMediaClip.TMUnlimiter.LegacyParameterSet
@@ -583,7 +583,7 @@ public partial class CGameCtnChallenge
                     Name = r.ReadString(),
                 };
 
-                var parameters = new CGameCtnMediaClip.TMUnlimiter.Parameter[r.ReadInt32()];
+                var parameters = new CGameCtnMediaClip.TMUnlimiter.Parameter[r.ReadCount()];
                 parameterSets[i].Parameters = parameters;
 
                 for (var j = 0; j < parameters.Length; j++)
@@ -1615,7 +1615,7 @@ public partial class CGameCtnChallenge
             {
                 Name = r.ReadString();
 
-                var count = r.ReadInt32();
+                var count = r.ReadCount();
                 Parameters = new List<Parameter>(count);
 
                 for (var i = 0; i < count; i++)

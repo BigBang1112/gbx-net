@@ -9,7 +9,7 @@ public partial class CPlugVisualIndexed
     {
         public override void Read(CPlugVisualIndexed n, GbxReader r)
         {
-            var indices = new int[r.ReadInt32()];
+            var indices = new int[r.ReadCount()];
 
             for (var i = 0; i < indices.Length; i++)
             {

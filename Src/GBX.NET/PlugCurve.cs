@@ -59,6 +59,13 @@ public sealed class PlugCurve : IReadableWritable, IReadable, IWritable, IVersio
             return;
         }
 
+        ReadWriteInline(rw);
+    }
+
+    /// <summary>Reads or writes an inline curve.</summary>
+    /// <remarks>Must not serialize nodes, see <see cref="CPlugCurveSimpleNod.Chunk09185000"/>.</remarks>
+    internal void ReadWriteInline(GbxReaderWriter rw)
+    {
         if (rw.Writer is not null && curveRef.Descriptor is not null)
             throw new NotSupportedException("An external legacy curve cannot be written as inline control points.");
         if (rw.Reader is not null) curveRef.Node = null;

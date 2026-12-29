@@ -67,7 +67,7 @@ public class ClassIdRemappingTests
     public async Task WriteChunkId_PreservesTheExplicitCompatibilityModes(ClassIdRemapMode mode, uint wireId)
     {
         using var stream = new MemoryStream();
-        using var writer = new GbxWriter(stream) { ClassIdRemapMode = mode };
+        using var writer = new GbxWriter(stream, new GbxWriteSettings { ClassIdRemapMode = mode });
 
         await Assert.That(writer.WriteChunkId(0x2E001123)).IsEqualTo(wireId);
         await Assert.That(BitConverter.ToUInt32(stream.ToArray(), 0)).IsEqualTo(wireId);

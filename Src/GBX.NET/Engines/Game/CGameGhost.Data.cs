@@ -6,6 +6,8 @@ public partial class CGameGhost
 {
     public partial class Data : IReadable, IWritable
     {
+        private const int MaxEmptySamples = 100_000;
+
         private int[] stateTimes = [];
 
         /// <summary>
@@ -211,6 +213,12 @@ public partial class CGameGhost
             if (numSamples <= 0)
             {
                 return;
+            }
+
+            // Samples without data take no space in the file, so nothing else limits their count
+            if (sizePerSample == 0 && numSamples > MaxEmptySamples)
+            {
+                throw new LengthLimitException(numSamples);
             }
 
             using var stateBufferMs = new MemoryStream(stateBuffer);

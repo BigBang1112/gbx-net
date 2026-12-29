@@ -26,6 +26,7 @@ public partial class CPlugMaterialCustom
 
             if (rw.Reader is not null)
             {
+                rw.Reader.EnsureValidLength(registerCount);
                 Values = new float[registerCount][];
             }
             ComponentCount = componentCount;

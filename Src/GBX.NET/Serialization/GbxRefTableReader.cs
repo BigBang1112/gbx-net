@@ -9,8 +9,54 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
 
     private GbxReadSettings Settings => reader.Settings;
 
+    /// <summary>
+    /// Parses the reference table and provides its descriptors to the reader, so that the body can link them to nodes.
+    /// </summary>
     public GbxRefTable? Parse()
     {
+        var refTable = Parse(out var externalNodes);
+
+        if (refTable is null)
+        {
+            return null;
+        }
+
+        var refTableForReader = new Dictionary<int, GbxRefTableNode>();
+
+        foreach (var node in externalNodes)
+        {
+            // Some game files list the same node index more than once. The first entry is kept for lookups.
+            if (refTableForReader.ContainsKey(node.NodeIndex))
+            {
+                continue;
+            }
+
+            refTableForReader.Add(node.NodeIndex, node switch
+            {
+                UnlinkedGbxRefTableFile file => new GbxRefTableFile(refTable, file.Flags, file.UseFile, file.FilePath),
+                UnlinkedGbxRefTableResource resource => new GbxRefTableResource(refTable, resource.Flags, resource.UseFile, resource.ResourceIndex),
+                _ => throw new NotSupportedException("Unknown reference table node.")
+            });
+        }
+
+        reader.LoadRefTable(refTableForReader);
+
+        return refTable;
+    }
+
+    /// <summary>
+    /// Parses the reference table without descriptors that can resolve nodes.
+    /// </summary>
+    /// <remarks>
+    /// Resolving a node can parse any Gbx, so using <see cref="GbxRefTableFile"/> here would keep every body chunk in trimmed apps that only read headers.
+    /// </remarks>
+    public GbxRefTable? ParseHeaderOnly() => Parse(out _);
+
+    private GbxRefTable? Parse(out List<UnlinkedGbxRefTableNode> externalNodes)
+    {
+        // In the order they are stored
+        externalNodes = [];
+
         var numExternalNodes = reader.ReadInt32();
 
         logger?.LogDebug("Number of external nodes: {NumExternalNodes}", numExternalNodes);
@@ -43,12 +89,13 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
 
         var root = new Dir(string.Empty, Parent: null);
 
-        var directoryList = ReadChildren(root).ToList();
-
-        var refTableForReader = new Dictionary<int, GbxRefTableNode>();
+        var directoryList = ReadDirectories(root);
 
         var unlinkedFiles = new List<UnlinkedGbxRefTableFile>();
         var unlinkedResources = new List<UnlinkedGbxRefTableResource>();
+
+        var maxPathLength = Settings.MaxDataSize ?? GbxReader.MaxDataSize;
+        var totalPathLength = 0L;
 
         for (var i = 0; i < numExternalNodes; i++)
         {
@@ -72,34 +119,33 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
 
             if (isResource)
             {
-                var resource = new GbxRefTableResource(refTable, flags, useFile, resourceIndex.GetValueOrDefault());
-                logger?.LogInformation("External resource: {Resource}", resource);
+                var resource = new UnlinkedGbxRefTableResource(flags, useFile, nodeIndex, resourceIndex.GetValueOrDefault());
+                logger?.LogInformation("External resource: Index: {ResourceIndex}, Flags: {Flags}, UseFile: {UseFile}", resource.ResourceIndex, flags, useFile);
 
-                if (!refTableForReader.ContainsKey(nodeIndex))
-                {
-                    refTableForReader.Add(nodeIndex, resource);
-                }
-
-                unlinkedResources.Add(new UnlinkedGbxRefTableResource(flags, useFile, nodeIndex, resourceIndex.GetValueOrDefault()));
+                unlinkedResources.Add(resource);
+                externalNodes.Add(resource);
                 continue;
             }
 
             var dirIndex = reader.ReadInt32() - 1;
-            var filePath = dirIndex == -1 ? name : Path.Combine(directoryList[dirIndex].ToString(), name);
+            var directoryPath = dirIndex == -1 ? string.Empty : directoryList[dirIndex].Path;
 
-            var file = new GbxRefTableFile(refTable, flags, useFile, filePath);
-            logger?.LogInformation("External file: {File}", file);
+            // Every file repeats the path of its folder, so many files in a long path can take much more memory than the file itself
+            totalPathLength += directoryPath.Length + name.Length;
 
-            // Some game files list the same node index more than once. The first entry is kept for lookups.
-            if (!refTableForReader.ContainsKey(nodeIndex))
+            if (totalPathLength > maxPathLength)
             {
-                refTableForReader.Add(nodeIndex, file);
+                throw new LengthLimitException($"File paths in the reference table exceed maximum allowed size {maxPathLength}.");
             }
 
-            unlinkedFiles.Add(new UnlinkedGbxRefTableFile(flags, useFile, nodeIndex, filePath));
-        }
+            var filePath = dirIndex == -1 ? name : Path.Combine(directoryPath, name);
 
-        reader.LoadRefTable(refTableForReader);
+            var file = new UnlinkedGbxRefTableFile(flags, useFile, nodeIndex, filePath);
+            logger?.LogInformation("External file: {FilePath}, Flags: {Flags}, UseFile: {UseFile}", filePath, flags, useFile);
+
+            unlinkedFiles.Add(file);
+            externalNodes.Add(file);
+        }
 
         refTable.Files = unlinkedFiles;
         refTable.Resources = unlinkedResources;
@@ -107,36 +153,62 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
         return refTable;
     }
 
-    private IEnumerable<Dir> ReadChildren(Dir currentDir)
+    /// <summary>
+    /// Reads all folders in the order they are stored, each one followed by its subfolders.
+    /// </summary>
+    private List<Dir> ReadDirectories(Dir root)
     {
-        var numChildren = reader.ReadInt32();
+        var directories = new List<Dir>();
 
-        for (var i = 0; i < numChildren; i++)
+        // Folders can be nested without a limit, so recursion could overflow the stack
+        var pending = new Stack<(Dir Dir, int RemainingChildren)>();
+        pending.Push((root, reader.ReadInt32()));
+
+        while (pending.Count > 0)
         {
-            var name = reader.ReadString();
-            var subDir = new Dir(name, currentDir);
+            var (currentDir, remainingChildren) = pending.Pop();
+
+            if (remainingChildren <= 0)
+            {
+                continue;
+            }
+
+            pending.Push((currentDir, remainingChildren - 1));
+
+            if (pending.Count > Settings.MaxDepth)
+            {
+                throw new LengthLimitException($"Folder depth in the reference table exceeds maximum allowed depth {Settings.MaxDepth}.");
+            }
+
+            var subDir = new Dir(reader.ReadString(), currentDir);
 
             logger?.LogTrace("Dir: {Dir}", subDir);
 
-            yield return subDir;
-
-            foreach (var dir in ReadChildren(subDir))
-            {
-                yield return dir;
-            }
+            directories.Add(subDir);
+            pending.Push((subDir, reader.ReadInt32()));
         }
+
+        return directories;
     }
 
     private sealed record Dir(string Name, Dir? Parent)
     {
-        public override string ToString()
+        private string? path;
+
+        public string Path => path ??= GetPath();
+
+        public override string ToString() => Path;
+
+        private string GetPath()
         {
-            if (Parent is null)
+            var names = new Stack<string>();
+
+            for (var dir = this; dir is not null; dir = dir.Parent)
             {
-                return Name;
+                names.Push(dir.Name);
             }
 
-            return Path.Combine(Parent.ToString(), Name);
+            return System.IO.Path.Combine(names.ToArray());
         }
     }
 }

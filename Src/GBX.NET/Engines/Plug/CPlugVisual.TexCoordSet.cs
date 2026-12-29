@@ -25,6 +25,7 @@ public partial class CPlugVisual
 
         internal void ReadWriteComponents(GbxReaderWriter rw, int expectedCount, int kind)
         {
+            rw.Reader?.EnsureValidLength(expectedCount);
             if (rw.Reader is not null) TexCoords = new TexCoord[expectedCount];
             if (TexCoords.Length != expectedCount) throw new InvalidDataException("TexCoord actualCount != expectedCount");
             using var binaryReader = rw.Reader?.ForceBinary();

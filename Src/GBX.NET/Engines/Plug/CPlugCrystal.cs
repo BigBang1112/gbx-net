@@ -118,6 +118,7 @@ public partial class CPlugCrystal
             
             if (rw.Reader is not null)
             {
+                rw.Reader.EnsureValidLength(layerCount);
                 n.Layers = new List<Layer>(layerCount);
             }
 
@@ -242,6 +243,7 @@ public partial class CPlugCrystal
             if (rw.Reader is not null)
             {
                 hasReadLightmapCoords = true;
+                rw.Reader.EnsureValidLength(count);
                 LightmapCoords = new Vec2[count];
             }
             for (var i = 0; i < count; i++)
@@ -416,6 +418,7 @@ public partial class CPlugCrystal
                 }
 
                 var faceVertexIndex = 0;
+                rw.Reader?.EnsureValidLength(faceCount);
                 if (rw.Reader is not null) Faces = new Face[faceCount];
                 for (var i = 0; i < faceCount; i++)
                 {
@@ -441,6 +444,7 @@ public partial class CPlugCrystal
                     if (Version < 27)
                     {
                         var uvLayerCount = rw.Int32(uvLayers.Length == 0 ? 1 : uvLayers.Length);
+                        rw.Reader?.EnsureValidLength(uvLayerCount);
                         if (rw.Reader is not null) uvLayers = new Vec2[uvLayerCount][];
                         for (var layer = 0; layer < uvLayerCount; layer++)
                         {

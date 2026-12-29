@@ -9,7 +9,7 @@ public partial class NPlugItemPlacement_SPlacementOption
     {
         if (rw.Reader is not null)
         {
-            var count = rw.Reader.ReadInt32();
+            var count = rw.Reader.ReadCount();
             RequiredTags = new Dictionary<string, string>(count);
 
             for (var i = 0; i < count; i++)

@@ -2,6 +2,8 @@
 using GBX.NET.NewtonsoftJson.Converters;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
 
 #if NET6_0_OR_GREATER
 using System.Diagnostics.CodeAnalysis;
@@ -16,8 +18,21 @@ public static class JsonExtensions
     private static readonly JsonSerializerSettings settings = new()
     {
         TypeNameHandling = TypeNameHandling.Auto,
-        NullValueHandling = NullValueHandling.Ignore
+        NullValueHandling = NullValueHandling.Ignore,
+        ContractResolver = new GbxContractResolver(CanContinue),
+        // Json.NET rethrows on every level of nesting without unwinding the stack, which can overflow it. The exception is thrown at the end instead.
+        Error = (_, e) =>
+        {
+            failure ??= ExceptionDispatchInfo.Capture(e.ErrorContext.Error);
+            e.ErrorContext.Handled = true;
+        }
     };
+
+    /// <summary>
+    /// The first exception of the current serialization. Nothing nested is written after it.
+    /// </summary>
+    [ThreadStatic]
+    private static ExceptionDispatchInfo? failure;
 
     static JsonExtensions()
     {
@@ -31,7 +46,9 @@ public static class JsonExtensions
 #endif
     public static string ToJson(this Gbx gbx, bool indented = true)
     {
-        return JsonConvert.SerializeObject(gbx, indented ? Formatting.Indented : Formatting.None, settings);
+        var json = string.Empty;
+        Run(() => json = JsonConvert.SerializeObject(gbx, indented ? Formatting.Indented : Formatting.None, settings));
+        return json;
     }
 
 #if NET6_0_OR_GREATER
@@ -39,7 +56,9 @@ public static class JsonExtensions
 #endif
 	public static string ToJson(this CMwNod node, bool indented = true)
     {
-        return JsonConvert.SerializeObject(node, indented ? Formatting.Indented : Formatting.None, settings);
+        var json = string.Empty;
+        Run(() => json = JsonConvert.SerializeObject(node, indented ? Formatting.Indented : Formatting.None, settings));
+        return json;
     }
 
 #if NET6_0_OR_GREATER
@@ -47,7 +66,7 @@ public static class JsonExtensions
 #endif
 	public static void ToJson(this Gbx gbx, TextWriter writer, bool indented = true)
     {
-        CreateSerializer(indented).Serialize(writer, gbx);
+        Run(() => CreateSerializer(indented).Serialize(writer, gbx));
     }
 
 #if NET6_0_OR_GREATER
@@ -55,7 +74,7 @@ public static class JsonExtensions
 #endif
 	public static void ToJson(this CMwNod node, TextWriter writer, bool indented = true)
     {
-        CreateSerializer(indented).Serialize(writer, node);
+        Run(() => CreateSerializer(indented).Serialize(writer, node));
     }
 
 #if NET6_0_OR_GREATER
@@ -64,7 +83,7 @@ public static class JsonExtensions
 	public static void ToJson(this Gbx gbx, Stream stream, bool indented = true)
     {
         using var writer = new StreamWriter(stream);
-        CreateSerializer(indented).Serialize(writer, gbx);
+        Run(() => CreateSerializer(indented).Serialize(writer, gbx));
     }
 
 #if NET6_0_OR_GREATER
@@ -73,7 +92,7 @@ public static class JsonExtensions
 	public static void ToJson(this CMwNod node, Stream stream, bool indented = true)
     {
         using var writer = new StreamWriter(stream);
-        CreateSerializer(indented).Serialize(writer, node);
+        Run(() => CreateSerializer(indented).Serialize(writer, node));
     }
 
 	private static JsonSerializer CreateSerializer(bool indented)
@@ -81,5 +100,41 @@ public static class JsonExtensions
         var serializer = JsonSerializer.Create(settings);
         serializer.Formatting = indented ? Formatting.Indented : Formatting.None;
         return serializer;
+    }
+
+    private static void Run(Action serialize)
+    {
+        var outerFailure = failure;
+        failure = null;
+
+        try
+        {
+            serialize();
+            failure?.Throw();
+        }
+        finally
+        {
+            failure = outerFailure;
+        }
+    }
+
+    private static bool CanContinue()
+    {
+        if (failure is not null)
+        {
+            return false;
+        }
+
+        try
+        {
+            // Nodes can be nested deeper than what the current stack is able to write
+            RuntimeHelpers.EnsureSufficientExecutionStack();
+            return true;
+        }
+        catch (InsufficientExecutionStackException ex)
+        {
+            failure = ExceptionDispatchInfo.Capture(ex);
+            return false;
+        }
     }
 }
