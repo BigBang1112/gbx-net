@@ -455,6 +455,116 @@ public class CraftedFileTests
     }
 
     [Test]
+    [Arguments(100)]
+    [Arguments(65_536)]
+    [Arguments(50_000_000)]
+    public async Task ReadCollections_CountOverAvailableData_DoNotAllocateForIt(int count)
+    {
+        var data = BitConverter.GetBytes(count);
+        Action<GbxReader>[] reads =
+        [
+            r => r.ReadArray<int>(),
+            r => r.ReadList<Vec2>(),
+            r => r.ReadData(),
+            r => r.ReadString(),
+            r => r.ReadArrayId(),
+            r => r.ReadArrayNodeRef<CPlugTree>(),
+            r => r.ReadListNodeRef<CPlugTree>()
+        ];
+
+        foreach (var read in reads)
+        {
+            using var reader = new GbxReader(new MemoryStream(data));
+
+            var allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
+            Assert.Throws<EndOfStreamException>(() => read(reader));
+            var allocated = GC.GetAllocatedBytesForCurrentThread() - allocatedBefore;
+
+            await Assert.That(allocated).IsLessThan(10_000_000);
+        }
+    }
+
+    [Test]
+    public async Task ReadCollections_LargeCountInAvailableData_ReadsAll()
+    {
+        const int Count = 100_000;
+        using var stream = new MemoryStream(new byte[Count * 5]);
+        using var reader = new GbxReader(stream);
+
+        await Assert.That(reader.ReadArray<byte>(Count).Length).IsEqualTo(Count);
+        await Assert.That(reader.ReadArray<int>(Count).Length).IsEqualTo(Count);
+        await Assert.That(stream.Position).IsEqualTo(stream.Length);
+    }
+
+    [Test]
+    public async Task ReadJaggedArray_LongRowsWithoutAny_ReturnsEmpty()
+    {
+        using var reader = new GbxReader(new MemoryStream());
+
+        await Assert.That(reader.ReadJaggedArray<int>(innerLength: 100_000, outerLength: 0)).IsEmpty();
+    }
+
+    [Test]
+    public async Task ReadIndexBuffer_CountOverAvailableData_DoesNotAllocateForIt()
+    {
+        using var stream = Payload(w =>
+        {
+            w.Write(0x09057000u);
+            w.Write(0); // Flags
+            w.Write(500_000_000);
+        });
+        using var reader = new GbxReader(stream);
+
+        var allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
+        Assert.Throws<EndOfStreamException>(() => reader.ReadNode<CPlugIndexBuffer>());
+        var allocated = GC.GetAllocatedBytesForCurrentThread() - allocatedBefore;
+
+        await Assert.That(allocated).IsLessThan(10_000_000);
+    }
+
+    [Test]
+    public async Task ReadTriangles_PositionsOverAvailableData_DoesNotAllocateForThem()
+    {
+        const int KeyCount = 5_000;
+        const int VertexCount = 100_000;
+        using var stream = Payload(w =>
+        {
+            w.Write(KeyCount);
+            w.Write(new byte[KeyCount * 4]); // Times
+            w.Write(KeyCount);
+            w.Write(VertexCount);
+            w.Write(new byte[VertexCount * 12]); // Only the first row
+        });
+        using var rw = new GbxReaderWriter(new GbxReader(stream));
+
+        var allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
+        Assert.Throws<LengthLimitException>(() => new CGameCtnMediaBlockTriangles.Chunk03029000().ReadWrite(new CGameCtnMediaBlockTriangles2D(), rw));
+        var allocated = GC.GetAllocatedBytesForCurrentThread() - allocatedBefore;
+
+        await Assert.That(allocated).IsLessThan(10_000_000);
+    }
+
+    [Test]
+    public void ReadGhostSamples_ManyWithoutData_Throws()
+    {
+        using var stream = Payload(w =>
+        {
+            w.Write(0x0A02B000u);
+            w.Write(1); // Fixed time step
+            w.Write(0);
+            w.Write(100); // Sample period
+            w.Write(1); // Version
+            w.Write(0); // State buffer size
+            w.Write(1_000_000_000); // Sample count
+            w.Write(0); // First sample offset
+            w.Write(0); // Size per sample
+        });
+        using var reader = new GbxReader(stream);
+
+        Assert.Throws<LengthLimitException>(() => new CGameGhost.Data().ReadNew(reader, version: 0));
+    }
+
+    [Test]
     [Arguments(0)] // Stored size is lower than the real one
     [Arguments(1_000_000)]
     public async Task ZlibData_OverMaxDataSize_Throws(int storedSize)

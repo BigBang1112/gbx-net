@@ -57,6 +57,7 @@ public partial class CPlugGameSkin
 
         if (rw.Reader is not null)
         {
+            rw.Reader.EnsureValidLength(count);
             fids = new Fid[count];
         }
 

@@ -153,6 +153,7 @@ public partial class CScriptTraitsMetadata
 
         // ArchiveWithTypeBuffer
         var typeOrTraitCount = version >= 1 ? r.ReadSmallLen() : r.ReadInt32();
+        r.EnsureValidLength(typeOrTraitCount);
 
         if (version < 3)
         {
@@ -175,6 +176,7 @@ public partial class CScriptTraitsMetadata
         }
 
         var traitCount = r.ReadSmallLen();
+        r.EnsureValidLength(traitCount);
         traits = new Dictionary<string, ScriptTrait>(traitCount);
 
         for (var i = 0; i < traitCount; i++)
@@ -216,6 +218,8 @@ public partial class CScriptTraitsMetadata
         }
 
         var arrayFieldCount = noContent ? 0 : (version >= 1 ? r.ReadSmallLen() : r.ReadInt32());
+        r.EnsureValidLength(arrayFieldCount);
+
         var isRegularArray = arrayType.KeyType.Type == EScriptType.Void;
 
         if (isRegularArray)

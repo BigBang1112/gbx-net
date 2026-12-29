@@ -485,7 +485,7 @@ public partial class CPlugSurface
 
         internal void Read(GbxReader r, int version, bool primitiveMaterialIndices)
         {
-            var surfCount = r.ReadInt32();
+            var surfCount = r.ReadCount();
             Surfs = new ISurf?[surfCount];
 
             for (var i = 0; i < surfCount; i++)

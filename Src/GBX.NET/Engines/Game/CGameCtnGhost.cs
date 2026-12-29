@@ -465,6 +465,7 @@ public partial class CGameCtnGhost
 
             if (rw.Reader is not null)
             {
+                rw.Reader.EnsureValidLength(count);
                 n.checkpoints = new Checkpoint[count];
             }
 

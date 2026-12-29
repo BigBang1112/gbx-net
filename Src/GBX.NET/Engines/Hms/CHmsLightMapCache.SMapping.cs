@@ -200,6 +200,7 @@ public partial class CHmsLightMapCache
             // Versions 0-6 use three component planes. Version 7+ stores four shorts per texel.
             if (rw.Reader is not null)
             {
+                rw.Reader.EnsureValidLength(count, elementSize: 8);
                 zlibData2Decompressed1 = new short[count];
                 zlibData2Decompressed2 = new short[count];
                 zlibData2Decompressed3 = new short[count];
@@ -409,7 +410,7 @@ public partial class CHmsLightMapCache
                     var arrayCount = 1;
                     if (version >= 5)
                     {
-                        arrayCount = r.ReadInt32();
+                        arrayCount = r.ReadCount();
                     }
                     zlibData6Decompressed = new byte[arrayCount][];
                     for (var i = 0; i < arrayCount; i++)
@@ -516,6 +517,7 @@ public partial class CHmsLightMapCache
 
                     if (rw.Reader is not null)
                     {
+                        rw.Reader.EnsureValidLength(arrayCount);
                         zlibData6Decompressed = new byte[arrayCount][];
 
                         for (var i = 0; i < arrayCount; i++)

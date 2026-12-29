@@ -190,6 +190,8 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
 {
     internal const int MaxDataSize = 0x20000000; // 512 MB
 
+    private const int MaxUncheckedLength = 65536;
+
     private static readonly Encoding encoding = Encoding.UTF8;
 
 #if NET6_0_OR_GREATER
@@ -1680,7 +1682,7 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
 
     private int GetCollectionByteLength<T>(int length, bool lengthInBytes) where T : struct
     {
-        EnsureValidLength(length);
+        EnsureWithinLimit(length);
         var byteLength = lengthInBytes ? length : checked(length * Unsafe.SizeOf<T>());
         EnsureValidLength(byteLength);
         return byteLength;
@@ -1855,7 +1857,7 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
         var count = outerLength ?? ReadInt32();
         EnsureValidLength(count);
 
-        if (innerLength.HasValue)
+        if (innerLength.HasValue && (count > 0 || innerLength.Value < 0))
         {
             EnsureValidLength(innerLength.Value);
         }
@@ -2075,12 +2077,16 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
     }
 
     /// <summary>
-    /// Ensures that the specified length is valid.
+    /// Reads the number of elements that follow, each taking at least one byte.
     /// </summary>
-    /// <param name="length">The length to validate.</param>
-    /// <exception cref="ArgumentOutOfRangeException">Thrown if the length is negative.</exception>
-    /// <exception cref="LengthLimitException">Thrown if the length exceeds the maximum allowed size.</exception>
-    internal void EnsureValidLength(int length)
+    internal int ReadCount()
+    {
+        var count = ReadInt32();
+        EnsureValidLength(count);
+        return count;
+    }
+
+    private void EnsureWithinLimit(int length)
     {
         if (length < 0)
         {
@@ -2094,19 +2100,37 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
     }
 
     /// <summary>
+    /// Ensures that the specified length is valid.
+    /// </summary>
+    /// <param name="length">The length to validate.</param>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown if the length is negative.</exception>
+    /// <exception cref="LengthLimitException">Thrown if the length exceeds the maximum allowed size.</exception>
+    /// <exception cref="EndOfStreamException">Thrown if the stream does not have that much data left.</exception>
+    internal void EnsureValidLength(int length) => EnsureValidLength(length, elementSize: 1);
+
+    /// <summary>
     /// Ensures that a collection of the specified length is valid, based on the smallest possible size of its elements.
     /// </summary>
     /// <param name="length">The length to validate.</param>
     /// <param name="elementSize">The smallest size of one element in bytes.</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown if the length is negative.</exception>
     /// <exception cref="LengthLimitException">Thrown if the collection exceeds the maximum allowed size.</exception>
+    /// <exception cref="EndOfStreamException">Thrown if the stream does not have that much data left.</exception>
     internal void EnsureValidLength(int length, int elementSize)
     {
-        EnsureValidLength(length);
+        EnsureWithinLimit(length);
 
-        if ((long)length * elementSize > (Settings.MaxDataSize ?? MaxDataSize))
+        var byteLength = (long)length * elementSize;
+
+        if (byteLength > (Settings.MaxDataSize ?? MaxDataSize))
         {
             throw new LengthLimitException(length);
+        }
+
+        // A few bytes must not decide on a large allocation. Small lengths are not worth asking the stream.
+        if (byteLength > MaxUncheckedLength && BaseStream.CanSeek && byteLength > BaseStream.Length - BaseStream.Position)
+        {
+            throw new EndOfStreamException($"Expected at least {byteLength} bytes but only {BaseStream.Length - BaseStream.Position} bytes remain.");
         }
     }
 

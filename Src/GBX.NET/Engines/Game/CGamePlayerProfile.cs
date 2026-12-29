@@ -123,7 +123,7 @@ public partial class CGamePlayerProfile
 
             if (rw.Reader is GbxReader r)
             {
-                n.oldProfileChunks = new CGamePlayerProfileChunk[r.ReadInt32()];
+                n.oldProfileChunks = new CGamePlayerProfileChunk[r.ReadCount()];
 
                 for (var i = 0; i < n.oldProfileChunks.Length; i++)
                 {
@@ -267,7 +267,7 @@ public partial class CGamePlayerProfile
     {
         if (rw.Reader is GbxReader r)
         {
-            profileChunks = new CGamePlayerProfileChunk[r.ReadInt32()];
+            profileChunks = new CGamePlayerProfileChunk[r.ReadCount()];
 
             for (var i = 0; i < profileChunks.Length; i++)
             {
