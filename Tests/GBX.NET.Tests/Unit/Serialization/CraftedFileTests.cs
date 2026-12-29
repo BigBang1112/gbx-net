@@ -135,12 +135,15 @@ public class CraftedFileTests
     }
 
     [Test]
-    public void ReadType_ScriptArraysNestedTooDeep_ThrowsCatchableException()
+    public async Task ReadType_ScriptArraysNestedTooDeep_ThrowsCatchableException()
     {
         using var stream = new MemoryStream([.. Enumerable.Repeat((byte)CScriptTraitsMetadata.EScriptType.Array, TooDeep)]);
         using var reader = new GbxReader(stream);
 
-        Assert.Throws<InsufficientExecutionStackException>(() => CScriptTraitsMetadata.ReadType(reader, version: 4));
+        // Each level takes so little stack that all of them can fit into the default one on Linux
+        var exception = RunOnThread(256 * 1024, () => CScriptTraitsMetadata.ReadType(reader, version: 4));
+
+        await Assert.That(exception).IsTypeOf<InsufficientExecutionStackException>();
     }
 
     [Test]
