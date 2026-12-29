@@ -9,8 +9,54 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
 
     private GbxReadSettings Settings => reader.Settings;
 
+    /// <summary>
+    /// Parses the reference table and provides its descriptors to the reader, so that the body can link them to nodes.
+    /// </summary>
     public GbxRefTable? Parse()
     {
+        var refTable = Parse(out var externalNodes);
+
+        if (refTable is null)
+        {
+            return null;
+        }
+
+        var refTableForReader = new Dictionary<int, GbxRefTableNode>();
+
+        foreach (var node in externalNodes)
+        {
+            // Some game files list the same node index more than once. The first entry is kept for lookups.
+            if (refTableForReader.ContainsKey(node.NodeIndex))
+            {
+                continue;
+            }
+
+            refTableForReader.Add(node.NodeIndex, node switch
+            {
+                UnlinkedGbxRefTableFile file => new GbxRefTableFile(refTable, file.Flags, file.UseFile, file.FilePath),
+                UnlinkedGbxRefTableResource resource => new GbxRefTableResource(refTable, resource.Flags, resource.UseFile, resource.ResourceIndex),
+                _ => throw new NotSupportedException("Unknown reference table node.")
+            });
+        }
+
+        reader.LoadRefTable(refTableForReader);
+
+        return refTable;
+    }
+
+    /// <summary>
+    /// Parses the reference table without descriptors that can resolve nodes.
+    /// </summary>
+    /// <remarks>
+    /// Resolving a node can parse any Gbx, so using <see cref="GbxRefTableFile"/> here would keep every body chunk in trimmed apps that only read headers.
+    /// </remarks>
+    public GbxRefTable? ParseHeaderOnly() => Parse(out _);
+
+    private GbxRefTable? Parse(out List<UnlinkedGbxRefTableNode> externalNodes)
+    {
+        // In the order they are stored
+        externalNodes = [];
+
         var numExternalNodes = reader.ReadInt32();
 
         logger?.LogDebug("Number of external nodes: {NumExternalNodes}", numExternalNodes);
@@ -45,8 +91,6 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
 
         var directoryList = ReadDirectories(root);
 
-        var refTableForReader = new Dictionary<int, GbxRefTableNode>();
-
         var unlinkedFiles = new List<UnlinkedGbxRefTableFile>();
         var unlinkedResources = new List<UnlinkedGbxRefTableResource>();
 
@@ -75,15 +119,11 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
 
             if (isResource)
             {
-                var resource = new GbxRefTableResource(refTable, flags, useFile, resourceIndex.GetValueOrDefault());
-                logger?.LogInformation("External resource: {Resource}", resource);
+                var resource = new UnlinkedGbxRefTableResource(flags, useFile, nodeIndex, resourceIndex.GetValueOrDefault());
+                logger?.LogInformation("External resource: Index: {ResourceIndex}, Flags: {Flags}, UseFile: {UseFile}", resource.ResourceIndex, flags, useFile);
 
-                if (!refTableForReader.ContainsKey(nodeIndex))
-                {
-                    refTableForReader.Add(nodeIndex, resource);
-                }
-
-                unlinkedResources.Add(new UnlinkedGbxRefTableResource(flags, useFile, nodeIndex, resourceIndex.GetValueOrDefault()));
+                unlinkedResources.Add(resource);
+                externalNodes.Add(resource);
                 continue;
             }
 
@@ -100,19 +140,12 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
 
             var filePath = dirIndex == -1 ? name : Path.Combine(directoryPath, name);
 
-            var file = new GbxRefTableFile(refTable, flags, useFile, filePath);
-            logger?.LogInformation("External file: {File}", file);
+            var file = new UnlinkedGbxRefTableFile(flags, useFile, nodeIndex, filePath);
+            logger?.LogInformation("External file: {FilePath}, Flags: {Flags}, UseFile: {UseFile}", filePath, flags, useFile);
 
-            // Some game files list the same node index more than once. The first entry is kept for lookups.
-            if (!refTableForReader.ContainsKey(nodeIndex))
-            {
-                refTableForReader.Add(nodeIndex, file);
-            }
-
-            unlinkedFiles.Add(new UnlinkedGbxRefTableFile(flags, useFile, nodeIndex, filePath));
+            unlinkedFiles.Add(file);
+            externalNodes.Add(file);
         }
-
-        reader.LoadRefTable(refTableForReader);
 
         refTable.Files = unlinkedFiles;
         refTable.Resources = unlinkedResources;

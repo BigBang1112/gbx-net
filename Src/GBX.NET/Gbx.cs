@@ -381,7 +381,7 @@ public partial class Gbx : IGbx
         using var reader = new GbxReader(stream, settings);
 
         var header = GbxHeader.Parse(reader, out var node);
-        var refTable = GbxRefTable.Parse(reader, header, Path.GetDirectoryName(filePath));
+        var refTable = GbxRefTable.ParseHeaderOnly(reader, header, Path.GetDirectoryName(filePath));
         var body = GbxBody.Parse(reader, header.Basic.CompressionOfBody);
         var classIdRemapMode = reader.ResolveClassIdRemapMode();
 

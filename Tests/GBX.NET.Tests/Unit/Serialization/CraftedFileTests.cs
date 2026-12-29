@@ -1,5 +1,6 @@
 using GBX.NET.Components;
 using GBX.NET.Engines.Game;
+using GBX.NET.Engines.MwFoundations;
 using GBX.NET.Engines.Plug;
 using GBX.NET.Engines.Script;
 using GBX.NET.Exceptions;
@@ -85,6 +86,62 @@ public class CraftedFileTests
 
         await Assert.That(refTable.Files.Single().FilePath.Length).IsEqualTo(TooDeep * 2 + "File".Length);
         await Assert.That(stream.Position).IsEqualTo(stream.Length);
+    }
+
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task ParseRefTable_RepeatedNodeIndex_KeepsAllEntriesAndLinksFirst(bool headerOnly)
+    {
+        using var stream = Payload(w =>
+        {
+            w.Write(4); // External node count
+            w.Write(0); // Ancestor level
+            w.Write(0); // Folder count
+            WriteExternalFile(w, "First.Gbx", nodeIndex: 1);
+            WriteExternalFile(w, "Second.Gbx", nodeIndex: 1);
+            WriteExternalResource(w, resourceIndex: 42, nodeIndex: 2);
+            WriteExternalFile(w, "Third.Gbx", nodeIndex: 2);
+            w.Write(1); // Node references
+            w.Write(2);
+        });
+        using var reader = new GbxReader(stream);
+        var parser = new GbxRefTableReader(reader, new GbxHeader<CPlugTree>(GbxHeaderBasic.Default), null);
+
+        var refTable = (headerOnly ? parser.ParseHeaderOnly() : parser.Parse())!;
+
+        await Assert.That(refTable.Files.Select(x => (x.FilePath, x.NodeIndex, x.UseFile)))
+            .IsEquivalentTo([("First.Gbx", 1, true), ("Second.Gbx", 1, true), ("Third.Gbx", 2, true)], CollectionOrdering.Matching);
+        await Assert.That(refTable.Resources.Select(x => (x.ResourceIndex, x.NodeIndex, x.Flags)))
+            .IsEquivalentTo([(42, 2, 4)], CollectionOrdering.Matching);
+
+        if (headerOnly)
+        {
+            return;
+        }
+
+        var file = reader.ReadNodeRef(new NodeRef<CMwNod>());
+        var resource = reader.ReadNodeRef(new NodeRef<CMwNod>());
+
+        await Assert.That((file.Descriptor as GbxRefTableFile)?.FilePath).IsEqualTo("First.Gbx");
+        await Assert.That((resource.Descriptor as GbxRefTableResource)?.ResourceIndex).IsEqualTo(42);
+
+        static void WriteExternalFile(GbxWriter w, string name, int nodeIndex)
+        {
+            w.Write(0); // Flags
+            w.Write(name);
+            w.Write(nodeIndex);
+            w.Write(true); // Use file
+            w.Write(0); // Folder index
+        }
+
+        static void WriteExternalResource(GbxWriter w, int resourceIndex, int nodeIndex)
+        {
+            w.Write(4); // Flags
+            w.Write(resourceIndex);
+            w.Write(nodeIndex);
+            w.Write(true); // Use file
+        }
     }
 
     [Test]

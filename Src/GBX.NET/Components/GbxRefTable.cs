@@ -336,6 +336,11 @@ public sealed class GbxRefTable : IDeepCloneable
         return new GbxRefTableReader(reader, header, fileSystemPath).Parse();
     }
 
+    internal static GbxRefTable? ParseHeaderOnly(GbxReader reader, GbxHeader header, string? fileSystemPath)
+    {
+        return new GbxRefTableReader(reader, header, fileSystemPath).ParseHeaderOnly();
+    }
+
     internal bool Write(GbxWriter writer, GbxHeader header, bool rawBody)
     {
         return new GbxRefTableWriter(this, header, writer).Write(rawBody);
