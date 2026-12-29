@@ -10,7 +10,7 @@ public partial class CPlugIndexBuffer
         public override void Read(CPlugIndexBuffer n, GbxReader r)
         {
             n.Flags = r.ReadDataInt32();
-            n.Indices = new int[r.ReadInt32()];
+            n.Indices = new int[r.ReadCount()];
 
             using var _ = r.ForceBinary();
 
@@ -37,7 +37,7 @@ public partial class CPlugIndexBuffer
         public override void Read(CPlugIndexBuffer n, GbxReader r)
         {
             n.Flags = r.ReadDataInt32();
-            n.Indices = new int[r.ReadInt32()];
+            n.Indices = new int[r.ReadCount()];
 
             var curVal = 0;
 

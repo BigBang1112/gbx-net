@@ -85,16 +85,15 @@ public static partial class MD5
     {
 #if NET6_0_OR_GREATER
         var charSpan = text.AsSpan();
-        Span<char> loweredCharSpan = stackalloc char[text.Length];
+        // File names from a Pak or a reference table can have any length
+        var useStack = text.Length <= 256;
+        Span<char> loweredCharSpan = useStack ? stackalloc char[text.Length] : new char[text.Length];
         if (charSpan.ToLowerInvariant(loweredCharSpan) != text.Length)
         {
             loweredCharSpan = text.ToLowerInvariant().ToArray();
         }
-        Span<byte> bytes = stackalloc byte[text.Length * 2];
-        if (Encoding.UTF8.GetBytes(loweredCharSpan, bytes) != bytes.Length)
-        {
-            bytes = Encoding.UTF8.GetBytes(text.ToLowerInvariant());
-        }
+        Span<byte> bytes = useStack ? stackalloc byte[text.Length * 3] : new byte[Encoding.UTF8.GetByteCount(loweredCharSpan)];
+        bytes = bytes.Slice(0, Encoding.UTF8.GetBytes(loweredCharSpan, bytes));
         Span<byte> hash = stackalloc byte[17];
         if (Compute(bytes, hash.Slice(1)) != 16)
         {

@@ -186,6 +186,7 @@ public partial class CControlContainer
             {
                 var count = rw.Reader.ReadInt32();
                 if (count < 0) throw new InvalidDataException("Negative control anchor count.");
+                rw.Reader.EnsureValidLength(count);
                 anchors = new Anchor[count];
                 for (var i = 0; i < count; i++)
                 {

@@ -62,6 +62,7 @@ public partial class CPlugVisual
             var nameCount = HasBoneNames ? BoneCount : 0;
             if (rw.Reader is not null)
             {
+                rw.Reader.EnsureValidLength(nameCount);
                 Bones = new string[nameCount];
                 if (legacy) LegacyBoneBoundingBoxes = new BoxAligned[nameCount];
             }

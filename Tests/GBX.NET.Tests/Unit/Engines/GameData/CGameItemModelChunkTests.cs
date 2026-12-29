@@ -1,7 +1,7 @@
 using GBX.NET.Attributes;
 using GBX.NET.Components;
 using GBX.NET.Engines.GameData;
-using GBX.NET.Engines.MwFoundations;
+using GBX.NET.Engines.Plug;
 using GBX.NET.Serialization;
 using System.Reflection;
 
@@ -39,6 +39,8 @@ public class CGameItemModelChunkTests
         var refTable = new GbxRefTable();
         var phyFile = new GbxRefTableFile(refTable, 0, true, "Physics.Gbx");
         var visFile = new GbxRefTableFile(refTable, 0, true, "Visual.Gbx");
+        var phyCustomFile = new GbxRefTableFile(refTable, 0, true, "PhysicsCustom.Gbx");
+        var visCustomFile = new GbxRefTableFile(refTable, 0, true, "VisualCustom.Gbx");
         var editionFile = new GbxRefTableFile(refTable, 0, true, "Edition.Gbx");
         var materialFile = new GbxRefTableFile(refTable, 0, true, "Material.Gbx");
         using var stream = new MemoryStream();
@@ -52,8 +54,8 @@ public class CGameItemModelChunkTests
             }
             if (version == 1) writer.Write(-1);
             if (version >= 3) writer.WriteIdAsString("Weapon");
-            if (version >= 4) writer.Write(-1);
-            if (version >= 5) writer.Write(-1);
+            if (version >= 4) writer.Write(5);
+            if (version >= 5) writer.Write(6);
             if (version >= 6) writer.Write(0);
             if (version >= 7) writer.Write((int)CGameItemModel.EDefaultCam.Behind);
             if (version >= 8) writer.Write(3);
@@ -67,7 +69,7 @@ public class CGameItemModelChunkTests
         using var reader = new GbxReader(stream);
         reader.LoadRefTable(new Dictionary<int, GbxRefTableNode>
         {
-            [1] = phyFile, [2] = visFile, [3] = editionFile, [4] = materialFile
+            [1] = phyFile, [2] = visFile, [3] = editionFile, [4] = materialFile, [5] = phyCustomFile, [6] = visCustomFile
         });
         using var rw = new GbxReaderWriter(reader);
         var node = new CGameItemModel { ItemType = itemType };
@@ -75,8 +77,10 @@ public class CGameItemModelChunkTests
         chunk.ReadWrite(node, rw);
 
         await Assert.That(chunk.Version).IsEqualTo(version);
-        await Assert.That(node.References.PhyModelCustom.File).IsEqualTo(legacyModels ? phyFile : null);
-        await Assert.That(node.References.VisModelCustom.File).IsEqualTo(legacyModels ? visFile : null);
+        await Assert.That(node.References.PhyModel.File).IsEqualTo(legacyModels ? phyFile : null);
+        await Assert.That(node.References.VisModel.File).IsEqualTo(legacyModels ? visFile : null);
+        await Assert.That(node.References.PhyModelCustom.File).IsEqualTo(version >= 4 ? phyCustomFile : null);
+        await Assert.That(node.References.VisModelCustom.File).IsEqualTo(version >= 5 ? visCustomFile : null);
         await Assert.That(node.DefaultWeaponName).IsEqualTo(version >= 3 ? "Weapon" : null);
         if (version >= 6) await Assert.That(node.Actions).IsEmpty();
         await Assert.That(node.DefaultCam).IsEqualTo(version >= 7 ? CGameItemModel.EDefaultCam.Behind : default);
@@ -88,43 +92,34 @@ public class CGameItemModelChunkTests
     }
 
     [Test]
-    public async Task ReadWrite_Chunk2E002019_PreservesExistingModelsAndWritesSentinels()
+    [Arguments(9, true)]
+    [Arguments(12, false)]
+    public async Task ReadWrite_Chunk2E002019_WritesCustomModelsSeparatelyFromLegacyModels(int version, bool legacyModels)
     {
-        var phy = new CMwNod();
-        var vis = new CMwNod();
-        var node = new CGameItemModel { ItemType = CGameItemModel.EItemType.Block, PhyModelCustom = phy, VisModelCustom = vis };
-        using var stream = new MemoryStream();
-        using (var writer = new GbxWriter(stream))
+        var node = new CGameItemModel
         {
-            writer.Write(5);
-            writer.WriteIdAsString("Weapon");
-            writer.Write(42);
-            writer.Write(43);
-        }
-
-        stream.Position = 0;
-        using (var reader = new GbxReader(stream))
-        using (var rw = new GbxReaderWriter(reader))
-        {
-            new CGameItemModel.Chunk2E002019().ReadWrite(node, rw);
-        }
-        await Assert.That(node.PhyModelCustom).IsSameReferenceAs(phy);
-        await Assert.That(node.VisModelCustom).IsSameReferenceAs(vis);
-        await Assert.That(stream.Position).IsEqualTo(stream.Length);
-
+            ItemType = CGameItemModel.EItemType.Vehicle,
+            DefaultWeaponName = "Weapon",
+            PhyModelCustom = new CPlugVehiclePhyModelCustom()
+        };
         using var saved = new MemoryStream();
         using (var writer = new GbxWriter(saved))
         using (var rw = new GbxReaderWriter(writer))
         {
-            new CGameItemModel.Chunk2E002019 { Version = 5 }.ReadWrite(node, rw);
+            new CGameItemModel.Chunk2E002019 { Version = version }.ReadWrite(node, rw);
         }
+
         saved.Position = 0;
-        using var savedReader = new GbxReader(saved);
-        await Assert.That(savedReader.ReadInt32()).IsEqualTo(5);
-        await Assert.That(savedReader.ReadIdAsString()).IsEqualTo("Weapon");
-        await Assert.That(savedReader.ReadInt32()).IsEqualTo(-1);
-        await Assert.That(savedReader.ReadInt32()).IsEqualTo(-1);
-        await Assert.That(saved.Position).IsEqualTo(saved.Length);
+        using var reader = new GbxReader(saved);
+        await Assert.That(reader.ReadInt32()).IsEqualTo(version);
+        if (legacyModels)
+        {
+            await Assert.That(reader.ReadInt32()).IsEqualTo(-1);
+            await Assert.That(reader.ReadInt32()).IsEqualTo(-1);
+        }
+        await Assert.That(reader.ReadIdAsString()).IsEqualTo("Weapon");
+        await Assert.That(reader.ReadNodeRef<CPlugVehiclePhyModelCustom>()).IsNotNull();
+        await Assert.That(reader.ReadInt32()).IsEqualTo(-1);
     }
 
     [Test]
@@ -140,8 +135,8 @@ public class CGameItemModelChunkTests
     }
 
     [Test]
-    [Arguments(nameof(CGameItemModel.PhyModelCustom), 0)]
-    [Arguments(nameof(CGameItemModel.VisModelCustom), 0)]
+    [Arguments(nameof(CGameItemModel.PhyModelCustom), 4)]
+    [Arguments(nameof(CGameItemModel.VisModelCustom), 5)]
     [Arguments(nameof(CGameItemModel.DefaultWeaponName), 3)]
     [Arguments(nameof(CGameItemModel.Actions), 6)]
     [Arguments(nameof(CGameItemModel.DefaultCam), 7)]

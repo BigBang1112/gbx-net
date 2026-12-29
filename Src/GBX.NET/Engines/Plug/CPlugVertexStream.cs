@@ -72,6 +72,7 @@ public partial class CPlugVertexStream
             {
                 throw new InvalidDataException("Invalid vertex declaration count.");
             }
+            rw.Reader?.EnsureValidLength(declCount);
             if (rw.Reader is not null) n.dataDecls = new DataDecl[declCount];
             if (rw.Writer is not null && rw.Reader is null)
             {
@@ -125,6 +126,7 @@ public partial class CPlugVertexStream
             using var stream = new MemoryStream(buffer, writable: false);
             stream.Position = offset;
             using var reader = new GbxReader(stream);
+            reader.EnsureValidLength(VertexCount);
             if (decl.Type is EPlugVDclType.Float3 or EPlugVDclType.Dec3N)
             {
                 Vec3[] values;

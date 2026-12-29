@@ -10,13 +10,13 @@ namespace GBX.NET.Tests.Unit.Engines.Game;
 public class CGameCtnBlockInfoChunkTests
 {
     [Test]
-    public async Task NameAndIdent_MissingValue_FillEachOther()
+    public async Task Name_WhenMissing_FallsBackToIdentIdButNotTheOtherWay()
     {
         var named = new CGameCtnCollector { Name = "NameOnly" };
         var identified = new CGameCtnCollector { Ident = new("IdOnly") };
         var distinct = new CGameCtnCollector { Name = "DisplayName", Ident = new("InternalId") };
 
-        await Assert.That(named.Ident.Id).IsEqualTo("NameOnly");
+        await Assert.That(named.Ident.Id).IsEqualTo("");
         await Assert.That(identified.Name).IsEqualTo("IdOnly");
         await Assert.That(distinct.Name).IsEqualTo("DisplayName");
         await Assert.That(distinct.Ident.Id).IsEqualTo("InternalId");
@@ -123,7 +123,7 @@ public class CGameCtnBlockInfoChunkTests
     }
 
     [Test]
-    public async Task ReadWrite_Chunk0304E005_UsesNameWhenIdentIdIsEmpty()
+    public async Task ReadWrite_Chunk0304E005_KeepsIdentIdEmptyWhenOnlyNameIsSet()
     {
         var original = new CGameCtnBlockInfoClassic { Name = "BlockName" };
 
@@ -140,8 +140,8 @@ public class CGameCtnBlockInfoChunkTests
         var restored = new CGameCtnBlockInfoClassic();
         new CGameCtnBlockInfo.Chunk0304E005().ReadWrite(restored, readerWriter);
 
-        await Assert.That(original.Ident.Id).IsEqualTo("BlockName");
+        await Assert.That(original.Ident.Id).IsEqualTo("");
         await Assert.That(restored.Name).IsEqualTo("BlockName");
-        await Assert.That(restored.Ident.Id).IsEqualTo("BlockName");
+        await Assert.That(restored.Ident.Id).IsEqualTo("");
     }
 }

@@ -88,6 +88,7 @@ public partial class CPlugVisual
         n.Count = rw.Int32(n.Count);
         if (vertexStreams) n.VertexStreams = rw.ListNodeRef(n.VertexStreams!)!;
 
+        rw.Reader?.EnsureValidLength(texCoordSetCount);
         if (rw.Reader is not null) n.TexCoords = new TexCoordSet[texCoordSetCount];
         for (var i = 0; i < texCoordSetCount; i++)
         {

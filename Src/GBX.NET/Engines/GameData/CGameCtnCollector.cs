@@ -4,17 +4,7 @@ namespace GBX.NET.Engines.GameData;
 
 public partial class CGameCtnCollector
 {
-    private Ident ident = Ident.Empty;
     private string? name;
-
-    public partial Ident Ident
-    {
-        get => string.IsNullOrEmpty(ident.Id) && !string.IsNullOrEmpty(name)
-            ? ident with { Id = name! }
-            : ident;
-        set => ident = value;
-    }
-
     public partial string? Name
     {
         get => !string.IsNullOrEmpty(name) || string.IsNullOrEmpty(ident.Id)

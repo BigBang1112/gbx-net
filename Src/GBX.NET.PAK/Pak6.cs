@@ -87,7 +87,7 @@ public sealed partial class Pak6 : Pak
 
                 if (version >= 10)
                 {
-                    var count = await r.ReadUInt32Async(cancellationToken);
+                    var count = await r.ReadCountAsync(minRecordSize: 72, cancellationToken); // fields of a header with empty strings
                     IncludedPacks = new IncludedPackHeader[count];
 
                     for (var i = 0; i < IncludedPacks.Length; i++)

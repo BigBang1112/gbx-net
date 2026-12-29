@@ -37,7 +37,8 @@ internal static partial class GbxCompressionUtils
 
         if (isAlreadyCompressed)
         {
-            var uncompressedSize = r.ReadInt32();
+            var uncompressedSize = r.ReadUInt32();
+            global::GBX.NET.Serialization.GbxBodyReader.EnsureValidUncompressedSize(uncompressedSize, r.Settings);
             uncompressedData = new byte[uncompressedSize];
 
             var prevCompressedData = r.ReadData();
