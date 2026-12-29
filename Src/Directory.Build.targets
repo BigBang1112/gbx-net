@@ -3,4 +3,20 @@
     <Compile Remove="Generated\**\*.cs" />
     <PackageReference Include="SimplestGitSourceGenerator" Version="1.0.6" PrivateAssets="all" />
   </ItemGroup>
+
+  <!-- The trim, AOT, single file and preview feature (CA2252) analyzers take most of the compile time. Run them once,
+       in non-Debug builds of the first target framework. The assembly metadata and package
+       are not affected. This has to be a targets file, as the configuration and target
+       frameworks are not known yet in Directory.Build.props. -->
+  <PropertyGroup Condition="'$(TargetFrameworks)' != ''">
+    <_PrimaryTargetFramework>$(TargetFrameworks.Split(';')[0].Trim())</_PrimaryTargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug' Or ('$(_PrimaryTargetFramework)' != '' And '$(TargetFramework)' != '$(_PrimaryTargetFramework)')">
+    <EnableTrimAnalyzer>false</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>false</EnableAotAnalyzer>
+    <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
+    <!-- Severity in .editorconfig only hides the results, the analyzer still runs. -->
+    <NoWarn>$(NoWarn);CA2252</NoWarn>
+  </PropertyGroup>
 </Project>
