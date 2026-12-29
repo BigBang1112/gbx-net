@@ -37,7 +37,8 @@ internal static partial class GbxCompressionUtils
 
         if (isAlreadyCompressed)
         {
-            var uncompressedSize = r.ReadInt32();
+            var uncompressedSize = r.ReadUInt32();
+            GbxBodyReader.EnsureValidUncompressedSize(uncompressedSize, r.Settings);
             uncompressedData = new byte[uncompressedSize];
 
             var prevCompressedData = await r.ReadDataAsync(cancellationToken);
@@ -92,7 +93,8 @@ internal static partial class GbxCompressionUtils
 
         await CopyRestOfTheHeaderAsync(version, r, w, cancellationToken);
 
-        var uncompressedSize = r.ReadInt32();
+        var uncompressedSize = r.ReadUInt32();
+        GbxBodyReader.EnsureValidUncompressedSize(uncompressedSize, r.Settings);
         var compressedData = await r.ReadDataAsync(cancellationToken);
 
         var buffer = new byte[uncompressedSize];
@@ -150,7 +152,8 @@ internal static partial class GbxCompressionUtils
                 await w.WriteAsync(compressedData, cancellationToken);
                 return GbxCompression.Compressed;
             case (byte)'C':
-                var uncompressedSize = r.ReadInt32();
+                var uncompressedSize = r.ReadUInt32();
+                GbxBodyReader.EnsureValidUncompressedSize(uncompressedSize, r.Settings);
                 compressedData = await r.ReadDataAsync(cancellationToken);
                 var buffer = new byte[uncompressedSize];
                 Gbx.LZO.Decompress(compressedData, buffer);
@@ -224,7 +227,7 @@ internal static partial class GbxCompressionUtils
 
         w.Write(r.ReadInt32()); // Ancestor level
 
-        RecurseSubFolders(r, w);
+        CopyFolders(r, w);
 
         for (var i = 0; i < numExternalNodes; i++)
         {
@@ -253,16 +256,24 @@ internal static partial class GbxCompressionUtils
             }
         }
 
-        static void RecurseSubFolders(GbxReader r, GbxWriter w)
+        // Every folder is directly followed by its subfolders, so counting the remaining ones is enough. Recursion could overflow the stack.
+        static void CopyFolders(GbxReader r, GbxWriter w)
+        {
+            var remainingFolders = (long)CopySubFolderCount(r, w);
+
+            while (remainingFolders > 0)
+            {
+                w.Write(r.ReadString()); // name
+                remainingFolders += CopySubFolderCount(r, w) - 1;
+            }
+        }
+
+        static int CopySubFolderCount(GbxReader r, GbxWriter w)
         {
             var numSubFolders = r.ReadInt32();
             w.Write(numSubFolders);
 
-            for (int i = 0; i < numSubFolders; i++)
-            {
-                w.Write(r.ReadString()); // name
-                RecurseSubFolders(r, w);
-            }
+            return Math.Max(numSubFolders, 0);
         }
     }
 }

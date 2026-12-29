@@ -38,7 +38,8 @@ internal static partial class GbxCompressionUtils
 
         CopyRestOfTheHeader(version, r, w);
 
-        var uncompressedSize = r.ReadInt32();
+        var uncompressedSize = r.ReadUInt32();
+        global::GBX.NET.Serialization.GbxBodyReader.EnsureValidUncompressedSize(uncompressedSize, r.Settings);
         var compressedData = r.ReadData();
 
         var buffer = new byte[uncompressedSize];

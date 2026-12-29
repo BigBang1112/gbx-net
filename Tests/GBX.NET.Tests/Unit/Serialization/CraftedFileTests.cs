@@ -330,6 +330,85 @@ public class CraftedFileTests
         await Assert.That(allocated).IsLessThan(10_000_000);
     }
 
+    [Test]
+    public async Task CompressAndDecompress_DeeplyNestedFolders_KeepsHeader()
+    {
+        using var folders = NestedFolders(TooDeep);
+        using var original = TreeGbx(w =>
+        {
+            w.Write(folders.ToArray());
+            w.Write(0xFACADE01u);
+        });
+        using var compressed = new MemoryStream();
+        using var decompressed = new MemoryStream();
+
+        Gbx.Compress(original, compressed);
+        compressed.Position = 0;
+        Gbx.Decompress(compressed, decompressed);
+
+        await Assert.That(decompressed.ToArray().AsSpan().SequenceEqual(original.ToArray())).IsTrue();
+    }
+
+    [Test]
+    public async Task CompressAndDecompress_FolderTree_KeepsHeader()
+    {
+        // A/B, A/C/D, E
+        using var original = TreeGbx(w =>
+        {
+            w.Write(1);
+            w.Write(0);
+            w.Write(2);
+            w.Write("A");
+            w.Write(2);
+            w.Write("B");
+            w.Write(0);
+            w.Write("C");
+            w.Write(1);
+            w.Write("D");
+            w.Write(0);
+            w.Write("E");
+            w.Write(0);
+            WriteFile(w, nodeIndex: 1, dirIndex: 4);
+            w.Write(0xFACADE01u);
+        });
+        using var compressed = new MemoryStream();
+        using var decompressed = new MemoryStream();
+
+        Gbx.Compress(original, compressed);
+        compressed.Position = 0;
+        Gbx.Decompress(compressed, decompressed);
+
+        await Assert.That(decompressed.ToArray().AsSpan().SequenceEqual(original.ToArray())).IsTrue();
+    }
+
+    [Test]
+    public async Task Decompress_UncompressedSizeOverLimit_Throws()
+    {
+        using var stream = TreeGbx(w =>
+        {
+            w.Write(0); // External node count
+            w.Write(int.MaxValue); // Uncompressed size
+            w.Write(0); // Compressed size
+        });
+        stream.GetBuffer()[7] = (byte)'C';
+
+        await Assert.That(() => Gbx.Decompress(stream, new MemoryStream())).Throws<LengthLimitException>();
+    }
+
+    /// <summary>
+    /// Uncompressed <see cref="CPlugTree"/> Gbx up to the node count, with <paramref name="write"/> adding the rest.
+    /// </summary>
+    private static MemoryStream TreeGbx(Action<GbxWriter> write) => Payload(w =>
+    {
+        w.Write("GBX"u8.ToArray());
+        w.Write((short)6);
+        w.Write("BUUR"u8.ToArray());
+        w.Write(0x0904F000u);
+        w.Write(0); // User data size
+        w.Write(1); // Node count
+        write(w);
+    });
+
     private static MemoryStream CompressedTree(int size, out byte[] data)
     {
         var random = new byte[size];

@@ -92,7 +92,7 @@ internal sealed partial class GbxBodyReader(GbxReaderWriter readerWriter, GbxCom
         }
     }
 
-    private static void EnsureValidUncompressedSize(uint uncompressedSize, GbxReadSettings settings)
+    internal static void EnsureValidUncompressedSize(uint uncompressedSize, GbxReadSettings settings)
     {
         var maxUncompressedSize = settings.MaxUncompressedBodySize ?? GbxReader.MaxDataSize;
         if (uncompressedSize > maxUncompressedSize)

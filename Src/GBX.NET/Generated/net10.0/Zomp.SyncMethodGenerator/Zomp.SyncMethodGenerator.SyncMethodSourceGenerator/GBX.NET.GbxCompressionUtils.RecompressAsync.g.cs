@@ -52,7 +52,8 @@ internal static partial class GbxCompressionUtils
                 w.Write(compressedData);
                 return global::GBX.NET.GbxCompression.Compressed;
             case (byte)'C':
-                var uncompressedSize = r.ReadInt32();
+                var uncompressedSize = r.ReadUInt32();
+                global::GBX.NET.Serialization.GbxBodyReader.EnsureValidUncompressedSize(uncompressedSize, r.Settings);
                 compressedData = r.ReadData();
                 var buffer = new byte[uncompressedSize];
                 global::GBX.NET.Gbx.LZO.Decompress(compressedData, buffer);

@@ -30,7 +30,7 @@ internal static partial class GbxCompressionUtils
 
         w.Write(r.ReadInt32()); // Ancestor level
 
-        RecurseSubFolders(r, w);
+        CopyFolders(r, w);
 
         for (var i = 0; i < numExternalNodes; i++)
         {
@@ -59,16 +59,24 @@ internal static partial class GbxCompressionUtils
             }
         }
 
-        static void RecurseSubFolders(global::GBX.NET.Serialization.GbxReader r, global::GBX.NET.Serialization.GbxWriter w)
+        // Every folder is directly followed by its subfolders, so counting the remaining ones is enough. Recursion could overflow the stack.
+        static void CopyFolders(global::GBX.NET.Serialization.GbxReader r, global::GBX.NET.Serialization.GbxWriter w)
+        {
+            var remainingFolders = (long)CopySubFolderCount(r, w);
+
+            while (remainingFolders > 0)
+            {
+                w.Write(r.ReadString()); // name
+                remainingFolders += CopySubFolderCount(r, w) - 1;
+            }
+        }
+
+        static int CopySubFolderCount(global::GBX.NET.Serialization.GbxReader r, global::GBX.NET.Serialization.GbxWriter w)
         {
             var numSubFolders = r.ReadInt32();
             w.Write(numSubFolders);
 
-            for (int i = 0; i < numSubFolders; i++)
-            {
-                w.Write(r.ReadString()); // name
-                RecurseSubFolders(r, w);
-            }
+            return global::System.Math.Max(numSubFolders, 0);
         }
     }
 }
