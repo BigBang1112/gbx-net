@@ -399,7 +399,7 @@ public class CraftedFileTests
     }
 
     [Test]
-    public void SaveHeader_DeeplyNestedFolders_ThrowsCatchableException()
+    public async Task SaveHeader_DeeplyNestedFolders_ThrowsCatchableException()
     {
         using var folders = NestedFolders(TooDeep);
         using var stream = TreeGbx(w =>
@@ -409,7 +409,10 @@ public class CraftedFileTests
         });
         var gbx = Gbx.ParseHeader(stream, new GbxReadSettings { ReadRawBody = true });
 
-        Assert.Throws<InsufficientExecutionStackException>(() => gbx.Save(new MemoryStream()));
+        // The path of every level is kept in memory, which takes gigabytes if all of them fit into the stack
+        var exception = RunOnThread(256 * 1024, () => gbx.Save(new MemoryStream()));
+
+        await Assert.That(exception).IsTypeOf<InsufficientExecutionStackException>();
     }
 
     [Test]
@@ -453,8 +456,13 @@ public class CraftedFileTests
         var tree = Gbx.ParseNode<CPlugTree>(stream);
 
         await Assert.That(tree.Children![0]).IsSameReferenceAs(tree);
-        Assert.Throws<InsufficientExecutionStackException>(() => _ = tree.GetAllChildren().Count());
-        Assert.Throws<InsufficientExecutionStackException>(() => _ = tree.GetAllChildrenWithLocation().Count());
+
+        // Every child goes through all levels above it, which takes minutes on the 16 MB stack of GitHub's Ubuntu runners
+        var exception = RunOnThread(256 * 1024, () => _ = tree.GetAllChildren().Count());
+        var exceptionWithLocation = RunOnThread(256 * 1024, () => _ = tree.GetAllChildrenWithLocation().Count());
+
+        await Assert.That(exception).IsTypeOf<InsufficientExecutionStackException>();
+        await Assert.That(exceptionWithLocation).IsTypeOf<InsufficientExecutionStackException>();
     }
 
     [Test]
