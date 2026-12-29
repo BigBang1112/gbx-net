@@ -2,6 +2,8 @@
 
 Build the library after changing a layout, a handwritten partial property, or the generator. The build writes generated C# into `Src/GBX.NET/Generated/<TargetFramework>/`. Build each supported target framework before reviewing tracked generated output.
 
+Only the .NET 9 output is written, plus .NET Standard 2.0 for `GBX.NET`, where it differs. The generated code for .NET 8 is the same as for .NET 9. Add `-p:EmitGbxGeneratedFiles=true` to write the files for every target framework.
+
 ```powershell
 dotnet build Src/GBX.NET/GBX.NET.csproj -f net9.0 --no-restore
 dotnet build Src/GBX.NET/GBX.NET.csproj -f net8.0 --no-restore
@@ -27,4 +29,4 @@ dotnet Tests/GBX.NET.Generators.Tests/bin/Debug/net11.0/GBX.NET.Generators.Tests
 
 The generator test project uses Microsoft Testing Platform. Its runner does not accept the VSTest `--filter` option. Running the test assembly directly is a simple way to run the full suite.
 
-Finally, use `git diff --check` to catch whitespace errors. Inspect the generated files for every target framework to confirm that the output matches the layout and generator changes.
+Finally, use `git diff --check` to catch whitespace errors. Inspect the written generated files to confirm that the output matches the layout and generator changes.
