@@ -381,7 +381,15 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
 
                 OutStream.Write(buffer.Slice(0, actualByteCount + 1));
 #else
-                Write(encoding.GetBytes(value));
+                var bytes = encoding.GetBytes(value);
+
+                if (bytes.Length > 255)
+                {
+                    throw new LengthLimitException(bytes.Length);
+                }
+
+                Write((byte)bytes.Length);
+                Write(bytes);
 #endif
 
                 return;
