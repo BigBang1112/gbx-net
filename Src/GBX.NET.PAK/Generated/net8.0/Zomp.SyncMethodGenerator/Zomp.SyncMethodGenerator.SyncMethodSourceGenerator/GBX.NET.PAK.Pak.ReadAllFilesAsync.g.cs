@@ -20,6 +20,8 @@ public partial class Pak
     {
         var files = global::System.Collections.Immutable.ImmutableDictionary.CreateBuilder<string, global::GBX.NET.PAK.PakFile>();
 
+        var totalPathLength = 0L;
+
         var numFiles = r.ReadCount(minRecordSize: 36); // fields of a file with an empty name in version 13
         for (var i = 0; i < numFiles; i++)
         {
@@ -36,6 +38,15 @@ public partial class Pak
             var fileFlags = r.ReadUInt64();
 
             var folderPath = string.Join(global::System.IO.Path.DirectorySeparatorChar, global::System.Linq.Enumerable.Select(global::System.Linq.Enumerable.Reverse(global::GBX.NET.PAK.Pak.RecurseFoldersToParent(folderIndex, allFolders)), f => f.Name.TrimEnd('\\')));
+
+            // Every file repeats the path of its folder, so many files in a long path can take much more memory than the header itself
+            totalPathLength += folderPath.Length + name.Length;
+
+            if (totalPathLength > global::GBX.NET.PAK.AsyncGbxReader.MaxDataSize)
+            {
+                throw new global::GBX.NET.Exceptions.LengthLimitException($"File paths exceed maximum allowed size {(global::GBX.NET.PAK.AsyncGbxReader.MaxDataSize)}.");
+            }
+
             var filePath = global::System.IO.Path.Combine(folderPath, name);
 
             var file = new global::GBX.NET.PAK.PakFile(name, folderPath, classId, offset, uncompressedSize, compressedSize, size, checksum, fileFlags, u01);

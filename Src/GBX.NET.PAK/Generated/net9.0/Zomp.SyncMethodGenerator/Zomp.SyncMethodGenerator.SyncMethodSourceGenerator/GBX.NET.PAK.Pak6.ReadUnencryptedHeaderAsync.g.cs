@@ -51,7 +51,7 @@ public sealed partial class Pak6
 
                 if (version >= 10)
                 {
-                    var count = r.ReadUInt32();
+                    var count = r.ReadCount(minRecordSize: 72); // fields of a header with empty strings
                     IncludedPacks = new global::GBX.NET.PAK.Pak6.IncludedPackHeader[count];
 
                     for (var i = 0; i < IncludedPacks.Length; i++)
