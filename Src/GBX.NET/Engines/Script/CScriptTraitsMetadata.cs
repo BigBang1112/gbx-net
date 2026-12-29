@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 namespace GBX.NET.Engines.Script;
 
@@ -207,6 +208,8 @@ public partial class CScriptTraitsMetadata
     
     private static ScriptTrait ReadScriptArray(GbxReader r, IScriptType type, bool noContent, int version)
     {
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         if (type is not ScriptArrayType arrayType)
         {
             throw new ArgumentException("EScriptType.Array not matching ScriptArrayType.", nameof(type));
@@ -247,6 +250,9 @@ public partial class CScriptTraitsMetadata
     /// </summary>
     internal static IScriptType ReadType(GbxReader r, int version)
     {
+        // Arrays and structs can contain themselves
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         var type = (EScriptType)(version >= 1 ? r.ReadByte() : r.ReadInt32());
 
         switch (type)
@@ -280,6 +286,8 @@ public partial class CScriptTraitsMetadata
 
     private static ScriptStructTrait ReadScriptStruct(GbxReader r, IScriptType type, bool noContent, int version)
     {
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         if (version < 2)
         {
             throw new StructsNotSupportedException();

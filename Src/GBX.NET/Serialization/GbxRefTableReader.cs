@@ -43,7 +43,7 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
 
         var root = new Dir(string.Empty, Parent: null);
 
-        var directoryList = ReadChildren(root).ToList();
+        var directoryList = ReadDirectories(root);
 
         var refTableForReader = new Dictionary<int, GbxRefTableNode>();
 
@@ -107,36 +107,56 @@ internal sealed class GbxRefTableReader(GbxReader reader, GbxHeader header, stri
         return refTable;
     }
 
-    private IEnumerable<Dir> ReadChildren(Dir currentDir)
+    /// <summary>
+    /// Reads all folders in the order they are stored, each one followed by its subfolders.
+    /// </summary>
+    private List<Dir> ReadDirectories(Dir root)
     {
-        var numChildren = reader.ReadInt32();
+        var directories = new List<Dir>();
 
-        for (var i = 0; i < numChildren; i++)
+        // Folders can be nested without a limit, so recursion could overflow the stack
+        var pending = new Stack<(Dir Dir, int RemainingChildren)>();
+        pending.Push((root, reader.ReadInt32()));
+
+        while (pending.Count > 0)
         {
-            var name = reader.ReadString();
-            var subDir = new Dir(name, currentDir);
+            var (currentDir, remainingChildren) = pending.Pop();
+
+            if (remainingChildren <= 0)
+            {
+                continue;
+            }
+
+            pending.Push((currentDir, remainingChildren - 1));
+
+            if (pending.Count > Settings.MaxDepth)
+            {
+                throw new LengthLimitException($"Folder depth in the reference table exceeds maximum allowed depth {Settings.MaxDepth}.");
+            }
+
+            var subDir = new Dir(reader.ReadString(), currentDir);
 
             logger?.LogTrace("Dir: {Dir}", subDir);
 
-            yield return subDir;
-
-            foreach (var dir in ReadChildren(subDir))
-            {
-                yield return dir;
-            }
+            directories.Add(subDir);
+            pending.Push((subDir, reader.ReadInt32()));
         }
+
+        return directories;
     }
 
     private sealed record Dir(string Name, Dir? Parent)
     {
         public override string ToString()
         {
-            if (Parent is null)
+            var names = new Stack<string>();
+
+            for (var dir = this; dir is not null; dir = dir.Parent)
             {
-                return Name;
+                names.Push(dir.Name);
             }
 
-            return Path.Combine(Parent.ToString(), Name);
+            return Path.Combine(names.ToArray());
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 namespace GBX.NET.Serialization;
 
@@ -388,6 +389,9 @@ public sealed partial class GbxReaderWriter : IGbxReaderWriter
     [return: NotNullIfNotNull(nameof(value))]
     public T? ReadableWritable<T>(T? value, int version = 0) where T : IReadableWritable, new()
     {
+        // Some structures can contain themselves
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         if (Reader is not null)
         {
             value ??= new T();

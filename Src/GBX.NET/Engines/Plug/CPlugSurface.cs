@@ -1,4 +1,6 @@
-﻿namespace GBX.NET.Engines.Plug;
+﻿using System.Runtime.CompilerServices;
+
+namespace GBX.NET.Engines.Plug;
 
 public partial class CPlugSurface
 {
@@ -99,6 +101,9 @@ public partial class CPlugSurface
 
     internal static ISurf ReadSurf(GbxReader r, int surfVersion, bool primitiveMaterialIndices = false)
     {
+        // Compound can contain itself
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         var surfId = r.ReadInt32();
         if (surfId == -1)
         {
