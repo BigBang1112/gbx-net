@@ -1058,6 +1058,9 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
 
     private void WriteNodeContent(IClass node)
     {
+        // Nodes can be nested deeper than what the current stack is able to write
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         rw ??= new GbxReaderWriter(this);
 
         using var _ = Logger?.BeginScope("{ClassName}", ClassManager.GetName(node.GetType()));
@@ -1550,6 +1553,9 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
 
     public void WriteWritable<T>(T? value, int version = 0) where T : IWritable?, new()
     {
+        // Some structures can contain themselves
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         if (value is null)
         {
             new T().Write(this, version);
@@ -1563,6 +1569,9 @@ public sealed partial class GbxWriter : BinaryWriter, IGbxWriter
         where TNode : IClass
         where TWritable : IWritable<TNode>, new()
     {
+        // Some structures can contain themselves
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         if (value is null)
         {
             new TWritable().Write(this, node, version);

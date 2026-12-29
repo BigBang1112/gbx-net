@@ -157,6 +157,9 @@ public partial class CPlugSurface
             return;
         }
 
+        // Compound can contain itself
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         w.Write(surf switch
         {
             Sphere => 0,

@@ -47,6 +47,8 @@ internal sealed class DeepCloneContext
 
         if (source is IDeepCloneable cloneable)
         {
+            RuntimeHelpers.EnsureSufficientExecutionStack();
+
             return (T)cloneable.DeepClone(this);
         }
 
@@ -96,6 +98,9 @@ internal sealed class DeepCloneContext
         {
             return (CMwNod)existing;
         }
+
+        // Nodes can be nested deeper than what the current stack is able to clone
+        RuntimeHelpers.EnsureSufficientExecutionStack();
 
         var clone = source.CreateCloneShell();
         Register(source, clone);

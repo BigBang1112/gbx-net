@@ -373,6 +373,9 @@ public partial class CScriptTraitsMetadata
 
     internal static void WriteType(GbxWriter w, IScriptType type, int version)
     {
+        // Arrays and structs can contain themselves
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         if (version >= 1)
         {
             w.Write((byte)type.Type);
@@ -412,6 +415,9 @@ public partial class CScriptTraitsMetadata
 
     internal static void WriteContents(GbxWriter w, ScriptTrait trait, int version)
     {
+        // Arrays and structs can contain themselves
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         switch (trait)
         {
             case ScriptTrait<bool> boolTrait:

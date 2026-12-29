@@ -395,6 +395,84 @@ public class CraftedFileTests
         await Assert.That(() => Gbx.Decompress(stream, new MemoryStream())).Throws<LengthLimitException>();
     }
 
+    [Test]
+    public void SaveHeader_DeeplyNestedFolders_ThrowsCatchableException()
+    {
+        using var folders = NestedFolders(TooDeep);
+        using var stream = TreeGbx(w =>
+        {
+            w.Write(folders.ToArray());
+            w.Write(0xFACADE01u);
+        });
+        var gbx = Gbx.ParseHeader(stream, new GbxReadSettings { ReadRawBody = true });
+
+        Assert.Throws<InsufficientExecutionStackException>(() => gbx.Save(new MemoryStream()));
+    }
+
+    [Test]
+    [Arguments("Save")]
+    [Arguments("DeepClone")]
+    [Arguments("GetAllChildren")]
+    [Arguments("GetAllChildrenWithLocation")]
+    public async Task DeepTree_SmallerStackThanWhenRead_ThrowsCatchableException(string operation)
+    {
+        var tree = default(CPlugTree);
+        using var stream = NestedTrees(10_000);
+        using var reader = new GbxReader(stream);
+        RunOnThread(256 * 1024 * 1024, () => tree = reader.ReadNode<CPlugTree>());
+
+        var exception = RunOnThread(256 * 1024, () =>
+        {
+            switch (operation)
+            {
+                case "Save": tree!.Save(new MemoryStream()); break;
+                case "DeepClone": tree!.DeepClone(); break;
+                case "GetAllChildren": _ = tree!.GetAllChildren().Count(); break;
+                case "GetAllChildrenWithLocation": _ = tree!.GetAllChildrenWithLocation().Count(); break;
+            }
+        });
+
+        await Assert.That(exception).IsTypeOf<InsufficientExecutionStackException>();
+    }
+
+    [Test]
+    public async Task GetAllChildren_TreeContainingItself_ThrowsCatchableException()
+    {
+        using var stream = TreeGbx(w =>
+        {
+            w.Write(0); // External node count
+            w.Write(0x0904F006u);
+            w.Write(10); // List version
+            w.Write(1); // Child count
+            w.Write(0); // Index of the main node
+            w.Write(0xFACADE01u);
+        });
+        var tree = Gbx.ParseNode<CPlugTree>(stream);
+
+        await Assert.That(tree.Children![0]).IsSameReferenceAs(tree);
+        Assert.Throws<InsufficientExecutionStackException>(() => _ = tree.GetAllChildren().Count());
+        Assert.Throws<InsufficientExecutionStackException>(() => _ = tree.GetAllChildrenWithLocation().Count());
+    }
+
+    private static Exception? RunOnThread(int maxStackSize, Action action)
+    {
+        var exception = default(Exception);
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                action();
+            }
+            catch (Exception ex)
+            {
+                exception = ex;
+            }
+        }, maxStackSize);
+        thread.Start();
+        thread.Join();
+        return exception;
+    }
+
     /// <summary>
     /// Uncompressed <see cref="CPlugTree"/> Gbx up to the node count, with <paramref name="write"/> adding the rest.
     /// </summary>
