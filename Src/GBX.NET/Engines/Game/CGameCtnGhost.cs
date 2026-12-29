@@ -1,5 +1,4 @@
 ﻿using GBX.NET.Inputs;
-using System.Buffers.Binary;
 using System.Collections.Immutable;
 
 namespace GBX.NET.Engines.Game;
@@ -360,7 +359,7 @@ public partial class CGameCtnGhost
 
         private void ReadInputs(CGameCtnGhost n, GbxReader r)
         {
-            Span<string> inputNames = r.ReadArrayId();
+            var inputNames = r.ReadArrayId();
 
             var numInputs = r.ReadInt32();
             n.InputCountLimit = r.ReadInt32();
@@ -370,30 +369,7 @@ public partial class CGameCtnGhost
                 return;
             }
 
-            Span<IInput> inputs = new IInput[numInputs];
-
-            // 9 bytes per entry: 4 for time, 1 for name index, 4 for data
-            var inputDataLength = numInputs * 9;
-
-#if NET5_0_OR_GREATER
-            Span<byte> inputData = inputDataLength > 8192 ? new byte[inputDataLength] : stackalloc byte[inputDataLength];
-            r.BaseStream.ReadExactly(inputData);
-#else
-            Span<byte> inputData = r.ReadBytes(inputDataLength);
-#endif
-
-            for (var i = 0; i < numInputs; i++)
-            {
-                var time = TimeInt32.FromMilliseconds(BinaryPrimitives.ReadInt32LittleEndian(inputData.Slice(i * 9, 4)) - 100000);
-                var inputNameIndex = inputData[i * 9 + 4];
-                var data = BinaryPrimitives.ReadUInt32LittleEndian(inputData.Slice(i * 9 + 5, 4));
-
-                var name = inputNames[inputNameIndex];
-
-                inputs[i] = NET.Inputs.Input.Parse(time, name, data);
-            }
-
-            n.inputs = inputs.ToImmutableArray();
+            n.inputs = NET.Inputs.Input.ReadArray(r, inputNames, numInputs);
         }
 
         private void WriteInputs(CGameCtnGhost n, GbxWriter w)

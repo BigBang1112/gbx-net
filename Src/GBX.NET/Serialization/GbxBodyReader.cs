@@ -1,12 +1,21 @@
 ﻿using GBX.NET.Components;
 using GBX.NET.Managers;
 using Microsoft.Extensions.Logging;
+using System.Buffers;
 using System.Collections.Immutable;
 
 namespace GBX.NET.Serialization;
 
 internal sealed partial class GbxBodyReader(GbxReaderWriter readerWriter, GbxCompression compression)
 {
+#if NET5_0_OR_GREATER
+    /// <summary>
+    /// Largest compressed body to read into a pooled array. It is not read onto the stack, because the size comes from the file and the remaining stack can be smaller. Larger arrays are rare and would stay in the pool, so they are allocated.
+    /// </summary>
+    /// <remarks>A pooled array can be longer and contain old data, so only the part that was read can be used.</remarks>
+    private const int MaxPooledSize = 1_000_000;
+#endif
+
     private readonly GbxReader reader = readerWriter.Reader ?? throw new ArgumentException("Reader is required but not available.", nameof(readerWriter));
     private readonly ILogger? logger = readerWriter.Reader?.Settings.Logger;
 
@@ -144,55 +153,64 @@ internal sealed partial class GbxBodyReader(GbxReaderWriter readerWriter, GbxCom
 
     private async Task<byte[]> DecompressDataAsync(int compressedSize, int uncompressedSize, CancellationToken cancellationToken)
     {
-        var compressedData = await reader.ReadBytesAsync(compressedSize, cancellationToken);
-        var decompressedData = new byte[uncompressedSize];
-
-        if (Gbx.LZO is null)
+#if NET5_0_OR_GREATER
+        if (compressedSize <= MaxPooledSize)
         {
-            throw new LzoNotDefinedException();
+            reader.EnsureValidLength(compressedSize);
+
+            var pooledData = ArrayPool<byte>.Shared.Rent(compressedSize);
+
+            // Not returned to the pool if this fails, because a canceled read could still write into the array
+            await reader.BaseStream.ReadExactlyAsync(pooledData.AsMemory(0, compressedSize), cancellationToken);
+
+            try
+            {
+                return DecompressData(pooledData.AsSpan(0, compressedSize), uncompressedSize);
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(pooledData);
+            }
         }
+#endif
+        var compressedData = await reader.ReadBytesAsync(compressedSize, cancellationToken);
 
-        Gbx.LZO.Decompress(compressedData, decompressedData);
-
-        return decompressedData;
+        return DecompressData(compressedData, uncompressedSize);
     }
 
     private byte[] DecompressData(int compressedSize, int uncompressedSize)
     {
 #if NET5_0_OR_GREATER
-        if (compressedSize > 1_000_000)
+        var pooledData = compressedSize <= MaxPooledSize ? ArrayPool<byte>.Shared.Rent(compressedSize) : null;
+
+        try
         {
-            var compressedDataOver1MB = new byte[compressedSize];
-            reader.BaseStream.ReadExactly(compressedDataOver1MB);
+            var compressedData = pooledData is null ? new byte[compressedSize] : pooledData.AsSpan(0, compressedSize);
+            reader.BaseStream.ReadExactly(compressedData);
 
-            if (Gbx.LZO is null)
-            {
-                throw new LzoNotDefinedException();
-            }
-
-            var decompressedDataOver1MB = new byte[uncompressedSize];
-            Gbx.LZO.Decompress(compressedDataOver1MB, decompressedDataOver1MB);
-
-            return decompressedDataOver1MB;
+            return DecompressData(in compressedData, uncompressedSize);
         }
-
-        Span<byte> compressedData = stackalloc byte[compressedSize];
-        reader.BaseStream.ReadExactly(compressedData);
+        finally
+        {
+            if (pooledData is not null)
+            {
+                ArrayPool<byte>.Shared.Return(pooledData);
+            }
+        }
 #else
-        var compressedData = reader.ReadBytes(compressedSize);
+        return DecompressData(reader.ReadBytes(compressedSize), uncompressedSize);
 #endif
-        var decompressedData = new byte[uncompressedSize];
+    }
 
+    private static byte[] DecompressData(in Span<byte> compressedData, int uncompressedSize)
+    {
         if (Gbx.LZO is null)
         {
             throw new LzoNotDefinedException();
         }
 
-#if NET5_0_OR_GREATER
+        var decompressedData = new byte[uncompressedSize];
         Gbx.LZO.Decompress(in compressedData, decompressedData);
-#else
-        Gbx.LZO.Decompress(compressedData, decompressedData);
-#endif
 
         return decompressedData;
     }

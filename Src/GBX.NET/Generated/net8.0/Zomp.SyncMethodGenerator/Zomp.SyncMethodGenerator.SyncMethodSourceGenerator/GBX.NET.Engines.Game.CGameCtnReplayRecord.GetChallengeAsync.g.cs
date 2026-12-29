@@ -4,7 +4,6 @@
 using GBX.NET.Engines.Function;
 using GBX.NET.Engines.GameData;
 using GBX.NET.Inputs;
-using System.Buffers.Binary;
 using System.Collections.Immutable;
 using System.Globalization;
 

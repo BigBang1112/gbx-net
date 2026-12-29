@@ -210,6 +210,7 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
     private byte? packDescVersion;
     private int? deprecVersion;
     private GbxReaderWriter? rw;
+    private int nodeDepth;
 
     internal int? IdVersion
     {
@@ -231,8 +232,9 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
         ? idDict ??= []
         : encapsulation.IdReadDict;
 
+    // The expected count comes from the file, so it must not decide on a large allocation
     internal Dictionary<int, object> NodeDict => nodeDict ??= ExpectedNodeCount.HasValue
-        ? new(ExpectedNodeCount.Value) : [];
+        ? new(Math.Min(ExpectedNodeCount.Value, short.MaxValue)) : [];
 
     internal Encapsulation? Encapsulation { get => encapsulation; set => encapsulation = value; }
 
@@ -323,6 +325,7 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
             encapsulation = r.encapsulation;
             packDescVersion = r.packDescVersion;
             deprecVersion = r.deprecVersion;
+            nodeDepth = r.nodeDepth;
             LoadClassIdRemappingFrom(r);
 
             ExpectedNodeCount = r.ExpectedNodeCount;
@@ -1139,6 +1142,8 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
 
     private T ReadNode<T>(T node) where T : IClass
     {
+        using var depth = new NodeDepthScope(this);
+
         rw ??= new GbxReaderWriter(this);
 
         using var _ = logger?.BeginScope("{ClassName}", ClassManager.GetName(node.GetType()));
@@ -1151,6 +1156,8 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
     [IgnoreForCodeGeneration]
     private IClass ReadNode(IClass node)
     {
+        using var depth = new NodeDepthScope(this);
+
         rw ??= new GbxReaderWriter(this);
 
         using var _ = logger?.BeginScope("{ClassName}", ClassManager.GetName(node.GetType()));
@@ -1482,6 +1489,9 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
 
     public T ReadReadable<T>(int version = 0) where T : IReadable, new()
     {
+        // Some structures can contain themselves
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         var readable = new T();
         readable.Read(this, version);
         return readable;
@@ -1491,6 +1501,9 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
         where TNode : IClass
         where TReadable : IReadable<TNode>, new()
     {
+        // Some structures can contain themselves
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+
         var readable = new TReadable();
         readable.Read(this, node, version);
         return readable;
@@ -1591,20 +1604,33 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
 
         var l = GetCollectionByteLength<T>(length, lengthInBytes);
 
-        if (l > 1_000_000)
-        {
-            return MemoryMarshal.Cast<byte, T>(ReadBytes(l)).ToArray();
-        }
+#if NET8_0_OR_GREATER
+        // Does not have to be cleared, because it is only returned when all of it was read
+        var array = GC.AllocateUninitializedArray<T>(l / Unsafe.SizeOf<T>());
+        ReadSpan(array.AsSpan(), l);
 
-#if NETSTANDARD2_1_OR_GREATER || NET6_0_OR_GREATER
-        Span<byte> bytes = stackalloc byte[l];
-        BaseStream.ReadExactly(bytes);
+        return array;
 #else
-        var bytes = ReadBytes(l);
+        return MemoryMarshal.Cast<byte, T>(ReadBytes(l)).ToArray();
 #endif
-
-        return MemoryMarshal.Cast<byte, T>(bytes).ToArray();
     }
+
+#if NET8_0_OR_GREATER
+    /// <summary>
+    /// Reads directly into <paramref name="destination"/>. Large collections must not be buffered on the stack, because nested nodes can already use most of it.
+    /// </summary>
+    private void ReadSpan<T>(Span<T> destination, int byteLength) where T : struct
+    {
+        var bytes = MemoryMarshal.AsBytes(destination);
+        BaseStream.ReadExactly(bytes);
+
+        // The byte length does not have to be a multiple of the element size
+        if (bytes.Length < byteLength)
+        {
+            ReadBytes(byteLength - bytes.Length);
+        }
+    }
+#endif
 
     public T[] ReadArray<T>(bool lengthInBytes = false) where T : struct => ReadArray<T>(ReadInt32(), lengthInBytes);
 
@@ -1632,33 +1658,20 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
 
         var l = GetCollectionByteLength<T>(length, lengthInBytes);
 
-        var list = new List<T>(l / Unsafe.SizeOf<T>());
+        var count = l / Unsafe.SizeOf<T>();
+        var list = new List<T>(count);
 
-        if (l > 1_000_000)
-        {
-            var largerSpan = MemoryMarshal.Cast<byte, T>(ReadBytes(l));
-
-            for (var i = 0; i < largerSpan.Length; i++)
-            {
-                list.Add(largerSpan[i]);
-            }
-
-            return list;
-        }
-
-#if NETSTANDARD2_1_OR_GREATER || NET6_0_OR_GREATER
-        Span<byte> bytes = stackalloc byte[l];
-        BaseStream.ReadExactly(bytes);
+#if NET8_0_OR_GREATER
+        CollectionsMarshal.SetCount(list, count);
+        ReadSpan(CollectionsMarshal.AsSpan(list), l);
 #else
-        var bytes = ReadBytes(l);
-#endif
-
-        var span = MemoryMarshal.Cast<byte, T>(bytes);
+        var span = MemoryMarshal.Cast<byte, T>(ReadBytes(l));
 
         for (var i = 0; i < span.Length; i++)
         {
             list.Add(span[i]);
         }
+#endif
 
         return list;
     }
@@ -2080,7 +2093,48 @@ public sealed partial class GbxReader : BinaryReader, IGbxReader
         }
     }
 
+    /// <summary>
+    /// Ensures that a collection of the specified length is valid, based on the smallest possible size of its elements.
+    /// </summary>
+    /// <param name="length">The length to validate.</param>
+    /// <param name="elementSize">The smallest size of one element in bytes.</param>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown if the length is negative.</exception>
+    /// <exception cref="LengthLimitException">Thrown if the collection exceeds the maximum allowed size.</exception>
+    internal void EnsureValidLength(int length, int elementSize)
+    {
+        EnsureValidLength(length);
+
+        if ((long)length * elementSize > (Settings.MaxDataSize ?? MaxDataSize))
+        {
+            throw new LengthLimitException(length);
+        }
+    }
+
     internal BinaryScope ForceBinary() => new(this);
+
+    private readonly struct NodeDepthScope : IDisposable
+    {
+        private readonly GbxReader reader;
+
+        public NodeDepthScope(GbxReader reader)
+        {
+            // Stack overflow cannot be caught, but this exception can
+            RuntimeHelpers.EnsureSufficientExecutionStack();
+
+            if (reader.nodeDepth >= reader.Settings.MaxDepth)
+            {
+                throw new LengthLimitException($"Node depth exceeds maximum allowed depth {reader.Settings.MaxDepth}.");
+            }
+
+            this.reader = reader;
+            reader.nodeDepth++;
+        }
+
+        public void Dispose()
+        {
+            reader.nodeDepth--;
+        }
+    }
 
     internal readonly struct BinaryScope : IDisposable
     {

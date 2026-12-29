@@ -1,7 +1,64 @@
-﻿namespace GBX.NET.Inputs;
+﻿using GBX.NET.Serialization;
+using System.Buffers.Binary;
+using System.Collections.Immutable;
+using System.Runtime.InteropServices;
+
+namespace GBX.NET.Inputs;
 
 internal static class Input
 {
+    /// <summary>
+    /// Most inputs to allocate before reading them (512 KB of references). Usual counts fit without growing, and higher counts have to be backed by data.
+    /// </summary>
+    internal const int MaxInitialCapacity = 65536;
+
+    /// <summary>
+    /// Reads inputs in blocks, so that a count higher than the available data cannot allocate much memory.
+    /// </summary>
+    internal static ImmutableArray<IInput> ReadArray(GbxReader r, string[] names, int count)
+    {
+        const int EntrySize = 9; // 4 for time, 1 for name index, 4 for data
+        const int BlockCount = 512;
+
+        r.EnsureValidLength(count, EntrySize);
+
+        var inputs = new IInput[Math.Min(count, MaxInitialCapacity)];
+
+#if NET5_0_OR_GREATER
+        Span<byte> buffer = stackalloc byte[Math.Min(count, BlockCount) * EntrySize];
+#endif
+
+        for (var start = 0; start < count; start += BlockCount)
+        {
+            var blockCount = Math.Min(count - start, BlockCount);
+
+#if NET5_0_OR_GREATER
+            var data = buffer.Slice(0, blockCount * EntrySize);
+            r.BaseStream.ReadExactly(data);
+#else
+            Span<byte> data = r.ReadBytes(blockCount * EntrySize);
+#endif
+
+            if (start + blockCount > inputs.Length)
+            {
+                // Never larger than the count, so the array is always full at the end
+                Array.Resize(ref inputs, Math.Min(count, inputs.Length * 2));
+            }
+
+            var block = inputs.AsSpan(start, blockCount);
+
+            for (var i = 0; i < block.Length; i++)
+            {
+                var entry = data.Slice(i * EntrySize, EntrySize);
+                var time = TimeInt32.FromMilliseconds(BinaryPrimitives.ReadInt32LittleEndian(entry) - 100000);
+
+                block[i] = Parse(time, names[entry[4]], BinaryPrimitives.ReadUInt32LittleEndian(entry.Slice(5)));
+            }
+        }
+
+        return ImmutableCollectionsMarshal.AsImmutableArray(inputs);
+    }
+
     public static IInput Parse(TimeInt32 time, string name, uint data) => name switch
     {
         "_FakeDontInverseAxis" => new FakeDontInverseAxis(time, data != 0),

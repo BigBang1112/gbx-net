@@ -4,6 +4,7 @@
 using GBX.NET.Components;
 using GBX.NET.Managers;
 using Microsoft.Extensions.Logging;
+using System.Buffers;
 using System.Collections.Immutable;
 
 namespace GBX.NET.Serialization;

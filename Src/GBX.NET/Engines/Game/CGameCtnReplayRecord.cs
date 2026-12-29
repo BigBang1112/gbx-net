@@ -1,7 +1,6 @@
 using GBX.NET.Engines.Function;
 using GBX.NET.Engines.GameData;
 using GBX.NET.Inputs;
-using System.Buffers.Binary;
 using System.Collections.Immutable;
 using System.Globalization;
 
@@ -643,20 +642,28 @@ public partial class CGameCtnReplayRecord
             U01 = r.ReadInt32();
 
             // All control names available in the game
-            Span<string> inputNames = new string[r.ReadInt32()];
+            var numInputNames = r.ReadInt32();
+            r.EnsureValidLength(numInputNames, elementSize: 12);
 
-            for (var i = 0; i < inputNames.Length; i++)
+            // The count can be higher than the available data, so the names are collected first
+            var inputNameList = new List<string>();
+
+            for (var i = 0; i < numInputNames; i++)
             {
                 // Maybe bindings
                 r.ReadInt32();
                 r.ReadInt32();
 
-                inputNames[i] = r.ReadString(); // Input name
+                inputNameList.Add(r.ReadString()); // Input name
             }
+
+            Span<string> inputNames = inputNameList.ToArray();
 
             var numInputs = r.ReadInt32();
 
-            var inputs = ImmutableArray.CreateBuilder<IInput>(numInputs);
+            r.EnsureValidLength(numInputs, elementSize: 4);
+
+            var inputs = ImmutableArray.CreateBuilder<IInput>(Math.Min(numInputs, NET.Inputs.Input.MaxInitialCapacity));
 
             for (var i = 0; i < numInputs; i++)
             {
@@ -845,30 +852,9 @@ public partial class CGameCtnReplayRecord
                 return;
             }
 
-            Span<IInput> inputs = new IInput[numInputs];
-
-            // 9 bytes per entry: 4 for time, 1 for name index, 4 for data
-            var inputDataLength = numInputs * 9;
-
-#if NET5_0_OR_GREATER
-            Span<byte> inputData = inputDataLength > 8192 ? new byte[inputDataLength] : stackalloc byte[inputDataLength];
-            r.BaseStream.ReadExactly(inputData);
-#else
-            Span<byte> inputData = r.ReadBytes(inputDataLength);
-#endif
-
-            for (var i = 0; i < numInputs; i++)
-            {
-                var time = TimeInt32.FromMilliseconds(BinaryPrimitives.ReadInt32LittleEndian(inputData.Slice(i * 9, 4)) - 100000);
-                var inputNameIndex = inputData[i * 9 + 4];
-                var data = BinaryPrimitives.ReadUInt32LittleEndian(inputData.Slice(i * 9 + 5, 4));
-
-                var name = inputNames[inputNameIndex];
-
-                inputs[i] = NET.Inputs.Input.Parse(time, name, data);
-            }
-
-            ghost?.Inputs = inputs.ToImmutableArray();
+            // Always read, even if there is no ghost to store them in
+            var inputs = NET.Inputs.Input.ReadArray(r, inputNames, numInputs);
+            ghost?.Inputs = inputs;
         }
     }
 
