@@ -3,23 +3,25 @@ namespace GbxCLI.Tests;
 public class PakLoaderTests
 {
     [Test]
-    public async Task GetKeys_EveryBaseKey_IsBuiltIn()
+    [Arguments("Resource.pak", "087480148E51B70DD83AF2D86F974FEF", "BE3BFB3192A3D3143E0CA1F1DA916C8A")]
+    [Arguments("Packs/game.pak", "9A9A3A018B35FC65304247396A894B05", "EB2EA8E276999116DEE4CAC13E97354D")]
+    public async Task GetKeys_NameUsedByMoreGames_ReturnsKeyOfEach(string path, string first, string second)
     {
-        var missing = new List<string>();
+        await Assert.That(PakLoader.GetKeys(path)).IsEquivalentTo([first, second]);
+    }
 
-        foreach (var line in await File.ReadAllLinesAsync(Path.Combine(AppContext.BaseDirectory, "BaseKeys.txt")))
-        {
-            if (line.Split(' ', StringSplitOptions.RemoveEmptyEntries) is not [var name, var key, ..])
-            {
-                continue;
-            }
+    [Test]
+    [Arguments("Skins_StadiumPrestige.pak")]
+    [Arguments("ManiaPlanet.pak")]
+    [Arguments("ManiaPlanet_2014-04-30.pak")]
+    public async Task GetKeys_KnownOrDatedName_ReturnsKey(string path)
+    {
+        await Assert.That(PakLoader.GetKeys(path)).IsEquivalentTo(["24283C7980351AAB426F880FBA61817C"]);
+    }
 
-            if (!PakLoader.GetKeys(name + ".pak").Contains(key, StringComparer.OrdinalIgnoreCase))
-            {
-                missing.Add(line);
-            }
-        }
-
-        await Assert.That(missing).IsEmpty();
+    [Test]
+    public async Task GetKeys_UnknownName_ReturnsNothing()
+    {
+        await Assert.That(PakLoader.GetKeys("Unknown.pak")).IsEmpty();
     }
 }

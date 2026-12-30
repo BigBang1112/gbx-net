@@ -16,8 +16,4 @@
         <ProjectReference Include="..\..\Tools\GbxCLI\GbxCLI.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-        <None Include="..\..\Resources\BaseKeys.txt" Link="BaseKeys.txt" CopyToOutputDirectory="PreserveNewest" />
-    </ItemGroup>
-
 </Project>

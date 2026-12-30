@@ -46,6 +46,7 @@
         <None Include="README.md" Pack="true" PackagePath="\" />
         <None Include="../../Media/logo_icon_outline.png" Pack="true" PackagePath="\" />
         <EmbeddedResource Include="$(FileHashesSource)" Link="Resources/FileHashes.txt" LogicalName="GbxCLI.FileHashes.txt.gz" />
+        <EmbeddedResource Include="../../Resources/BaseKeys*.txt" Link="Resources/%(Filename)%(Extension)" LogicalName="GbxCLI.%(Filename)%(Extension)" />
         <InternalsVisibleTo Include="GbxCLI.Tests" />
         <AssemblyMetadata Include="CliDistribution" Value=".NET tool" Condition="'$(PackAsTool)' == 'true'" />
         <AssemblyMetadata Include="CliDistribution" Value="standalone" Condition="'$(PackAsTool)' != 'true'" />
