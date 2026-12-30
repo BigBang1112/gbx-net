@@ -123,6 +123,12 @@ internal static class Cli
             case "decompress":
                 await CompressionCommand.RunAsync(argsEnumerator, context, compress: false);
                 break;
+            case "encrypt":
+                await EncryptionCommand.RunAsync(argsEnumerator, context, encrypt: true);
+                break;
+            case "decrypt":
+                await EncryptionCommand.RunAsync(argsEnumerator, context, encrypt: false);
+                break;
             case var arg when FileObject.TrySplit(arg, out _, out _):
                 // This is what happens when a file is dragged onto gbx.exe. Its window would close before an error could be read.
                 context.PauseOnError = context.IsInteractive && ConsoleMode.OwnsConsoleWindow();

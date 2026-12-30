@@ -33,6 +33,8 @@ gbx <path>
 | `pack extract` | `<archive>[/pattern] [-o <path>] [--overwrite \| --skip-existing]` | Extract all or matching entries to a folder or ZIP. |
 | `compress` | `<file> [-o <file>] [--no-backup]` | Compress a Gbx body. |
 | `decompress` | `<file> [-o <file>] [--no-backup]` | Decompress a Gbx body. |
+| `encrypt` | `<file>... [-o <file>] [--no-backup]` | Encrypt text to CRY, or Ogg music to MUX. |
+| `decrypt` | `<file>... [-o <file>] [--no-backup]` | Decrypt CRY and MUX files. |
 
 `gbx --help` lists the commands, and `gbx <command> --help` describes one of them.
 
@@ -298,6 +300,22 @@ An existing ZIP is only replaced with `--overwrite`, and `--skip-existing` doesn
 ### compress and decompress
 
 The result is written to a temporary file beside the output, then moved over it. Without `-o`, the input file is replaced. An existing output is kept as `<output>.bak`, unless you pass `--no-backup`.
+
+### encrypt and decrypt
+
+These commands work with CRY files, which contain text such as shaders in older TrackMania games, and MUX files, which contain music.
+
+```
+gbx decrypt Song.mux
+gbx decrypt Media/Text
+gbx encrypt "Music/*.ogg"
+```
+
+`decrypt` detects the format from the contents. `Song.mux` is written as `Song.ogg`, and `Grass.PHlsl.cry` as `Grass.PHlsl`. A CRY file without another extension is written as `.txt`. A folder or pattern selects the `.cry` and `.mux` files in it, including subfolders.
+
+`encrypt` writes Ogg music as `.mux`, and adds `.cry` to text files. For anything else, choose the format with an `-o` path that ends with `.mux` or `.cry`.
+
+The result is written beside the input, and the input is kept. An existing output is kept as `<output>.bak`, unless you pass `--no-backup`. `-o` only works with one input file.
 
 ## Colors
 

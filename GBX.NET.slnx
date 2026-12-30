@@ -103,10 +103,8 @@
   <Folder Name="/Tools/">
     <File Path="Tools/LICENSE" />
     <Project Path="Tools/GbxCLI/GbxCLI.csproj" />
-    <Project Path="Tools/CryCryptSwitch/CryCryptSwitch.csproj" />
     <Project Path="Tools/GbxDiscordBot/GbxDiscordBot.csproj" />
     <Project Path="Tools/GbxToJson/GbxToJson.csproj" />
-    <Project Path="Tools/MuxCryptSwitch/MuxCryptSwitch.csproj" />
     <Project Path="Tools/ObjExporter/ObjExporter.csproj" />
     <Project Path="Tools/PopulateExtensions/PopulateExtensions.csproj" Id="a4d3d9a7-2e22-4cfa-bf7c-6c61cf1236f9" />
     <Project Path="Tools/SplitFileHashesPerPak/SplitFileHashesPerPak.csproj" Id="3b8de8d8-dfab-4f67-bf8d-871caf36b57d" />

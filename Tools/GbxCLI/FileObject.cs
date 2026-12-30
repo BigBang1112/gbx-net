@@ -255,6 +255,10 @@ internal sealed class FileObject : IAsyncDisposable
                 return await ParsePakAsync(stream, name, entryPath, mode, owned, cancellationToken);
             case FileKind.Zip:
                 return await ParseZipAsync(stream, name, entryPath, mode, owned, cancellationToken);
+            case FileKind.Mux:
+                throw new InvalidDataException($"'{name}' is an encrypted MUX file. Use gbx decrypt to decrypt it.");
+            case FileKind.Unknown when name.EndsWith(".cry", StringComparison.OrdinalIgnoreCase):
+                throw new InvalidDataException($"'{name}' is an encrypted CRY file. Use gbx decrypt to decrypt it.");
             default:
                 throw new InvalidDataException($"'{name}' has an unsupported format. Expected a Gbx (GBX), PAK (NadeoPak) or ZIP file.");
         }

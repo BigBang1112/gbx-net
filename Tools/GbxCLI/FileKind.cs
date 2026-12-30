@@ -5,5 +5,6 @@ internal enum FileKind
     Unknown,
     Gbx,
     Pak,
-    Zip
+    Zip,
+    Mux
 }

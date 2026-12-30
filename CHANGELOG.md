@@ -28,6 +28,7 @@
 - Added `gbx pack hashes` to list filename hashes stored in PAKs
   - `--new` only lists hashes that are not known yet, `--resolve` and `--candidates` look for their names
 - Added ZIP output to `gbx pack extract` when the `-o` path ends with `.zip`
+- Added `gbx encrypt` and `gbx decrypt` for CRY and MUX files
 - Added the key of TM2020 `Skins_StadiumPrestige.pak`
 - Added 2,471 filename mappings so `gbx pack list` can resolve more hashes in PAKs
 - Fixed hashed entries not being found by path if their hash was made from a path with forward slashes
@@ -36,6 +37,8 @@
 
 - Fixed `MD5.Compute136` ending the process with a stack overflow on very long text
 - Fixed `MD5.Compute136` throwing on some non-Latin text
+- Fixed `Cry` replacing characters outside ASCII with `?`
+- Fixed `Mux` methods that take a file name returning a closed stream
 - Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
 
 ### GBX.NET.Hashing 1.0.4

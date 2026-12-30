@@ -142,6 +142,28 @@ internal static class CliHelp
               -o, --output <file>    Output file.
               --no-backup            Don't keep an existing output as <output>.bak.
             """,
+        ["encrypt"] = $"""
+            {H}Usage:{Z} gbx encrypt <file>... [-o <file>] [--no-backup]
+
+            Encrypts Ogg music to MUX, such as Song.mux, and text to CRY, such as Grass.PHlsl.cry.
+            For other files, choose the format with an -o path that ends with .mux or .cry.
+            A pattern such as "Music/*.ogg" encrypts many files. The input files are kept.
+
+            {H}Options:{Z}
+              -o, --output <file>    Output file, for one input file. Defaults to a file beside the input.
+              --no-backup            Don't keep an existing output as <output>.bak.
+            """,
+        ["decrypt"] = $"""
+            {H}Usage:{Z} gbx decrypt <file>... [-o <file>] [--no-backup]
+
+            Decrypts MUX music to Ogg, such as Song.ogg, and CRY files to text, such as Grass.PHlsl.
+            The format is detected from the contents.
+            A folder or a pattern such as "Music/*" decrypts its .mux and .cry files. The input files are kept.
+
+            {H}Options:{Z}
+              -o, --output <file>    Output file, for one input file. Defaults to a file beside the input.
+              --no-backup            Don't keep an existing output as <output>.bak.
+            """,
     };
 
     public static async Task WriteAsync(CliConsole console)
@@ -164,6 +186,8 @@ internal static class CliHelp
               pack extract <archive>          Extract all or matching PAK or ZIP entries.
               compress <file>                 Compress a Gbx body.
               decompress <file>               Decompress a Gbx body.
+              encrypt <file>...               Encrypt text to CRY, or Ogg music to MUX.
+              decrypt <file>...               Decrypt CRY and MUX files.
 
             {H}Global options:{Z}
               -h, --help                      Show this help. Use gbx <command> --help for a command.
