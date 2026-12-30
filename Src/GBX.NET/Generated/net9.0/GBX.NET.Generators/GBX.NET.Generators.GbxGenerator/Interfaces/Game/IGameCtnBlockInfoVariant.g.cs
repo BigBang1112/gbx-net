@@ -4,46 +4,46 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockInfoVariantMembers1<T0, T1, T2, T3, T4, T5> : global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariant where T0 : class where T1 : class where T2 : class where T3 : class where T4 : class where T5 : class
+public interface IGameCtnBlockInfoVariantMembers1<T0, T1, T2, T3, T4, T5> where T0 : class where T1 : class where T2 : class where T3 : class where T4 : class where T5 : class
 {
-    new IReadOnlyList<T0>? BlockUnitModels
+    IReadOnlyList<T0>? BlockUnitModels
     {
         get => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).BlockUnitModels is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo, T0>(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).GetBlockUnitModelsInterfaceReferences, true, "BlockUnitModels");
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).BlockUnitModels = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo, T0>(value, false));
     }
-    new T1? Gate
+    T1? Gate
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Gate);
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Gate = value is null ? null : value is global::GBX.NET.Engines.GameData.CGameGateModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T2? Probe
+    T2? Probe
     {
         get => (T2?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Probe);
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Probe = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugProbe node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T3? ScreenInteractionTriggerSolid
+    T3? ScreenInteractionTriggerSolid
     {
         get => (T3?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).ScreenInteractionTriggerSolid);
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).ScreenInteractionTriggerSolid = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T4? Teleporter
+    T4? Teleporter
     {
         get => (T4?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Teleporter);
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Teleporter = value is null ? null : value is global::GBX.NET.Engines.GameData.CGameTeleporterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T5? Turbine
+    T5? Turbine
     {
         get => (T5?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Turbine);
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Turbine = value is null ? null : value is global::GBX.NET.Engines.GameData.CGameTurbineModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T3? WaypointTriggerSolid
+    T3? WaypointTriggerSolid
     {
         get => (T3?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).WaypointTriggerSolid);
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).WaypointTriggerSolid = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockInfoVariantMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariant
+public interface IGameCtnBlockInfoVariantMembers2
 {
     Iso4 CompoundLoc { get; set; }
     global::GBX.NET.Engines.GameData.CGameObjectPhyCompoundModel? CompoundModel { get; set; }
@@ -53,7 +53,7 @@ public interface IGameCtnBlockInfoVariantMembers2 : global::GBX.NET.Interfaces.G
     global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant.WaterVolume[]? WaterVolumes { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockInfoVariantMembers3<T0> : global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariant where T0 : class
+public interface IGameCtnBlockInfoVariantMembers3<T0> where T0 : class
 {
     T0? SpawnModel
     {
@@ -65,7 +65,7 @@ public interface IGameCtnBlockInfoVariantMembers3<T0> : global::GBX.NET.Interfac
     float SpawnYaw { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnBlockInfoVariantMembers4<T0, T1> : global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariant where T0 : class where T1 : class
+public interface IGameCtnBlockInfoVariantMembers4<T0, T1> where T0 : class where T1 : class
 {
     T0? FacultativeHelperSolidFid
     {
@@ -84,21 +84,12 @@ public interface IGameCtnBlockInfoVariantMembers4<T0, T1> : global::GBX.NET.Inte
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).HelperSolidFid = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IGameCtnBlockInfoVariant : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnBlockInfoVariantMembers5
 {
-    IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfo>? BlockUnitModels
-    {
-        get => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).BlockUnitModels is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfo>(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).GetBlockUnitModelsInterfaceReferences, true, "BlockUnitModels");
-        set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).BlockUnitModels = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfo>(value, false));
-    }
     global::GBX.NET.Engines.GameData.CGameCaptureZoneModel? CaptureZone { get; set; }
     global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant.ECardinalDir CardinalDir { get; set; }
     ushort Flags { get; set; }
-    global::GBX.NET.Interfaces.GameData.IGameGateModel? Gate
-    {
-        get => (global::GBX.NET.Interfaces.GameData.IGameGateModel?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Gate);
-        set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Gate = value is null ? null : value is global::GBX.NET.Engines.GameData.CGameGateModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     bool HasManualSymmetryD1 { get; set; }
     bool HasManualSymmetryD2 { get; set; }
     bool HasManualSymmetryH { get; set; }
@@ -107,6 +98,21 @@ public partial interface IGameCtnBlockInfoVariant : IClassVersion<global::GBX.NE
     global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant.EMultiDir MultiDir { get; set; }
     string? Name { get; set; }
     byte NoPillarBelowIndex { get; set; }
+    int SymmetricalVariantIndex { get; set; }
+    global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant.EVariantBaseType VariantBaseType { get; set; }
+}
+public partial interface IGameCtnBlockInfoVariant : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers5
+{
+    IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfo>? BlockUnitModels
+    {
+        get => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).BlockUnitModels is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfo>(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).GetBlockUnitModelsInterfaceReferences, true, "BlockUnitModels");
+        set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).BlockUnitModels = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameCtnBlockUnitInfo, global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfo>(value, false));
+    }
+    global::GBX.NET.Interfaces.GameData.IGameGateModel? Gate
+    {
+        get => (global::GBX.NET.Interfaces.GameData.IGameGateModel?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Gate);
+        set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Gate = value is null ? null : value is global::GBX.NET.Engines.GameData.CGameGateModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
     global::GBX.NET.Interfaces.Plug.IPlugProbe? Probe
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugProbe?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Probe);
@@ -117,7 +123,6 @@ public partial interface IGameCtnBlockInfoVariant : IClassVersion<global::GBX.NE
         get => (global::GBX.NET.Interfaces.Plug.IPlugSolid?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).ScreenInteractionTriggerSolid);
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).ScreenInteractionTriggerSolid = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    int SymmetricalVariantIndex { get; set; }
     global::GBX.NET.Interfaces.GameData.IGameTeleporterModel? Teleporter
     {
         get => (global::GBX.NET.Interfaces.GameData.IGameTeleporterModel?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Teleporter);
@@ -128,7 +133,6 @@ public partial interface IGameCtnBlockInfoVariant : IClassVersion<global::GBX.NE
         get => (global::GBX.NET.Interfaces.GameData.IGameTurbineModel?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Turbine);
         set => ((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).Turbine = value is null ? null : value is global::GBX.NET.Engines.GameData.CGameTurbineModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant.EVariantBaseType VariantBaseType { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSolid? WaypointTriggerSolid
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugSolid?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant)this).WaypointTriggerSolid);
@@ -136,7 +140,7 @@ public partial interface IGameCtnBlockInfoVariant : IClassVersion<global::GBX.NE
     }
 }
 
-public partial interface IGameCtnBlockInfoVariantMP3 : IGameCtnBlockInfoVariant, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMP3, global::GBX.NET.Interfaces.GameData.IGameGateModelMP3, global::GBX.NET.Interfaces.Plug.IPlugProbeMP3, global::GBX.NET.Interfaces.Plug.IPlugSolidMP3, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMP3, global::GBX.NET.Interfaces.GameData.IGameTurbineModelMP3>
+public partial interface IGameCtnBlockInfoVariantMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMP3, global::GBX.NET.Interfaces.GameData.IGameGateModelMP3, global::GBX.NET.Interfaces.Plug.IPlugProbeMP3, global::GBX.NET.Interfaces.Plug.IPlugSolidMP3, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMP3, global::GBX.NET.Interfaces.GameData.IGameTurbineModelMP3>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers5
 {
     global::GBX.NET.Interfaces.Scene.ISceneMobilMP3? FacultativeHelperMobil
     {
@@ -151,16 +155,16 @@ public partial interface IGameCtnBlockInfoVariantMP3 : IGameCtnBlockInfoVariant,
     Iso4 SpawnLoc { get; set; }
 }
 
-public partial interface IGameCtnBlockInfoVariantTMT : IGameCtnBlockInfoVariant, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoTMT, global::GBX.NET.Interfaces.GameData.IGameGateModelTMT, global::GBX.NET.Interfaces.Plug.IPlugProbeTMT, global::GBX.NET.Interfaces.Plug.IPlugSolidTMT, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelTMT, global::GBX.NET.Interfaces.GameData.IGameTurbineModelTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers3<global::GBX.NET.Interfaces.GameData.IGameSpawnModelTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMT, global::GBX.NET.Interfaces.Plug.IPlugFlockModelTMT>
+public partial interface IGameCtnBlockInfoVariantTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoTMT, global::GBX.NET.Interfaces.GameData.IGameGateModelTMT, global::GBX.NET.Interfaces.Plug.IPlugProbeTMT, global::GBX.NET.Interfaces.Plug.IPlugSolidTMT, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelTMT, global::GBX.NET.Interfaces.GameData.IGameTurbineModelTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers3<global::GBX.NET.Interfaces.GameData.IGameSpawnModelTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTMT, global::GBX.NET.Interfaces.Plug.IPlugFlockModelTMT>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers5
 {
 }
 
-public partial interface IGameCtnBlockInfoVariantMP4 : IGameCtnBlockInfoVariant, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMP4, global::GBX.NET.Interfaces.GameData.IGameGateModelMP4, global::GBX.NET.Interfaces.Plug.IPlugProbeMP4, global::GBX.NET.Interfaces.Plug.IPlugSolidMP4, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMP4, global::GBX.NET.Interfaces.GameData.IGameTurbineModelMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers2, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers3<global::GBX.NET.Interfaces.GameData.IGameSpawnModelMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidMP4, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMP4>
+public partial interface IGameCtnBlockInfoVariantMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoMP4, global::GBX.NET.Interfaces.GameData.IGameGateModelMP4, global::GBX.NET.Interfaces.Plug.IPlugProbeMP4, global::GBX.NET.Interfaces.Plug.IPlugSolidMP4, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMP4, global::GBX.NET.Interfaces.GameData.IGameTurbineModelMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers2, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers3<global::GBX.NET.Interfaces.GameData.IGameSpawnModelMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidMP4, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMP4>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers5
 {
     global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant.SubMapSpot[]? SubMapSpots { get; set; }
 }
 
-public partial interface IGameCtnBlockInfoVariantTM2020 : IGameCtnBlockInfoVariant, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoTM2020, global::GBX.NET.Interfaces.GameData.IGameGateModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugProbeTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelTM2020, global::GBX.NET.Interfaces.GameData.IGameTurbineModelTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers2, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020, global::GBX.NET.Interfaces.Plug.IPlugFlockModelTM2020>
+public partial interface IGameCtnBlockInfoVariantTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnBlockInfoVariant>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockUnitInfoTM2020, global::GBX.NET.Interfaces.GameData.IGameGateModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugProbeTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelTM2020, global::GBX.NET.Interfaces.GameData.IGameTurbineModelTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers2, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers4<global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020, global::GBX.NET.Interfaces.Plug.IPlugFlockModelTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoVariantMembers5
 {
     string? DefaultPlacementItem { get; set; }
     global::GBX.NET.Engines.Plug.CPlugPrefab? HelperPrefabFid { get; set; }

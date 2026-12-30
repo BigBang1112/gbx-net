@@ -3,24 +3,21 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdExpStringConcat : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpStringConcat>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpString
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdExpStringConcatMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::GBX.NET.Engines.MwFoundations.CMwCmdExp? Value1 { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwCmdExp? Value2 { get; set; }
 }
-
-public partial interface IMwCmdExpStringConcatTMSX : IMwCmdExpStringConcat, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMSX
+public partial interface IMwCmdExpStringConcat : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpStringConcat>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpString, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringConcatMembers1
 {
 }
 
-public partial interface IMwCmdExpStringConcatTMF : IMwCmdExpStringConcat, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMF
+public partial interface IMwCmdExpStringConcatTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpStringConcat>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMSX, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringConcatMembers1
+{
+}
+
+public partial interface IMwCmdExpStringConcatTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpStringConcat>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringTMF, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpStringConcatMembers1
 {
 }
 

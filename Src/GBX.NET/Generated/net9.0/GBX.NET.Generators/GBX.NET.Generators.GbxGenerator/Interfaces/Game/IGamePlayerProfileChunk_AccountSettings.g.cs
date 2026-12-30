@@ -4,31 +4,32 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileChunk_AccountSettingsMembers1 : global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettings
+public interface IGamePlayerProfileChunk_AccountSettingsMembers1
 {
     string? YoutubeRefreshToken { get; set; }
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings.YoutubeUpload[]? YoutubeUploads { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileChunk_AccountSettingsMembers2<T0> : global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettings where T0 : class
+public interface IGamePlayerProfileChunk_AccountSettingsMembers2<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? InboxMessages
+    IReadOnlyList<T0>? InboxMessages
     {
         get => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).InboxMessages is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, T0>(((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).GetInboxMessagesInterfaceReferences, true, "InboxMessages");
         set => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).InboxMessages = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, T0>(value, false));
     }
-    new IReadOnlyList<T0>? OutboxMessages
+    IReadOnlyList<T0>? OutboxMessages
     {
         get => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).OutboxMessages is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, T0>(((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).GetOutboxMessagesInterfaceReferences, true, "OutboxMessages");
         set => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).OutboxMessages = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, T0>(value, false));
     }
-    new IReadOnlyList<T0>? ReadMessages
+    IReadOnlyList<T0>? ReadMessages
     {
         get => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).ReadMessages is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, T0>(((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).GetReadMessagesInterfaceReferences, true, "ReadMessages");
         set => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).ReadMessages = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, T0>(value, false));
     }
 }
-public partial interface IGamePlayerProfileChunk_AccountSettings : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerProfileChunk_AccountSettingsMembers3
 {
     int Age { get; set; }
     float AnalogDeadZone { get; set; }
@@ -55,11 +56,6 @@ public partial interface IGamePlayerProfileChunk_AccountSettings : IClassVersion
     byte FameStars { get; set; }
     byte Flags { get; set; }
     byte Flags2 { get; set; }
-    IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>? InboxMessages
-    {
-        get => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).InboxMessages is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>(((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).GetInboxMessagesInterfaceReferences, true, "InboxMessages");
-        set => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).InboxMessages = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>(value, false));
-    }
     string? LastSessionId { get; set; }
     string? LastUsedMSAddress { get; set; }
     string? LastUsedMSPath { get; set; }
@@ -80,38 +76,46 @@ public partial interface IGamePlayerProfileChunk_AccountSettings : IClassVersion
     int OnlineRemainingNickNamesChangesCount { get; set; }
     string? OnlineSupportKey { get; set; }
     string? OnlineValidationCode { get; set; }
-    IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>? OutboxMessages
-    {
-        get => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).OutboxMessages is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>(((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).GetOutboxMessagesInterfaceReferences, true, "OutboxMessages");
-        set => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).OutboxMessages = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>(value, false));
-    }
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings.SPlayerTagsConfig? PlayerTagsConfig { get; set; }
     int PrivacyPolicyVersion { get; set; }
     string? RSAPrivateKey { get; set; }
-    IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>? ReadMessages
-    {
-        get => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).ReadMessages is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>(((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).GetReadMessagesInterfaceReferences, true, "ReadMessages");
-        set => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).ReadMessages = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>(value, false));
-    }
     bool ReceiveNews { get; set; }
     DateTime? ReceivedMessagesAt { get; set; }
     float RumbleIntensity { get; set; }
     ulong SteamId { get; set; }
 }
+public partial interface IGamePlayerProfileChunk_AccountSettings : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers3
+{
+    IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>? InboxMessages
+    {
+        get => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).InboxMessages is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>(((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).GetInboxMessagesInterfaceReferences, true, "InboxMessages");
+        set => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).InboxMessages = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>(value, false));
+    }
+    IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>? OutboxMessages
+    {
+        get => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).OutboxMessages is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>(((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).GetOutboxMessagesInterfaceReferences, true, "OutboxMessages");
+        set => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).OutboxMessages = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>(value, false));
+    }
+    IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>? ReadMessages
+    {
+        get => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).ReadMessages is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>(((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).GetReadMessagesInterfaceReferences, true, "ReadMessages");
+        set => ((global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings)this).ReadMessages = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameNetOnlineMessage>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameNetOnlineMessage, global::GBX.NET.Interfaces.Game.IGameNetOnlineMessage>(value, false));
+    }
+}
 
-public partial interface IGamePlayerProfileChunk_AccountSettingsMP3 : IGamePlayerProfileChunk_AccountSettings, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers2<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageMP3>
+public partial interface IGamePlayerProfileChunk_AccountSettingsMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers2<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageMP3>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers3
 {
 }
 
-public partial interface IGamePlayerProfileChunk_AccountSettingsTMT : IGamePlayerProfileChunk_AccountSettings, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers2<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageTMT>
+public partial interface IGamePlayerProfileChunk_AccountSettingsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers2<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageTMT>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers3
 {
 }
 
-public partial interface IGamePlayerProfileChunk_AccountSettingsMP4 : IGamePlayerProfileChunk_AccountSettings, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers2<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageMP4>
+public partial interface IGamePlayerProfileChunk_AccountSettingsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers2<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageMP4>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers3
 {
 }
 
-public partial interface IGamePlayerProfileChunk_AccountSettingsTM2020 : IGamePlayerProfileChunk_AccountSettings, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers2<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageTM2020>
+public partial interface IGamePlayerProfileChunk_AccountSettingsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_AccountSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers2<global::GBX.NET.Interfaces.Game.IGameNetOnlineMessageTM2020>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_AccountSettingsMembers3
 {
     string? Trigram { get; set; }
 }

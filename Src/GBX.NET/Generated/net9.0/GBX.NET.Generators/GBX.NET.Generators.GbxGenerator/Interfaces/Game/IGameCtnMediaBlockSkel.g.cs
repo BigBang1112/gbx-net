@@ -3,23 +3,20 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockSkel : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSkel>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockSkelMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSkel.Key>? Keys { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockSkelTMT : IGameCtnMediaBlockSkel, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT
+public partial interface IGameCtnMediaBlockSkel : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSkel>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSkelMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockSkelMP4 : IGameCtnMediaBlockSkel, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4
+public partial interface IGameCtnMediaBlockSkelTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSkel>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSkelMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockSkelMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockSkel>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockSkelMembers1
 {
 }
 

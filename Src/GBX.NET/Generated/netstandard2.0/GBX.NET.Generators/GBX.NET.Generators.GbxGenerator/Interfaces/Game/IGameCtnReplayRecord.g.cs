@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnReplayRecordMembers1 : global::GBX.NET.Interfaces.Game.IGameCtnReplayRecord
+public interface IGameCtnReplayRecordMembers1
 {
     global::System.Collections.Immutable.ImmutableList<string>? ActionFileNames { get; }
     global::System.Collections.Immutable.ImmutableList<global::GBX.NET.Engines.GameData.CGameActionModel>? ActionModels { get; }
@@ -22,7 +22,7 @@ public interface IGameCtnReplayRecordMembers1 : global::GBX.NET.Interfaces.Game.
     string? TitleId { get; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnReplayRecordMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnReplayRecord
+public interface IGameCtnReplayRecordMembers2
 {
     global::TmEssentials.TimeInt32 DayPeriod { get; }
     global::System.Collections.Immutable.ImmutableList<global::GBX.NET.Engines.Game.CGameCtnReplayRecord.EntDataSceneUIdsToGhost>? EntDataSceneUIdsToGhosts { get; }
@@ -31,17 +31,17 @@ public interface IGameCtnReplayRecordMembers2 : global::GBX.NET.Interfaces.Game.
     float TimeOfDay { get; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnReplayRecordMembers3 : global::GBX.NET.Interfaces.Game.IGameCtnReplayRecord
+public interface IGameCtnReplayRecordMembers3
 {
     global::System.Collections.Immutable.ImmutableArray<global::GBX.NET.Inputs.IInput>? Inputs { get; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnReplayRecordMembers4 : global::GBX.NET.Interfaces.Game.IGameCtnReplayRecord
+public interface IGameCtnReplayRecordMembers4
 {
     byte[][]? OldCutKeys2 { get; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnReplayRecordMembers5 : global::GBX.NET.Interfaces.Game.IGameCtnReplayRecord
+public interface IGameCtnReplayRecordMembers5
 {
     global::GBX.NET.Ident? MapInfo { get; }
     string? PlayerNickname { get; }
@@ -49,28 +49,29 @@ public interface IGameCtnReplayRecordMembers5 : global::GBX.NET.Interfaces.Game.
     string? Xml { get; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnReplayRecordMembers6 : global::GBX.NET.Interfaces.Game.IGameCtnReplayRecord
+public interface IGameCtnReplayRecordMembers6
 {
     global::GBX.NET.Engines.TrackMania.CCtnMediaBlockEventTrackMania? Events { get; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnReplayRecordMembers7 : global::GBX.NET.Interfaces.Game.IGameCtnReplayRecord
+public interface IGameCtnReplayRecordMembers7
 {
     global::GBX.NET.Engines.Game.CGameCtnMediaClip? Clip { get; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnReplayRecordMembers8 : global::GBX.NET.Interfaces.Game.IGameCtnReplayRecord
+public interface IGameCtnReplayRecordMembers8
 {
     global::System.Collections.Immutable.ImmutableList<global::GBX.NET.Engines.Game.CGameCtnReplayRecord.BonusBumpKey>? BonusBumpKeys { get; }
     byte[][]? CameraRecord { get; }
     global::GBX.NET.Engines.Plug.CPlugDataTape? EmptyCarsVisDataTape { get; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnReplayRecordMembers9 : global::GBX.NET.Interfaces.Game.IGameCtnReplayRecord
+public interface IGameCtnReplayRecordMembers9
 {
     string? PlayerLogin { get; }
 }
-public partial interface IGameCtnReplayRecord : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnReplayRecord>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnReplayRecordMembers10
 {
     string? AuthorExtraInfo { get; }
     string? AuthorLogin { get; }
@@ -83,49 +84,52 @@ public partial interface IGameCtnReplayRecord : IClassVersion<global::GBX.NET.En
     global::System.Collections.Immutable.ImmutableArray<global::GBX.NET.Engines.Game.CGameCtnReplayRecord.OldShowTime>? OldShowTimes { get; }
     global::TmEssentials.TimeInt32? RecordDuration { get; }
 }
+public partial interface IGameCtnReplayRecord : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnReplayRecord>, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers10
+{
+}
 
-public partial interface IGameCtnReplayRecordTM10 : IGameCtnReplayRecord, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers3
+public partial interface IGameCtnReplayRecordTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnReplayRecord>, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers3, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers10
 {
     byte[][]? OldCutKeys { get; }
 }
 
-public partial interface IGameCtnReplayRecordTMPU : IGameCtnReplayRecord, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers3, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers4
+public partial interface IGameCtnReplayRecordTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnReplayRecord>, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers3, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers4, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers10
 {
 }
 
-public partial interface IGameCtnReplayRecordTMSX : IGameCtnReplayRecord, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers4, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers6, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7
+public partial interface IGameCtnReplayRecordTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnReplayRecord>, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers4, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers6, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers10
 {
 }
 
-public partial interface IGameCtnReplayRecordTMNESWC : IGameCtnReplayRecord, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers4, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers6, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7
+public partial interface IGameCtnReplayRecordTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnReplayRecord>, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers4, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers6, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers10
 {
 }
 
-public partial interface IGameCtnReplayRecordTMU : IGameCtnReplayRecord, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers4, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers6, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers9
+public partial interface IGameCtnReplayRecordTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnReplayRecord>, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers4, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers6, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers9, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers10
 {
 }
 
-public partial interface IGameCtnReplayRecordVSK5 : IGameCtnReplayRecord, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers4, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers6, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7
+public partial interface IGameCtnReplayRecordVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnReplayRecord>, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers4, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers6, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers10
 {
 }
 
-public partial interface IGameCtnReplayRecordTMF : IGameCtnReplayRecord, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers9
+public partial interface IGameCtnReplayRecordTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnReplayRecord>, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers9, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers10
 {
 }
 
-public partial interface IGameCtnReplayRecordMP3 : IGameCtnReplayRecord, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers1, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers9
+public partial interface IGameCtnReplayRecordMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnReplayRecord>, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers1, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers9, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers10
 {
 }
 
-public partial interface IGameCtnReplayRecordTMT : IGameCtnReplayRecord, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers1, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers8, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers9
+public partial interface IGameCtnReplayRecordTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnReplayRecord>, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers1, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers8, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers9, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers10
 {
 }
 
-public partial interface IGameCtnReplayRecordMP4 : IGameCtnReplayRecord, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers1, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers2, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers8, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers9
+public partial interface IGameCtnReplayRecordMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnReplayRecord>, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers1, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers2, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers8, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers9, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers10
 {
 }
 
-public partial interface IGameCtnReplayRecordTM2020 : IGameCtnReplayRecord, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers1, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers2, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers8, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers9
+public partial interface IGameCtnReplayRecordTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnReplayRecord>, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers1, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers2, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers5, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers7, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers8, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers9, global::GBX.NET.Interfaces.Game.IGameCtnReplayRecordMembers10
 {
     global::System.Collections.Immutable.ImmutableList<global::GBX.NET.Engines.Game.CGameCtnReplayRecord.ItemResource>? AdditionalItems { get; }
     global::GBX.NET.Engines.Game.CGameCtnChallengeParameters? ChallengeParameters { get; }

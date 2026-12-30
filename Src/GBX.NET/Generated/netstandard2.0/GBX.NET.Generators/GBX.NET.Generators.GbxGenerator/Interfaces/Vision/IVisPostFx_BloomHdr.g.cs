@@ -5,40 +5,33 @@ namespace GBX.NET.Interfaces.Vision;
 
 public partial interface IVisPostFx_BloomHdr : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_BloomHdr>, global::GBX.NET.Interfaces.Scene.ISceneFxCompo
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IVisPostFx_BloomHdrTM10 : IVisPostFx_BloomHdr, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10
+public partial interface IVisPostFx_BloomHdrTM10 : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_BloomHdr>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10
 {
 }
 
-public partial interface IVisPostFx_BloomHdrTMPU : IVisPostFx_BloomHdr, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU
+public partial interface IVisPostFx_BloomHdrTMPU : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_BloomHdr>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU
 {
 }
 
-public partial interface IVisPostFx_BloomHdrTMSX : IVisPostFx_BloomHdr, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX
+public partial interface IVisPostFx_BloomHdrTMSX : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_BloomHdr>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX
 {
 }
 
-public partial interface IVisPostFx_BloomHdrTMF : IVisPostFx_BloomHdr, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF
+public partial interface IVisPostFx_BloomHdrTMF : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_BloomHdr>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF
 {
 }
 
-public partial interface IVisPostFx_BloomHdrTMT : IVisPostFx_BloomHdr, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT
+public partial interface IVisPostFx_BloomHdrTMT : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_BloomHdr>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT
 {
 }
 
-public partial interface IVisPostFx_BloomHdrMP4 : IVisPostFx_BloomHdr, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4
+public partial interface IVisPostFx_BloomHdrMP4 : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_BloomHdr>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4
 {
 }
 
-public partial interface IVisPostFx_BloomHdrTM2020 : IVisPostFx_BloomHdr, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM2020
+public partial interface IVisPostFx_BloomHdrTM2020 : IClassVersion<global::GBX.NET.Engines.Vision.CVisPostFx_BloomHdr>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM2020
 {
     float BlurCenterOverEdges { get; set; }
     int BlurSizeDown1_2x2 { get; set; }

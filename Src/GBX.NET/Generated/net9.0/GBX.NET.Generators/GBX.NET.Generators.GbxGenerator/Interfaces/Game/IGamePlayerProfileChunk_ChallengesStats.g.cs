@@ -3,24 +3,28 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGamePlayerProfileChunk_ChallengesStats : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ChallengesStats>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerProfileChunk_ChallengesStatsMembers1
 {
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ChallengesStats.SChallengeStats[]? ChallengeStats { get; set; }
 }
-
-public partial interface IGamePlayerProfileChunk_ChallengesStatsMP3 : IGamePlayerProfileChunk_ChallengesStats
+public partial interface IGamePlayerProfileChunk_ChallengesStats : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ChallengesStats>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ChallengesStatsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_ChallengesStatsTMT : IGamePlayerProfileChunk_ChallengesStats
+public partial interface IGamePlayerProfileChunk_ChallengesStatsMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ChallengesStats>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ChallengesStatsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_ChallengesStatsMP4 : IGamePlayerProfileChunk_ChallengesStats
+public partial interface IGamePlayerProfileChunk_ChallengesStatsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ChallengesStats>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ChallengesStatsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_ChallengesStatsTM2020 : IGamePlayerProfileChunk_ChallengesStats
+public partial interface IGamePlayerProfileChunk_ChallengesStatsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ChallengesStats>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ChallengesStatsMembers1
+{
+}
+
+public partial interface IGamePlayerProfileChunk_ChallengesStatsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_ChallengesStats>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_ChallengesStatsMembers1
 {
 }
 

@@ -5,56 +5,49 @@ namespace GBX.NET.Interfaces.TrackMania;
 
 public partial interface ITrackManiaRaceNetLaps : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetLaps>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNet
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ITrackManiaRaceNetLapsTM10 : ITrackManiaRaceNetLaps, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTM10
+public partial interface ITrackManiaRaceNetLapsTM10 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetLaps>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTM10
 {
 }
 
-public partial interface ITrackManiaRaceNetLapsTMPU : ITrackManiaRaceNetLaps, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMPU
+public partial interface ITrackManiaRaceNetLapsTMPU : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetLaps>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMPU
 {
 }
 
-public partial interface ITrackManiaRaceNetLapsTMSX : ITrackManiaRaceNetLaps, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMSX
+public partial interface ITrackManiaRaceNetLapsTMSX : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetLaps>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMSX
 {
 }
 
-public partial interface ITrackManiaRaceNetLapsTMNESWC : ITrackManiaRaceNetLaps, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMNESWC
+public partial interface ITrackManiaRaceNetLapsTMNESWC : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetLaps>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMNESWC
 {
 }
 
-public partial interface ITrackManiaRaceNetLapsTMU : ITrackManiaRaceNetLaps, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMU
+public partial interface ITrackManiaRaceNetLapsTMU : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetLaps>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMU
 {
 }
 
-public partial interface ITrackManiaRaceNetLapsVSK5 : ITrackManiaRaceNetLaps, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetVSK5
+public partial interface ITrackManiaRaceNetLapsVSK5 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetLaps>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetVSK5
 {
 }
 
-public partial interface ITrackManiaRaceNetLapsTMF : ITrackManiaRaceNetLaps, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMF
+public partial interface ITrackManiaRaceNetLapsTMF : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetLaps>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMF
 {
 }
 
-public partial interface ITrackManiaRaceNetLapsMP3 : ITrackManiaRaceNetLaps, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetMP3
+public partial interface ITrackManiaRaceNetLapsMP3 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetLaps>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetMP3
 {
 }
 
-public partial interface ITrackManiaRaceNetLapsTMT : ITrackManiaRaceNetLaps, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMT
+public partial interface ITrackManiaRaceNetLapsTMT : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetLaps>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTMT
 {
 }
 
-public partial interface ITrackManiaRaceNetLapsMP4 : ITrackManiaRaceNetLaps, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetMP4
+public partial interface ITrackManiaRaceNetLapsMP4 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetLaps>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetMP4
 {
 }
 
-public partial interface ITrackManiaRaceNetLapsTM2020 : ITrackManiaRaceNetLaps, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTM2020
+public partial interface ITrackManiaRaceNetLapsTM2020 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRaceNetLaps>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRaceNetTM2020
 {
 }
 

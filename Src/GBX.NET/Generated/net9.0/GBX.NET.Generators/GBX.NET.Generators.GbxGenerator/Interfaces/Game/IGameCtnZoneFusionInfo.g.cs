@@ -3,26 +3,30 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnZoneFusionInfo : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneFusionInfo>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnZoneFusionInfoMembers1
 {
     string? CompatibleZoneId { get; set; }
     int FusionType { get; set; }
     string? MergedZoneId { get; set; }
 }
-
-public partial interface IGameCtnZoneFusionInfoMP3 : IGameCtnZoneFusionInfo
+public partial interface IGameCtnZoneFusionInfo : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneFusionInfo>, global::GBX.NET.Interfaces.Game.IGameCtnZoneFusionInfoMembers1
 {
 }
 
-public partial interface IGameCtnZoneFusionInfoTMT : IGameCtnZoneFusionInfo
+public partial interface IGameCtnZoneFusionInfoMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneFusionInfo>, global::GBX.NET.Interfaces.Game.IGameCtnZoneFusionInfoMembers1
 {
 }
 
-public partial interface IGameCtnZoneFusionInfoMP4 : IGameCtnZoneFusionInfo
+public partial interface IGameCtnZoneFusionInfoTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneFusionInfo>, global::GBX.NET.Interfaces.Game.IGameCtnZoneFusionInfoMembers1
 {
 }
 
-public partial interface IGameCtnZoneFusionInfoTM2020 : IGameCtnZoneFusionInfo
+public partial interface IGameCtnZoneFusionInfoMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneFusionInfo>, global::GBX.NET.Interfaces.Game.IGameCtnZoneFusionInfoMembers1
+{
+}
+
+public partial interface IGameCtnZoneFusionInfoTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneFusionInfo>, global::GBX.NET.Interfaces.Game.IGameCtnZoneFusionInfoMembers1
 {
 }
 

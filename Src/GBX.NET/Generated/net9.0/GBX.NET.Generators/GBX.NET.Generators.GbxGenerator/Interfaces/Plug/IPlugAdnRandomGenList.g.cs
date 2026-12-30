@@ -12,9 +12,9 @@ public partial interface IPlugAdnRandomGenList : IClassVersion<global::GBX.NET.E
     }
 }
 
-public partial interface IPlugAdnRandomGenListTM2020 : IPlugAdnRandomGenList
+public partial interface IPlugAdnRandomGenListTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAdnRandomGenList>
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugAdnRandomGenTM2020>? Datas
+    IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugAdnRandomGenTM2020>? Datas
     {
         get => ((global::GBX.NET.Engines.Plug.CPlugAdnRandomGenList)this).Datas is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugAdnRandomGen, global::GBX.NET.Interfaces.Plug.IPlugAdnRandomGenTM2020>(((global::GBX.NET.Engines.Plug.CPlugAdnRandomGenList)this).GetDatasInterfaceReferences, true, "Datas");
         set => ((global::GBX.NET.Engines.Plug.CPlugAdnRandomGenList)this).Datas = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugAdnRandomGen>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugAdnRandomGen, global::GBX.NET.Interfaces.Plug.IPlugAdnRandomGenTM2020>(value, false));

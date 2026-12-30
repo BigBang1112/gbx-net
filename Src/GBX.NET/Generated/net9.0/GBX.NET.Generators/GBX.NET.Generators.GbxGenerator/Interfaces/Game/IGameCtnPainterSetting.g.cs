@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnPainterSettingMembers1<T0, T1> : global::GBX.NET.Interfaces.Game.IGameCtnPainterSetting where T0 : class where T1 : class
+public interface IGameCtnPainterSettingMembers1<T0, T1> where T0 : class where T1 : class
 {
     T0? FxBloom_FidFuncIntensAtHdrNorm
     {
@@ -23,40 +23,51 @@ public interface IGameCtnPainterSettingMembers1<T0, T1> : global::GBX.NET.Interf
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnPainterSettingMembers2<T0, T1, T2, T3> : global::GBX.NET.Interfaces.Game.IGameCtnPainterSetting where T0 : class where T1 : class where T2 : class where T3 : class
+public interface IGameCtnPainterSettingMembers2<T0, T1, T2, T3> where T0 : class where T1 : class where T2 : class where T3 : class
 {
-    new T0? BitmapBrushFade
+    T0? BitmapBrushFade
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).BitmapBrushFade);
         set => ((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).BitmapBrushFade = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T0? BitmapStickerFade
+    T0? BitmapStickerFade
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).BitmapStickerFade);
         set => ((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).BitmapStickerFade = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? Camera
+    T1? Camera
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).Camera);
         set => ((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).Camera = value is null ? null : value is global::GBX.NET.Engines.Game.CGameControlCameraOrbital3d node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T2? MaterialLayerBlend
+    T2? MaterialLayerBlend
     {
         get => (T2?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).MaterialLayerBlend);
         set => ((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).MaterialLayerBlend = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugMaterial node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T2? MaterialPaint
+    T2? MaterialPaint
     {
         get => (T2?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).MaterialPaint);
         set => ((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).MaterialPaint = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugMaterial node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T3? Remapping
+    T3? Remapping
     {
         get => (T3?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).Remapping);
         set => ((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).Remapping = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugGameSkin node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IGameCtnPainterSetting : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnPainterSetting>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnPainterSettingMembers3
+{
+    bool CameraBottomClipGeometry { get; set; }
+    float CameraBottomIn_m1p1 { get; set; }
+    global::GBX.NET.Engines.Plug.CPlugFileImg? ImageSubObjectAllIcon { get; set; }
+    float MouseZDeltaRot { get; set; }
+    float MouseZDeltaScale { get; set; }
+    string? RemapFolder { get; set; }
+    NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? ScenesFids { get; set; }
+}
+public partial interface IGameCtnPainterSetting : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnPainterSetting>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers3
 {
     global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapBrushFade
     {
@@ -73,9 +84,6 @@ public partial interface IGameCtnPainterSetting : IClassVersion<global::GBX.NET.
         get => (global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3d?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).Camera);
         set => ((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).Camera = value is null ? null : value is global::GBX.NET.Engines.Game.CGameControlCameraOrbital3d node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    bool CameraBottomClipGeometry { get; set; }
-    float CameraBottomIn_m1p1 { get; set; }
-    global::GBX.NET.Engines.Plug.CPlugFileImg? ImageSubObjectAllIcon { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugMaterial? MaterialLayerBlend
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugMaterial?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).MaterialLayerBlend);
@@ -86,26 +94,22 @@ public partial interface IGameCtnPainterSetting : IClassVersion<global::GBX.NET.
         get => (global::GBX.NET.Interfaces.Plug.IPlugMaterial?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).MaterialPaint);
         set => ((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).MaterialPaint = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugMaterial node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    float MouseZDeltaRot { get; set; }
-    float MouseZDeltaScale { get; set; }
-    string? RemapFolder { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugGameSkin? Remapping
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugGameSkin?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).Remapping);
         set => ((global::GBX.NET.Engines.Game.CGameCtnPainterSetting)this).Remapping = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugGameSkin node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? ScenesFids { get; set; }
 }
 
-public partial interface IGameCtnPainterSettingTMU : IGameCtnPainterSetting, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU, global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3dTMU, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU, global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMU>
+public partial interface IGameCtnPainterSettingTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnPainterSetting>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU, global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3dTMU, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU, global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMU>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers3
 {
 }
 
-public partial interface IGameCtnPainterSettingMP4 : IGameCtnPainterSetting, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3dMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>
+public partial interface IGameCtnPainterSettingMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnPainterSetting>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3dMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers3
 {
 }
 
-public partial interface IGameCtnPainterSettingTM2020 : IGameCtnPainterSetting, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3dTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020>
+public partial interface IGameCtnPainterSettingTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnPainterSetting>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Game.IGameControlCameraOrbital3dTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMembers3
 {
     global::GBX.NET.Interfaces.Plug.IPlugShaderTM2020? ShaderRasterAlphaMask
     {

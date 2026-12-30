@@ -45,9 +45,16 @@ internal static class PackExtractCommand
             throw ArgumentExtensions.MissingInput("pack extract");
         }
 
+        var isZip = IsZipPath(outputPath);
+
+        if (isZip && existing is ExistingFiles.Skip)
+        {
+            throw new ArgumentException("--skip-existing cannot be used with a ZIP output.");
+        }
+
         await using var file = await FileObject.OpenArchiveAsync(inputPath, context.CancellationToken);
 
-        var directoryPath = Path.GetFullPath(outputPath ?? GetDefaultDirectoryName(file));
+        var fullOutputPath = Path.GetFullPath(outputPath ?? GetDefaultDirectoryName(file));
         var unstored = 0;
 
         IReadOnlyList<ExtractEntry> entries;
@@ -71,6 +78,25 @@ internal static class PackExtractCommand
             throw new FileNotFoundException($"No files matching '{file.EntryPattern}' were found in '{file.Name}'.");
         }
 
+        var (extracted, failed, skipped) = isZip
+            ? await ExtractToZipAsync(fullOutputPath, entries, existing, context)
+            : await ExtractToDirectoryAsync(fullOutputPath, entries, existing, context);
+
+        await context.Console.WriteLineAsync(CliConsole.Escape(GetSummary(fullOutputPath, extracted, failed, skipped, unstored)));
+
+        if (failed > 0)
+        {
+            throw new IOException($"{failed} entries could not be extracted.");
+        }
+    }
+
+    /// <summary>
+    /// Whether the output is a ZIP file. A path that ends with a separator is always a folder.
+    /// </summary>
+    private static bool IsZipPath(string? outputPath) => ".zip".Equals(Path.GetExtension(outputPath), StringComparison.OrdinalIgnoreCase);
+
+    private static async Task<ExtractCounts> ExtractToDirectoryAsync(string directoryPath, IReadOnlyList<ExtractEntry> entries, ExistingFiles existing, CliContext context)
+    {
         if (File.Exists(directoryPath))
         {
             throw new IOException($"Cannot extract to '{directoryPath}', because it is a file. Choose a folder with -o.");
@@ -107,27 +133,86 @@ internal static class PackExtractCommand
             catch (Exception exception) when (exception is not OperationCanceledException)
             {
                 failed++;
-                await context.Console.WriteLineAsync(CliConsole.Escape($"{PathPattern.ToDisplay(entries[i].Path)}: {exception.GetType().Name}: {exception.Message.ReplaceLineEndings(" ")}"));
+                await WriteFailureAsync(entries[i], exception, context);
                 continue;
             }
 
             extracted++;
-            await context.Console.WriteLineAsync($"{CliConsole.Written}Written:{CliConsole.Reset} {CliConsole.Escape(destinationPath)}");
+            await WriteExtractedAsync(destinationPath, context);
         }
 
-        await context.Console.WriteLineAsync(CliConsole.Escape(GetSummary(directoryPath, extracted, failed, skipped, unstored)));
-
-        if (failed > 0)
-        {
-            throw new IOException($"{failed} entries could not be extracted.");
-        }
+        return new(extracted, failed, skipped);
     }
+
+    private static async Task<ExtractCounts> ExtractToZipAsync(string zipPath, IReadOnlyList<ExtractEntry> entries, ExistingFiles existing, CliContext context)
+    {
+        if (Directory.Exists(zipPath))
+        {
+            throw new IOException($"'{zipPath}' already exists as a folder.");
+        }
+
+        if (File.Exists(zipPath) && existing is ExistingFiles.Fail)
+        {
+            throw new IOException($"'{zipPath}' already exists. Use --overwrite.");
+        }
+
+        // The ZIP has to be extractable too, so its entries follow the same rules as files in a folder.
+        GetDestinations(zipPath, entries, existing);
+
+        Directory.CreateDirectory(Path.GetDirectoryName(zipPath)!);
+
+        var extracted = 0;
+        var failed = 0;
+
+        await OutputFile.WriteAsync(zipPath, async (destination, cancellationToken) =>
+        {
+            await using var zip = await ZipArchive.CreateAsync(destination, ZipArchiveMode.Create, leaveOpen: true, entryNameEncoding: null, cancellationToken);
+            using var buffer = new MemoryStream();
+
+            foreach (var entry in entries)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                buffer.SetLength(0);
+
+                // A ZIP entry cannot be removed while the ZIP is being created, so the whole entry is read before it is added.
+                try
+                {
+                    await entry.CopyAsync(buffer, cancellationToken);
+                }
+                catch (Exception exception) when (exception is not OperationCanceledException)
+                {
+                    failed++;
+                    await WriteFailureAsync(entry, exception, context);
+                    continue;
+                }
+
+                var name = PathPattern.Normalize(entry.Path);
+
+                await using (var stream = await zip.CreateEntry(name).OpenAsync(cancellationToken))
+                {
+                    buffer.Position = 0;
+                    await buffer.CopyToAsync(stream, cancellationToken);
+                }
+
+                extracted++;
+                await WriteExtractedAsync(name, context);
+            }
+        }, backup: false, context.CancellationToken);
+
+        return new(extracted, failed, Skipped: 0);
+    }
+
+    private static Task WriteExtractedAsync(string path, CliContext context)
+        => context.Console.WriteLineAsync($"{CliConsole.Written}Written:{CliConsole.Reset} {CliConsole.Escape(path)}");
+
+    private static Task WriteFailureAsync(ExtractEntry entry, Exception exception, CliContext context)
+        => context.Console.WriteLineAsync(CliConsole.Escape($"{PathPattern.ToDisplay(entry.Path)}: {exception.GetType().Name}: {exception.Message.ReplaceLineEndings(" ")}"));
 
     private static ArgumentException ConflictingExistingOptions() => new("--overwrite and --skip-existing cannot be used together.");
 
-    private static string GetSummary(string directoryPath, int extracted, int failed, int skipped, int unstored)
+    private static string GetSummary(string outputPath, int extracted, int failed, int skipped, int unstored)
     {
-        var summary = $"Extracted {extracted} files to {directoryPath}";
+        var summary = $"Extracted {extracted} files to {outputPath}";
 
         if (failed > 0)
         {
@@ -272,6 +357,8 @@ internal static class PackExtractCommand
     }
 
     private sealed record ExtractEntry(string Path, Func<Stream, CancellationToken, Task> CopyAsync);
+
+    private readonly record struct ExtractCounts(int Extracted, int Failed, int Skipped);
 
     /// <summary>
     /// What happens to an entry whose destination file already exists.

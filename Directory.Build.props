@@ -7,4 +7,10 @@
     <BeforeMicrosoftNETSdkTargets>$(MSBuildThisFileDirectory)Build/SkipWasmNative.targets</BeforeMicrosoftNETSdkTargets>
   </PropertyGroup>
 
+  <!-- For faster local builds, SingleTargetFramework=net9.0 builds projects with
+       multiple target frameworks only for that one. Projects without it are not affected. -->
+  <PropertyGroup Condition="'$(SingleTargetFramework)' != ''">
+    <BeforeMicrosoftNETSdkTargets>$(BeforeMicrosoftNETSdkTargets);$(MSBuildThisFileDirectory)Build/SingleTargetFramework.targets</BeforeMicrosoftNETSdkTargets>
+  </PropertyGroup>
+
 </Project>

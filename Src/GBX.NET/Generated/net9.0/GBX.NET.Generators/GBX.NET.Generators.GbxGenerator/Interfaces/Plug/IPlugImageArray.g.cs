@@ -3,19 +3,23 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugImageArray : IClassVersion<global::GBX.NET.Engines.Plug.CPlugImageArray>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugImageArrayMembers1
 {
     string? Folder { get; set; }
     global::GBX.NET.Engines.Plug.CPlugImageArray.Elem[]? Layers { get; set; }
     float MaskScale { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? Material_VId { get; set; }
 }
-
-public partial interface IPlugImageArrayMP4 : IPlugImageArray
+public partial interface IPlugImageArray : IClassVersion<global::GBX.NET.Engines.Plug.CPlugImageArray>, global::GBX.NET.Interfaces.Plug.IPlugImageArrayMembers1
 {
 }
 
-public partial interface IPlugImageArrayTM2020 : IPlugImageArray
+public partial interface IPlugImageArrayMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugImageArray>, global::GBX.NET.Interfaces.Plug.IPlugImageArrayMembers1
+{
+}
+
+public partial interface IPlugImageArrayTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugImageArray>, global::GBX.NET.Interfaces.Plug.IPlugImageArrayMembers1
 {
     string? Folder_TextureDecals { get; set; }
 }

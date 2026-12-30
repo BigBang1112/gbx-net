@@ -4,62 +4,55 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapRenderOverlayMembers1 : global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderOverlay
+public interface IPlugBitmapRenderOverlayMembers1
 {
     bool IsOverlaySelfBlur { get; set; }
 }
 public partial interface IPlugBitmapRenderOverlay : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderOverlay>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRender
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IPlugBitmapRenderOverlayTM10 : IPlugBitmapRenderOverlay, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM10
+public partial interface IPlugBitmapRenderOverlayTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderOverlay>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM10
 {
 }
 
-public partial interface IPlugBitmapRenderOverlayTMPU : IPlugBitmapRenderOverlay, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMPU
+public partial interface IPlugBitmapRenderOverlayTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderOverlay>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMPU
 {
 }
 
-public partial interface IPlugBitmapRenderOverlayTMSX : IPlugBitmapRenderOverlay, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMSX
+public partial interface IPlugBitmapRenderOverlayTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderOverlay>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMSX
 {
 }
 
-public partial interface IPlugBitmapRenderOverlayTMNESWC : IPlugBitmapRenderOverlay, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMNESWC
+public partial interface IPlugBitmapRenderOverlayTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderOverlay>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMNESWC
 {
 }
 
-public partial interface IPlugBitmapRenderOverlayTMU : IPlugBitmapRenderOverlay, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMU
+public partial interface IPlugBitmapRenderOverlayTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderOverlay>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMU
 {
 }
 
-public partial interface IPlugBitmapRenderOverlayVSK5 : IPlugBitmapRenderOverlay, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderVSK5
+public partial interface IPlugBitmapRenderOverlayVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderOverlay>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderVSK5
 {
 }
 
-public partial interface IPlugBitmapRenderOverlayTMF : IPlugBitmapRenderOverlay, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMF
+public partial interface IPlugBitmapRenderOverlayTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderOverlay>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMF
 {
 }
 
-public partial interface IPlugBitmapRenderOverlayMP3 : IPlugBitmapRenderOverlay, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP3
+public partial interface IPlugBitmapRenderOverlayMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderOverlay>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP3
 {
 }
 
-public partial interface IPlugBitmapRenderOverlayTMT : IPlugBitmapRenderOverlay, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderOverlayMembers1
+public partial interface IPlugBitmapRenderOverlayTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderOverlay>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderOverlayMembers1
 {
 }
 
-public partial interface IPlugBitmapRenderOverlayMP4 : IPlugBitmapRenderOverlay, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderOverlayMembers1
+public partial interface IPlugBitmapRenderOverlayMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderOverlay>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderOverlayMembers1
 {
 }
 
-public partial interface IPlugBitmapRenderOverlayTM2020 : IPlugBitmapRenderOverlay, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderOverlayMembers1
+public partial interface IPlugBitmapRenderOverlayTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderOverlay>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderOverlayMembers1
 {
 }
 

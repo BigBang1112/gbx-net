@@ -4,124 +4,73 @@
 namespace GBX.NET.Interfaces.Control;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlQuadMembers1 : global::GBX.NET.Interfaces.Control.IControlQuad
+public interface IControlQuadMembers1
 {
     string? IconId { get; set; }
     float IconVertexAlpha { get; set; }
     Vec3 IconVertexColors { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlQuadMembers2 : global::GBX.NET.Interfaces.Control.IControlQuad
+public interface IControlQuadMembers2
 {
     Vec2 Size { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlQuadMembers3 : global::GBX.NET.Interfaces.Control.IControlQuad
+public interface IControlQuadMembers3
 {
     int GradientDir { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlQuadMembers4 : global::GBX.NET.Interfaces.Control.IControlQuad
+public interface IControlQuadMembers4
 {
     bool IsFill { get; set; }
     bool IsLines { get; set; }
 }
 public partial interface IControlQuad : IClassVersion<global::GBX.NET.Engines.Control.CControlQuad>, global::GBX.NET.Interfaces.Control.IControlBase
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IControlQuadTM10 : IControlQuad, global::GBX.NET.Interfaces.Control.IControlBaseTM10
+public partial interface IControlQuadTM10 : IClassVersion<global::GBX.NET.Engines.Control.CControlQuad>, global::GBX.NET.Interfaces.Control.IControlBaseTM10
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM10? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM10? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM10? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>? ObjectLink { get; set; }
 }
 
-public partial interface IControlQuadTMPU : IControlQuad, global::GBX.NET.Interfaces.Control.IControlBaseTMPU, global::GBX.NET.Interfaces.Control.IControlQuadMembers2, global::GBX.NET.Interfaces.Control.IControlQuadMembers3
+public partial interface IControlQuadTMPU : IClassVersion<global::GBX.NET.Engines.Control.CControlQuad>, global::GBX.NET.Interfaces.Control.IControlBaseTMPU, global::GBX.NET.Interfaces.Control.IControlQuadMembers2, global::GBX.NET.Interfaces.Control.IControlQuadMembers3
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMPU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMPU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMPU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>? ObjectLink { get; set; }
 }
 
-public partial interface IControlQuadTMSX : IControlQuad, global::GBX.NET.Interfaces.Control.IControlBaseTMSX, global::GBX.NET.Interfaces.Control.IControlQuadMembers2, global::GBX.NET.Interfaces.Control.IControlQuadMembers3, global::GBX.NET.Interfaces.Control.IControlQuadMembers4
+public partial interface IControlQuadTMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlQuad>, global::GBX.NET.Interfaces.Control.IControlBaseTMSX, global::GBX.NET.Interfaces.Control.IControlQuadMembers2, global::GBX.NET.Interfaces.Control.IControlQuadMembers3, global::GBX.NET.Interfaces.Control.IControlQuadMembers4
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMSX? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMSX? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMSX? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>? ObjectLink { get; set; }
 }
 
-public partial interface IControlQuadTMNESWC : IControlQuad, global::GBX.NET.Interfaces.Control.IControlBaseTMNESWC, global::GBX.NET.Interfaces.Control.IControlQuadMembers2, global::GBX.NET.Interfaces.Control.IControlQuadMembers3, global::GBX.NET.Interfaces.Control.IControlQuadMembers4
+public partial interface IControlQuadTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlQuad>, global::GBX.NET.Interfaces.Control.IControlBaseTMNESWC, global::GBX.NET.Interfaces.Control.IControlQuadMembers2, global::GBX.NET.Interfaces.Control.IControlQuadMembers3, global::GBX.NET.Interfaces.Control.IControlQuadMembers4
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>? ObjectLink { get; set; }
 }
 
-public partial interface IControlQuadTMU : IControlQuad, global::GBX.NET.Interfaces.Control.IControlBaseTMU, global::GBX.NET.Interfaces.Control.IControlQuadMembers2, global::GBX.NET.Interfaces.Control.IControlQuadMembers3, global::GBX.NET.Interfaces.Control.IControlQuadMembers4
+public partial interface IControlQuadTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlQuad>, global::GBX.NET.Interfaces.Control.IControlBaseTMU, global::GBX.NET.Interfaces.Control.IControlQuadMembers2, global::GBX.NET.Interfaces.Control.IControlQuadMembers3, global::GBX.NET.Interfaces.Control.IControlQuadMembers4
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>? ObjectLink { get; set; }
 }
 
-public partial interface IControlQuadVSK5 : IControlQuad, global::GBX.NET.Interfaces.Control.IControlBaseVSK5, global::GBX.NET.Interfaces.Control.IControlQuadMembers2, global::GBX.NET.Interfaces.Control.IControlQuadMembers3, global::GBX.NET.Interfaces.Control.IControlQuadMembers4
+public partial interface IControlQuadVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlQuad>, global::GBX.NET.Interfaces.Control.IControlBaseVSK5, global::GBX.NET.Interfaces.Control.IControlQuadMembers2, global::GBX.NET.Interfaces.Control.IControlQuadMembers3, global::GBX.NET.Interfaces.Control.IControlQuadMembers4
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutVSK5? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleVSK5? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionVSK5? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>? ObjectLink { get; set; }
 }
 
-public partial interface IControlQuadTMF : IControlQuad, global::GBX.NET.Interfaces.Control.IControlBaseTMF
+public partial interface IControlQuadTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlQuad>, global::GBX.NET.Interfaces.Control.IControlBaseTMF
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMF? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMF? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMF? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>? ObjectLink { get; set; }
 }
 
-public partial interface IControlQuadMP3 : IControlQuad, global::GBX.NET.Interfaces.Control.IControlBaseMP3
+public partial interface IControlQuadMP3 : IClassVersion<global::GBX.NET.Engines.Control.CControlQuad>, global::GBX.NET.Interfaces.Control.IControlBaseMP3
 {
-    new global::GBX.NET.Engines.Control.CControlLayout? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP3? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP3? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>? ObjectLink { get; set; }
 }
 
-public partial interface IControlQuadTMT : IControlQuad, global::GBX.NET.Interfaces.Control.IControlBaseTMT
+public partial interface IControlQuadTMT : IClassVersion<global::GBX.NET.Engines.Control.CControlQuad>, global::GBX.NET.Interfaces.Control.IControlBaseTMT
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMT? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMT? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMT? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>? ObjectLink { get; set; }
 }
 
-public partial interface IControlQuadMP4 : IControlQuad, global::GBX.NET.Interfaces.Control.IControlBaseMP4, global::GBX.NET.Interfaces.Control.IControlQuadMembers1, global::GBX.NET.Interfaces.Control.IControlQuadMembers3, global::GBX.NET.Interfaces.Control.IControlQuadMembers4
+public partial interface IControlQuadMP4 : IClassVersion<global::GBX.NET.Engines.Control.CControlQuad>, global::GBX.NET.Interfaces.Control.IControlBaseMP4, global::GBX.NET.Interfaces.Control.IControlQuadMembers1, global::GBX.NET.Interfaces.Control.IControlQuadMembers3, global::GBX.NET.Interfaces.Control.IControlQuadMembers4
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutMP4? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP4? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP4? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>? ObjectLink { get; set; }
 }
 
-public partial interface IControlQuadTM2020 : IControlQuad, global::GBX.NET.Interfaces.Control.IControlBaseTM2020, global::GBX.NET.Interfaces.Control.IControlQuadMembers1, global::GBX.NET.Interfaces.Control.IControlQuadMembers3, global::GBX.NET.Interfaces.Control.IControlQuadMembers4
+public partial interface IControlQuadTM2020 : IClassVersion<global::GBX.NET.Engines.Control.CControlQuad>, global::GBX.NET.Interfaces.Control.IControlBaseTM2020, global::GBX.NET.Interfaces.Control.IControlQuadMembers1, global::GBX.NET.Interfaces.Control.IControlQuadMembers3, global::GBX.NET.Interfaces.Control.IControlQuadMembers4
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM2020? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM2020? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM2020? Motion { get; set; }
-    new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>? ObjectLink { get; set; }
 }
 

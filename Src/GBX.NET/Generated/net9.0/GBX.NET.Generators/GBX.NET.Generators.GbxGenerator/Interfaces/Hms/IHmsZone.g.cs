@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Hms;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsZoneMembers1<T0> : global::GBX.NET.Interfaces.Hms.IHmsZone where T0 : class
+public interface IHmsZoneMembers1<T0> where T0 : class
 {
     T0? BitmapCubeReflectHdrAlpha2
     {
@@ -13,7 +13,7 @@ public interface IHmsZoneMembers1<T0> : global::GBX.NET.Interfaces.Hms.IHmsZone 
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsZoneMembers2<T0> : global::GBX.NET.Interfaces.Hms.IHmsZone where T0 : class
+public interface IHmsZoneMembers2<T0> where T0 : class
 {
     T0? BitmapCubeReflectHardSpecA
     {
@@ -21,7 +21,8 @@ public interface IHmsZoneMembers2<T0> : global::GBX.NET.Interfaces.Hms.IHmsZone 
         set => ((global::GBX.NET.Engines.Hms.CHmsZone)this).BitmapCubeReflectHardSpecA = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IHmsZone : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZone>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IHmsZoneMembers3
 {
     bool FogByVertex { get; set; }
     float FogExpDensity { get; set; }
@@ -37,48 +38,51 @@ public partial interface IHmsZone : IClassVersion<global::GBX.NET.Engines.Hms.CH
     Vec3 MRPoint { get; set; }
     NodeRefList<global::GBX.NET.Engines.Hms.CHmsPrecalcRender>? PrecalcRenders { get; set; }
 }
-
-public partial interface IHmsZoneTM10 : IHmsZone
+public partial interface IHmsZone : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZone>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers3
 {
 }
 
-public partial interface IHmsZoneTMPU : IHmsZone
+public partial interface IHmsZoneTM10 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZone>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers3
 {
 }
 
-public partial interface IHmsZoneTMSX : IHmsZone
+public partial interface IHmsZoneTMPU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZone>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers3
 {
 }
 
-public partial interface IHmsZoneTMNESWC : IHmsZone
+public partial interface IHmsZoneTMSX : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZone>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers3
 {
 }
 
-public partial interface IHmsZoneTMU : IHmsZone, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU>
+public partial interface IHmsZoneTMNESWC : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZone>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers3
 {
 }
 
-public partial interface IHmsZoneVSK5 : IHmsZone, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5>
+public partial interface IHmsZoneTMU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZone>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers3
 {
 }
 
-public partial interface IHmsZoneTMF : IHmsZone, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>
+public partial interface IHmsZoneVSK5 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZone>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers3
 {
 }
 
-public partial interface IHmsZoneMP3 : IHmsZone, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>
+public partial interface IHmsZoneTMF : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZone>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers3
 {
 }
 
-public partial interface IHmsZoneTMT : IHmsZone, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>
+public partial interface IHmsZoneMP3 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZone>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers3
 {
 }
 
-public partial interface IHmsZoneMP4 : IHmsZone, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>
+public partial interface IHmsZoneTMT : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZone>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers3
 {
 }
 
-public partial interface IHmsZoneTM2020 : IHmsZone, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>
+public partial interface IHmsZoneMP4 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZone>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers3
+{
+}
+
+public partial interface IHmsZoneTM2020 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsZone>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Hms.IHmsZoneMembers3
 {
 }
 

@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationMoodMembers1<T0, T1, T2> : global::GBX.NET.Interfaces.Game.IGameCtnDecorationMood where T0 : class where T1 : class where T2 : class
+public interface IGameCtnDecorationMoodMembers1<T0, T1, T2> where T0 : class where T1 : class where T2 : class
 {
     global::GBX.NET.Engines.Function.CFuncCloudsSolids? CloudsSolids { get; set; }
     float EditorHelperHdrScale { get; set; }
@@ -25,36 +25,37 @@ public interface IGameCtnDecorationMoodMembers1<T0, T1, T2> : global::GBX.NET.In
     bool WaterReflectFakeCube { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationMoodMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnDecorationMood
+public interface IGameCtnDecorationMoodMembers2
 {
     global::GBX.NET.Engines.Plug.CPlugMoodBlender? MoodBlender { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationMoodMembers3<T0> : global::GBX.NET.Interfaces.Game.IGameCtnDecorationMood where T0 : class
+public interface IGameCtnDecorationMoodMembers3<T0> where T0 : class
 {
     T0? HmsAmbientOcc { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationMoodMembers4 : global::GBX.NET.Interfaces.Game.IGameCtnDecorationMood
+public interface IGameCtnDecorationMoodMembers4
 {
     bool SolidLightAreSkinned { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationMoodMembers5<T0> : global::GBX.NET.Interfaces.Game.IGameCtnDecorationMood where T0 : class
+public interface IGameCtnDecorationMoodMembers5<T0> where T0 : class
 {
-    new T0? Remapping { get; set; }
+    T0? Remapping { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationMoodMembers6<T0> : global::GBX.NET.Interfaces.Game.IGameCtnDecorationMood where T0 : class
+public interface IGameCtnDecorationMoodMembers6<T0> where T0 : class
 {
     T0? FxWindOnDecal { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationMoodMembers7<T0> : global::GBX.NET.Interfaces.Game.IGameCtnDecorationMood where T0 : class
+public interface IGameCtnDecorationMoodMembers7<T0> where T0 : class
 {
     T0? HmsLightMap { get; set; }
 }
-public partial interface IGameCtnDecorationMood : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationMood>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnDecorationMoodMembers8
 {
     bool BackgroundIsLocallyLighted { get; set; }
     float DeltaGMT { get; set; }
@@ -63,7 +64,6 @@ public partial interface IGameCtnDecorationMood : IClassVersion<global::GBX.NET.
     float Longitude { get; set; }
     string? RemapFolder { get; set; }
     float RemappedStartDayTime { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugGameSkin? Remapping { get; set; }
     float ShadowCarIntensity { get; set; }
     int ShadowCountCarHuman { get; set; }
     int ShadowCountCarOpponent { get; set; }
@@ -71,41 +71,45 @@ public partial interface IGameCtnDecorationMood : IClassVersion<global::GBX.NET.
     TimeInt32 TimeSunFall { get; set; }
     TimeInt32 TimeSunRise { get; set; }
 }
+public partial interface IGameCtnDecorationMood : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationMood>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers8
+{
+    global::GBX.NET.Interfaces.Plug.IPlugGameSkin? Remapping { get; set; }
+}
 
-public partial interface IGameCtnDecorationMoodTMSX : IGameCtnDecorationMood, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers4, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMSX>
+public partial interface IGameCtnDecorationMoodTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationMood>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers4, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMSX>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers8
 {
 }
 
-public partial interface IGameCtnDecorationMoodTMNESWC : IGameCtnDecorationMood, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers4, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMNESWC>
+public partial interface IGameCtnDecorationMoodTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationMood>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers4, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers8
 {
 }
 
-public partial interface IGameCtnDecorationMoodTMU : IGameCtnDecorationMood, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMU>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapTMU>
+public partial interface IGameCtnDecorationMoodTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationMood>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMU>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapTMU>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers8
 {
 }
 
-public partial interface IGameCtnDecorationMoodVSK5 : IGameCtnDecorationMood, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapVSK5>
+public partial interface IGameCtnDecorationMoodVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationMood>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers8
 {
 }
 
-public partial interface IGameCtnDecorationMoodTMF : IGameCtnDecorationMood, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers3<global::GBX.NET.Interfaces.Hms.IHmsAmbientOccTMF>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMF>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapTMF>
+public partial interface IGameCtnDecorationMoodTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationMood>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers3<global::GBX.NET.Interfaces.Hms.IHmsAmbientOccTMF>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMF>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapTMF>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers8
 {
 }
 
-public partial interface IGameCtnDecorationMoodMP3 : IGameCtnDecorationMood, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP3, global::GBX.NET.Interfaces.Plug.IPlugFxHdrScales_Tech3MP3, global::GBX.NET.Interfaces.Plug.IPlugFxLightningMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers3<global::GBX.NET.Interfaces.Hms.IHmsAmbientOccMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapMP3>
+public partial interface IGameCtnDecorationMoodMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationMood>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP3, global::GBX.NET.Interfaces.Plug.IPlugFxHdrScales_Tech3MP3, global::GBX.NET.Interfaces.Plug.IPlugFxLightningMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers3<global::GBX.NET.Interfaces.Hms.IHmsAmbientOccMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers8
 {
     global::GBX.NET.Engines.Plug.CPlugFxWindOnDecal? FxWindOnDecal { get; set; }
 }
 
-public partial interface IGameCtnDecorationMoodTMT : IGameCtnDecorationMood, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMT, global::GBX.NET.Interfaces.Plug.IPlugFxHdrScales_Tech3TMT, global::GBX.NET.Interfaces.Plug.IPlugFxLightningTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers3<global::GBX.NET.Interfaces.Hms.IHmsAmbientOccTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers6<global::GBX.NET.Interfaces.Plug.IPlugFxWindOnDecalTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapTMT>
+public partial interface IGameCtnDecorationMoodTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationMood>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMT, global::GBX.NET.Interfaces.Plug.IPlugFxHdrScales_Tech3TMT, global::GBX.NET.Interfaces.Plug.IPlugFxLightningTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers3<global::GBX.NET.Interfaces.Hms.IHmsAmbientOccTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers6<global::GBX.NET.Interfaces.Plug.IPlugFxWindOnDecalTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers8
 {
 }
 
-public partial interface IGameCtnDecorationMoodMP4 : IGameCtnDecorationMood, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4, global::GBX.NET.Interfaces.Plug.IPlugFxHdrScales_Tech3MP4, global::GBX.NET.Interfaces.Plug.IPlugFxLightningMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers3<global::GBX.NET.Interfaces.Hms.IHmsAmbientOccMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers6<global::GBX.NET.Interfaces.Plug.IPlugFxWindOnDecalMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapMP4>
+public partial interface IGameCtnDecorationMoodMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationMood>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4, global::GBX.NET.Interfaces.Plug.IPlugFxHdrScales_Tech3MP4, global::GBX.NET.Interfaces.Plug.IPlugFxLightningMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers3<global::GBX.NET.Interfaces.Hms.IHmsAmbientOccMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers6<global::GBX.NET.Interfaces.Plug.IPlugFxWindOnDecalMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers8
 {
 }
 
-public partial interface IGameCtnDecorationMoodTM2020 : IGameCtnDecorationMood, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTM2020, global::GBX.NET.Interfaces.Plug.IPlugFxHdrScales_Tech3TM2020, global::GBX.NET.Interfaces.Plug.IPlugFxLightningTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers3<global::GBX.NET.Interfaces.Hms.IHmsAmbientOccTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers6<global::GBX.NET.Interfaces.Plug.IPlugFxWindOnDecalTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapTM2020>
+public partial interface IGameCtnDecorationMoodTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationMood>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTM2020, global::GBX.NET.Interfaces.Plug.IPlugFxHdrScales_Tech3TM2020, global::GBX.NET.Interfaces.Plug.IPlugFxLightningTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers2, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers3<global::GBX.NET.Interfaces.Hms.IHmsAmbientOccTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers5<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers6<global::GBX.NET.Interfaces.Plug.IPlugFxWindOnDecalTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers7<global::GBX.NET.Interfaces.Hms.IHmsLightMapTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationMoodMembers8
 {
 }
 

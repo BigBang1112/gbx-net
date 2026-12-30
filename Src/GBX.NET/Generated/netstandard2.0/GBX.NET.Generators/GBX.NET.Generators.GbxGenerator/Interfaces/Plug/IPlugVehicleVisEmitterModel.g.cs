@@ -4,18 +4,19 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisEmitterModelMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModel where T0 : class
+public interface IPlugVehicleVisEmitterModelMembers1<T0> where T0 : class
 {
     T0? ParticleEmitterModelShoot { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisEmitterModelMembers2<T0> : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModel where T0 : class
+public interface IPlugVehicleVisEmitterModelMembers2<T0> where T0 : class
 {
-    new T0? ParticleEmitterModel0 { get; set; }
-    new T0? ParticleEmitterModel1 { get; set; }
-    new T0? ParticleEmitterModel2 { get; set; }
+    T0? ParticleEmitterModel0 { get; set; }
+    T0? ParticleEmitterModel1 { get; set; }
+    T0? ParticleEmitterModel2 { get; set; }
 }
-public partial interface IPlugVehicleVisEmitterModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisEmitterModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehicleVisEmitterModelMembers3
 {
     float EmitIntensity { get; set; }
     Vec3 EmitIntensityBySpeed { get; set; }
@@ -29,37 +30,40 @@ public partial interface IPlugVehicleVisEmitterModel : IClassVersion<global::GBX
     bool OnlyWhenAllWheelsSliding { get; set; }
     bool OnlyWhenSliding { get; set; }
     bool OrientWithVelocity { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleEmitterModel0 { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleEmitterModel1 { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleEmitterModel2 { get; set; }
     Vec3 PitchYawRoll { get; set; }
     Vec3 Position { get; set; }
     bool UseOwnerLoc { get; set; }
     int VisualHandlerIndex { get; set; }
     int WheelIndex { get; set; }
 }
+public partial interface IPlugVehicleVisEmitterModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers3
+{
+    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleEmitterModel0 { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleEmitterModel1 { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleEmitterModel2 { get; set; }
+}
 
-public partial interface IPlugVehicleVisEmitterModelVSK5 : IPlugVehicleVisEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelVSK5>
+public partial interface IPlugVehicleVisEmitterModelVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelVSK5>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers3
 {
 }
 
-public partial interface IPlugVehicleVisEmitterModelTMF : IPlugVehicleVisEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMF>
+public partial interface IPlugVehicleVisEmitterModelTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMF>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers3
 {
 }
 
-public partial interface IPlugVehicleVisEmitterModelMP3 : IPlugVehicleVisEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP3>
+public partial interface IPlugVehicleVisEmitterModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers3
 {
 }
 
-public partial interface IPlugVehicleVisEmitterModelTMT : IPlugVehicleVisEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT>
+public partial interface IPlugVehicleVisEmitterModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers3
 {
 }
 
-public partial interface IPlugVehicleVisEmitterModelMP4 : IPlugVehicleVisEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4>
+public partial interface IPlugVehicleVisEmitterModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers3
 {
 }
 
-public partial interface IPlugVehicleVisEmitterModelTM2020 : IPlugVehicleVisEmitterModel, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020>
+public partial interface IPlugVehicleVisEmitterModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisEmitterModel>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMembers3
 {
 }
 

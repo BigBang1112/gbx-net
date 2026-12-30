@@ -3,36 +3,40 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdCall : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdCall>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdCallMembers1
 {
     global::GBX.NET.Engines.MwFoundations.CMwCmdExpClassParam.ParamArchive? Parameter { get; set; }
 }
-
-public partial interface IMwCmdCallTM10 : IMwCmdCall
+public partial interface IMwCmdCall : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdCall>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdCallMembers1
 {
 }
 
-public partial interface IMwCmdCallTMPU : IMwCmdCall
+public partial interface IMwCmdCallTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdCall>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdCallMembers1
 {
 }
 
-public partial interface IMwCmdCallTMSX : IMwCmdCall
+public partial interface IMwCmdCallTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdCall>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdCallMembers1
 {
 }
 
-public partial interface IMwCmdCallTMNESWC : IMwCmdCall
+public partial interface IMwCmdCallTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdCall>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdCallMembers1
 {
 }
 
-public partial interface IMwCmdCallTMU : IMwCmdCall
+public partial interface IMwCmdCallTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdCall>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdCallMembers1
 {
 }
 
-public partial interface IMwCmdCallVSK5 : IMwCmdCall
+public partial interface IMwCmdCallTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdCall>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdCallMembers1
 {
 }
 
-public partial interface IMwCmdCallTMF : IMwCmdCall
+public partial interface IMwCmdCallVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdCall>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdCallMembers1
+{
+}
+
+public partial interface IMwCmdCallTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdCall>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdCallMembers1
 {
 }
 

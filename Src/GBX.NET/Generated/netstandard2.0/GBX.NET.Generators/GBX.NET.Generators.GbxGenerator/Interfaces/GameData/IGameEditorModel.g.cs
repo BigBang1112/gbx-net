@@ -4,25 +4,29 @@
 namespace GBX.NET.Interfaces.GameData;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameEditorModelMembers1<T0> : global::GBX.NET.Interfaces.GameData.IGameEditorModel where T0 : class
+public interface IGameEditorModelMembers1<T0> where T0 : class
 {
-    new T0? MainPluginTextSet { get; set; }
+    T0? MainPluginTextSet { get; set; }
 }
-public partial interface IGameEditorModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameEditorModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameEditorModelMembers2
 {
     bool AutoCreateTooltipsFromBindings { get; set; }
     bool AutoGenerateHelp { get; set; }
     global::GBX.NET.Engines.GameData.CGameEditorModel.BindingContext[]? BindingContexts { get; set; }
     int EditorType { get; set; }
-    global::GBX.NET.Interfaces.GameData.IGameManiaAppTextSet? MainPluginTextSet { get; set; }
     global::GBX.NET.Engines.GameData.CGameEditorModel.SubPlugin[]? SubPlugins { get; set; }
 }
+public partial interface IGameEditorModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameEditorModel>, global::GBX.NET.Interfaces.GameData.IGameEditorModelMembers2
+{
+    global::GBX.NET.Interfaces.GameData.IGameManiaAppTextSet? MainPluginTextSet { get; set; }
+}
 
-public partial interface IGameEditorModelMP4 : IGameEditorModel, global::GBX.NET.Interfaces.GameData.IGameEditorModelMembers1<global::GBX.NET.Interfaces.GameData.IGameManiaAppTextSetMP4>
+public partial interface IGameEditorModelMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameEditorModel>, global::GBX.NET.Interfaces.GameData.IGameEditorModelMembers1<global::GBX.NET.Interfaces.GameData.IGameManiaAppTextSetMP4>, global::GBX.NET.Interfaces.GameData.IGameEditorModelMembers2
 {
 }
 
-public partial interface IGameEditorModelTM2020 : IGameEditorModel, global::GBX.NET.Interfaces.GameData.IGameEditorModelMembers1<global::GBX.NET.Interfaces.GameData.IGameManiaAppTextSetTM2020>
+public partial interface IGameEditorModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameEditorModel>, global::GBX.NET.Interfaces.GameData.IGameEditorModelMembers1<global::GBX.NET.Interfaces.GameData.IGameManiaAppTextSetTM2020>, global::GBX.NET.Interfaces.GameData.IGameEditorModelMembers2
 {
     string? MediaFolder { get; set; }
 }

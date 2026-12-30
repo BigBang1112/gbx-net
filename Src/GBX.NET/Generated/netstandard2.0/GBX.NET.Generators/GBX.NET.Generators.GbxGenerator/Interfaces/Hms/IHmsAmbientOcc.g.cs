@@ -3,30 +3,34 @@
 
 namespace GBX.NET.Interfaces.Hms;
 
-public partial interface IHmsAmbientOcc : IClassVersion<global::GBX.NET.Engines.Hms.CHmsAmbientOcc>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IHmsAmbientOccMembers1
 {
     float BlurPower { get; set; }
     uint BlurTexelCount { get; set; }
     float ImageRadius { get; set; }
 }
-
-public partial interface IHmsAmbientOccTMF : IHmsAmbientOcc
+public partial interface IHmsAmbientOcc : IClassVersion<global::GBX.NET.Engines.Hms.CHmsAmbientOcc>, global::GBX.NET.Interfaces.Hms.IHmsAmbientOccMembers1
 {
 }
 
-public partial interface IHmsAmbientOccMP3 : IHmsAmbientOcc
+public partial interface IHmsAmbientOccTMF : IClassVersion<global::GBX.NET.Engines.Hms.CHmsAmbientOcc>, global::GBX.NET.Interfaces.Hms.IHmsAmbientOccMembers1
 {
 }
 
-public partial interface IHmsAmbientOccTMT : IHmsAmbientOcc
+public partial interface IHmsAmbientOccMP3 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsAmbientOcc>, global::GBX.NET.Interfaces.Hms.IHmsAmbientOccMembers1
 {
 }
 
-public partial interface IHmsAmbientOccMP4 : IHmsAmbientOcc
+public partial interface IHmsAmbientOccTMT : IClassVersion<global::GBX.NET.Engines.Hms.CHmsAmbientOcc>, global::GBX.NET.Interfaces.Hms.IHmsAmbientOccMembers1
 {
 }
 
-public partial interface IHmsAmbientOccTM2020 : IHmsAmbientOcc
+public partial interface IHmsAmbientOccMP4 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsAmbientOcc>, global::GBX.NET.Interfaces.Hms.IHmsAmbientOccMembers1
+{
+}
+
+public partial interface IHmsAmbientOccTM2020 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsAmbientOcc>, global::GBX.NET.Interfaces.Hms.IHmsAmbientOccMembers1
 {
 }
 

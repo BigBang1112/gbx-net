@@ -4,41 +4,45 @@
 namespace GBX.NET.Interfaces.GameData;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameActionFxResourcesMembers1 : global::GBX.NET.Interfaces.GameData.IGameActionFxResources
+public interface IGameActionFxResourcesMembers1
 {
     string? AudioFxLibraryFolder { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameActionFxResourcesMembers2<T0> : global::GBX.NET.Interfaces.GameData.IGameActionFxResources where T0 : class
+public interface IGameActionFxResourcesMembers2<T0> where T0 : class
 {
-    new T0? BulletModelsLibrary
+    T0? BulletModelsLibrary
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.GameData.CGameActionFxResources)this).BulletModelsLibrary);
         set => ((global::GBX.NET.Engines.GameData.CGameActionFxResources)this).BulletModelsLibrary = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwRefBuffer node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IGameActionFxResources : IClassVersion<global::GBX.NET.Engines.GameData.CGameActionFxResources>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameActionFxResourcesMembers3
 {
     string? BeamEmitterSubModels { get; set; }
+    string? MeshFolder { get; set; }
+    string? ParticleEmitterSubModels_Continuous { get; set; }
+    string? ParticleEmitterSubModels_Splash { get; set; }
+}
+public partial interface IGameActionFxResources : IClassVersion<global::GBX.NET.Engines.GameData.CGameActionFxResources>, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers3
+{
     global::GBX.NET.Interfaces.MwFoundations.IMwRefBuffer? BulletModelsLibrary
     {
         get => (global::GBX.NET.Interfaces.MwFoundations.IMwRefBuffer?)(object?)(((global::GBX.NET.Engines.GameData.CGameActionFxResources)this).BulletModelsLibrary);
         set => ((global::GBX.NET.Engines.GameData.CGameActionFxResources)this).BulletModelsLibrary = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwRefBuffer node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    string? MeshFolder { get; set; }
-    string? ParticleEmitterSubModels_Continuous { get; set; }
-    string? ParticleEmitterSubModels_Splash { get; set; }
 }
 
-public partial interface IGameActionFxResourcesTMT : IGameActionFxResources, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers2<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMT>
+public partial interface IGameActionFxResourcesTMT : IClassVersion<global::GBX.NET.Engines.GameData.CGameActionFxResources>, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers2<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMT>, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers3
 {
 }
 
-public partial interface IGameActionFxResourcesMP4 : IGameActionFxResources, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers1, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers2<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP4>
+public partial interface IGameActionFxResourcesMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameActionFxResources>, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers1, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers2<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP4>, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers3
 {
 }
 
-public partial interface IGameActionFxResourcesTM2020 : IGameActionFxResources, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers1, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers2<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTM2020>
+public partial interface IGameActionFxResourcesTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameActionFxResources>, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers1, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers2<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTM2020>, global::GBX.NET.Interfaces.GameData.IGameActionFxResourcesMembers3
 {
 }
 

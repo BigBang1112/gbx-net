@@ -4,17 +4,17 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSoundEngineMembers1 : global::GBX.NET.Interfaces.Plug.IPlugSoundEngine
+public interface IPlugSoundEngineMembers1
 {
     NodeRefList<global::GBX.NET.Engines.Plug.CPlugSoundComponent>? Components { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSoundEngineMembers2 : global::GBX.NET.Interfaces.Plug.IPlugSoundEngine
+public interface IPlugSoundEngineMembers2
 {
     float MaxRpm { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSoundEngineMembers3<T0> : global::GBX.NET.Interfaces.Plug.IPlugSoundEngine where T0 : class
+public interface IPlugSoundEngineMembers3<T0> where T0 : class
 {
     global::GBX.NET.Engines.Function.CFuncKeysReal? Alpha_Accel { get; set; }
     global::GBX.NET.Engines.Function.CFuncKeysReal? Alpha_Distance { get; set; }
@@ -28,56 +28,49 @@ public interface IPlugSoundEngineMembers3<T0> : global::GBX.NET.Interfaces.Plug.
 }
 public partial interface IPlugSoundEngine : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundEngine>, global::GBX.NET.Interfaces.Plug.IPlugSound
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IPlugSoundEngineTM10 : IPlugSoundEngine, global::GBX.NET.Interfaces.Plug.IPlugSoundTM10, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers1, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2
+public partial interface IPlugSoundEngineTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundEngine>, global::GBX.NET.Interfaces.Plug.IPlugSoundTM10, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers1, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2
 {
 }
 
-public partial interface IPlugSoundEngineTMPU : IPlugSoundEngine, global::GBX.NET.Interfaces.Plug.IPlugSoundTMPU, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers1, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2
+public partial interface IPlugSoundEngineTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundEngine>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMPU, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers1, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2
 {
 }
 
-public partial interface IPlugSoundEngineTMSX : IPlugSoundEngine, global::GBX.NET.Interfaces.Plug.IPlugSoundTMSX, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentTMSX>
+public partial interface IPlugSoundEngineTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundEngine>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMSX, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentTMSX>
 {
 }
 
-public partial interface IPlugSoundEngineTMNESWC : IPlugSoundEngine, global::GBX.NET.Interfaces.Plug.IPlugSoundTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentTMNESWC>
+public partial interface IPlugSoundEngineTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundEngine>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentTMNESWC>
 {
 }
 
-public partial interface IPlugSoundEngineTMU : IPlugSoundEngine, global::GBX.NET.Interfaces.Plug.IPlugSoundTMU, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentTMU>
+public partial interface IPlugSoundEngineTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundEngine>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMU, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentTMU>
 {
 }
 
-public partial interface IPlugSoundEngineVSK5 : IPlugSoundEngine, global::GBX.NET.Interfaces.Plug.IPlugSoundVSK5, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentVSK5>
+public partial interface IPlugSoundEngineVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundEngine>, global::GBX.NET.Interfaces.Plug.IPlugSoundVSK5, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentVSK5>
 {
 }
 
-public partial interface IPlugSoundEngineTMF : IPlugSoundEngine, global::GBX.NET.Interfaces.Plug.IPlugSoundTMF, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentTMF>
+public partial interface IPlugSoundEngineTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundEngine>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMF, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentTMF>
 {
 }
 
-public partial interface IPlugSoundEngineMP3 : IPlugSoundEngine, global::GBX.NET.Interfaces.Plug.IPlugSoundMP3
+public partial interface IPlugSoundEngineMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundEngine>, global::GBX.NET.Interfaces.Plug.IPlugSoundMP3
 {
 }
 
-public partial interface IPlugSoundEngineTMT : IPlugSoundEngine, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentTMT>
+public partial interface IPlugSoundEngineTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundEngine>, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentTMT>
 {
 }
 
-public partial interface IPlugSoundEngineMP4 : IPlugSoundEngine, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentMP4>
+public partial interface IPlugSoundEngineMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundEngine>, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentMP4>
 {
 }
 
-public partial interface IPlugSoundEngineTM2020 : IPlugSoundEngine, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentTM2020>
+public partial interface IPlugSoundEngineTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSoundEngine>, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers2, global::GBX.NET.Interfaces.Plug.IPlugSoundEngineMembers3<global::GBX.NET.Interfaces.Plug.IPlugSoundComponentTM2020>
 {
 }
 

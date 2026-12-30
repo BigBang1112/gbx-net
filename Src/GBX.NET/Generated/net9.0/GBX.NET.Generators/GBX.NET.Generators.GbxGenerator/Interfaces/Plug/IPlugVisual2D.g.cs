@@ -3,59 +3,56 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugVisual2D : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual2D>, global::GBX.NET.Interfaces.Plug.IPlugVisual
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVisual2DMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::GBX.NET.Engines.Plug.CPlugVisual2D.Vertex2D[] Vertices2D { get; set; }
 }
-
-public partial interface IPlugVisual2DTM10 : IPlugVisual2D, global::GBX.NET.Interfaces.Plug.IPlugVisualTM10
+public partial interface IPlugVisual2D : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual2D>, global::GBX.NET.Interfaces.Plug.IPlugVisual, global::GBX.NET.Interfaces.Plug.IPlugVisual2DMembers1
 {
 }
 
-public partial interface IPlugVisual2DTMPU : IPlugVisual2D, global::GBX.NET.Interfaces.Plug.IPlugVisualTMPU
+public partial interface IPlugVisual2DTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual2D>, global::GBX.NET.Interfaces.Plug.IPlugVisualTM10, global::GBX.NET.Interfaces.Plug.IPlugVisual2DMembers1
 {
 }
 
-public partial interface IPlugVisual2DTMSX : IPlugVisual2D, global::GBX.NET.Interfaces.Plug.IPlugVisualTMSX
+public partial interface IPlugVisual2DTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual2D>, global::GBX.NET.Interfaces.Plug.IPlugVisualTMPU, global::GBX.NET.Interfaces.Plug.IPlugVisual2DMembers1
 {
 }
 
-public partial interface IPlugVisual2DTMNESWC : IPlugVisual2D, global::GBX.NET.Interfaces.Plug.IPlugVisualTMNESWC
+public partial interface IPlugVisual2DTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual2D>, global::GBX.NET.Interfaces.Plug.IPlugVisualTMSX, global::GBX.NET.Interfaces.Plug.IPlugVisual2DMembers1
 {
 }
 
-public partial interface IPlugVisual2DTMU : IPlugVisual2D, global::GBX.NET.Interfaces.Plug.IPlugVisualTMU
+public partial interface IPlugVisual2DTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual2D>, global::GBX.NET.Interfaces.Plug.IPlugVisualTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugVisual2DMembers1
 {
 }
 
-public partial interface IPlugVisual2DVSK5 : IPlugVisual2D, global::GBX.NET.Interfaces.Plug.IPlugVisualVSK5
+public partial interface IPlugVisual2DTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual2D>, global::GBX.NET.Interfaces.Plug.IPlugVisualTMU, global::GBX.NET.Interfaces.Plug.IPlugVisual2DMembers1
 {
 }
 
-public partial interface IPlugVisual2DTMF : IPlugVisual2D, global::GBX.NET.Interfaces.Plug.IPlugVisualTMF
+public partial interface IPlugVisual2DVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual2D>, global::GBX.NET.Interfaces.Plug.IPlugVisualVSK5, global::GBX.NET.Interfaces.Plug.IPlugVisual2DMembers1
 {
 }
 
-public partial interface IPlugVisual2DMP3 : IPlugVisual2D, global::GBX.NET.Interfaces.Plug.IPlugVisualMP3
+public partial interface IPlugVisual2DTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual2D>, global::GBX.NET.Interfaces.Plug.IPlugVisualTMF, global::GBX.NET.Interfaces.Plug.IPlugVisual2DMembers1
 {
 }
 
-public partial interface IPlugVisual2DTMT : IPlugVisual2D, global::GBX.NET.Interfaces.Plug.IPlugVisualTMT
+public partial interface IPlugVisual2DMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual2D>, global::GBX.NET.Interfaces.Plug.IPlugVisualMP3, global::GBX.NET.Interfaces.Plug.IPlugVisual2DMembers1
 {
 }
 
-public partial interface IPlugVisual2DMP4 : IPlugVisual2D, global::GBX.NET.Interfaces.Plug.IPlugVisualMP4
+public partial interface IPlugVisual2DTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual2D>, global::GBX.NET.Interfaces.Plug.IPlugVisualTMT, global::GBX.NET.Interfaces.Plug.IPlugVisual2DMembers1
 {
 }
 
-public partial interface IPlugVisual2DTM2020 : IPlugVisual2D, global::GBX.NET.Interfaces.Plug.IPlugVisualTM2020
+public partial interface IPlugVisual2DMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual2D>, global::GBX.NET.Interfaces.Plug.IPlugVisualMP4, global::GBX.NET.Interfaces.Plug.IPlugVisual2DMembers1
+{
+}
+
+public partial interface IPlugVisual2DTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisual2D>, global::GBX.NET.Interfaces.Plug.IPlugVisualTM2020, global::GBX.NET.Interfaces.Plug.IPlugVisual2DMembers1
 {
 }
 

@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugCharPhySpecialPropertyMembers1 : global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialProperty
+public interface IPlugCharPhySpecialPropertyMembers1
 {
     TimeInt32 FreeWheelingDuration { get; set; }
     bool JumpPadCenterOnPad { get; set; }
@@ -12,7 +12,8 @@ public interface IPlugCharPhySpecialPropertyMembers1 : global::GBX.NET.Interface
     int JumpPadSize { get; set; }
     float TrajectoryCurve { get; set; }
 }
-public partial interface IPlugCharPhySpecialProperty : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugCharPhySpecialPropertyMembers2
 {
     bool JumpPadFixedVel { get; set; }
     global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty.ESpecialType SpecialType { get; set; }
@@ -21,48 +22,51 @@ public partial interface IPlugCharPhySpecialProperty : IClassVersion<global::GBX
     TimeInt32 TurboDuration { get; set; }
     float TurboVal { get; set; }
 }
-
-public partial interface IPlugCharPhySpecialPropertyTM10 : IPlugCharPhySpecialProperty
+public partial interface IPlugCharPhySpecialProperty : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty>, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers2
 {
 }
 
-public partial interface IPlugCharPhySpecialPropertyTMPU : IPlugCharPhySpecialProperty
+public partial interface IPlugCharPhySpecialPropertyTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty>, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers2
 {
 }
 
-public partial interface IPlugCharPhySpecialPropertyTMSX : IPlugCharPhySpecialProperty
+public partial interface IPlugCharPhySpecialPropertyTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty>, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers2
 {
 }
 
-public partial interface IPlugCharPhySpecialPropertyTMNESWC : IPlugCharPhySpecialProperty
+public partial interface IPlugCharPhySpecialPropertyTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty>, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers2
 {
 }
 
-public partial interface IPlugCharPhySpecialPropertyTMU : IPlugCharPhySpecialProperty
+public partial interface IPlugCharPhySpecialPropertyTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty>, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers2
 {
 }
 
-public partial interface IPlugCharPhySpecialPropertyVSK5 : IPlugCharPhySpecialProperty
+public partial interface IPlugCharPhySpecialPropertyTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty>, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers2
 {
 }
 
-public partial interface IPlugCharPhySpecialPropertyTMF : IPlugCharPhySpecialProperty
+public partial interface IPlugCharPhySpecialPropertyVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty>, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers2
 {
 }
 
-public partial interface IPlugCharPhySpecialPropertyMP3 : IPlugCharPhySpecialProperty, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers1
+public partial interface IPlugCharPhySpecialPropertyTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty>, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers2
 {
 }
 
-public partial interface IPlugCharPhySpecialPropertyTMT : IPlugCharPhySpecialProperty, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers1
+public partial interface IPlugCharPhySpecialPropertyMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty>, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers1, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers2
 {
 }
 
-public partial interface IPlugCharPhySpecialPropertyMP4 : IPlugCharPhySpecialProperty, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers1
+public partial interface IPlugCharPhySpecialPropertyTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty>, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers1, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers2
 {
 }
 
-public partial interface IPlugCharPhySpecialPropertyTM2020 : IPlugCharPhySpecialProperty, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers1
+public partial interface IPlugCharPhySpecialPropertyMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty>, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers1, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers2
+{
+}
+
+public partial interface IPlugCharPhySpecialPropertyTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhySpecialProperty>, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers1, global::GBX.NET.Interfaces.Plug.IPlugCharPhySpecialPropertyMembers2
 {
 }
 

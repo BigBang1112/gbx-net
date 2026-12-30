@@ -4,65 +4,69 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneObjectMembers1<T0> : global::GBX.NET.Interfaces.Scene.ISceneObject where T0 : class
+public interface ISceneObjectMembers1<T0> where T0 : class
 {
-    new T0? Motion
+    T0? Motion
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Scene.CSceneObject)this).Motion);
         set => ((global::GBX.NET.Engines.Scene.CSceneObject)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface ISceneObject : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObject>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ISceneObjectMembers2
+{
+    string? Name { get; set; }
+}
+public partial interface ISceneObject : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObject>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers2
 {
     global::GBX.NET.Interfaces.Motion.IMotion? Motion
     {
         get => (global::GBX.NET.Interfaces.Motion.IMotion?)(object?)(((global::GBX.NET.Engines.Scene.CSceneObject)this).Motion);
         set => ((global::GBX.NET.Engines.Scene.CSceneObject)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    string? Name { get; set; }
 }
 
-public partial interface ISceneObjectTM10 : ISceneObject, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTM10>
+public partial interface ISceneObjectTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObject>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTM10>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers2
 {
 }
 
-public partial interface ISceneObjectTMPU : ISceneObject, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTMPU>
+public partial interface ISceneObjectTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObject>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTMPU>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers2
 {
 }
 
-public partial interface ISceneObjectTMSX : ISceneObject, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTMSX>
+public partial interface ISceneObjectTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObject>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTMSX>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers2
 {
 }
 
-public partial interface ISceneObjectTMNESWC : ISceneObject, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTMNESWC>
+public partial interface ISceneObjectTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObject>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTMNESWC>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers2
 {
 }
 
-public partial interface ISceneObjectTMU : ISceneObject, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTMU>
+public partial interface ISceneObjectTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObject>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTMU>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers2
 {
 }
 
-public partial interface ISceneObjectVSK5 : ISceneObject, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionVSK5>
+public partial interface ISceneObjectVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObject>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionVSK5>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers2
 {
 }
 
-public partial interface ISceneObjectTMF : ISceneObject, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTMF>
+public partial interface ISceneObjectTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObject>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTMF>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers2
 {
 }
 
-public partial interface ISceneObjectMP3 : ISceneObject, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionMP3>
+public partial interface ISceneObjectMP3 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObject>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionMP3>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers2
 {
 }
 
-public partial interface ISceneObjectTMT : ISceneObject, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTMT>
+public partial interface ISceneObjectTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObject>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTMT>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers2
 {
 }
 
-public partial interface ISceneObjectMP4 : ISceneObject, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionMP4>
+public partial interface ISceneObjectMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObject>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionMP4>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers2
 {
 }
 
-public partial interface ISceneObjectTM2020 : ISceneObject, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTM2020>
+public partial interface ISceneObjectTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObject>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers1<global::GBX.NET.Interfaces.Motion.IMotionTM2020>, global::GBX.NET.Interfaces.Scene.ISceneObjectMembers2
 {
 }
 

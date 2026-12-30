@@ -4,21 +4,21 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugShaderPassMembers1 : global::GBX.NET.Interfaces.Plug.IPlugShaderPass
+public interface IPlugShaderPassMembers1
 {
     global::GBX.NET.Engines.Plug.CPlugShaderPass.PipelineGpu? DomainPipeline { get; set; }
     global::GBX.NET.Engines.Plug.CPlugShaderPass.PipelineGpu? GeometryPipeline { get; set; }
     global::GBX.NET.Engines.Plug.CPlugShaderPass.PipelineGpu? HullPipeline { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugShaderPassMembers2 : global::GBX.NET.Interfaces.Plug.IPlugShaderPass
+public interface IPlugShaderPassMembers2
 {
     int BlendDst { get; set; }
     int BlendSrc { get; set; }
     int CullMode { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugShaderPassMembers3 : global::GBX.NET.Interfaces.Plug.IPlugShaderPass
+public interface IPlugShaderPassMembers3
 {
     Vec4[] PixelFxValues { get; set; }
     global::GBX.NET.Engines.Plug.CPlugShaderPass.GpuLoadFx[] PixelLoadFxs { get; set; }
@@ -28,17 +28,17 @@ public interface IPlugShaderPassMembers3 : global::GBX.NET.Interfaces.Plug.IPlug
     global::GBX.NET.Engines.Plug.CPlugFileGPU? VertexShader { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugShaderPassMembers4 : global::GBX.NET.Interfaces.Plug.IPlugShaderPass
+public interface IPlugShaderPassMembers4
 {
     uint Flags { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugShaderPassMembers5<T0> : global::GBX.NET.Interfaces.Plug.IPlugShaderPass where T0 : class
+public interface IPlugShaderPassMembers5<T0> where T0 : class
 {
     IReadOnlyList<T0>? VertexTextures { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugShaderPassMembers6 : global::GBX.NET.Interfaces.Plug.IPlugShaderPass
+public interface IPlugShaderPassMembers6
 {
     global::GBX.NET.Engines.Plug.CPlugShaderPass.PipelineGpu? PixelPipeline { get; set; }
     string[] SkipSamplers { get; set; }
@@ -48,48 +48,48 @@ public partial interface IPlugShaderPass : IClassVersion<global::GBX.NET.Engines
 {
 }
 
-public partial interface IPlugShaderPassTM10 : IPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers2, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers3
+public partial interface IPlugShaderPassTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderPass>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers2, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers3
 {
 }
 
-public partial interface IPlugShaderPassTMPU : IPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers2, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers3
+public partial interface IPlugShaderPassTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderPass>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers2, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers3
 {
 }
 
-public partial interface IPlugShaderPassTMSX : IPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers3, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerTMSX>
+public partial interface IPlugShaderPassTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderPass>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers3, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerTMSX>
 {
 }
 
-public partial interface IPlugShaderPassTMNESWC : IPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers3, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerTMNESWC>
+public partial interface IPlugShaderPassTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderPass>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers3, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerTMNESWC>
 {
 }
 
-public partial interface IPlugShaderPassTMU : IPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerTMU>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
+public partial interface IPlugShaderPassTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderPass>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerTMU>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
 {
 }
 
-public partial interface IPlugShaderPassVSK5 : IPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerVSK5>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
+public partial interface IPlugShaderPassVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderPass>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerVSK5>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
 {
 }
 
-public partial interface IPlugShaderPassTMF : IPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerTMF>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
+public partial interface IPlugShaderPassTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderPass>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerTMF>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
 {
 }
 
-public partial interface IPlugShaderPassMP3 : IPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
+public partial interface IPlugShaderPassMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderPass>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
 {
     NodeRefList<global::GBX.NET.Engines.Plug.CPlugBitmapSampler>? VertexTextures { get; set; }
 }
 
-public partial interface IPlugShaderPassTMT : IPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerTMT>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
+public partial interface IPlugShaderPassTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderPass>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerTMT>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
 {
 }
 
-public partial interface IPlugShaderPassMP4 : IPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers1, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMP4>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
+public partial interface IPlugShaderPassMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderPass>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers1, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers5<global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMP4>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
 {
 }
 
-public partial interface IPlugShaderPassTM2020 : IPlugShaderPass, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers1, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
+public partial interface IPlugShaderPassTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugShaderPass>, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers1, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers4, global::GBX.NET.Interfaces.Plug.IPlugShaderPassMembers6
 {
     global::GBX.NET.Engines.Plug.CPlugShaderPass.Sampler[] DomainSamplers { get; set; }
     global::GBX.NET.Engines.Plug.CPlugShaderPass.Sampler[] GeometrySamplers { get; set; }

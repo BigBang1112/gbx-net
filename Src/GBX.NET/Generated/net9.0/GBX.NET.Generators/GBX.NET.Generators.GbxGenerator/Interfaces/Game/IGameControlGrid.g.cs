@@ -4,13 +4,13 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameControlGridMembers1 : global::GBX.NET.Interfaces.Game.IGameControlGrid
+public interface IGameControlGridMembers1
 {
     bool HaveLocalData { get; set; }
     bool HideLocalDataIfNone { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameControlGridMembers2<T0, T1> : global::GBX.NET.Interfaces.Game.IGameControlGrid where T0 : class where T1 : class
+public interface IGameControlGridMembers2<T0, T1> where T0 : class where T1 : class
 {
     T0? ButtonFastNextPage
     {
@@ -56,307 +56,49 @@ public interface IGameControlGridMembers2<T0, T1> : global::GBX.NET.Interfaces.G
 }
 public partial interface IGameControlGrid : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGrid
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameControlGridTM10 : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTM10
+public partial interface IGameControlGridTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTM10
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTM10? CreateScript
-    {
-        get => (global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTM10?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM10? Layout
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlLayoutTM10?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout = value is null ? null : value is global::GBX.NET.Engines.Control.CControlLayout node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM10? LegacyStyle
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyleTM10?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM10? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTM10?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>(((global::GBX.NET.Engines.Game.CGameControlGrid)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>(value, false));
-    }
 }
 
-public partial interface IGameControlGridTMPU : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTMPU
+public partial interface IGameControlGridTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTMPU
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMPU? CreateScript
-    {
-        get => (global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMPU?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMPU? Layout
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlLayoutTMPU?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout = value is null ? null : value is global::GBX.NET.Engines.Control.CControlLayout node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMPU? LegacyStyle
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyleTMPU?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMPU? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTMPU?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>(((global::GBX.NET.Engines.Game.CGameControlGrid)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>(value, false));
-    }
 }
 
-public partial interface IGameControlGridTMSX : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTMSX
+public partial interface IGameControlGridTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTMSX
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMSX? CreateScript
-    {
-        get => (global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMSX?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMSX? Layout
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlLayoutTMSX?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout = value is null ? null : value is global::GBX.NET.Engines.Control.CControlLayout node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMSX? LegacyStyle
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyleTMSX?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMSX? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTMSX?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>(((global::GBX.NET.Engines.Game.CGameControlGrid)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>(value, false));
-    }
 }
 
-public partial interface IGameControlGridTMNESWC : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTMNESWC
+public partial interface IGameControlGridTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTMNESWC
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMNESWC? CreateScript
-    {
-        get => (global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMNESWC?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC? Layout
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout = value is null ? null : value is global::GBX.NET.Engines.Control.CControlLayout node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? LegacyStyle
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTMNESWC?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>(((global::GBX.NET.Engines.Game.CGameControlGrid)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>(value, false));
-    }
 }
 
-public partial interface IGameControlGridTMU : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTMU, global::GBX.NET.Interfaces.Game.IGameControlGridMembers2<global::GBX.NET.Interfaces.Control.IControlButtonTMU, global::GBX.NET.Interfaces.Control.IControlEntryTMU>
+public partial interface IGameControlGridTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTMU, global::GBX.NET.Interfaces.Game.IGameControlGridMembers2<global::GBX.NET.Interfaces.Control.IControlButtonTMU, global::GBX.NET.Interfaces.Control.IControlEntryTMU>
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMU? CreateScript
-    {
-        get => (global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMU?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMU? Layout
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlLayoutTMU?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout = value is null ? null : value is global::GBX.NET.Engines.Control.CControlLayout node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMU? LegacyStyle
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyleTMU?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMU? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTMU?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>(((global::GBX.NET.Engines.Game.CGameControlGrid)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>(value, false));
-    }
 }
 
-public partial interface IGameControlGridVSK5 : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridVSK5
+public partial interface IGameControlGridVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridVSK5
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainVSK5? CreateScript
-    {
-        get => (global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainVSK5?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutVSK5? Layout
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlLayoutVSK5?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout = value is null ? null : value is global::GBX.NET.Engines.Control.CControlLayout node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlStyleVSK5? LegacyStyle
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyleVSK5?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Motion.IMotionVSK5? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionVSK5?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>(((global::GBX.NET.Engines.Game.CGameControlGrid)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>(value, false));
-    }
 }
 
-public partial interface IGameControlGridTMF : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTMF
+public partial interface IGameControlGridTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTMF
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMF? CreateScript
-    {
-        get => (global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMF?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).CreateScript = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMF? Layout
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlLayoutTMF?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout = value is null ? null : value is global::GBX.NET.Engines.Control.CControlLayout node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMF? LegacyStyle
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyleTMF?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMF? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTMF?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>(((global::GBX.NET.Engines.Game.CGameControlGrid)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>(value, false));
-    }
 }
 
-public partial interface IGameControlGridMP3 : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridMP3
+public partial interface IGameControlGridMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridMP3
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Engines.Control.CControlLayout? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP3? LegacyStyle
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyleMP3?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP3? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionMP3?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>(((global::GBX.NET.Engines.Game.CGameControlGrid)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>(value, false));
-    }
 }
 
-public partial interface IGameControlGridTMT : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTMT
+public partial interface IGameControlGridTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTMT
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMT? Layout
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlLayoutTMT?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout = value is null ? null : value is global::GBX.NET.Engines.Control.CControlLayout node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMT? LegacyStyle
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyleTMT?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMT? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTMT?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>(((global::GBX.NET.Engines.Game.CGameControlGrid)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>(value, false));
-    }
 }
 
-public partial interface IGameControlGridMP4 : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridMP4, global::GBX.NET.Interfaces.Game.IGameControlGridMembers1, global::GBX.NET.Interfaces.Game.IGameControlGridMembers2<global::GBX.NET.Interfaces.Control.IControlButtonMP4, global::GBX.NET.Interfaces.Control.IControlEntryMP4>
+public partial interface IGameControlGridMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridMP4, global::GBX.NET.Interfaces.Game.IGameControlGridMembers1, global::GBX.NET.Interfaces.Game.IGameControlGridMembers2<global::GBX.NET.Interfaces.Control.IControlButtonMP4, global::GBX.NET.Interfaces.Control.IControlEntryMP4>
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutMP4? Layout
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlLayoutMP4?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout = value is null ? null : value is global::GBX.NET.Engines.Control.CControlLayout node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP4? LegacyStyle
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyleMP4?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP4? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionMP4?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>? ObjectLink
-    {
-        get => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>(((global::GBX.NET.Engines.Game.CGameControlGrid)this).GetObjectLinkInterfaceReferences, true, "ObjectLink");
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).ObjectLink = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Scene.CSceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>(value, false));
-    }
 }
 
-public partial interface IGameControlGridTM2020 : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTM2020, global::GBX.NET.Interfaces.Game.IGameControlGridMembers1, global::GBX.NET.Interfaces.Game.IGameControlGridMembers2<global::GBX.NET.Interfaces.Control.IControlButtonTM2020, global::GBX.NET.Interfaces.Control.IControlEntryTM2020>
+public partial interface IGameControlGridTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTM2020, global::GBX.NET.Interfaces.Game.IGameControlGridMembers1, global::GBX.NET.Interfaces.Game.IGameControlGridMembers2<global::GBX.NET.Interfaces.Control.IControlButtonTM2020, global::GBX.NET.Interfaces.Control.IControlEntryTM2020>
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM2020? Layout
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlLayoutTM2020?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Layout = value is null ? null : value is global::GBX.NET.Engines.Control.CControlLayout node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM2020? LegacyStyle
-    {
-        get => (global::GBX.NET.Interfaces.Control.IControlStyleTM2020?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).LegacyStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM2020? Motion
-    {
-        get => (global::GBX.NET.Interfaces.Motion.IMotionTM2020?)(object?)(((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion);
-        set => ((global::GBX.NET.Engines.Game.CGameControlGrid)this).Motion = value is null ? null : value is global::GBX.NET.Engines.Motion.CMotion node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>? ObjectLink { get; set; }
 }
 

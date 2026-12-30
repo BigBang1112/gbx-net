@@ -4,44 +4,44 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugDecoratorSolidMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolid where T0 : class
+public interface IPlugDecoratorSolidMembers1<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? TreeDecorators { get; set; }
+    IReadOnlyList<T0>? TreeDecorators { get; set; }
 }
 public partial interface IPlugDecoratorSolid : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorSolid>
 {
     IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTree>? TreeDecorators { get; set; }
 }
 
-public partial interface IPlugDecoratorSolidTMNESWC : IPlugDecoratorSolid, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeTMNESWC>
+public partial interface IPlugDecoratorSolidTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorSolid>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeTMNESWC>
 {
 }
 
-public partial interface IPlugDecoratorSolidTMU : IPlugDecoratorSolid, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeTMU>
+public partial interface IPlugDecoratorSolidTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorSolid>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeTMU>
 {
 }
 
-public partial interface IPlugDecoratorSolidVSK5 : IPlugDecoratorSolid, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeVSK5>
+public partial interface IPlugDecoratorSolidVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorSolid>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeVSK5>
 {
 }
 
-public partial interface IPlugDecoratorSolidTMF : IPlugDecoratorSolid, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeTMF>
+public partial interface IPlugDecoratorSolidTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorSolid>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeTMF>
 {
 }
 
-public partial interface IPlugDecoratorSolidMP3 : IPlugDecoratorSolid, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMP3>
+public partial interface IPlugDecoratorSolidMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorSolid>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMP3>
 {
 }
 
-public partial interface IPlugDecoratorSolidTMT : IPlugDecoratorSolid, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeTMT>
+public partial interface IPlugDecoratorSolidTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorSolid>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeTMT>
 {
 }
 
-public partial interface IPlugDecoratorSolidMP4 : IPlugDecoratorSolid, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMP4>
+public partial interface IPlugDecoratorSolidMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorSolid>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMP4>
 {
 }
 
-public partial interface IPlugDecoratorSolidTM2020 : IPlugDecoratorSolid, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeTM2020>
+public partial interface IPlugDecoratorSolidTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorSolid>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorSolidMembers1<global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeTM2020>
 {
 }
 

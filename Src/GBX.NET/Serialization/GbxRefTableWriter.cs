@@ -1,5 +1,6 @@
 ﻿using GBX.NET.Components;
 using Microsoft.Extensions.Logging;
+using System.Runtime.CompilerServices;
 
 namespace GBX.NET.Serialization;
 
@@ -190,6 +191,9 @@ internal sealed class GbxRefTableWriter(GbxRefTable refTable, GbxHeader header, 
 
         public Dir? InsertPath(string[] parts, int partIndex, Dir? subDir = null)
         {
+            // Folders can be nested without a limit
+            RuntimeHelpers.EnsureSufficientExecutionStack();
+
             if (partIndex == parts.Length - 1)
             {
                 return subDir;
@@ -208,6 +212,8 @@ internal sealed class GbxRefTableWriter(GbxRefTable refTable, GbxHeader header, 
 
         public void Write(GbxWriter writer, ILogger? logger, string path = "")
         {
+            RuntimeHelpers.EnsureSufficientExecutionStack();
+
             writer.Write(Children.Count);
 
             foreach (var dir in Children)
@@ -223,6 +229,8 @@ internal sealed class GbxRefTableWriter(GbxRefTable refTable, GbxHeader header, 
 
         public IEnumerable<Dir> Flatten()
         {
+            RuntimeHelpers.EnsureSufficientExecutionStack();
+
             foreach (var dir in Children)
             {
                 yield return dir;

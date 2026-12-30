@@ -7,7 +7,7 @@ public partial interface IPlugDynaWaterModel : IClassVersion<global::GBX.NET.Eng
 {
 }
 
-public partial interface IPlugDynaWaterModelTM2020 : IPlugDynaWaterModel
+public partial interface IPlugDynaWaterModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDynaWaterModel>
 {
 }
 

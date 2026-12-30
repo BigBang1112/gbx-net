@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Motion;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMotionEmitterLeavesMembers1<T0> : global::GBX.NET.Interfaces.Motion.IMotionEmitterLeaves where T0 : class
+public interface IMotionEmitterLeavesMembers1<T0> where T0 : class
 {
     T0? ManagerModel { get; set; }
     Vec3 Pos { get; set; }
@@ -12,52 +12,45 @@ public interface IMotionEmitterLeavesMembers1<T0> : global::GBX.NET.Interfaces.M
 }
 public partial interface IMotionEmitterLeaves : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterLeaves>, global::GBX.NET.Interfaces.Motion.IMotionManaged
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IMotionEmitterLeavesTM10 : IMotionEmitterLeaves, global::GBX.NET.Interfaces.Motion.IMotionManagedTM10, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTM10>
+public partial interface IMotionEmitterLeavesTM10 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterLeaves>, global::GBX.NET.Interfaces.Motion.IMotionManagedTM10, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTM10>
 {
 }
 
-public partial interface IMotionEmitterLeavesTMPU : IMotionEmitterLeaves, global::GBX.NET.Interfaces.Motion.IMotionManagedTMPU, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTMPU>
+public partial interface IMotionEmitterLeavesTMPU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterLeaves>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMPU, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTMPU>
 {
 }
 
-public partial interface IMotionEmitterLeavesTMSX : IMotionEmitterLeaves, global::GBX.NET.Interfaces.Motion.IMotionManagedTMSX, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTMSX>
+public partial interface IMotionEmitterLeavesTMSX : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterLeaves>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMSX, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTMSX>
 {
 }
 
-public partial interface IMotionEmitterLeavesTMNESWC : IMotionEmitterLeaves, global::GBX.NET.Interfaces.Motion.IMotionManagedTMNESWC, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTMNESWC>
+public partial interface IMotionEmitterLeavesTMNESWC : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterLeaves>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMNESWC, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTMNESWC>
 {
 }
 
-public partial interface IMotionEmitterLeavesTMU : IMotionEmitterLeaves, global::GBX.NET.Interfaces.Motion.IMotionManagedTMU, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTMU>
+public partial interface IMotionEmitterLeavesTMU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterLeaves>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMU, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTMU>
 {
 }
 
-public partial interface IMotionEmitterLeavesVSK5 : IMotionEmitterLeaves, global::GBX.NET.Interfaces.Motion.IMotionManagedVSK5, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesVSK5>
+public partial interface IMotionEmitterLeavesVSK5 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterLeaves>, global::GBX.NET.Interfaces.Motion.IMotionManagedVSK5, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesVSK5>
 {
 }
 
-public partial interface IMotionEmitterLeavesTMF : IMotionEmitterLeaves, global::GBX.NET.Interfaces.Motion.IMotionManagedTMF, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTMF>
+public partial interface IMotionEmitterLeavesTMF : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterLeaves>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMF, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTMF>
 {
 }
 
-public partial interface IMotionEmitterLeavesMP3 : IMotionEmitterLeaves, global::GBX.NET.Interfaces.Motion.IMotionManagedMP3, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesMP3>
+public partial interface IMotionEmitterLeavesMP3 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterLeaves>, global::GBX.NET.Interfaces.Motion.IMotionManagedMP3, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesMP3>
 {
 }
 
-public partial interface IMotionEmitterLeavesTMT : IMotionEmitterLeaves, global::GBX.NET.Interfaces.Motion.IMotionManagedTMT, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTMT>
+public partial interface IMotionEmitterLeavesTMT : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterLeaves>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMT, global::GBX.NET.Interfaces.Motion.IMotionEmitterLeavesMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerLeavesTMT>
 {
 }
 
-public partial interface IMotionEmitterLeavesMP4 : IMotionEmitterLeaves, global::GBX.NET.Interfaces.Motion.IMotionManagedMP4
+public partial interface IMotionEmitterLeavesMP4 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterLeaves>, global::GBX.NET.Interfaces.Motion.IMotionManagedMP4
 {
 }
 

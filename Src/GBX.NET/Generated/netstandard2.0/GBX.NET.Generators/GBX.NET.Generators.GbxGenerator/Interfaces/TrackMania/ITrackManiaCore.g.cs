@@ -4,62 +4,55 @@
 namespace GBX.NET.Interfaces.TrackMania;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ITrackManiaCoreMembers1<T0> : global::GBX.NET.Interfaces.TrackMania.ITrackManiaCore where T0 : class
+public interface ITrackManiaCoreMembers1<T0> where T0 : class
 {
     T0? Resource { get; set; }
 }
 public partial interface ITrackManiaCore : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaCore>, global::GBX.NET.Interfaces.Game.IGameManiaTitleCore
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ITrackManiaCoreTM10 : ITrackManiaCore, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTM10
+public partial interface ITrackManiaCoreTM10 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaCore>, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTM10
 {
 }
 
-public partial interface ITrackManiaCoreTMPU : ITrackManiaCore, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMPU
+public partial interface ITrackManiaCoreTMPU : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaCore>, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMPU
 {
 }
 
-public partial interface ITrackManiaCoreTMSX : ITrackManiaCore, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMSX
+public partial interface ITrackManiaCoreTMSX : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaCore>, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMSX
 {
 }
 
-public partial interface ITrackManiaCoreTMNESWC : ITrackManiaCore, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMNESWC
+public partial interface ITrackManiaCoreTMNESWC : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaCore>, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMNESWC
 {
 }
 
-public partial interface ITrackManiaCoreTMU : ITrackManiaCore, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMU
+public partial interface ITrackManiaCoreTMU : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaCore>, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMU
 {
 }
 
-public partial interface ITrackManiaCoreVSK5 : ITrackManiaCore, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreVSK5
+public partial interface ITrackManiaCoreVSK5 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaCore>, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreVSK5
 {
 }
 
-public partial interface ITrackManiaCoreTMF : ITrackManiaCore, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMF
+public partial interface ITrackManiaCoreTMF : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaCore>, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMF
 {
 }
 
-public partial interface ITrackManiaCoreMP3 : ITrackManiaCore, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreMP3
+public partial interface ITrackManiaCoreMP3 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaCore>, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreMP3
 {
 }
 
-public partial interface ITrackManiaCoreTMT : ITrackManiaCore, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMT, global::GBX.NET.Interfaces.TrackMania.ITrackManiaCoreMembers1<global::GBX.NET.Interfaces.TrackMania.ITrackManiaResourceTMT>
+public partial interface ITrackManiaCoreTMT : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaCore>, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMT, global::GBX.NET.Interfaces.TrackMania.ITrackManiaCoreMembers1<global::GBX.NET.Interfaces.TrackMania.ITrackManiaResourceTMT>
 {
 }
 
-public partial interface ITrackManiaCoreMP4 : ITrackManiaCore, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreMP4, global::GBX.NET.Interfaces.TrackMania.ITrackManiaCoreMembers1<global::GBX.NET.Interfaces.TrackMania.ITrackManiaResourceMP4>
+public partial interface ITrackManiaCoreMP4 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaCore>, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreMP4, global::GBX.NET.Interfaces.TrackMania.ITrackManiaCoreMembers1<global::GBX.NET.Interfaces.TrackMania.ITrackManiaResourceMP4>
 {
 }
 
-public partial interface ITrackManiaCoreTM2020 : ITrackManiaCore, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTM2020
+public partial interface ITrackManiaCoreTM2020 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaCore>, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTM2020
 {
 }
 

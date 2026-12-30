@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugTurretObjectParams : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTurretObjectParams>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugTurretObjectParamsMembers1
 {
     float BasePitch { get; set; }
     float BaseYaw { get; set; }
@@ -16,8 +17,11 @@ public partial interface IPlugTurretObjectParams : IClassVersion<global::GBX.NET
     TimeInt32 ShootPeriod { get; set; }
     float YawSpeed { get; set; }
 }
+public partial interface IPlugTurretObjectParams : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTurretObjectParams>, global::GBX.NET.Interfaces.Plug.IPlugTurretObjectParamsMembers1
+{
+}
 
-public partial interface IPlugTurretObjectParamsTMT : IPlugTurretObjectParams
+public partial interface IPlugTurretObjectParamsTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTurretObjectParams>, global::GBX.NET.Interfaces.Plug.IPlugTurretObjectParamsMembers1
 {
 }
 

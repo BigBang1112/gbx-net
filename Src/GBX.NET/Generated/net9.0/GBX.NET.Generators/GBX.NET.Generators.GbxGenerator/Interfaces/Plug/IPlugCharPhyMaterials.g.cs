@@ -4,14 +4,14 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugCharPhyMaterialsMembers1 : global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterials
+public interface IPlugCharPhyMaterialsMembers1
 {
     int[]? MaterialIndices { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugCharPhyMaterialsMembers2<T0> : global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterials where T0 : class
+public interface IPlugCharPhyMaterialsMembers2<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? Materials
+    IReadOnlyList<T0>? Materials
     {
         get => ((global::GBX.NET.Engines.Plug.CPlugCharPhyMaterials)this).Materials is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugCharPhyMaterial, T0>(((global::GBX.NET.Engines.Plug.CPlugCharPhyMaterials)this).GetMaterialsInterfaceReferences, true, "Materials");
         set => ((global::GBX.NET.Engines.Plug.CPlugCharPhyMaterials)this).Materials = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugCharPhyMaterial>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugCharPhyMaterial, T0>(value, false));
@@ -26,15 +26,15 @@ public partial interface IPlugCharPhyMaterials : IClassVersion<global::GBX.NET.E
     }
 }
 
-public partial interface IPlugCharPhyMaterialsTMT : IPlugCharPhyMaterials, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialsMembers1, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialsMembers2<global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialTMT>
+public partial interface IPlugCharPhyMaterialsTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyMaterials>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialsMembers1, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialsMembers2<global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialTMT>
 {
 }
 
-public partial interface IPlugCharPhyMaterialsMP4 : IPlugCharPhyMaterials, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialsMembers1, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialsMembers2<global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialMP4>
+public partial interface IPlugCharPhyMaterialsMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyMaterials>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialsMembers1, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialsMembers2<global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialMP4>
 {
 }
 
-public partial interface IPlugCharPhyMaterialsTM2020 : IPlugCharPhyMaterials, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialsMembers2<global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialTM2020>
+public partial interface IPlugCharPhyMaterialsTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyMaterials>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialsMembers2<global::GBX.NET.Interfaces.Plug.IPlugCharPhyMaterialTM2020>
 {
 }
 

@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Hms;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsLightMapCacheMembers1 : global::GBX.NET.Interfaces.Hms.IHmsLightMapCache
+public interface IHmsLightMapCacheMembers1
 {
     float BounceFactorLegacy { get; set; }
     bool HasBumpLegacy { get; set; }
@@ -14,7 +14,7 @@ public interface IHmsLightMapCacheMembers1 : global::GBX.NET.Interfaces.Hms.IHms
     bool SkyUseCloudsLegacy { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsLightMapCacheMembers2 : global::GBX.NET.Interfaces.Hms.IHmsLightMapCache
+public interface IHmsLightMapCacheMembers2
 {
     int AllocModeT3 { get; set; }
     global::GBX.NET.Engines.Hms.CHmsLightMapCache.EBump BumpMode { get; set; }
@@ -37,7 +37,7 @@ public interface IHmsLightMapCacheMembers2 : global::GBX.NET.Interfaces.Hms.IHms
     global::GBX.NET.Engines.Hms.CHmsLightMapCache.EVersion Version { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsLightMapCacheMembers3 : global::GBX.NET.Interfaces.Hms.IHmsLightMapCache
+public interface IHmsLightMapCacheMembers3
 {
     float AllocatedTexelByMeter { get; set; }
     global::GBX.NET.Engines.Hms.CHmsLightMapCache.EBump Bump { get; set; }
@@ -48,26 +48,27 @@ public interface IHmsLightMapCacheMembers3 : global::GBX.NET.Interfaces.Hms.IHms
     int TimeOfDayVersion { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsLightMapCacheMembers4 : global::GBX.NET.Interfaces.Hms.IHmsLightMapCache
+public interface IHmsLightMapCacheMembers4
 {
     global::GBX.NET.Engines.Hms.CHmsLightMapCache.SMap[]? Maps { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsLightMapCacheMembers5 : global::GBX.NET.Interfaces.Hms.IHmsLightMapCache
+public interface IHmsLightMapCacheMembers5
 {
     global::GBX.NET.Engines.Hms.CHmsLightMapCache.EPlugGpuPlatform GpuPlatform { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsLightMapCacheMembers6 : global::GBX.NET.Interfaces.Hms.IHmsLightMapCache
+public interface IHmsLightMapCacheMembers6
 {
     global::GBX.NET.Engines.Hms.CHmsLightMapCache.SMapOld1[]? MapsLegacy { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsLightMapCacheMembers7 : global::GBX.NET.Interfaces.Hms.IHmsLightMapCache
+public interface IHmsLightMapCacheMembers7
 {
     string? ChallengeIdLegacy { get; set; }
 }
-public partial interface IHmsLightMapCache : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapCache>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IHmsLightMapCacheMembers8
 {
     global::GBX.NET.Engines.Hms.CHmsLightMapCache.EAllocMode AllocMode { get; set; }
     string? Decoration { get; set; }
@@ -76,32 +77,35 @@ public partial interface IHmsLightMapCache : IClassVersion<global::GBX.NET.Engin
     int LightPntSampleCount { get; set; }
     global::GBX.NET.Engines.Hms.CHmsLightMapCache.ESortMode SortMode { get; set; }
 }
-
-public partial interface IHmsLightMapCacheTMU : IHmsLightMapCache, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers6, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers7
+public partial interface IHmsLightMapCache : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapCache>, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers8
 {
 }
 
-public partial interface IHmsLightMapCacheVSK5 : IHmsLightMapCache, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers6, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers7
+public partial interface IHmsLightMapCacheTMU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapCache>, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers6, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers7, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers8
 {
 }
 
-public partial interface IHmsLightMapCacheTMF : IHmsLightMapCache, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers4, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers7
+public partial interface IHmsLightMapCacheVSK5 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapCache>, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers6, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers7, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers8
 {
 }
 
-public partial interface IHmsLightMapCacheMP3 : IHmsLightMapCache, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers1, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers2, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers4
+public partial interface IHmsLightMapCacheTMF : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapCache>, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers4, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers7, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers8
 {
 }
 
-public partial interface IHmsLightMapCacheTMT : IHmsLightMapCache, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers1, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers2, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers4, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers5
+public partial interface IHmsLightMapCacheMP3 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapCache>, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers1, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers2, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers4, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers8
 {
 }
 
-public partial interface IHmsLightMapCacheMP4 : IHmsLightMapCache, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers2, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers3, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers4, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers5
+public partial interface IHmsLightMapCacheTMT : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapCache>, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers1, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers2, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers4, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers5, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers8
 {
 }
 
-public partial interface IHmsLightMapCacheTM2020 : IHmsLightMapCache, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers2, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers3, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers4, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers5
+public partial interface IHmsLightMapCacheMP4 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapCache>, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers2, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers3, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers4, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers5, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers8
+{
+}
+
+public partial interface IHmsLightMapCacheTM2020 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapCache>, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers2, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers3, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers4, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers5, global::GBX.NET.Interfaces.Hms.IHmsLightMapCacheMembers8
 {
     string? ChallengeMapUid { get; set; }
 }

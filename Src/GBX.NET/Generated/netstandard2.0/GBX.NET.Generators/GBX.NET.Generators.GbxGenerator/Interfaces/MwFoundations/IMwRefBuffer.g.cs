@@ -4,12 +4,12 @@
 namespace GBX.NET.Interfaces.MwFoundations;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMwRefBufferMembers1 : global::GBX.NET.Interfaces.MwFoundations.IMwRefBuffer
+public interface IMwRefBufferMembers1
 {
     string? BufferId { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMwRefBufferMembers2 : global::GBX.NET.Interfaces.MwFoundations.IMwRefBuffer
+public interface IMwRefBufferMembers2
 {
     uint NodClassId { get; set; }
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? Nods { get; set; }
@@ -19,47 +19,47 @@ public partial interface IMwRefBuffer : IClassVersion<global::GBX.NET.Engines.Mw
 {
 }
 
-public partial interface IMwRefBufferTM10 : IMwRefBuffer, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
+public partial interface IMwRefBufferTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBuffer>, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
 {
 }
 
-public partial interface IMwRefBufferTMPU : IMwRefBuffer, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
+public partial interface IMwRefBufferTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBuffer>, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
 {
 }
 
-public partial interface IMwRefBufferTMSX : IMwRefBuffer, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
+public partial interface IMwRefBufferTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBuffer>, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
 {
 }
 
-public partial interface IMwRefBufferTMNESWC : IMwRefBuffer, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
+public partial interface IMwRefBufferTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBuffer>, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
 {
 }
 
-public partial interface IMwRefBufferTMU : IMwRefBuffer, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
+public partial interface IMwRefBufferTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBuffer>, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
 {
 }
 
-public partial interface IMwRefBufferVSK5 : IMwRefBuffer, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
+public partial interface IMwRefBufferVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBuffer>, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
 {
 }
 
-public partial interface IMwRefBufferTMF : IMwRefBuffer, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
+public partial interface IMwRefBufferTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBuffer>, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
 {
 }
 
-public partial interface IMwRefBufferMP3 : IMwRefBuffer, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers1
+public partial interface IMwRefBufferMP3 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBuffer>, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers1
 {
 }
 
-public partial interface IMwRefBufferTMT : IMwRefBuffer, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers1, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
+public partial interface IMwRefBufferTMT : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBuffer>, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers1, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
 {
 }
 
-public partial interface IMwRefBufferMP4 : IMwRefBuffer, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers1, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
+public partial interface IMwRefBufferMP4 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBuffer>, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers1, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
 {
 }
 
-public partial interface IMwRefBufferTM2020 : IMwRefBuffer, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers1, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
+public partial interface IMwRefBufferTM2020 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBuffer>, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers1, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMembers2
 {
 }
 

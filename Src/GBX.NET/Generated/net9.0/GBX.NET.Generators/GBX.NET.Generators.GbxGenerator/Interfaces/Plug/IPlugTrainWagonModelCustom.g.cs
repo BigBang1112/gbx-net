@@ -3,18 +3,22 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugTrainWagonModelCustom : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrainWagonModelCustom>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugTrainWagonModelCustomMembers1
 {
     float Accel { get; set; }
     float Mass { get; set; }
     float Speed { get; set; }
 }
-
-public partial interface IPlugTrainWagonModelCustomMP4 : IPlugTrainWagonModelCustom
+public partial interface IPlugTrainWagonModelCustom : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrainWagonModelCustom>, global::GBX.NET.Interfaces.Plug.IPlugTrainWagonModelCustomMembers1
 {
 }
 
-public partial interface IPlugTrainWagonModelCustomTM2020 : IPlugTrainWagonModelCustom
+public partial interface IPlugTrainWagonModelCustomMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrainWagonModelCustom>, global::GBX.NET.Interfaces.Plug.IPlugTrainWagonModelCustomMembers1
+{
+}
+
+public partial interface IPlugTrainWagonModelCustomTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrainWagonModelCustom>, global::GBX.NET.Interfaces.Plug.IPlugTrainWagonModelCustomMembers1
 {
 }
 

@@ -7,32 +7,29 @@ public class CScriptTraitsMetadataMethodGenerator : IIncrementalGenerator
 {
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
-        var metadata = context.CompilationProvider
-            .Select(static (compilation, token) =>
-            {
-                var metadataClass = compilation.GetTypeByMetadataName("GBX.NET.Engines.Script.CScriptTraitsMetadata");
-                if (metadataClass is null) return ImmutableList<IFieldSymbol>.Empty;
+        context.RegisterLibrarySource("CScriptTraitsMetadata.g.cs", static (compilation, token) =>
+        {
+            var metadataClass = compilation.GetTypeByMetadataName("GBX.NET.Engines.Script.CScriptTraitsMetadata");
+            if (metadataClass is null) return null;
 
-                var enumScriptType = metadataClass
-                    .GetMembers()
-                    .OfType<INamedTypeSymbol>()
-                    .FirstOrDefault(x => x.Name == "EScriptType");
-                if (enumScriptType is null) return ImmutableList<IFieldSymbol>.Empty;
+            var enumScriptType = metadataClass
+                .GetMembers()
+                .OfType<INamedTypeSymbol>()
+                .FirstOrDefault(x => x.Name == "EScriptType");
+            if (enumScriptType is null) return null;
 
-                var enumScriptTypeMembers = enumScriptType
-                   .GetMembers()
-                   .OfType<IFieldSymbol>()
-                   .ToImmutableList();
+            var enumScriptTypeMembers = enumScriptType
+               .GetMembers()
+               .OfType<IFieldSymbol>()
+               .ToImmutableList();
 
-                return enumScriptTypeMembers;
-            });
-
-        context.RegisterLibraryOutput(metadata, context.BuildersOnly(), GenerateSource);
+            return GenerateSource(enumScriptTypeMembers);
+        });
     }
 
-    public static void GenerateSource(SourceProductionContext context, ImmutableList<IFieldSymbol> enumScriptTypeMembers)
+    private static string? GenerateSource(ImmutableList<IFieldSymbol> enumScriptTypeMembers)
     {
-        if (enumScriptTypeMembers.IsEmpty) return;
+        if (enumScriptTypeMembers.IsEmpty) return null;
         var builder = new StringBuilder(@"using System.Diagnostics.CodeAnalysis;
 
 #nullable enable
@@ -251,7 +248,7 @@ public partial class CScriptTraitsMetadata
 
         builder.AppendLine("}");
 
-        context.AddSource($"CScriptTraitsMetadata.g.cs", builder.ToString());
+        return builder.ToString();
     }
 
     private static string? MapEnumToType(string fieldName) => fieldName switch

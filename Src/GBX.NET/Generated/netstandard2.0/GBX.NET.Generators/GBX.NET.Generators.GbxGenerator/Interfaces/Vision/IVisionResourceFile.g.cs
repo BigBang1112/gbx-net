@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Vision;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IVisionResourceFileMembers1 : global::GBX.NET.Interfaces.Vision.IVisionResourceFile
+public interface IVisionResourceFileMembers1
 {
     string? FolderShaderBench { get; set; }
     global::GBX.NET.Engines.Plug.CPlugModelShading.FidId[]? Resources { get; set; }
@@ -13,7 +13,7 @@ public partial interface IVisionResourceFile : IClassVersion<global::GBX.NET.Eng
 {
 }
 
-public partial interface IVisionResourceFileTMF : IVisionResourceFile
+public partial interface IVisionResourceFileTMF : IClassVersion<global::GBX.NET.Engines.Vision.CVisionResourceFile>
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? BitmapDeferredFaceNormalInC { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? BitmapDeferredZ { get; set; }
@@ -22,15 +22,15 @@ public partial interface IVisionResourceFileTMF : IVisionResourceFile
     global::GBX.NET.Engines.MwFoundations.CMwNod? ShaderDeferredShadowPssm { get; set; }
 }
 
-public partial interface IVisionResourceFileTMT : IVisionResourceFile, global::GBX.NET.Interfaces.Vision.IVisionResourceFileMembers1
+public partial interface IVisionResourceFileTMT : IClassVersion<global::GBX.NET.Engines.Vision.CVisionResourceFile>, global::GBX.NET.Interfaces.Vision.IVisionResourceFileMembers1
 {
 }
 
-public partial interface IVisionResourceFileMP4 : IVisionResourceFile, global::GBX.NET.Interfaces.Vision.IVisionResourceFileMembers1
+public partial interface IVisionResourceFileMP4 : IClassVersion<global::GBX.NET.Engines.Vision.CVisionResourceFile>, global::GBX.NET.Interfaces.Vision.IVisionResourceFileMembers1
 {
 }
 
-public partial interface IVisionResourceFileTM2020 : IVisionResourceFile, global::GBX.NET.Interfaces.Vision.IVisionResourceFileMembers1
+public partial interface IVisionResourceFileTM2020 : IClassVersion<global::GBX.NET.Engines.Vision.CVisionResourceFile>, global::GBX.NET.Interfaces.Vision.IVisionResourceFileMembers1
 {
 }
 

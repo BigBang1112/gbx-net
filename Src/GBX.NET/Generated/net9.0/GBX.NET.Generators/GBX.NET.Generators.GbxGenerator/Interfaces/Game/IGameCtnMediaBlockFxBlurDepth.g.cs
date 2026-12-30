@@ -3,47 +3,44 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockFxBlurDepth : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurDepth>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFx
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockFxBlurDepthMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurDepth.Key>? Keys { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockFxBlurDepthTMSX : IGameCtnMediaBlockFxBlurDepth, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMSX
+public partial interface IGameCtnMediaBlockFxBlurDepth : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurDepth>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFx, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurDepthMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurDepthTMNESWC : IGameCtnMediaBlockFxBlurDepth, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMNESWC
+public partial interface IGameCtnMediaBlockFxBlurDepthTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurDepth>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMSX, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurDepthMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurDepthTMU : IGameCtnMediaBlockFxBlurDepth, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMU
+public partial interface IGameCtnMediaBlockFxBlurDepthTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurDepth>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurDepthMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurDepthVSK5 : IGameCtnMediaBlockFxBlurDepth, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxVSK5
+public partial interface IGameCtnMediaBlockFxBlurDepthTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurDepth>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMU, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurDepthMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurDepthTMF : IGameCtnMediaBlockFxBlurDepth, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMF
+public partial interface IGameCtnMediaBlockFxBlurDepthVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurDepth>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurDepthMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurDepthTMT : IGameCtnMediaBlockFxBlurDepth, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMT
+public partial interface IGameCtnMediaBlockFxBlurDepthTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurDepth>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurDepthMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurDepthMP4 : IGameCtnMediaBlockFxBlurDepth, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxMP4
+public partial interface IGameCtnMediaBlockFxBlurDepthTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurDepth>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurDepthMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBlurDepthTM2020 : IGameCtnMediaBlockFxBlurDepth, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTM2020
+public partial interface IGameCtnMediaBlockFxBlurDepthMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurDepth>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurDepthMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockFxBlurDepthTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBlurDepth>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBlurDepthMembers1
 {
 }
 

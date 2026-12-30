@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameManialink3dMood : IClassVersion<global::GBX.NET.Engines.Game.CGameManialink3dMood>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameManialink3dMoodMembers1
 {
     Vec3 CloudsRgbMaxLinear { get; set; }
     Vec3 CloudsRgbMinLinear { get; set; }
@@ -23,16 +24,19 @@ public partial interface IGameManialink3dMood : IClassVersion<global::GBX.NET.En
     float LDir1_Intens { get; set; }
     Vec3 LDir1_LinearRgb { get; set; }
 }
-
-public partial interface IGameManialink3dMoodTMT : IGameManialink3dMood
+public partial interface IGameManialink3dMood : IClassVersion<global::GBX.NET.Engines.Game.CGameManialink3dMood>, global::GBX.NET.Interfaces.Game.IGameManialink3dMoodMembers1
 {
 }
 
-public partial interface IGameManialink3dMoodMP4 : IGameManialink3dMood
+public partial interface IGameManialink3dMoodTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameManialink3dMood>, global::GBX.NET.Interfaces.Game.IGameManialink3dMoodMembers1
 {
 }
 
-public partial interface IGameManialink3dMoodTM2020 : IGameManialink3dMood
+public partial interface IGameManialink3dMoodMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameManialink3dMood>, global::GBX.NET.Interfaces.Game.IGameManialink3dMoodMembers1
+{
+}
+
+public partial interface IGameManialink3dMoodTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameManialink3dMood>, global::GBX.NET.Interfaces.Game.IGameManialink3dMoodMembers1
 {
 }
 

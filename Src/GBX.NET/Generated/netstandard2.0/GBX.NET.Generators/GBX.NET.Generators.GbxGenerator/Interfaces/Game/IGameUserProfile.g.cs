@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameUserProfileMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameUserProfile where T0 : class
+public interface IGameUserProfileMembers1<T0> where T0 : class
 {
     uint CamName { get; set; }
     global::GBX.NET.Engines.Game.CGameUserProfile.ContextMapRecordForProfile[]? ContextMapRecordsForProfile { get; set; }
@@ -12,7 +12,8 @@ public interface IGameUserProfileMembers1<T0> : global::GBX.NET.Interfaces.Game.
     T0? InputBindingsConfig { get; set; }
     global::GBX.NET.Engines.Game.CGameUserProfile.Unknown[]? LegacyVehicleSettings { get; set; }
 }
-public partial interface IGameUserProfile : IClassVersion<global::GBX.NET.Engines.Game.CGameUserProfile>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameUserProfileMembers2
 {
     Vec3 BadgeColor { get; set; }
     float CenterSpringIntensity { get; set; }
@@ -32,16 +33,19 @@ public partial interface IGameUserProfile : IClassVersion<global::GBX.NET.Engine
     global::GBX.NET.Engines.Game.CGameUserProfile.Sticker[]? Stickers { get; set; }
     bool UseBadge { get; set; }
 }
-
-public partial interface IGameUserProfileTMT : IGameUserProfile, global::GBX.NET.Interfaces.Game.IGameUserProfileMembers1<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMT>
+public partial interface IGameUserProfile : IClassVersion<global::GBX.NET.Engines.Game.CGameUserProfile>, global::GBX.NET.Interfaces.Game.IGameUserProfileMembers2
 {
 }
 
-public partial interface IGameUserProfileMP4 : IGameUserProfile, global::GBX.NET.Interfaces.Game.IGameUserProfileMembers1<global::GBX.NET.Interfaces.Input.IInputBindingsConfigMP4>
+public partial interface IGameUserProfileTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameUserProfile>, global::GBX.NET.Interfaces.Game.IGameUserProfileMembers1<global::GBX.NET.Interfaces.Input.IInputBindingsConfigTMT>, global::GBX.NET.Interfaces.Game.IGameUserProfileMembers2
 {
 }
 
-public partial interface IGameUserProfileTM2020 : IGameUserProfile
+public partial interface IGameUserProfileMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameUserProfile>, global::GBX.NET.Interfaces.Game.IGameUserProfileMembers1<global::GBX.NET.Interfaces.Input.IInputBindingsConfigMP4>, global::GBX.NET.Interfaces.Game.IGameUserProfileMembers2
+{
+}
+
+public partial interface IGameUserProfileTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameUserProfile>, global::GBX.NET.Interfaces.Game.IGameUserProfileMembers2
 {
     uint AuthorMedalCount { get; set; }
     string[]? BlocksOfTheMonth_SeenBlocks { get; set; }

@@ -4,12 +4,12 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAppMembers1 : global::GBX.NET.Interfaces.Game.IGameCtnApp
+public interface IGameCtnAppMembers1
 {
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? AdditionalSkinsFids { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAppMembers2<T0> : global::GBX.NET.Interfaces.Game.IGameCtnApp where T0 : class
+public interface IGameCtnAppMembers2<T0> where T0 : class
 {
     T0? Campaign
     {
@@ -33,28 +33,28 @@ public interface IGameCtnAppMembers2<T0> : global::GBX.NET.Interfaces.Game.IGame
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAppMembers3 : global::GBX.NET.Interfaces.Game.IGameCtnApp
+public interface IGameCtnAppMembers3
 {
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? LegacyFileFids { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAppMembers4 : global::GBX.NET.Interfaces.Game.IGameCtnApp
+public interface IGameCtnAppMembers4
 {
     global::GBX.NET.Engines.Game.CGameResources? Resources { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAppMembers5 : global::GBX.NET.Interfaces.Game.IGameCtnApp
+public interface IGameCtnAppMembers5
 {
     string[]? BaseOfficialCampaignPaths { get; set; }
     string? BaseOfficialCampaignsFolder { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAppMembers6 : global::GBX.NET.Interfaces.Game.IGameCtnApp
+public interface IGameCtnAppMembers6
 {
     global::GBX.NET.Engines.Plug.CPlugFileText? NationsList { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAppMembers7<T0> : global::GBX.NET.Interfaces.Game.IGameCtnApp where T0 : class
+public interface IGameCtnAppMembers7<T0> where T0 : class
 {
     T0? DefaultCollectorVehicle
     {
@@ -63,7 +63,7 @@ public interface IGameCtnAppMembers7<T0> : global::GBX.NET.Interfaces.Game.IGame
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAppMembers8<T0> : global::GBX.NET.Interfaces.Game.IGameCtnApp where T0 : class
+public interface IGameCtnAppMembers8<T0> where T0 : class
 {
     IReadOnlyList<T0>? BaseOfficialCampaigns
     {
@@ -72,17 +72,17 @@ public interface IGameCtnAppMembers8<T0> : global::GBX.NET.Interfaces.Game.IGame
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAppMembers9 : global::GBX.NET.Interfaces.Game.IGameCtnApp
+public interface IGameCtnAppMembers9
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? Advertising { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAppMembers10 : global::GBX.NET.Interfaces.Game.IGameCtnApp
+public interface IGameCtnAppMembers10
 {
     string? VehicleCollectionId { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAppMembers11<T0> : global::GBX.NET.Interfaces.Game.IGameCtnApp where T0 : class
+public interface IGameCtnAppMembers11<T0> where T0 : class
 {
     T0? Resources
     {
@@ -91,64 +91,57 @@ public interface IGameCtnAppMembers11<T0> : global::GBX.NET.Interfaces.Game.IGam
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAppMembers12 : global::GBX.NET.Interfaces.Game.IGameCtnApp
+public interface IGameCtnAppMembers12
 {
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? AdditionalCollectorsFids { get; set; }
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? CollectionFids { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnAppMembers13 : global::GBX.NET.Interfaces.Game.IGameCtnApp
+public interface IGameCtnAppMembers13
 {
     bool MenuBackground_MustLoopIntro { get; set; }
 }
 public partial interface IGameCtnApp : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnApp>, global::GBX.NET.Interfaces.Game.IGameApp
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameCtnAppTM10 : IGameCtnApp, global::GBX.NET.Interfaces.Game.IGameAppTM10, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers2<global::GBX.NET.Interfaces.Game.IGameCtnCampaignTM10>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers3, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers4
+public partial interface IGameCtnAppTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnApp>, global::GBX.NET.Interfaces.Game.IGameAppTM10, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers2<global::GBX.NET.Interfaces.Game.IGameCtnCampaignTM10>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers3, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers4
 {
 }
 
-public partial interface IGameCtnAppTMPU : IGameCtnApp, global::GBX.NET.Interfaces.Game.IGameAppTMPU, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers2<global::GBX.NET.Interfaces.Game.IGameCtnCampaignTMPU>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers3, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers4
+public partial interface IGameCtnAppTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnApp>, global::GBX.NET.Interfaces.Game.IGameAppTMPU, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers2<global::GBX.NET.Interfaces.Game.IGameCtnCampaignTMPU>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers3, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers4
 {
 }
 
-public partial interface IGameCtnAppTMSX : IGameCtnApp, global::GBX.NET.Interfaces.Game.IGameAppTMSX, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers3, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers4, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers8<global::GBX.NET.Interfaces.Game.IGameCtnCampaignTMSX>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers9
+public partial interface IGameCtnAppTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnApp>, global::GBX.NET.Interfaces.Game.IGameAppTMSX, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers3, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers4, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers8<global::GBX.NET.Interfaces.Game.IGameCtnCampaignTMSX>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers9
 {
 }
 
-public partial interface IGameCtnAppTMNESWC : IGameCtnApp, global::GBX.NET.Interfaces.Game.IGameAppTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers4, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers6, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers7<global::GBX.NET.Interfaces.GameData.IGameItemModelTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers8<global::GBX.NET.Interfaces.Game.IGameCtnCampaignTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers9
+public partial interface IGameCtnAppTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnApp>, global::GBX.NET.Interfaces.Game.IGameAppTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers4, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers6, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers7<global::GBX.NET.Interfaces.GameData.IGameItemModelTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers8<global::GBX.NET.Interfaces.Game.IGameCtnCampaignTMNESWC>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers9
 {
 }
 
-public partial interface IGameCtnAppTMU : IGameCtnApp, global::GBX.NET.Interfaces.Game.IGameAppTMU, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers6, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers7<global::GBX.NET.Interfaces.GameData.IGameItemModelTMU>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers8<global::GBX.NET.Interfaces.Game.IGameCtnCampaignTMU>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers9, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers11<global::GBX.NET.Interfaces.Game.IGameResourcesTMU>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers12
+public partial interface IGameCtnAppTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnApp>, global::GBX.NET.Interfaces.Game.IGameAppTMU, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers6, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers7<global::GBX.NET.Interfaces.GameData.IGameItemModelTMU>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers8<global::GBX.NET.Interfaces.Game.IGameCtnCampaignTMU>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers9, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers11<global::GBX.NET.Interfaces.Game.IGameResourcesTMU>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers12
 {
 }
 
-public partial interface IGameCtnAppVSK5 : IGameCtnApp, global::GBX.NET.Interfaces.Game.IGameAppVSK5, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers4, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers7<global::GBX.NET.Interfaces.GameData.IGameItemModelVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers8<global::GBX.NET.Interfaces.Game.IGameCtnCampaignVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers9, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers12, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers13
+public partial interface IGameCtnAppVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnApp>, global::GBX.NET.Interfaces.Game.IGameAppVSK5, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers4, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers7<global::GBX.NET.Interfaces.GameData.IGameItemModelVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers8<global::GBX.NET.Interfaces.Game.IGameCtnCampaignVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers9, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers12, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers13
 {
 }
 
-public partial interface IGameCtnAppTMF : IGameCtnApp, global::GBX.NET.Interfaces.Game.IGameAppTMF, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers5, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers7<global::GBX.NET.Interfaces.GameData.IGameItemModelTMF>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers12
+public partial interface IGameCtnAppTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnApp>, global::GBX.NET.Interfaces.Game.IGameAppTMF, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers5, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers7<global::GBX.NET.Interfaces.GameData.IGameItemModelTMF>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers12
 {
 }
 
-public partial interface IGameCtnAppTMT : IGameCtnApp, global::GBX.NET.Interfaces.Game.IGameAppTMT, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers5, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers10, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers12
+public partial interface IGameCtnAppTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnApp>, global::GBX.NET.Interfaces.Game.IGameAppTMT, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers5, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers10, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers12
 {
 }
 
-public partial interface IGameCtnAppMP4 : IGameCtnApp, global::GBX.NET.Interfaces.Game.IGameAppMP4, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers1, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers5, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers9, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers10, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers11<global::GBX.NET.Interfaces.Game.IGameResourcesMP4>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers12, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers13
+public partial interface IGameCtnAppMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnApp>, global::GBX.NET.Interfaces.Game.IGameAppMP4, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers1, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers5, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers9, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers10, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers11<global::GBX.NET.Interfaces.Game.IGameResourcesMP4>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers12, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers13
 {
 }
 
-public partial interface IGameCtnAppTM2020 : IGameCtnApp, global::GBX.NET.Interfaces.Game.IGameAppTM2020, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers1, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers5, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers9, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers10, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers11<global::GBX.NET.Interfaces.Game.IGameResourcesTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers12, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers13
+public partial interface IGameCtnAppTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnApp>, global::GBX.NET.Interfaces.Game.IGameAppTM2020, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers1, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers5, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers9, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers10, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers11<global::GBX.NET.Interfaces.Game.IGameResourcesTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers12, global::GBX.NET.Interfaces.Game.IGameCtnAppMembers13
 {
 }
 

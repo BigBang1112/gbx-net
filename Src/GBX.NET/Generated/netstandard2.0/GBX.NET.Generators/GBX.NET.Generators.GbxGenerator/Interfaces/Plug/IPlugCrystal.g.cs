@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugCrystalMembers1 : global::GBX.NET.Interfaces.Plug.IPlugCrystal
+public interface IPlugCrystalMembers1
 {
     byte[]? EditorData { get; set; }
     int EditorDataFlags { get; set; }
@@ -12,64 +12,61 @@ public interface IPlugCrystalMembers1 : global::GBX.NET.Interfaces.Plug.IPlugCry
     float[]? SmoothingGroups { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugCrystalMembers2 : global::GBX.NET.Interfaces.Plug.IPlugCrystal
+public interface IPlugCrystalMembers2
 {
     int GenerateMode { get; set; }
     float SpriteSize { get; set; }
 }
-public partial interface IPlugCrystal : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCrystal>, global::GBX.NET.Interfaces.Plug.IPlugTreeGenerator
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugCrystalMembers3
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     List<global::GBX.NET.Engines.Plug.CPlugCrystal.Material> Materials { get; set; }
 }
-
-public partial interface IPlugCrystalTM10 : IPlugCrystal, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2
+public partial interface IPlugCrystal : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCrystal>, global::GBX.NET.Interfaces.Plug.IPlugTreeGenerator, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers3
 {
 }
 
-public partial interface IPlugCrystalTMPU : IPlugCrystal, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2
+public partial interface IPlugCrystalTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCrystal>, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers3
 {
 }
 
-public partial interface IPlugCrystalTMSX : IPlugCrystal, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMSX, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2
+public partial interface IPlugCrystalTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCrystal>, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers3
 {
 }
 
-public partial interface IPlugCrystalTMNESWC : IPlugCrystal, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2
+public partial interface IPlugCrystalTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCrystal>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMSX, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers3
 {
 }
 
-public partial interface IPlugCrystalTMU : IPlugCrystal, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMU, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2
+public partial interface IPlugCrystalTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCrystal>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers3
 {
 }
 
-public partial interface IPlugCrystalVSK5 : IPlugCrystal, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorVSK5, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2
+public partial interface IPlugCrystalTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCrystal>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMU, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers3
 {
 }
 
-public partial interface IPlugCrystalTMF : IPlugCrystal, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMF, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2
+public partial interface IPlugCrystalVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCrystal>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorVSK5, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers3
 {
 }
 
-public partial interface IPlugCrystalMP3 : IPlugCrystal, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMP3
+public partial interface IPlugCrystalTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCrystal>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMF, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers2, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers3
 {
 }
 
-public partial interface IPlugCrystalTMT : IPlugCrystal, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMT
+public partial interface IPlugCrystalMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCrystal>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMP3, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers3
 {
 }
 
-public partial interface IPlugCrystalMP4 : IPlugCrystal, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMP4, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers1
+public partial interface IPlugCrystalTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCrystal>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMT, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers3
 {
 }
 
-public partial interface IPlugCrystalTM2020 : IPlugCrystal, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTM2020, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers1
+public partial interface IPlugCrystalMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCrystal>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMP4, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers1, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers3
+{
+}
+
+public partial interface IPlugCrystalTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCrystal>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTM2020, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers1, global::GBX.NET.Interfaces.Plug.IPlugCrystalMembers3
 {
 }
 

@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugAnimLocSimple : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimLocSimple>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugAnimLocSimpleMembers1
 {
     int AnimationVersion { get; set; }
     int Axis { get; set; }
@@ -15,20 +16,23 @@ public partial interface IPlugAnimLocSimple : IClassVersion<global::GBX.NET.Engi
     int TransPeriodMax { get; set; }
     float TransY { get; set; }
 }
-
-public partial interface IPlugAnimLocSimpleMP3 : IPlugAnimLocSimple
+public partial interface IPlugAnimLocSimple : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimLocSimple>, global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimpleMembers1
 {
 }
 
-public partial interface IPlugAnimLocSimpleTMT : IPlugAnimLocSimple
+public partial interface IPlugAnimLocSimpleMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimLocSimple>, global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimpleMembers1
 {
 }
 
-public partial interface IPlugAnimLocSimpleMP4 : IPlugAnimLocSimple
+public partial interface IPlugAnimLocSimpleTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimLocSimple>, global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimpleMembers1
 {
 }
 
-public partial interface IPlugAnimLocSimpleTM2020 : IPlugAnimLocSimple
+public partial interface IPlugAnimLocSimpleMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimLocSimple>, global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimpleMembers1
+{
+}
+
+public partial interface IPlugAnimLocSimpleTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimLocSimple>, global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimpleMembers1
 {
 }
 

@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneFxDepthOfFieldMembers1 : global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfField
+public interface ISceneFxDepthOfFieldMembers1
 {
     float BlurAmp { get; set; }
     float BlurRatio { get; set; }
@@ -20,63 +20,56 @@ public interface ISceneFxDepthOfFieldMembers1 : global::GBX.NET.Interfaces.Scene
     int TexSizeN { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneFxDepthOfFieldMembers2 : global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfField
+public interface ISceneFxDepthOfFieldMembers2
 {
     float FocusRange { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneFxDepthOfFieldMembers3 : global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfField
+public interface ISceneFxDepthOfFieldMembers3
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? FidMrtDOF_BlurAtDepth { get; set; }
 }
 public partial interface ISceneFxDepthOfField : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDepthOfField>, global::GBX.NET.Interfaces.Scene.ISceneFxCompo
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ISceneFxDepthOfFieldTM10 : ISceneFxDepthOfField, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1
+public partial interface ISceneFxDepthOfFieldTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDepthOfField>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1
 {
 }
 
-public partial interface ISceneFxDepthOfFieldTMPU : ISceneFxDepthOfField, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1
+public partial interface ISceneFxDepthOfFieldTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDepthOfField>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1
 {
 }
 
-public partial interface ISceneFxDepthOfFieldTMSX : ISceneFxDepthOfField, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers2, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
+public partial interface ISceneFxDepthOfFieldTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDepthOfField>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers2, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
 {
 }
 
-public partial interface ISceneFxDepthOfFieldTMNESWC : ISceneFxDepthOfField, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMNESWC, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers2, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
+public partial interface ISceneFxDepthOfFieldTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDepthOfField>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMNESWC, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers2, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
 {
 }
 
-public partial interface ISceneFxDepthOfFieldTMU : ISceneFxDepthOfField, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMU, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers2, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
+public partial interface ISceneFxDepthOfFieldTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDepthOfField>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMU, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers2, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
 {
 }
 
-public partial interface ISceneFxDepthOfFieldVSK5 : ISceneFxDepthOfField, global::GBX.NET.Interfaces.Scene.ISceneFxCompoVSK5, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers2, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
+public partial interface ISceneFxDepthOfFieldVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDepthOfField>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoVSK5, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers2, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
 {
 }
 
-public partial interface ISceneFxDepthOfFieldTMF : ISceneFxDepthOfField, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers2, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
+public partial interface ISceneFxDepthOfFieldTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDepthOfField>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers1, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers2, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
 {
 }
 
-public partial interface ISceneFxDepthOfFieldTMT : ISceneFxDepthOfField, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
+public partial interface ISceneFxDepthOfFieldTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDepthOfField>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
 {
 }
 
-public partial interface ISceneFxDepthOfFieldMP4 : ISceneFxDepthOfField, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
+public partial interface ISceneFxDepthOfFieldMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDepthOfField>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
 {
 }
 
-public partial interface ISceneFxDepthOfFieldTM2020 : ISceneFxDepthOfField, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM2020, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
+public partial interface ISceneFxDepthOfFieldTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDepthOfField>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM2020, global::GBX.NET.Interfaces.Scene.ISceneFxDepthOfFieldMembers3
 {
 }
 

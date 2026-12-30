@@ -3,18 +3,22 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugVehiclePhyModelCustom : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehiclePhyModelCustom>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehiclePhyModelCustomMembers1
 {
     float AccelCoef { get; set; }
     float ControlCoef { get; set; }
     float GravityCoef { get; set; }
 }
-
-public partial interface IPlugVehiclePhyModelCustomMP4 : IPlugVehiclePhyModelCustom
+public partial interface IPlugVehiclePhyModelCustom : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehiclePhyModelCustom>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyModelCustomMembers1
 {
 }
 
-public partial interface IPlugVehiclePhyModelCustomTM2020 : IPlugVehiclePhyModelCustom
+public partial interface IPlugVehiclePhyModelCustomMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehiclePhyModelCustom>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyModelCustomMembers1
+{
+}
+
+public partial interface IPlugVehiclePhyModelCustomTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehiclePhyModelCustom>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyModelCustomMembers1
 {
 }
 

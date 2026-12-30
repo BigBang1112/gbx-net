@@ -3,15 +3,9 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugCloudsParam : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCloudsParam>, global::GBX.NET.Interfaces.Function.IFunc
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugCloudsParamMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     float BottomFarZ { get; set; }
     float BottomNearZ { get; set; }
     global::GBX.NET.Engines.Plug.CPlugCloudsParam.EHeightCenter HeightCenter { get; set; }
@@ -21,20 +15,23 @@ public partial interface IPlugCloudsParam : IClassVersion<global::GBX.NET.Engine
     Vec2[]? Points { get; set; }
     float SpeedScale { get; set; }
 }
-
-public partial interface IPlugCloudsParamMP3 : IPlugCloudsParam, global::GBX.NET.Interfaces.Function.IFuncMP3
+public partial interface IPlugCloudsParam : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCloudsParam>, global::GBX.NET.Interfaces.Function.IFunc, global::GBX.NET.Interfaces.Plug.IPlugCloudsParamMembers1
 {
 }
 
-public partial interface IPlugCloudsParamTMT : IPlugCloudsParam, global::GBX.NET.Interfaces.Function.IFuncTMT
+public partial interface IPlugCloudsParamMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCloudsParam>, global::GBX.NET.Interfaces.Function.IFuncMP3, global::GBX.NET.Interfaces.Plug.IPlugCloudsParamMembers1
 {
 }
 
-public partial interface IPlugCloudsParamMP4 : IPlugCloudsParam, global::GBX.NET.Interfaces.Function.IFuncMP4
+public partial interface IPlugCloudsParamTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCloudsParam>, global::GBX.NET.Interfaces.Function.IFuncTMT, global::GBX.NET.Interfaces.Plug.IPlugCloudsParamMembers1
 {
 }
 
-public partial interface IPlugCloudsParamTM2020 : IPlugCloudsParam, global::GBX.NET.Interfaces.Function.IFuncTM2020
+public partial interface IPlugCloudsParamMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCloudsParam>, global::GBX.NET.Interfaces.Function.IFuncMP4, global::GBX.NET.Interfaces.Plug.IPlugCloudsParamMembers1
+{
+}
+
+public partial interface IPlugCloudsParamTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCloudsParam>, global::GBX.NET.Interfaces.Function.IFuncTM2020, global::GBX.NET.Interfaces.Plug.IPlugCloudsParamMembers1
 {
 }
 

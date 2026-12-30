@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneFxMembers1 : global::GBX.NET.Interfaces.Scene.ISceneFx
+public interface ISceneFxMembers1
 {
     bool WantPreLoad { get; set; }
 }
@@ -12,43 +12,43 @@ public partial interface ISceneFx : IClassVersion<global::GBX.NET.Engines.Scene.
 {
 }
 
-public partial interface ISceneFxTM10 : ISceneFx
+public partial interface ISceneFxTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFx>
 {
 }
 
-public partial interface ISceneFxTMPU : ISceneFx
+public partial interface ISceneFxTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFx>
 {
 }
 
-public partial interface ISceneFxTMSX : ISceneFx
+public partial interface ISceneFxTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFx>
 {
 }
 
-public partial interface ISceneFxTMNESWC : ISceneFx
+public partial interface ISceneFxTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFx>
 {
 }
 
-public partial interface ISceneFxTMU : ISceneFx
+public partial interface ISceneFxTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFx>
 {
 }
 
-public partial interface ISceneFxVSK5 : ISceneFx
+public partial interface ISceneFxVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFx>
 {
 }
 
-public partial interface ISceneFxTMF : ISceneFx, global::GBX.NET.Interfaces.Scene.ISceneFxMembers1
+public partial interface ISceneFxTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFx>, global::GBX.NET.Interfaces.Scene.ISceneFxMembers1
 {
 }
 
-public partial interface ISceneFxTMT : ISceneFx, global::GBX.NET.Interfaces.Scene.ISceneFxMembers1
+public partial interface ISceneFxTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFx>, global::GBX.NET.Interfaces.Scene.ISceneFxMembers1
 {
 }
 
-public partial interface ISceneFxMP4 : ISceneFx, global::GBX.NET.Interfaces.Scene.ISceneFxMembers1
+public partial interface ISceneFxMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFx>, global::GBX.NET.Interfaces.Scene.ISceneFxMembers1
 {
 }
 
-public partial interface ISceneFxTM2020 : ISceneFx
+public partial interface ISceneFxTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFx>
 {
 }
 

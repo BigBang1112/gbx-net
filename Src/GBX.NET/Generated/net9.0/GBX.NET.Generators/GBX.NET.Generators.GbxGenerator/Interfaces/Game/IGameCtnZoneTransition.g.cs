@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnZoneTransitionMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameCtnZoneTransition where T0 : class
+public interface IGameCtnZoneTransitionMembers1<T0> where T0 : class
 {
     T0? BlockInfoTransition
     {
@@ -23,56 +23,49 @@ public interface IGameCtnZoneTransitionMembers1<T0> : global::GBX.NET.Interfaces
 }
 public partial interface IGameCtnZoneTransition : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneTransition>, global::GBX.NET.Interfaces.Game.IGameCtnZone
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameCtnZoneTransitionTM10 : IGameCtnZoneTransition, global::GBX.NET.Interfaces.Game.IGameCtnZoneTM10
+public partial interface IGameCtnZoneTransitionTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneTransition>, global::GBX.NET.Interfaces.Game.IGameCtnZoneTM10
 {
 }
 
-public partial interface IGameCtnZoneTransitionTMPU : IGameCtnZoneTransition, global::GBX.NET.Interfaces.Game.IGameCtnZoneTMPU
+public partial interface IGameCtnZoneTransitionTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneTransition>, global::GBX.NET.Interfaces.Game.IGameCtnZoneTMPU
 {
 }
 
-public partial interface IGameCtnZoneTransitionTMSX : IGameCtnZoneTransition, global::GBX.NET.Interfaces.Game.IGameCtnZoneTMSX
+public partial interface IGameCtnZoneTransitionTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneTransition>, global::GBX.NET.Interfaces.Game.IGameCtnZoneTMSX
 {
 }
 
-public partial interface IGameCtnZoneTransitionTMNESWC : IGameCtnZoneTransition, global::GBX.NET.Interfaces.Game.IGameCtnZoneTMNESWC
+public partial interface IGameCtnZoneTransitionTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneTransition>, global::GBX.NET.Interfaces.Game.IGameCtnZoneTMNESWC
 {
 }
 
-public partial interface IGameCtnZoneTransitionTMU : IGameCtnZoneTransition, global::GBX.NET.Interfaces.Game.IGameCtnZoneTMU
+public partial interface IGameCtnZoneTransitionTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneTransition>, global::GBX.NET.Interfaces.Game.IGameCtnZoneTMU
 {
 }
 
-public partial interface IGameCtnZoneTransitionVSK5 : IGameCtnZoneTransition, global::GBX.NET.Interfaces.Game.IGameCtnZoneVSK5
+public partial interface IGameCtnZoneTransitionVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneTransition>, global::GBX.NET.Interfaces.Game.IGameCtnZoneVSK5
 {
 }
 
-public partial interface IGameCtnZoneTransitionTMF : IGameCtnZoneTransition, global::GBX.NET.Interfaces.Game.IGameCtnZoneTMF
+public partial interface IGameCtnZoneTransitionTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneTransition>, global::GBX.NET.Interfaces.Game.IGameCtnZoneTMF
 {
 }
 
-public partial interface IGameCtnZoneTransitionMP3 : IGameCtnZoneTransition, global::GBX.NET.Interfaces.Game.IGameCtnZoneMP3, global::GBX.NET.Interfaces.Game.IGameCtnZoneTransitionMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTransitionMP3>
+public partial interface IGameCtnZoneTransitionMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneTransition>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMP3, global::GBX.NET.Interfaces.Game.IGameCtnZoneTransitionMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTransitionMP3>
 {
 }
 
-public partial interface IGameCtnZoneTransitionTMT : IGameCtnZoneTransition, global::GBX.NET.Interfaces.Game.IGameCtnZoneTMT, global::GBX.NET.Interfaces.Game.IGameCtnZoneTransitionMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTransitionTMT>
+public partial interface IGameCtnZoneTransitionTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneTransition>, global::GBX.NET.Interfaces.Game.IGameCtnZoneTMT, global::GBX.NET.Interfaces.Game.IGameCtnZoneTransitionMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTransitionTMT>
 {
 }
 
-public partial interface IGameCtnZoneTransitionMP4 : IGameCtnZoneTransition, global::GBX.NET.Interfaces.Game.IGameCtnZoneMP4, global::GBX.NET.Interfaces.Game.IGameCtnZoneTransitionMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTransitionMP4>
+public partial interface IGameCtnZoneTransitionMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneTransition>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMP4, global::GBX.NET.Interfaces.Game.IGameCtnZoneTransitionMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTransitionMP4>
 {
 }
 
-public partial interface IGameCtnZoneTransitionTM2020 : IGameCtnZoneTransition, global::GBX.NET.Interfaces.Game.IGameCtnZoneTM2020, global::GBX.NET.Interfaces.Game.IGameCtnZoneTransitionMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTransitionTM2020>
+public partial interface IGameCtnZoneTransitionTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZoneTransition>, global::GBX.NET.Interfaces.Game.IGameCtnZoneTM2020, global::GBX.NET.Interfaces.Game.IGameCtnZoneTransitionMembers1<global::GBX.NET.Interfaces.Game.IGameCtnBlockInfoTransitionTM2020>
 {
 }
 

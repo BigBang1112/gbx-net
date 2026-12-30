@@ -3,47 +3,44 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockCameraEffectShake : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectShake>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffect
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockCameraEffectShakeMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectShake.Key>? Keys { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockCameraEffectShakeTMSX : IGameCtnMediaBlockCameraEffectShake, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMSX
+public partial interface IGameCtnMediaBlockCameraEffectShake : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectShake>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffect, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectShakeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraEffectShakeTMNESWC : IGameCtnMediaBlockCameraEffectShake, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMNESWC
+public partial interface IGameCtnMediaBlockCameraEffectShakeTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectShake>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMSX, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectShakeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraEffectShakeTMU : IGameCtnMediaBlockCameraEffectShake, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMU
+public partial interface IGameCtnMediaBlockCameraEffectShakeTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectShake>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectShakeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraEffectShakeVSK5 : IGameCtnMediaBlockCameraEffectShake, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectVSK5
+public partial interface IGameCtnMediaBlockCameraEffectShakeTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectShake>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMU, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectShakeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraEffectShakeTMF : IGameCtnMediaBlockCameraEffectShake, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMF
+public partial interface IGameCtnMediaBlockCameraEffectShakeVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectShake>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectShakeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraEffectShakeTMT : IGameCtnMediaBlockCameraEffectShake, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMT
+public partial interface IGameCtnMediaBlockCameraEffectShakeTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectShake>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectShakeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraEffectShakeMP4 : IGameCtnMediaBlockCameraEffectShake, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectMP4
+public partial interface IGameCtnMediaBlockCameraEffectShakeTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectShake>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectShakeMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraEffectShakeTM2020 : IGameCtnMediaBlockCameraEffectShake, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTM2020
+public partial interface IGameCtnMediaBlockCameraEffectShakeMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectShake>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectShakeMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockCameraEffectShakeTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraEffectShake>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraEffectShakeMembers1
 {
 }
 

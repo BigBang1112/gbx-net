@@ -3,25 +3,29 @@
 
 namespace GBX.NET.Interfaces.GameData;
 
-public partial interface IGameArmorModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameArmorModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameArmorModelMembers1
 {
     int ArmorMax { get; set; }
     int ReplenishDelayAfterDamage { get; set; }
 }
-
-public partial interface IGameArmorModelMP3 : IGameArmorModel
+public partial interface IGameArmorModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameArmorModel>, global::GBX.NET.Interfaces.GameData.IGameArmorModelMembers1
 {
 }
 
-public partial interface IGameArmorModelTMT : IGameArmorModel
+public partial interface IGameArmorModelMP3 : IClassVersion<global::GBX.NET.Engines.GameData.CGameArmorModel>, global::GBX.NET.Interfaces.GameData.IGameArmorModelMembers1
 {
 }
 
-public partial interface IGameArmorModelMP4 : IGameArmorModel
+public partial interface IGameArmorModelTMT : IClassVersion<global::GBX.NET.Engines.GameData.CGameArmorModel>, global::GBX.NET.Interfaces.GameData.IGameArmorModelMembers1
 {
 }
 
-public partial interface IGameArmorModelTM2020 : IGameArmorModel
+public partial interface IGameArmorModelMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameArmorModel>, global::GBX.NET.Interfaces.GameData.IGameArmorModelMembers1
+{
+}
+
+public partial interface IGameArmorModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameArmorModel>, global::GBX.NET.Interfaces.GameData.IGameArmorModelMembers1
 {
 }
 

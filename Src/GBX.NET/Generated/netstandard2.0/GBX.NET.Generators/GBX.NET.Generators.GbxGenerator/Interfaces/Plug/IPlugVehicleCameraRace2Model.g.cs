@@ -3,15 +3,9 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugVehicleCameraRace2Model : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRace2Model>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModel
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehicleCameraRace2ModelMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     float DefaultFov { get; set; }
     float DeltaDistDamperKa { get; set; }
     float DeltaDistDamperKi { get; set; }
@@ -81,20 +75,23 @@ public partial interface IPlugVehicleCameraRace2Model : IClassVersion<global::GB
     int StateFlyingPlaneDistTimeUp { get; set; }
     PlugCurve? YawFromSpeed { get; set; }
 }
-
-public partial interface IPlugVehicleCameraRace2ModelMP3 : IPlugVehicleCameraRace2Model
+public partial interface IPlugVehicleCameraRace2Model : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRace2Model>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModel, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace2ModelMembers1
 {
 }
 
-public partial interface IPlugVehicleCameraRace2ModelTMT : IPlugVehicleCameraRace2Model, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTMT
+public partial interface IPlugVehicleCameraRace2ModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRace2Model>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace2ModelMembers1
 {
 }
 
-public partial interface IPlugVehicleCameraRace2ModelMP4 : IPlugVehicleCameraRace2Model, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMP4
+public partial interface IPlugVehicleCameraRace2ModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRace2Model>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTMT, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace2ModelMembers1
 {
 }
 
-public partial interface IPlugVehicleCameraRace2ModelTM2020 : IPlugVehicleCameraRace2Model, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTM2020
+public partial interface IPlugVehicleCameraRace2ModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRace2Model>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace2ModelMembers1
+{
+}
+
+public partial interface IPlugVehicleCameraRace2ModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCameraRace2Model>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleCameraRace2ModelMembers1
 {
 }
 

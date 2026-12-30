@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Control;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlGridMembers1<T0> : global::GBX.NET.Interfaces.Control.IControlGrid where T0 : class
+public interface IControlGridMembers1<T0> where T0 : class
 {
     float ForceColumnsUniformWidth { get; set; }
     float[]? ForceColumnsWidths { get; set; }
@@ -12,18 +12,18 @@ public interface IControlGridMembers1<T0> : global::GBX.NET.Interfaces.Control.I
     T0? MainLayout { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlGridMembers2 : global::GBX.NET.Interfaces.Control.IControlGrid
+public interface IControlGridMembers2
 {
     float HorizontalSkewOffset { get; set; }
     float VerticalSkewOffset { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlGridMembers3 : global::GBX.NET.Interfaces.Control.IControlGrid
+public interface IControlGridMembers3
 {
     bool PackEmptyRows { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlGridMembers4 : global::GBX.NET.Interfaces.Control.IControlGrid
+public interface IControlGridMembers4
 {
     bool PagedGrid_Enable { get; set; }
     int PagedGrid_FastPageStep { get; set; }
@@ -31,111 +31,49 @@ public interface IControlGridMembers4 : global::GBX.NET.Interfaces.Control.ICont
 }
 public partial interface IControlGrid : IClassVersion<global::GBX.NET.Engines.Control.CControlGrid>, global::GBX.NET.Interfaces.Control.IControlContainer
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IControlGridTM10 : IControlGrid, global::GBX.NET.Interfaces.Control.IControlContainerTM10, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTM10>
+public partial interface IControlGridTM10 : IClassVersion<global::GBX.NET.Engines.Control.CControlGrid>, global::GBX.NET.Interfaces.Control.IControlContainerTM10, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTM10>
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTM10? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM10? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM10? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM10? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>? ObjectLink { get; set; }
 }
 
-public partial interface IControlGridTMPU : IControlGrid, global::GBX.NET.Interfaces.Control.IControlContainerTMPU, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTMPU>
+public partial interface IControlGridTMPU : IClassVersion<global::GBX.NET.Engines.Control.CControlGrid>, global::GBX.NET.Interfaces.Control.IControlContainerTMPU, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTMPU>
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMPU? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMPU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMPU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMPU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>? ObjectLink { get; set; }
 }
 
-public partial interface IControlGridTMSX : IControlGrid, global::GBX.NET.Interfaces.Control.IControlContainerTMSX, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTMSX>, global::GBX.NET.Interfaces.Control.IControlGridMembers3
+public partial interface IControlGridTMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlGrid>, global::GBX.NET.Interfaces.Control.IControlContainerTMSX, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTMSX>, global::GBX.NET.Interfaces.Control.IControlGridMembers3
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMSX? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMSX? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMSX? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMSX? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>? ObjectLink { get; set; }
 }
 
-public partial interface IControlGridTMNESWC : IControlGrid, global::GBX.NET.Interfaces.Control.IControlContainerTMNESWC, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC>, global::GBX.NET.Interfaces.Control.IControlGridMembers3
+public partial interface IControlGridTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlGrid>, global::GBX.NET.Interfaces.Control.IControlContainerTMNESWC, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC>, global::GBX.NET.Interfaces.Control.IControlGridMembers3
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMNESWC? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>? ObjectLink { get; set; }
 }
 
-public partial interface IControlGridTMU : IControlGrid, global::GBX.NET.Interfaces.Control.IControlContainerTMU, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTMU>, global::GBX.NET.Interfaces.Control.IControlGridMembers3
+public partial interface IControlGridTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlGrid>, global::GBX.NET.Interfaces.Control.IControlContainerTMU, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTMU>, global::GBX.NET.Interfaces.Control.IControlGridMembers3
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMU? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>? ObjectLink { get; set; }
 }
 
-public partial interface IControlGridVSK5 : IControlGrid, global::GBX.NET.Interfaces.Control.IControlContainerVSK5, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutVSK5>, global::GBX.NET.Interfaces.Control.IControlGridMembers3
+public partial interface IControlGridVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlGrid>, global::GBX.NET.Interfaces.Control.IControlContainerVSK5, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutVSK5>, global::GBX.NET.Interfaces.Control.IControlGridMembers3
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainVSK5? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutVSK5? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleVSK5? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionVSK5? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>? ObjectLink { get; set; }
 }
 
-public partial interface IControlGridTMF : IControlGrid, global::GBX.NET.Interfaces.Control.IControlContainerTMF, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTMF>, global::GBX.NET.Interfaces.Control.IControlGridMembers2, global::GBX.NET.Interfaces.Control.IControlGridMembers3
+public partial interface IControlGridTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlGrid>, global::GBX.NET.Interfaces.Control.IControlContainerTMF, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTMF>, global::GBX.NET.Interfaces.Control.IControlGridMembers2, global::GBX.NET.Interfaces.Control.IControlGridMembers3
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMF? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMF? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMF? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMF? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>? ObjectLink { get; set; }
 }
 
-public partial interface IControlGridMP3 : IControlGrid, global::GBX.NET.Interfaces.Control.IControlContainerMP3
+public partial interface IControlGridMP3 : IClassVersion<global::GBX.NET.Engines.Control.CControlGrid>, global::GBX.NET.Interfaces.Control.IControlContainerMP3
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Engines.Control.CControlLayout? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP3? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP3? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>? ObjectLink { get; set; }
 }
 
-public partial interface IControlGridTMT : IControlGrid, global::GBX.NET.Interfaces.Control.IControlContainerTMT, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTMT>, global::GBX.NET.Interfaces.Control.IControlGridMembers2, global::GBX.NET.Interfaces.Control.IControlGridMembers3, global::GBX.NET.Interfaces.Control.IControlGridMembers4
+public partial interface IControlGridTMT : IClassVersion<global::GBX.NET.Engines.Control.CControlGrid>, global::GBX.NET.Interfaces.Control.IControlContainerTMT, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTMT>, global::GBX.NET.Interfaces.Control.IControlGridMembers2, global::GBX.NET.Interfaces.Control.IControlGridMembers3, global::GBX.NET.Interfaces.Control.IControlGridMembers4
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMT? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMT? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMT? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>? ObjectLink { get; set; }
 }
 
-public partial interface IControlGridMP4 : IControlGrid, global::GBX.NET.Interfaces.Control.IControlContainerMP4, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutMP4>, global::GBX.NET.Interfaces.Control.IControlGridMembers2, global::GBX.NET.Interfaces.Control.IControlGridMembers3, global::GBX.NET.Interfaces.Control.IControlGridMembers4
+public partial interface IControlGridMP4 : IClassVersion<global::GBX.NET.Engines.Control.CControlGrid>, global::GBX.NET.Interfaces.Control.IControlContainerMP4, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutMP4>, global::GBX.NET.Interfaces.Control.IControlGridMembers2, global::GBX.NET.Interfaces.Control.IControlGridMembers3, global::GBX.NET.Interfaces.Control.IControlGridMembers4
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutMP4? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP4? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP4? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>? ObjectLink { get; set; }
 }
 
-public partial interface IControlGridTM2020 : IControlGrid, global::GBX.NET.Interfaces.Control.IControlContainerTM2020, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTM2020>, global::GBX.NET.Interfaces.Control.IControlGridMembers2, global::GBX.NET.Interfaces.Control.IControlGridMembers3, global::GBX.NET.Interfaces.Control.IControlGridMembers4
+public partial interface IControlGridTM2020 : IClassVersion<global::GBX.NET.Engines.Control.CControlGrid>, global::GBX.NET.Interfaces.Control.IControlContainerTM2020, global::GBX.NET.Interfaces.Control.IControlGridMembers1<global::GBX.NET.Interfaces.Control.IControlLayoutTM2020>, global::GBX.NET.Interfaces.Control.IControlGridMembers2, global::GBX.NET.Interfaces.Control.IControlGridMembers3, global::GBX.NET.Interfaces.Control.IControlGridMembers4
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM2020? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM2020? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM2020? Motion { get; set; }
-    new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>? ObjectLink { get; set; }
 }
 

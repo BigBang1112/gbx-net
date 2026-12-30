@@ -3,18 +3,22 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugVehicleVisStyleRandomGroup : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyleRandomGroup>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehicleVisStyleRandomGroupMembers1
 {
     string? MatchName { get; set; }
     string? Name { get; set; }
     global::GBX.NET.Engines.Plug.CPlugVehicleVisStyleRandomGroup.SPlugVehicleVisStyle[]? Styles { get; set; }
 }
-
-public partial interface IPlugVehicleVisStyleRandomGroupMP4 : IPlugVehicleVisStyleRandomGroup
+public partial interface IPlugVehicleVisStyleRandomGroup : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyleRandomGroup>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStyleRandomGroupMembers1
 {
 }
 
-public partial interface IPlugVehicleVisStyleRandomGroupTM2020 : IPlugVehicleVisStyleRandomGroup
+public partial interface IPlugVehicleVisStyleRandomGroupMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyleRandomGroup>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStyleRandomGroupMembers1
+{
+}
+
+public partial interface IPlugVehicleVisStyleRandomGroupTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisStyleRandomGroup>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisStyleRandomGroupMembers1
 {
     float GroupProba { get; set; }
 }

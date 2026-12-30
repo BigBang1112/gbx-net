@@ -3,48 +3,45 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockTrails : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTrails>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockTrailsMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     TimeSingle End { get; set; }
     TimeSingle Start { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockTrailsTMSX : IGameCtnMediaBlockTrails, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMSX
+public partial interface IGameCtnMediaBlockTrails : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTrails>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrailsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTrailsTMNESWC : IGameCtnMediaBlockTrails, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMNESWC
+public partial interface IGameCtnMediaBlockTrailsTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTrails>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMSX, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrailsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTrailsTMU : IGameCtnMediaBlockTrails, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMU
+public partial interface IGameCtnMediaBlockTrailsTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTrails>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrailsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTrailsVSK5 : IGameCtnMediaBlockTrails, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockVSK5
+public partial interface IGameCtnMediaBlockTrailsTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTrails>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMU, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrailsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTrailsTMF : IGameCtnMediaBlockTrails, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF
+public partial interface IGameCtnMediaBlockTrailsVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTrails>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrailsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTrailsTMT : IGameCtnMediaBlockTrails, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT
+public partial interface IGameCtnMediaBlockTrailsTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTrails>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrailsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTrailsMP4 : IGameCtnMediaBlockTrails, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4
+public partial interface IGameCtnMediaBlockTrailsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTrails>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrailsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockTrailsTM2020 : IGameCtnMediaBlockTrails, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020
+public partial interface IGameCtnMediaBlockTrailsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTrails>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrailsMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockTrailsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockTrails>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTrailsMembers1
 {
 }
 

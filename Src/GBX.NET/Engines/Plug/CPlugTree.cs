@@ -1,5 +1,6 @@
 ﻿using GBX.NET.Components;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 
 using static GBX.NET.BitHelper;
 
@@ -110,6 +111,9 @@ public partial class CPlugTree
 
         static IEnumerable<CPlugTree> GetAllChildren(CPlugTree? tree, bool includeVisualMipLevels)
         {
+            // A tree can be nested too deep, or even contain itself
+            RuntimeHelpers.EnsureSufficientExecutionStack();
+
             if (tree?.Children is null)
             {
                 yield break;
@@ -144,6 +148,9 @@ public partial class CPlugTree
 
         static IEnumerable<(CPlugTree, Iso4)> GetAllChildren(CPlugTree tree, int lod = 0, Iso4 location = default)
         {
+            // A tree can be nested too deep, or even contain itself
+            RuntimeHelpers.EnsureSufficientExecutionStack();
+
             if (location == default)
             {
                 location = tree.Location ?? Iso4.Identity;

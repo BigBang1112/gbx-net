@@ -4,117 +4,55 @@
 namespace GBX.NET.Interfaces.Control;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlPagerMembers1 : global::GBX.NET.Interfaces.Control.IControlPager
+public interface IControlPagerMembers1
 {
     string? StackPageCountText { get; set; }
 }
 public partial interface IControlPager : IClassVersion<global::GBX.NET.Engines.Control.CControlPager>, global::GBX.NET.Interfaces.Control.IControlFrame
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IControlPagerTM10 : IControlPager, global::GBX.NET.Interfaces.Control.IControlFrameTM10
+public partial interface IControlPagerTM10 : IClassVersion<global::GBX.NET.Engines.Control.CControlPager>, global::GBX.NET.Interfaces.Control.IControlFrameTM10
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTM10? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM10? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM10? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM10? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>? ObjectLink { get; set; }
 }
 
-public partial interface IControlPagerTMPU : IControlPager, global::GBX.NET.Interfaces.Control.IControlFrameTMPU
+public partial interface IControlPagerTMPU : IClassVersion<global::GBX.NET.Engines.Control.CControlPager>, global::GBX.NET.Interfaces.Control.IControlFrameTMPU
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMPU? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMPU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMPU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMPU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>? ObjectLink { get; set; }
 }
 
-public partial interface IControlPagerTMSX : IControlPager, global::GBX.NET.Interfaces.Control.IControlFrameTMSX
+public partial interface IControlPagerTMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlPager>, global::GBX.NET.Interfaces.Control.IControlFrameTMSX
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMSX? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMSX? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMSX? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMSX? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>? ObjectLink { get; set; }
 }
 
-public partial interface IControlPagerTMNESWC : IControlPager, global::GBX.NET.Interfaces.Control.IControlFrameTMNESWC
+public partial interface IControlPagerTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlPager>, global::GBX.NET.Interfaces.Control.IControlFrameTMNESWC
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMNESWC? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>? ObjectLink { get; set; }
 }
 
-public partial interface IControlPagerTMU : IControlPager, global::GBX.NET.Interfaces.Control.IControlFrameTMU
+public partial interface IControlPagerTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlPager>, global::GBX.NET.Interfaces.Control.IControlFrameTMU
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMU? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>? ObjectLink { get; set; }
 }
 
-public partial interface IControlPagerVSK5 : IControlPager, global::GBX.NET.Interfaces.Control.IControlFrameVSK5
+public partial interface IControlPagerVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlPager>, global::GBX.NET.Interfaces.Control.IControlFrameVSK5
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainVSK5? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutVSK5? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleVSK5? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionVSK5? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>? ObjectLink { get; set; }
 }
 
-public partial interface IControlPagerTMF : IControlPager, global::GBX.NET.Interfaces.Control.IControlFrameTMF, global::GBX.NET.Interfaces.Control.IControlPagerMembers1
+public partial interface IControlPagerTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlPager>, global::GBX.NET.Interfaces.Control.IControlFrameTMF, global::GBX.NET.Interfaces.Control.IControlPagerMembers1
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMF? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMF? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMF? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMF? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>? ObjectLink { get; set; }
 }
 
-public partial interface IControlPagerMP3 : IControlPager, global::GBX.NET.Interfaces.Control.IControlFrameMP3
+public partial interface IControlPagerMP3 : IClassVersion<global::GBX.NET.Engines.Control.CControlPager>, global::GBX.NET.Interfaces.Control.IControlFrameMP3
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Engines.Control.CControlLayout? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP3? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP3? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>? ObjectLink { get; set; }
 }
 
-public partial interface IControlPagerTMT : IControlPager, global::GBX.NET.Interfaces.Control.IControlFrameTMT, global::GBX.NET.Interfaces.Control.IControlPagerMembers1
+public partial interface IControlPagerTMT : IClassVersion<global::GBX.NET.Engines.Control.CControlPager>, global::GBX.NET.Interfaces.Control.IControlFrameTMT, global::GBX.NET.Interfaces.Control.IControlPagerMembers1
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMT? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMT? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMT? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>? ObjectLink { get; set; }
 }
 
-public partial interface IControlPagerMP4 : IControlPager, global::GBX.NET.Interfaces.Control.IControlFrameMP4, global::GBX.NET.Interfaces.Control.IControlPagerMembers1
+public partial interface IControlPagerMP4 : IClassVersion<global::GBX.NET.Engines.Control.CControlPager>, global::GBX.NET.Interfaces.Control.IControlFrameMP4, global::GBX.NET.Interfaces.Control.IControlPagerMembers1
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutMP4? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP4? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP4? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>? ObjectLink { get; set; }
 }
 
-public partial interface IControlPagerTM2020 : IControlPager, global::GBX.NET.Interfaces.Control.IControlFrameTM2020, global::GBX.NET.Interfaces.Control.IControlPagerMembers1
+public partial interface IControlPagerTM2020 : IClassVersion<global::GBX.NET.Engines.Control.CControlPager>, global::GBX.NET.Interfaces.Control.IControlFrameTM2020, global::GBX.NET.Interfaces.Control.IControlPagerMembers1
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM2020? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM2020? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM2020? Motion { get; set; }
-    new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>? ObjectLink { get; set; }
 }
 

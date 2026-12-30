@@ -3,27 +3,31 @@
 
 namespace GBX.NET.Interfaces.Scene;
 
-public partial interface ISceneVehicleCarMarksSamples : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleCarMarksSamples>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ISceneVehicleCarMarksSamplesMembers1
 {
     bool Disabled { get; set; }
     string? Name { get; set; }
     global::GBX.NET.Engines.Scene.CSceneVehicleCarMarksSamples.Sample[]? Samples { get; set; }
     uint[]? Stops { get; set; }
 }
-
-public partial interface ISceneVehicleCarMarksSamplesMP3 : ISceneVehicleCarMarksSamples
+public partial interface ISceneVehicleCarMarksSamples : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleCarMarksSamples>, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksSamplesMembers1
 {
 }
 
-public partial interface ISceneVehicleCarMarksSamplesTMT : ISceneVehicleCarMarksSamples
+public partial interface ISceneVehicleCarMarksSamplesMP3 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleCarMarksSamples>, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksSamplesMembers1
 {
 }
 
-public partial interface ISceneVehicleCarMarksSamplesMP4 : ISceneVehicleCarMarksSamples
+public partial interface ISceneVehicleCarMarksSamplesTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleCarMarksSamples>, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksSamplesMembers1
 {
 }
 
-public partial interface ISceneVehicleCarMarksSamplesTM2020 : ISceneVehicleCarMarksSamples
+public partial interface ISceneVehicleCarMarksSamplesMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleCarMarksSamples>, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksSamplesMembers1
+{
+}
+
+public partial interface ISceneVehicleCarMarksSamplesTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneVehicleCarMarksSamples>, global::GBX.NET.Interfaces.Scene.ISceneVehicleCarMarksSamplesMembers1
 {
 }
 

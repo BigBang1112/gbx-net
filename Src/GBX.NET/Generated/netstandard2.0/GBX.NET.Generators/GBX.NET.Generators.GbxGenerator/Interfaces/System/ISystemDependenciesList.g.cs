@@ -3,17 +3,21 @@
 
 namespace GBX.NET.Interfaces.System;
 
-public partial interface ISystemDependenciesList : IClassVersion<global::GBX.NET.Engines.System.CSystemDependenciesList>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ISystemDependenciesListMembers1
 {
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? Files { get; set; }
     global::GBX.NET.Engines.System.CSystemDependenciesList.Folder[]? Folders { get; set; }
 }
-
-public partial interface ISystemDependenciesListMP4 : ISystemDependenciesList
+public partial interface ISystemDependenciesList : IClassVersion<global::GBX.NET.Engines.System.CSystemDependenciesList>, global::GBX.NET.Interfaces.System.ISystemDependenciesListMembers1
 {
 }
 
-public partial interface ISystemDependenciesListTM2020 : ISystemDependenciesList
+public partial interface ISystemDependenciesListMP4 : IClassVersion<global::GBX.NET.Engines.System.CSystemDependenciesList>, global::GBX.NET.Interfaces.System.ISystemDependenciesListMembers1
+{
+}
+
+public partial interface ISystemDependenciesListTM2020 : IClassVersion<global::GBX.NET.Engines.System.CSystemDependenciesList>, global::GBX.NET.Interfaces.System.ISystemDependenciesListMembers1
 {
 }
 

@@ -47,6 +47,36 @@ public class CPlugGameSkinLayoutTests
     }
 
     [Test]
+    [Arguments(0)]
+    [Arguments(3)]
+    [Arguments(255)]
+    public async Task Header_KeepsAllFids(int count)
+    {
+        var payload = Payload(w =>
+        {
+            w.Write((byte)2);
+            w.Write("Skins\\Stadium\\");
+            w.Write("SkinDiffuse");
+            w.Write("PainterScene");
+            w.Write((byte)count);
+            for (var i = 0; i < count; i++)
+            {
+                w.Write(0x09025000u);
+                w.Write($"Icon{i}");
+                w.Write("");
+                w.Write(i % 2 == 0);
+            }
+        });
+        var node = new CPlugGameSkin();
+        var chunk = new CPlugGameSkin.HeaderChunk090F4000();
+
+        await RoundTrip(payload, rw => chunk.ReadWrite(node, rw));
+
+        await Assert.That(node.HeaderFids!.Select(x => x.Name))
+            .IsEquivalentTo(Enumerable.Range(0, count).Select(i => $"Icon{i}"), CollectionOrdering.Matching);
+    }
+
+    [Test]
     [Arguments(0, false)]
     [Arguments(1, false)]
     [Arguments(2, false)]

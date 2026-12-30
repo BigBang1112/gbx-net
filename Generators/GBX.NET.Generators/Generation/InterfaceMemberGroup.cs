@@ -1,8 +1,9 @@
 namespace GBX.NET.Generators.Generation;
 
-// Declares a member once for every game interface that shares it. A member
+// Declares a member once for every interface of a node that shares it. A member
 // projecting a child node becomes generic, so each game closes the group
-// with its own child interface.
+// with its own child interface. A group has no base interface, as every extra
+// path between interfaces slows down trimming.
 internal sealed class InterfaceMemberGroup(GameNodeModel node, string[] games, List<GameMember> members)
 {
     public string Name { get; private set; } = "";
@@ -20,11 +21,15 @@ internal sealed class InterfaceMemberGroup(GameNodeModel node, string[] games, L
         var parent = model.Parent(node);
         foreach (var member in node.Members)
         {
-            var games = node.Games.Where(game => member.Games.Contains(game) && model.OwnsProjection(node, game, member) &&
+            // Without a base, a group cannot hide a declaration of the common
+            // interface, which would make the member ambiguous.
+            if (node.Games.Any(game => model.InheritsCommonMember(node, game, member.Name))) continue;
+            var games = node.Views.Where(game => (game.Length == 0 ? IsSharedWithCommon(node, member, model) : member.Games.Contains(game)) &&
+                model.OwnsProjection(node, game, member) &&
                 // A game-specific base node contract can introduce another
                 // declaration with this name. Keep the unifying declaration on
                 // the derived game interface in that case.
-                !(parent is not null && parent.Games.Contains(game) && parent.MemberFor(game, member.Name) is not null)).ToArray();
+                !(parent is not null && (game.Length == 0 || parent.Games.Contains(game)) && parent.MemberFor(game, member.Name) is not null)).ToArray();
             foreach (var matching in games.GroupBy(game =>
             {
                 var type = model.Project(member, game);
@@ -48,4 +53,10 @@ internal sealed class InterfaceMemberGroup(GameNodeModel node, string[] games, L
         for (var i = 0; i < result.Count; i++) result[i].Name = node.InterfaceName + "Members" + (i + 1);
         return result;
     }
+
+    // A projection of the common view returns null for a missing node instead of
+    // throwing, so only the game views share one.
+    private static bool IsSharedWithCommon(GameNodeModel node, GameMember member, GameVersionModel model)
+        => !model.InheritsCommon(node) && node.IsCommon(member.Name) && model.Project(member, "") == member.Type &&
+            node.Games.All(game => model.Project(member, game) == member.Type);
 }

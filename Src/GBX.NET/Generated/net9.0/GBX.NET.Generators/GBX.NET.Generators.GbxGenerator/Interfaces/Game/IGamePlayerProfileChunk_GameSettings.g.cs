@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGamePlayerProfileChunk_GameSettings : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameSettings>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerProfileChunk_GameSettingsMembers1
 {
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameSettings.SChallengeOpponents[]? ChallengeOpponents { get; set; }
     byte MaxSpectatorCount { get; set; }
@@ -17,20 +18,23 @@ public partial interface IGamePlayerProfileChunk_GameSettings : IClassVersion<gl
     float StereoscopyAdvancedScreenDist { get; set; }
     float StereoscopyStrength01 { get; set; }
 }
-
-public partial interface IGamePlayerProfileChunk_GameSettingsMP3 : IGamePlayerProfileChunk_GameSettings
+public partial interface IGamePlayerProfileChunk_GameSettings : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_GameSettingsTMT : IGamePlayerProfileChunk_GameSettings
+public partial interface IGamePlayerProfileChunk_GameSettingsMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_GameSettingsMP4 : IGamePlayerProfileChunk_GameSettings
+public partial interface IGamePlayerProfileChunk_GameSettingsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_GameSettingsTM2020 : IGamePlayerProfileChunk_GameSettings
+public partial interface IGamePlayerProfileChunk_GameSettingsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameSettingsMembers1
+{
+}
+
+public partial interface IGamePlayerProfileChunk_GameSettingsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameSettingsMembers1
 {
     bool EditorHelp { get; set; }
     byte OpponentVisibility { get; set; }

@@ -17,6 +17,7 @@ public partial class CGameMenu
 
             if (rw.Reader is not null)
             {
+                rw.Reader.EnsureValidLength(count);
                 n.Frames = new CControlContainer.Child[count];
             }
 

@@ -3,23 +3,27 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugCharPhyRecoilModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyRecoilModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugCharPhyRecoilModelMembers1
 {
     string? BulletModelId { get; set; }
     TimeInt32 Duration { get; set; }
     float FovScale { get; set; }
     float ViewKick { get; set; }
 }
-
-public partial interface IPlugCharPhyRecoilModelTMT : IPlugCharPhyRecoilModel
+public partial interface IPlugCharPhyRecoilModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyRecoilModel>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyRecoilModelMembers1
 {
 }
 
-public partial interface IPlugCharPhyRecoilModelMP4 : IPlugCharPhyRecoilModel
+public partial interface IPlugCharPhyRecoilModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyRecoilModel>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyRecoilModelMembers1
 {
 }
 
-public partial interface IPlugCharPhyRecoilModelTM2020 : IPlugCharPhyRecoilModel
+public partial interface IPlugCharPhyRecoilModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyRecoilModel>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyRecoilModelMembers1
+{
+}
+
+public partial interface IPlugCharPhyRecoilModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyRecoilModel>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyRecoilModelMembers1
 {
 }
 

@@ -3,24 +3,28 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugParticleGpuSpawn : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleGpuSpawn>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugParticleGpuSpawnMembers1
 {
     global::GBX.NET.Engines.Plug.CPlugParticleGpuSpawn.ParticleGpuSpawn? Spawn { get; set; }
 }
-
-public partial interface IPlugParticleGpuSpawnMP3 : IPlugParticleGpuSpawn
+public partial interface IPlugParticleGpuSpawn : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleGpuSpawn>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuSpawnMembers1
 {
 }
 
-public partial interface IPlugParticleGpuSpawnTMT : IPlugParticleGpuSpawn
+public partial interface IPlugParticleGpuSpawnMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleGpuSpawn>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuSpawnMembers1
 {
 }
 
-public partial interface IPlugParticleGpuSpawnMP4 : IPlugParticleGpuSpawn
+public partial interface IPlugParticleGpuSpawnTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleGpuSpawn>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuSpawnMembers1
 {
 }
 
-public partial interface IPlugParticleGpuSpawnTM2020 : IPlugParticleGpuSpawn
+public partial interface IPlugParticleGpuSpawnMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleGpuSpawn>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuSpawnMembers1
+{
+}
+
+public partial interface IPlugParticleGpuSpawnTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleGpuSpawn>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuSpawnMembers1
 {
 }
 

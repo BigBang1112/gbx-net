@@ -22,7 +22,7 @@ internal sealed partial class AsyncGbxReader
             global::System.ArgumentOutOfRangeException.ThrowIfNegative(length);
         }
 
-        if (length > global::GBX.NET.PAK.AsyncGbxReader.MaxDataSize) // ~268MB
+        if (length > global::GBX.NET.PAK.AsyncGbxReader.MaxDataSize || length > GetStreamLength())
         {
             throw new global::GBX.NET.Exceptions.LengthLimitException(length);
         }

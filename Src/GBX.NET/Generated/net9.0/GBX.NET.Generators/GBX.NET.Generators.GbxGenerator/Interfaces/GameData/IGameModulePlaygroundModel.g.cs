@@ -5,16 +5,9 @@ namespace GBX.NET.Interfaces.GameData;
 
 public partial interface IGameModulePlaygroundModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameModulePlaygroundModel>, global::GBX.NET.Interfaces.GameData.IGameModuleModelCommon
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameModulePlaygroundModelMP4 : IGameModulePlaygroundModel, global::GBX.NET.Interfaces.GameData.IGameModuleModelCommonMP4
+public partial interface IGameModulePlaygroundModelMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameModulePlaygroundModel>, global::GBX.NET.Interfaces.GameData.IGameModuleModelCommonMP4
 {
     global::GBX.NET.Engines.Plug.CPlugFileImg? Icon { get; set; }
     global::GBX.NET.Engines.Plug.CPlugFileText? ManialinkCode { get; set; }
@@ -22,7 +15,7 @@ public partial interface IGameModulePlaygroundModelMP4 : IGameModulePlaygroundMo
     float SizeY { get; set; }
 }
 
-public partial interface IGameModulePlaygroundModelTM2020 : IGameModulePlaygroundModel, global::GBX.NET.Interfaces.GameData.IGameModuleModelCommonTM2020
+public partial interface IGameModulePlaygroundModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameModulePlaygroundModel>, global::GBX.NET.Interfaces.GameData.IGameModuleModelCommonTM2020
 {
 }
 

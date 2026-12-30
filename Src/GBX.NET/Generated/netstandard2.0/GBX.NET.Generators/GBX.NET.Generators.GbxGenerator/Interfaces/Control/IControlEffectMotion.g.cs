@@ -4,21 +4,14 @@
 namespace GBX.NET.Interfaces.Control;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlEffectMotionMembers1<T0> : global::GBX.NET.Interfaces.Control.IControlEffectMotion where T0 : class
+public interface IControlEffectMotionMembers1<T0> where T0 : class
 {
-    new T0? Envelope { get; set; }
+    T0? Envelope { get; set; }
 }
-public partial interface IControlEffectMotion : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMotion>, global::GBX.NET.Interfaces.Control.IControlEffect
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IControlEffectMotionMembers2
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     float ChargeTime { get; set; }
-    global::GBX.NET.Interfaces.Function.IFuncEnvelope? Envelope { get; set; }
     float EnveloppePosCharged { get; set; }
     float EnveloppePosStart { get; set; }
     float IntensityCharged { get; set; }
@@ -29,32 +22,36 @@ public partial interface IControlEffectMotion : IClassVersion<global::GBX.NET.En
     Vec3 SpeedDirection { get; set; }
     float SpeedStart { get; set; }
 }
+public partial interface IControlEffectMotion : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMotion>, global::GBX.NET.Interfaces.Control.IControlEffect, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers2
+{
+    global::GBX.NET.Interfaces.Function.IFuncEnvelope? Envelope { get; set; }
+}
 
-public partial interface IControlEffectMotionTMSX : IControlEffectMotion, global::GBX.NET.Interfaces.Control.IControlEffectTMSX, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMSX>
+public partial interface IControlEffectMotionTMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMotion>, global::GBX.NET.Interfaces.Control.IControlEffectTMSX, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMSX>, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers2
 {
 }
 
-public partial interface IControlEffectMotionTMNESWC : IControlEffectMotion, global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMNESWC>
+public partial interface IControlEffectMotionTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMotion>, global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMNESWC>, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers2
 {
 }
 
-public partial interface IControlEffectMotionTMU : IControlEffectMotion, global::GBX.NET.Interfaces.Control.IControlEffectTMU, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMU>
+public partial interface IControlEffectMotionTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMotion>, global::GBX.NET.Interfaces.Control.IControlEffectTMU, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMU>, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers2
 {
 }
 
-public partial interface IControlEffectMotionVSK5 : IControlEffectMotion, global::GBX.NET.Interfaces.Control.IControlEffectVSK5, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeVSK5>
+public partial interface IControlEffectMotionVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMotion>, global::GBX.NET.Interfaces.Control.IControlEffectVSK5, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeVSK5>, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers2
 {
 }
 
-public partial interface IControlEffectMotionTMF : IControlEffectMotion, global::GBX.NET.Interfaces.Control.IControlEffectTMF, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMF>
+public partial interface IControlEffectMotionTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMotion>, global::GBX.NET.Interfaces.Control.IControlEffectTMF, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMF>, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers2
 {
 }
 
-public partial interface IControlEffectMotionTMT : IControlEffectMotion, global::GBX.NET.Interfaces.Control.IControlEffectTMT, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMT>
+public partial interface IControlEffectMotionTMT : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMotion>, global::GBX.NET.Interfaces.Control.IControlEffectTMT, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeTMT>, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers2
 {
 }
 
-public partial interface IControlEffectMotionMP4 : IControlEffectMotion, global::GBX.NET.Interfaces.Control.IControlEffectMP4, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeMP4>
+public partial interface IControlEffectMotionMP4 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMotion>, global::GBX.NET.Interfaces.Control.IControlEffectMP4, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers1<global::GBX.NET.Interfaces.Function.IFuncEnvelopeMP4>, global::GBX.NET.Interfaces.Control.IControlEffectMotionMembers2
 {
 }
 

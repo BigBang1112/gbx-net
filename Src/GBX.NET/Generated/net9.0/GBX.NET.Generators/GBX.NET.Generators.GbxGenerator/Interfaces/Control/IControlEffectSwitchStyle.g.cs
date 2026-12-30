@@ -4,9 +4,9 @@
 namespace GBX.NET.Interfaces.Control;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlEffectSwitchStyleMembers1<T0> : global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyle where T0 : class
+public interface IControlEffectSwitchStyleMembers1<T0> where T0 : class
 {
-    new T0? FocusedStyle
+    T0? FocusedStyle
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Control.CControlEffectSwitchStyle)this).FocusedStyle);
         set => ((global::GBX.NET.Engines.Control.CControlEffectSwitchStyle)this).FocusedStyle = value is null ? null : value is global::GBX.NET.Engines.Control.CControlStyle node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
@@ -14,13 +14,6 @@ public interface IControlEffectSwitchStyleMembers1<T0> : global::GBX.NET.Interfa
 }
 public partial interface IControlEffectSwitchStyle : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectSwitchStyle>, global::GBX.NET.Interfaces.Control.IControlEffect
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::GBX.NET.Interfaces.Control.IControlStyle? FocusedStyle
     {
         get => (global::GBX.NET.Interfaces.Control.IControlStyle?)(object?)(((global::GBX.NET.Engines.Control.CControlEffectSwitchStyle)this).FocusedStyle);
@@ -28,35 +21,35 @@ public partial interface IControlEffectSwitchStyle : IClassVersion<global::GBX.N
     }
 }
 
-public partial interface IControlEffectSwitchStyleTM10 : IControlEffectSwitchStyle, global::GBX.NET.Interfaces.Control.IControlEffectTM10, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTM10>
+public partial interface IControlEffectSwitchStyleTM10 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectSwitchStyle>, global::GBX.NET.Interfaces.Control.IControlEffectTM10, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTM10>
 {
 }
 
-public partial interface IControlEffectSwitchStyleTMPU : IControlEffectSwitchStyle, global::GBX.NET.Interfaces.Control.IControlEffectTMPU, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTMPU>
+public partial interface IControlEffectSwitchStyleTMPU : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectSwitchStyle>, global::GBX.NET.Interfaces.Control.IControlEffectTMPU, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTMPU>
 {
 }
 
-public partial interface IControlEffectSwitchStyleTMSX : IControlEffectSwitchStyle, global::GBX.NET.Interfaces.Control.IControlEffectTMSX, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTMSX>
+public partial interface IControlEffectSwitchStyleTMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectSwitchStyle>, global::GBX.NET.Interfaces.Control.IControlEffectTMSX, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTMSX>
 {
 }
 
-public partial interface IControlEffectSwitchStyleTMNESWC : IControlEffectSwitchStyle, global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC>
+public partial interface IControlEffectSwitchStyleTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectSwitchStyle>, global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC>
 {
 }
 
-public partial interface IControlEffectSwitchStyleTMU : IControlEffectSwitchStyle, global::GBX.NET.Interfaces.Control.IControlEffectTMU, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTMU>
+public partial interface IControlEffectSwitchStyleTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectSwitchStyle>, global::GBX.NET.Interfaces.Control.IControlEffectTMU, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTMU>
 {
 }
 
-public partial interface IControlEffectSwitchStyleVSK5 : IControlEffectSwitchStyle, global::GBX.NET.Interfaces.Control.IControlEffectVSK5, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleVSK5>
+public partial interface IControlEffectSwitchStyleVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectSwitchStyle>, global::GBX.NET.Interfaces.Control.IControlEffectVSK5, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleVSK5>
 {
 }
 
-public partial interface IControlEffectSwitchStyleTMF : IControlEffectSwitchStyle, global::GBX.NET.Interfaces.Control.IControlEffectTMF, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTMF>
+public partial interface IControlEffectSwitchStyleTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectSwitchStyle>, global::GBX.NET.Interfaces.Control.IControlEffectTMF, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTMF>
 {
 }
 
-public partial interface IControlEffectSwitchStyleTMT : IControlEffectSwitchStyle, global::GBX.NET.Interfaces.Control.IControlEffectTMT, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTMT>
+public partial interface IControlEffectSwitchStyleTMT : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectSwitchStyle>, global::GBX.NET.Interfaces.Control.IControlEffectTMT, global::GBX.NET.Interfaces.Control.IControlEffectSwitchStyleMembers1<global::GBX.NET.Interfaces.Control.IControlStyleTMT>
 {
 }
 

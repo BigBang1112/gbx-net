@@ -4,79 +4,61 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneLocationCameraMembers1 : global::GBX.NET.Interfaces.Scene.ISceneLocationCamera
+public interface ISceneLocationCameraMembers1
 {
     BoxAligned Frustum { get; set; }
     bool IsOrthographic { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneLocationCameraMembers2 : global::GBX.NET.Interfaces.Scene.ISceneLocationCamera
+public interface ISceneLocationCameraMembers2
 {
     Rect FovRect { get; set; }
 }
 public partial interface ISceneLocationCamera : IClassVersion<global::GBX.NET.Engines.Scene.CSceneLocationCamera>, global::GBX.NET.Interfaces.Scene.ISceneLocation
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ISceneLocationCameraTM10 : ISceneLocationCamera, global::GBX.NET.Interfaces.Scene.ISceneLocationTM10
+public partial interface ISceneLocationCameraTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneLocationCamera>, global::GBX.NET.Interfaces.Scene.ISceneLocationTM10
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTM10? Motion { get; set; }
 }
 
-public partial interface ISceneLocationCameraTMPU : ISceneLocationCamera, global::GBX.NET.Interfaces.Scene.ISceneLocationTMPU
+public partial interface ISceneLocationCameraTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneLocationCamera>, global::GBX.NET.Interfaces.Scene.ISceneLocationTMPU
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMPU? Motion { get; set; }
 }
 
-public partial interface ISceneLocationCameraTMSX : ISceneLocationCamera, global::GBX.NET.Interfaces.Scene.ISceneLocationTMSX, global::GBX.NET.Interfaces.Scene.ISceneLocationCameraMembers1
+public partial interface ISceneLocationCameraTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneLocationCamera>, global::GBX.NET.Interfaces.Scene.ISceneLocationTMSX, global::GBX.NET.Interfaces.Scene.ISceneLocationCameraMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMSX? Motion { get; set; }
 }
 
-public partial interface ISceneLocationCameraTMNESWC : ISceneLocationCamera, global::GBX.NET.Interfaces.Scene.ISceneLocationTMNESWC, global::GBX.NET.Interfaces.Scene.ISceneLocationCameraMembers1
+public partial interface ISceneLocationCameraTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneLocationCamera>, global::GBX.NET.Interfaces.Scene.ISceneLocationTMNESWC, global::GBX.NET.Interfaces.Scene.ISceneLocationCameraMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion { get; set; }
 }
 
-public partial interface ISceneLocationCameraTMU : ISceneLocationCamera, global::GBX.NET.Interfaces.Scene.ISceneLocationTMU
+public partial interface ISceneLocationCameraTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneLocationCamera>, global::GBX.NET.Interfaces.Scene.ISceneLocationTMU
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMU? Motion { get; set; }
 }
 
-public partial interface ISceneLocationCameraVSK5 : ISceneLocationCamera, global::GBX.NET.Interfaces.Scene.ISceneLocationVSK5
+public partial interface ISceneLocationCameraVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneLocationCamera>, global::GBX.NET.Interfaces.Scene.ISceneLocationVSK5
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionVSK5? Motion { get; set; }
 }
 
-public partial interface ISceneLocationCameraTMF : ISceneLocationCamera, global::GBX.NET.Interfaces.Scene.ISceneLocationTMF
+public partial interface ISceneLocationCameraTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneLocationCamera>, global::GBX.NET.Interfaces.Scene.ISceneLocationTMF
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMF? Motion { get; set; }
 }
 
-public partial interface ISceneLocationCameraMP3 : ISceneLocationCamera, global::GBX.NET.Interfaces.Scene.ISceneLocationMP3
+public partial interface ISceneLocationCameraMP3 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneLocationCamera>, global::GBX.NET.Interfaces.Scene.ISceneLocationMP3
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionMP3? Motion { get; set; }
 }
 
-public partial interface ISceneLocationCameraTMT : ISceneLocationCamera, global::GBX.NET.Interfaces.Scene.ISceneLocationTMT, global::GBX.NET.Interfaces.Scene.ISceneLocationCameraMembers2
+public partial interface ISceneLocationCameraTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneLocationCamera>, global::GBX.NET.Interfaces.Scene.ISceneLocationTMT, global::GBX.NET.Interfaces.Scene.ISceneLocationCameraMembers2
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMT? Motion { get; set; }
 }
 
-public partial interface ISceneLocationCameraMP4 : ISceneLocationCamera, global::GBX.NET.Interfaces.Scene.ISceneLocationMP4, global::GBX.NET.Interfaces.Scene.ISceneLocationCameraMembers2
+public partial interface ISceneLocationCameraMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneLocationCamera>, global::GBX.NET.Interfaces.Scene.ISceneLocationMP4, global::GBX.NET.Interfaces.Scene.ISceneLocationCameraMembers2
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionMP4? Motion { get; set; }
 }
 
-public partial interface ISceneLocationCameraTM2020 : ISceneLocationCamera, global::GBX.NET.Interfaces.Scene.ISceneLocationTM2020, global::GBX.NET.Interfaces.Scene.ISceneLocationCameraMembers2
+public partial interface ISceneLocationCameraTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneLocationCamera>, global::GBX.NET.Interfaces.Scene.ISceneLocationTM2020, global::GBX.NET.Interfaces.Scene.ISceneLocationCameraMembers2
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTM2020? Motion { get; set; }
 }
 

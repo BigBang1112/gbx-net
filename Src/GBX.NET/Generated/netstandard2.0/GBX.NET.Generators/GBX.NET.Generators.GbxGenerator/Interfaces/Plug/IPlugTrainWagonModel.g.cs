@@ -4,21 +4,27 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugTrainWagonModelMembers1<T0, T1, T2, T3> : global::GBX.NET.Interfaces.Plug.IPlugTrainWagonModel where T0 : class where T1 : class where T2 : class where T3 : class
+public interface IPlugTrainWagonModelMembers1<T0, T1, T2, T3> where T0 : class where T1 : class where T2 : class where T3 : class
 {
-    new T0? Mesh { get; set; }
-    new T1? Shape { get; set; }
-    new T2? SmokeEmitterModel { get; set; }
-    new T3? SoundBrake { get; set; }
-    new T3? SoundCollision { get; set; }
-    new T3? SoundEngine { get; set; }
-    new T3? SoundRailContact { get; set; }
+    T0? Mesh { get; set; }
+    T1? Shape { get; set; }
+    T2? SmokeEmitterModel { get; set; }
+    T3? SoundBrake { get; set; }
+    T3? SoundCollision { get; set; }
+    T3? SoundEngine { get; set; }
+    T3? SoundRailContact { get; set; }
 }
-public partial interface IPlugTrainWagonModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrainWagonModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugTrainWagonModelMembers2
 {
     PlugCurve? AccelCurve { get; set; }
     bool GenLengthFromShape { get; set; }
     bool IsLoco { get; set; }
+    float WagonColOffset { get; set; }
+    float WagonLength { get; set; }
+}
+public partial interface IPlugTrainWagonModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrainWagonModel>, global::GBX.NET.Interfaces.Plug.IPlugTrainWagonModelMembers2
+{
     global::GBX.NET.Interfaces.Plug.IPlugSolid2Model? Mesh { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSurface? Shape { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? SmokeEmitterModel { get; set; }
@@ -26,15 +32,13 @@ public partial interface IPlugTrainWagonModel : IClassVersion<global::GBX.NET.En
     global::GBX.NET.Interfaces.Plug.IPlugSound? SoundCollision { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSound? SoundEngine { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSound? SoundRailContact { get; set; }
-    float WagonColOffset { get; set; }
-    float WagonLength { get; set; }
 }
 
-public partial interface IPlugTrainWagonModelMP4 : IPlugTrainWagonModel, global::GBX.NET.Interfaces.Plug.IPlugTrainWagonModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>
+public partial interface IPlugTrainWagonModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrainWagonModel>, global::GBX.NET.Interfaces.Plug.IPlugTrainWagonModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Plug.IPlugTrainWagonModelMembers2
 {
 }
 
-public partial interface IPlugTrainWagonModelTM2020 : IPlugTrainWagonModel, global::GBX.NET.Interfaces.Plug.IPlugTrainWagonModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSurfaceTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>
+public partial interface IPlugTrainWagonModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTrainWagonModel>, global::GBX.NET.Interfaces.Plug.IPlugTrainWagonModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSurfaceTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>, global::GBX.NET.Interfaces.Plug.IPlugTrainWagonModelMembers2
 {
     global::GBX.NET.Interfaces.Plug.IPlugAnimFileTM2020? AnimFile { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020? DustEmitterModel { get; set; }

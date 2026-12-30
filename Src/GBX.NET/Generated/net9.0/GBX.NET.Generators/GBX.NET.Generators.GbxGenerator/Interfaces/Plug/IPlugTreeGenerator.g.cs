@@ -3,46 +3,50 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugTreeGenerator : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeGenerator>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugTreeGeneratorMembers1
 {
     uint Flags { get; set; }
     bool IsSaveGenerated { get; set; }
     bool IsToKeepInSaveAsRelease { get; set; }
 }
-
-public partial interface IPlugTreeGeneratorTMSX : IPlugTreeGenerator
+public partial interface IPlugTreeGenerator : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeGenerator>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMembers1
 {
 }
 
-public partial interface IPlugTreeGeneratorTMNESWC : IPlugTreeGenerator
+public partial interface IPlugTreeGeneratorTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeGenerator>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMembers1
 {
 }
 
-public partial interface IPlugTreeGeneratorTMU : IPlugTreeGenerator
+public partial interface IPlugTreeGeneratorTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeGenerator>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMembers1
 {
 }
 
-public partial interface IPlugTreeGeneratorVSK5 : IPlugTreeGenerator
+public partial interface IPlugTreeGeneratorTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeGenerator>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMembers1
 {
 }
 
-public partial interface IPlugTreeGeneratorTMF : IPlugTreeGenerator
+public partial interface IPlugTreeGeneratorVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeGenerator>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMembers1
 {
 }
 
-public partial interface IPlugTreeGeneratorMP3 : IPlugTreeGenerator
+public partial interface IPlugTreeGeneratorTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeGenerator>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMembers1
 {
 }
 
-public partial interface IPlugTreeGeneratorTMT : IPlugTreeGenerator
+public partial interface IPlugTreeGeneratorMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeGenerator>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMembers1
 {
 }
 
-public partial interface IPlugTreeGeneratorMP4 : IPlugTreeGenerator
+public partial interface IPlugTreeGeneratorTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeGenerator>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMembers1
 {
 }
 
-public partial interface IPlugTreeGeneratorTM2020 : IPlugTreeGenerator
+public partial interface IPlugTreeGeneratorMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeGenerator>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMembers1
+{
+}
+
+public partial interface IPlugTreeGeneratorTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeGenerator>, global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMembers1
 {
 }
 

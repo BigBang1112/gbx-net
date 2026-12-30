@@ -4,17 +4,21 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneSectorMembers1<T0> : global::GBX.NET.Interfaces.Scene.ISceneSector where T0 : class
+public interface ISceneSectorMembers1<T0> where T0 : class
 {
-    new T0? Zone
+    T0? Zone
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Scene.CSceneSector)this).Zone);
         set => ((global::GBX.NET.Engines.Scene.CSceneSector)this).Zone = value is null ? null : value is global::GBX.NET.Engines.Hms.CHmsZone node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface ISceneSector : IClassVersion<global::GBX.NET.Engines.Scene.CSceneSector>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ISceneSectorMembers2
 {
     int Scene { get; set; }
+}
+public partial interface ISceneSector : IClassVersion<global::GBX.NET.Engines.Scene.CSceneSector>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers2
+{
     global::GBX.NET.Interfaces.Hms.IHmsZone? Zone
     {
         get => (global::GBX.NET.Interfaces.Hms.IHmsZone?)(object?)(((global::GBX.NET.Engines.Scene.CSceneSector)this).Zone);
@@ -22,47 +26,47 @@ public partial interface ISceneSector : IClassVersion<global::GBX.NET.Engines.Sc
     }
 }
 
-public partial interface ISceneSectorTM10 : ISceneSector, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTM10>
+public partial interface ISceneSectorTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneSector>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTM10>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers2
 {
 }
 
-public partial interface ISceneSectorTMPU : ISceneSector, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTMPU>
+public partial interface ISceneSectorTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneSector>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTMPU>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers2
 {
 }
 
-public partial interface ISceneSectorTMSX : ISceneSector, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTMSX>
+public partial interface ISceneSectorTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneSector>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTMSX>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers2
 {
 }
 
-public partial interface ISceneSectorTMNESWC : ISceneSector, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTMNESWC>
+public partial interface ISceneSectorTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneSector>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTMNESWC>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers2
 {
 }
 
-public partial interface ISceneSectorTMU : ISceneSector, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTMU>
+public partial interface ISceneSectorTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneSector>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTMU>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers2
 {
 }
 
-public partial interface ISceneSectorVSK5 : ISceneSector, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneVSK5>
+public partial interface ISceneSectorVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneSector>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneVSK5>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers2
 {
 }
 
-public partial interface ISceneSectorTMF : ISceneSector, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTMF>
+public partial interface ISceneSectorTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneSector>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTMF>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers2
 {
 }
 
-public partial interface ISceneSectorMP3 : ISceneSector, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneMP3>
+public partial interface ISceneSectorMP3 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneSector>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneMP3>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers2
 {
 }
 
-public partial interface ISceneSectorTMT : ISceneSector, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTMT>
+public partial interface ISceneSectorTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneSector>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTMT>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers2
 {
 }
 
-public partial interface ISceneSectorMP4 : ISceneSector, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneMP4>
+public partial interface ISceneSectorMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneSector>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneMP4>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers2
 {
 }
 
-public partial interface ISceneSectorTM2020 : ISceneSector, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTM2020>
+public partial interface ISceneSectorTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneSector>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers1<global::GBX.NET.Interfaces.Hms.IHmsZoneTM2020>, global::GBX.NET.Interfaces.Scene.ISceneSectorMembers2
 {
 }
 

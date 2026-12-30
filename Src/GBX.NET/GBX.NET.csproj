@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <PackageId>GBX.NET</PackageId>
-        <VersionPrefix>2.5.3</VersionPrefix>
+        <VersionPrefix>2.5.4</VersionPrefix>
         <Authors>BigBang1112</Authors>
         <Description>General purpose library for Gbx files - data from Nadeo games like Trackmania or Shootmania. It supports high performance serialization and deserialization of 500+ Gbx classes.</Description>
         <Copyright>Copyright (c) 2026 Petr Pivoňka</Copyright>
@@ -11,23 +11,28 @@
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageTags>gbx, trackmania, shootmania, maniaplanet, gamebox, net, chunk, file</PackageTags>
         <PackageReleaseNotes>
-- Added `RecalculateMedalTimes()` to `CGameCtnChallenge` and `CGameCtnChallengeParameters` to calculate the default gold, silver, and bronze times from the author time
-- Added `CGameCtnMediaBlockInputIcon` for TM2020 MediaTracker input overlays
-- Added TM2020 ghost validation bytecode and server login fields in `CGameCtnGhost` chunk `0x02F`
-- Added TM2020 Blocks of the Month and editor inventory scale settings to player profiles
-- Added TM2020 brake charge fields to `CPlugVehicleCarPhyTuning` and `CPlugVehicleMaterial`
-- Updated `CPlugBitmap`, `CPlugSkel`, and `CPlugSolid2Model` for newer TM2020 formats
-- Renamed `CPlugSurface.MaterialId.Free3` to `Tarmac` for TM2020
-- Fixed reading and writing ManiaPlanet 1 player profiles
-- Filled in player profile interface settings and ManiaPlanet station layouts
-- Fixed wheel damping lengths in ManiaPlanet network ghost samples
+- Added `MaxDepth` to `GbxReadSettings` to limit the depth of nested nodes and reference table folders
+- Added `PhyModel` and `VisModel` to `CGameItemModel`
+  - Older items used to have these nodes in `PhyModelCustom` and `VisModelCustom`. **Use the new properties to read them.**
+- Fixed specific Gbx files ending the process with a stack overflow
+  - Nesting that is too deep now throws `InsufficientExecutionStackException`, also when writing and cloning
+- Fixed large allocations caused by counts that are higher than the available data
+- Fixed `MaxDataSize` not limiting decompressed zlib data and path lengths in the reference table
+- Fixed `PackDescVersion` and `ClassIdRemapMode` of `GbxWriteSettings` not being applied to `GbxWriter` created directly, and to some nested data
+- Fixed writing strings with a byte length prefix on .NET Standard 2.0
+- Fixed trimming taking many minutes, and reduced the library size by 9%
+  - **Breaking:** Game interfaces no longer inherit the common interface, for example `IGameCtnMediaClipTMF` does not convert to `IGameCtnMediaClip`.
+  - Cast the node instead. Interfaces of `CGameCtnChallenge` and `CGameCtnBlock` are not affected
+- Improved trimming of apps that only read Gbx headers
+- Removed `CGameCtnCollector.Ident` returning `Name` in place of an empty `Id`
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
         </PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
     </PropertyGroup>
 
     <PropertyGroup>
-        <TargetFrameworks>net11.0;net10.0;net9.0;net8.0;netstandard2.0</TargetFrameworks>
-        <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+        <TargetFrameworks>net9.0;net8.0;netstandard2.0</TargetFrameworks>
+        <EmitCompilerGeneratedFiles Condition="'$(TargetFramework)' == 'net9.0' Or '$(TargetFramework)' == 'netstandard2.0' Or '$(EmitGbxGeneratedFiles)' == 'true'">true</EmitCompilerGeneratedFiles>
         <CompilerGeneratedFilesOutputPath>$(MSBuildProjectDirectory)\Generated\$(TargetFramework)</CompilerGeneratedFilesOutputPath>
         <LangVersion>15</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -35,7 +40,7 @@
         <IsTrimmable Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net6.0'))">true</IsTrimmable>
         <IsAotCompatible Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net7.0'))">true</IsAotCompatible>
 
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <GeneratePackageOnBuild Condition="'$(Configuration)' == 'Release'">true</GeneratePackageOnBuild>
         <IncludeSymbols>true</IncludeSymbols>
         <SymbolPackageFormat>snupkg</SymbolPackageFormat>
 
@@ -43,6 +48,7 @@
         <EmbedUntrackedSources>true</EmbedUntrackedSources>
 
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <GenerateDocumentationFile Condition="'$(Configuration)' != 'Release'">false</GenerateDocumentationFile>
         <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
         <NoWarn>1591</NoWarn>
     </PropertyGroup>

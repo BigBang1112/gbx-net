@@ -4,34 +4,38 @@
 namespace GBX.NET.Interfaces.ShootMania;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISmArenaResourceMembers1<T0> : global::GBX.NET.Interfaces.ShootMania.ISmArenaResource where T0 : class
+public interface ISmArenaResourceMembers1<T0> where T0 : class
 {
-    new T0? RefBuffer
+    T0? RefBuffer
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.ShootMania.CSmArenaResource)this).RefBuffer);
         set => ((global::GBX.NET.Engines.ShootMania.CSmArenaResource)this).RefBuffer = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwRefBuffer node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface ISmArenaResource : IClassVersion<global::GBX.NET.Engines.ShootMania.CSmArenaResource>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ISmArenaResourceMembers2
 {
     float AdditionalListenerDistanceNbSquares { get; set; }
+    global::GBX.NET.Engines.ShootMania.CSmArenaResource.Resource[]? Resources { get; set; }
+}
+public partial interface ISmArenaResource : IClassVersion<global::GBX.NET.Engines.ShootMania.CSmArenaResource>, global::GBX.NET.Interfaces.ShootMania.ISmArenaResourceMembers2
+{
     global::GBX.NET.Interfaces.MwFoundations.IMwRefBuffer? RefBuffer
     {
         get => (global::GBX.NET.Interfaces.MwFoundations.IMwRefBuffer?)(object?)(((global::GBX.NET.Engines.ShootMania.CSmArenaResource)this).RefBuffer);
         set => ((global::GBX.NET.Engines.ShootMania.CSmArenaResource)this).RefBuffer = value is null ? null : value is global::GBX.NET.Engines.MwFoundations.CMwRefBuffer node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    global::GBX.NET.Engines.ShootMania.CSmArenaResource.Resource[]? Resources { get; set; }
 }
 
-public partial interface ISmArenaResourceTMT : ISmArenaResource, global::GBX.NET.Interfaces.ShootMania.ISmArenaResourceMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMT>
+public partial interface ISmArenaResourceTMT : IClassVersion<global::GBX.NET.Engines.ShootMania.CSmArenaResource>, global::GBX.NET.Interfaces.ShootMania.ISmArenaResourceMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMT>, global::GBX.NET.Interfaces.ShootMania.ISmArenaResourceMembers2
 {
 }
 
-public partial interface ISmArenaResourceMP4 : ISmArenaResource, global::GBX.NET.Interfaces.ShootMania.ISmArenaResourceMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP4>
+public partial interface ISmArenaResourceMP4 : IClassVersion<global::GBX.NET.Engines.ShootMania.CSmArenaResource>, global::GBX.NET.Interfaces.ShootMania.ISmArenaResourceMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP4>, global::GBX.NET.Interfaces.ShootMania.ISmArenaResourceMembers2
 {
 }
 
-public partial interface ISmArenaResourceTM2020 : ISmArenaResource, global::GBX.NET.Interfaces.ShootMania.ISmArenaResourceMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTM2020>
+public partial interface ISmArenaResourceTM2020 : IClassVersion<global::GBX.NET.Engines.ShootMania.CSmArenaResource>, global::GBX.NET.Interfaces.ShootMania.ISmArenaResourceMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTM2020>, global::GBX.NET.Interfaces.ShootMania.ISmArenaResourceMembers2
 {
 }
 

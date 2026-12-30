@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugFontBitmapMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugFontBitmap where T0 : class
+public interface IPlugFontBitmapMembers1<T0> where T0 : class
 {
     T0? LegacyBitmap
     {
@@ -14,7 +14,7 @@ public interface IPlugFontBitmapMembers1<T0> : global::GBX.NET.Interfaces.Plug.I
     global::GBX.NET.Engines.Plug.CPlugFontBitmap.OldLetter[]? OldLetters { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugFontBitmapMembers2<T0> : global::GBX.NET.Interfaces.Plug.IPlugFontBitmap where T0 : class
+public interface IPlugFontBitmapMembers2<T0> where T0 : class
 {
     T0? CustomMaterialModel
     {
@@ -24,7 +24,7 @@ public interface IPlugFontBitmapMembers2<T0> : global::GBX.NET.Interfaces.Plug.I
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? PageTextures { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugFontBitmapMembers3 : global::GBX.NET.Interfaces.Plug.IPlugFontBitmap
+public interface IPlugFontBitmapMembers3
 {
     Rect Bounds { get; set; }
     int KerningCapacity { get; set; }
@@ -35,7 +35,7 @@ public interface IPlugFontBitmapMembers3 : global::GBX.NET.Interfaces.Plug.IPlug
     global::GBX.NET.Engines.Plug.CPlugFontBitmap.RemapPage[]? RemapPages { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugFontBitmapMembers4<T0> : global::GBX.NET.Interfaces.Plug.IPlugFontBitmap where T0 : class
+public interface IPlugFontBitmapMembers4<T0> where T0 : class
 {
     T0? FallbackFont
     {
@@ -46,49 +46,53 @@ public interface IPlugFontBitmapMembers4<T0> : global::GBX.NET.Interfaces.Plug.I
     bool HasTextureDataRefs { get; set; }
     string[]? PageTextureDataRefs { get; set; }
 }
-public partial interface IPlugFontBitmap : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFontBitmap>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugFontBitmapMembers5
 {
     int FontAscent { get; set; }
     int FontHeight { get; set; }
 }
-
-public partial interface IPlugFontBitmapTM10 : IPlugFontBitmap, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10>
+public partial interface IPlugFontBitmap : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFontBitmap>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers5
 {
 }
 
-public partial interface IPlugFontBitmapTMPU : IPlugFontBitmap, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU>
+public partial interface IPlugFontBitmapTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFontBitmap>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers5
 {
 }
 
-public partial interface IPlugFontBitmapTMSX : IPlugFontBitmap, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3
+public partial interface IPlugFontBitmapTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFontBitmap>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers5
 {
 }
 
-public partial interface IPlugFontBitmapTMNESWC : IPlugFontBitmap, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3
+public partial interface IPlugFontBitmapTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFontBitmap>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers5
 {
 }
 
-public partial interface IPlugFontBitmapTMU : IPlugFontBitmap, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3
+public partial interface IPlugFontBitmapTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFontBitmap>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers5
 {
 }
 
-public partial interface IPlugFontBitmapVSK5 : IPlugFontBitmap, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3
+public partial interface IPlugFontBitmapTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFontBitmap>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers5
 {
 }
 
-public partial interface IPlugFontBitmapTMF : IPlugFontBitmap, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3
+public partial interface IPlugFontBitmapVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFontBitmap>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers5
 {
 }
 
-public partial interface IPlugFontBitmapTMT : IPlugFontBitmap, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers4<global::GBX.NET.Interfaces.Plug.IPlugFontBitmapTMT>
+public partial interface IPlugFontBitmapTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFontBitmap>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers5
 {
 }
 
-public partial interface IPlugFontBitmapMP4 : IPlugFontBitmap, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers4<global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMP4>
+public partial interface IPlugFontBitmapTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFontBitmap>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers4<global::GBX.NET.Interfaces.Plug.IPlugFontBitmapTMT>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers5
 {
 }
 
-public partial interface IPlugFontBitmapTM2020 : IPlugFontBitmap, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers4<global::GBX.NET.Interfaces.Plug.IPlugFontBitmapTM2020>
+public partial interface IPlugFontBitmapMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFontBitmap>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers4<global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMP4>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers5
+{
+}
+
+public partial interface IPlugFontBitmapTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFontBitmap>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers3, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers4<global::GBX.NET.Interfaces.Plug.IPlugFontBitmapTM2020>, global::GBX.NET.Interfaces.Plug.IPlugFontBitmapMembers5
 {
 }
 

@@ -3,20 +3,24 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGamePodiumInfo : IClassVersion<global::GBX.NET.Engines.Game.CGamePodiumInfo>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePodiumInfoMembers1
 {
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? MediaClipFids { get; set; }
 }
-
-public partial interface IGamePodiumInfoMP3 : IGamePodiumInfo
+public partial interface IGamePodiumInfo : IClassVersion<global::GBX.NET.Engines.Game.CGamePodiumInfo>, global::GBX.NET.Interfaces.Game.IGamePodiumInfoMembers1
 {
 }
 
-public partial interface IGamePodiumInfoTMT : IGamePodiumInfo
+public partial interface IGamePodiumInfoMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePodiumInfo>, global::GBX.NET.Interfaces.Game.IGamePodiumInfoMembers1
 {
 }
 
-public partial interface IGamePodiumInfoMP4 : IGamePodiumInfo
+public partial interface IGamePodiumInfoTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePodiumInfo>, global::GBX.NET.Interfaces.Game.IGamePodiumInfoMembers1
+{
+}
+
+public partial interface IGamePodiumInfoMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePodiumInfo>, global::GBX.NET.Interfaces.Game.IGamePodiumInfoMembers1
 {
 }
 

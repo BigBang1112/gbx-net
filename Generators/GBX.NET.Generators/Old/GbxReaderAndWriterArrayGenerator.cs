@@ -7,46 +7,40 @@ public class GbxReaderAndWriterArrayGenerator : IIncrementalGenerator
 {
     public virtual void Initialize(IncrementalGeneratorInitializationContext context)
     {
-        var readerRefTypeMethods = context.CompilationProvider
-            .Select(static (compilation, token) =>
-            {
-                var reader = compilation.GetTypeByMetadataName("GBX.NET.Serialization.IGbxReader");
-                if (reader is null) return ImmutableArray<IMethodSymbol>.Empty;
-                return reader.GetMembers()
-                    .OfType<IMethodSymbol>()
-                    .Where(x => !x.ReturnType.IsValueType
-                        && x.Parameters.Length == 0
-                        && x.Name.StartsWith("Read")
-                        && !string.IsNullOrEmpty(x.ReturnType.Name)
-                        && x.Name.Substring("Read".Length).StartsWith(x.ReturnType.Name)
-                        && !x.Name.Substring("Read".Length).StartsWith("List"))
-                    .ToImmutableArray();
-            });
+        context.RegisterLibrarySource("GbxReader", (compilation, token) =>
+        {
+            var reader = compilation.GetTypeByMetadataName("GBX.NET.Serialization.IGbxReader");
+            if (reader is null) return null;
+            return GenerateReaderSource(reader.GetMembers()
+                .OfType<IMethodSymbol>()
+                .Where(x => !x.ReturnType.IsValueType
+                    && x.Parameters.Length == 0
+                    && x.Name.StartsWith("Read")
+                    && !string.IsNullOrEmpty(x.ReturnType.Name)
+                    && x.Name.Substring("Read".Length).StartsWith(x.ReturnType.Name)
+                    && !x.Name.Substring("Read".Length).StartsWith("List"))
+                .ToImmutableArray());
+        });
 
-        var writerRefTypeMethods = context.CompilationProvider
-            .Select(static (compilation, token) =>
-            {
-                var writer = compilation.GetTypeByMetadataName("GBX.NET.Serialization.IGbxWriter");
-                if (writer is null) return ImmutableArray<IMethodSymbol>.Empty;
-                return writer.GetMembers()
-                    .OfType<IMethodSymbol>()
-                    .Where(x => x.Parameters.Length == 1
-                        && !x.Parameters[0].Type.IsValueType
-                        && x.Name.StartsWith("Write")
-                        && !string.IsNullOrEmpty(x.Parameters[0].Type.Name)
-                        && (string.IsNullOrEmpty(x.Name.Substring("Write".Length)) || x.Name.Substring("Write".Length).StartsWith(x.Parameters[0].Type.Name))
-                        && !x.Name.Substring("Write".Length).StartsWith("List"))
-                    .ToImmutableArray();
-            });
-
-        var buildersOnly = context.BuildersOnly();
-        context.RegisterLibraryOutput(readerRefTypeMethods, buildersOnly, GenerateReaderSource);
-        context.RegisterLibraryOutput(writerRefTypeMethods, buildersOnly, GenerateWriterSource);
+        context.RegisterLibrarySource("GbxWriter", (compilation, token) =>
+        {
+            var writer = compilation.GetTypeByMetadataName("GBX.NET.Serialization.IGbxWriter");
+            if (writer is null) return null;
+            return GenerateWriterSource(writer.GetMembers()
+                .OfType<IMethodSymbol>()
+                .Where(x => x.Parameters.Length == 1
+                    && !x.Parameters[0].Type.IsValueType
+                    && x.Name.StartsWith("Write")
+                    && !string.IsNullOrEmpty(x.Parameters[0].Type.Name)
+                    && (string.IsNullOrEmpty(x.Name.Substring("Write".Length)) || x.Name.Substring("Write".Length).StartsWith(x.Parameters[0].Type.Name))
+                    && !x.Name.Substring("Write".Length).StartsWith("List"))
+                .ToImmutableArray());
+        });
     }
 
-    private void GenerateReaderSource(SourceProductionContext context, ImmutableArray<IMethodSymbol> methodSymbols)
+    private static string? GenerateReaderSource(ImmutableArray<IMethodSymbol> methodSymbols)
     {
-        if (methodSymbols.IsEmpty) return;
+        if (methodSymbols.IsEmpty) return null;
         var sb = new StringBuilder();
         sb.AppendLine("namespace GBX.NET.Serialization;");
         sb.AppendLine();
@@ -184,12 +178,12 @@ public class GbxReaderAndWriterArrayGenerator : IIncrementalGenerator
 
         sb.AppendLine("}");
 
-        context.AddSource("GbxReader", sb.ToString());
+        return sb.ToString();
     }
 
-    private void GenerateWriterSource(SourceProductionContext context, ImmutableArray<IMethodSymbol> methodSymbols)
+    private static string? GenerateWriterSource(ImmutableArray<IMethodSymbol> methodSymbols)
     {
-        if (methodSymbols.IsEmpty) return;
+        if (methodSymbols.IsEmpty) return null;
         var sb = new StringBuilder();
         sb.AppendLine("namespace GBX.NET.Serialization;");
         sb.AppendLine();
@@ -344,6 +338,6 @@ public class GbxReaderAndWriterArrayGenerator : IIncrementalGenerator
 
         sb.AppendLine("}");
 
-        context.AddSource("GbxWriter", sb.ToString());
+        return sb.ToString();
     }
 }

@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnMacroBlockInfoMembers1<T0, T1> : global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfo where T0 : class where T1 : class
+public interface IGameCtnMacroBlockInfoMembers1<T0, T1> where T0 : class where T1 : class
 {
     IReadOnlyList<T0>? AutoTerrains { get; set; }
     List<global::GBX.NET.Engines.Game.CGameCtnMacroBlockInfo.BlockSkinSpawn>? BlockSkinSpawns { get; set; }
@@ -21,7 +21,7 @@ public interface IGameCtnMacroBlockInfoMembers1<T0, T1> : global::GBX.NET.Interf
     global::GBX.NET.Engines.Script.CScriptTraitsMetadata? ScriptMetadata { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnMacroBlockInfoMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfo
+public interface IGameCtnMacroBlockInfoMembers2
 {
     Int3 ClipOffset { get; set; }
     Int3 ClipTriggerSize { get; set; }
@@ -29,56 +29,49 @@ public interface IGameCtnMacroBlockInfoMembers2 : global::GBX.NET.Interfaces.Gam
 }
 public partial interface IGameCtnMacroBlockInfo : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMacroBlockInfo>, global::GBX.NET.Interfaces.GameData.IGameCtnCollector
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameCtnMacroBlockInfoTM10 : IGameCtnMacroBlockInfo, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTM10
+public partial interface IGameCtnMacroBlockInfoTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMacroBlockInfo>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTM10
 {
 }
 
-public partial interface IGameCtnMacroBlockInfoTMPU : IGameCtnMacroBlockInfo, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMPU
+public partial interface IGameCtnMacroBlockInfoTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMacroBlockInfo>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMPU
 {
 }
 
-public partial interface IGameCtnMacroBlockInfoTMSX : IGameCtnMacroBlockInfo, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMSX
+public partial interface IGameCtnMacroBlockInfoTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMacroBlockInfo>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMSX
 {
 }
 
-public partial interface IGameCtnMacroBlockInfoTMNESWC : IGameCtnMacroBlockInfo, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMNESWC
+public partial interface IGameCtnMacroBlockInfoTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMacroBlockInfo>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMNESWC
 {
 }
 
-public partial interface IGameCtnMacroBlockInfoTMU : IGameCtnMacroBlockInfo, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMU
+public partial interface IGameCtnMacroBlockInfoTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMacroBlockInfo>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMU
 {
 }
 
-public partial interface IGameCtnMacroBlockInfoVSK5 : IGameCtnMacroBlockInfo, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorVSK5
+public partial interface IGameCtnMacroBlockInfoVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMacroBlockInfo>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorVSK5
 {
 }
 
-public partial interface IGameCtnMacroBlockInfoTMF : IGameCtnMacroBlockInfo, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMF
+public partial interface IGameCtnMacroBlockInfoTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMacroBlockInfo>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMF
 {
 }
 
-public partial interface IGameCtnMacroBlockInfoMP3 : IGameCtnMacroBlockInfo, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorMP3, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnAutoTerrainMP3, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMP3>
+public partial interface IGameCtnMacroBlockInfoMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMacroBlockInfo>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorMP3, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnAutoTerrainMP3, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMP3>
 {
 }
 
-public partial interface IGameCtnMacroBlockInfoTMT : IGameCtnMacroBlockInfo, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMT, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnAutoTerrainTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupTMT>, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers2
+public partial interface IGameCtnMacroBlockInfoTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMacroBlockInfo>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTMT, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnAutoTerrainTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupTMT>, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers2
 {
 }
 
-public partial interface IGameCtnMacroBlockInfoMP4 : IGameCtnMacroBlockInfo, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorMP4, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnAutoTerrainMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMP4>, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers2
+public partial interface IGameCtnMacroBlockInfoMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMacroBlockInfo>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorMP4, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnAutoTerrainMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupMP4>, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers2
 {
 }
 
-public partial interface IGameCtnMacroBlockInfoTM2020 : IGameCtnMacroBlockInfo, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnAutoTerrainTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers2
+public partial interface IGameCtnMacroBlockInfoTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMacroBlockInfo>, global::GBX.NET.Interfaces.GameData.IGameCtnCollectorTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers1<global::GBX.NET.Interfaces.Game.IGameCtnAutoTerrainTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaClipGroupTM2020>, global::GBX.NET.Interfaces.Game.IGameCtnMacroBlockInfoMembers2
 {
 }
 

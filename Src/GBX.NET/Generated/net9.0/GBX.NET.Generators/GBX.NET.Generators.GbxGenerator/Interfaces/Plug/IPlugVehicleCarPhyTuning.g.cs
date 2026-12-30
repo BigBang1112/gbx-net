@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCarPhyTuningMembers1 : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuning
+public interface IPlugVehicleCarPhyTuningMembers1
 {
     float AccelTorqueCoef { get; set; }
     float? AdherenceAccelDirYCoef { get; set; }
@@ -117,7 +117,7 @@ public interface IPlugVehicleCarPhyTuningMembers1 : global::GBX.NET.Interfaces.P
     int WheelKeepContactDuration { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCarPhyTuningMembers2<T0, T1, T2> : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuning where T0 : class where T1 : class where T2 : class
+public interface IPlugVehicleCarPhyTuningMembers2<T0, T1, T2> where T0 : class where T1 : class where T2 : class
 {
     PlugCurve? AccelCurveTargetSpeedTruck { get; set; }
     PlugCurve? BoatAccelFromSpeedKmh { get; set; }
@@ -252,13 +252,18 @@ public interface IPlugVehicleCarPhyTuningMembers2<T0, T1, T2> : global::GBX.NET.
     float TurboBrakeMinSpeedZKmh { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCarPhyTuningMembers3 : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuning
+public interface IPlugVehicleCarPhyTuningMembers3
 {
     float DisplaySteerRadiusCoef { get; set; }
     float DisplaySteerRadiusMin { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCarPhyTuningMembers4 : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuning
+public interface IPlugVehicleCarPhyTuningMembers4
+{
+    string? Name { get; set; }
+}
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehicleCarPhyTuningMembers5
 {
     bool IsFakeEngine { get; set; }
     float SoundBodyImpact_Hard_Threshold { get; set; }
@@ -274,19 +279,19 @@ public interface IPlugVehicleCarPhyTuningMembers4 : global::GBX.NET.Interfaces.P
     float WheelFrictionCoef_Metal { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCarPhyTuningMembers5 : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuning
+public interface IPlugVehicleCarPhyTuningMembers6
 {
     float RubberBallElasticity { get; set; }
     float SideFriction2 { get; set; }
     int SteerSlowDownFadeInDuration { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCarPhyTuningMembers6 : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuning
+public interface IPlugVehicleCarPhyTuningMembers7
 {
     PlugCurve? VisualSteerAngleFromSpeed { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCarPhyTuningMembers7<T0> : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuning where T0 : class
+public interface IPlugVehicleCarPhyTuningMembers8<T0> where T0 : class
 {
     T0? WaterSplashFromSpeed
     {
@@ -295,7 +300,7 @@ public interface IPlugVehicleCarPhyTuningMembers7<T0> : global::GBX.NET.Interfac
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCarPhyTuningMembers8<T0> : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuning where T0 : class
+public interface IPlugVehicleCarPhyTuningMembers9<T0> where T0 : class
 {
     float BrakeCoolingSpeed { get; set; }
     T0? BrakeHeatSpeedFromFBrake
@@ -306,13 +311,13 @@ public interface IPlugVehicleCarPhyTuningMembers8<T0> : global::GBX.NET.Interfac
     float[]? M6RpmWantedOnGearUp { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCarPhyTuningMembers9 : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuning
+public interface IPlugVehicleCarPhyTuningMembers10
 {
     float M6MaxRpm { get; set; }
     int SteerDurationBeforeSteerSlowDown { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCarPhyTuningMembers10 : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuning
+public interface IPlugVehicleCarPhyTuningMembers11
 {
     PlugCurve? AccelCurveRear { get; set; }
     PlugCurve? AirControlZCoefFromAngularSpeed { get; set; }
@@ -404,7 +409,7 @@ public interface IPlugVehicleCarPhyTuningMembers10 : global::GBX.NET.Interfaces.
     float WaterReboundMinHSpeed { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCarPhyTuningMembers11<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuning where T0 : class where T1 : class
+public interface IPlugVehicleCarPhyTuningMembers12<T0, T1> where T0 : class where T1 : class
 {
     bool? AdherenceUseMaxForAccel { get; set; }
     float AerialForce_AngleMinDeg { get; set; }
@@ -474,20 +479,14 @@ public interface IPlugVehicleCarPhyTuningMembers11<T0, T1> : global::GBX.NET.Int
     float? UltraCatchUpAccelFactor3 { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleCarPhyTuningMembers12 : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuning
+public interface IPlugVehicleCarPhyTuningMembers13
 {
     float M6BrakeMaxDynamicFront { get; set; }
     float M6BrakeMaxFront { get; set; }
 }
-public partial interface IPlugVehicleCarPhyTuning : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuning
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehicleCarPhyTuningMembers14
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     PlugCurve? AccelCurve { get; set; }
     float AirAngularFluidFrictionCoef1 { get; set; }
     float AirAngularFluidFrictionCoef2 { get; set; }
@@ -535,7 +534,6 @@ public partial interface IPlugVehicleCarPhyTuning : IClassVersion<global::GBX.NE
     float MaxSideFrictionBlendCoef { get; set; }
     float MaxSideFrictionSliding { get; set; }
     float MaxSpeed { get; set; }
-    new string? Name { get; set; }
     float RelSpeedMultCoef { get; set; }
     float ReverseMaxSpeed { get; set; }
     float RolloverAxial { get; set; }
@@ -563,46 +561,55 @@ public partial interface IPlugVehicleCarPhyTuning : IClassVersion<global::GBX.NE
     float WheelRestCoef_Concrete { get; set; }
     float WheelRestCoef_Metal { get; set; }
 }
+public partial interface IPlugVehicleCarPhyTuning : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers14
+{
+    new string? Name { get; set; }
+}
 
-public partial interface IPlugVehicleCarPhyTuningTM10 : IPlugVehicleCarPhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers3, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5
+public partial interface IPlugVehicleCarPhyTuningTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers3, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers14
 {
 }
 
-public partial interface IPlugVehicleCarPhyTuningTMPU : IPlugVehicleCarPhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers3, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5
+public partial interface IPlugVehicleCarPhyTuningTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers3, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers14
 {
 }
 
-public partial interface IPlugVehicleCarPhyTuningTMSX : IPlugVehicleCarPhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers3, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers7<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMSX>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMSX>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers9, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10
+public partial interface IPlugVehicleCarPhyTuningTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers3, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMSX>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers9<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMSX>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers11, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers14
 {
 }
 
-public partial interface IPlugVehicleCarPhyTuningTMNESWC : IPlugVehicleCarPhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers7<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers9, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10
+public partial interface IPlugVehicleCarPhyTuningTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers7, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers9<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers11, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers14
 {
 }
 
-public partial interface IPlugVehicleCarPhyTuningVSK5 : IPlugVehicleCarPhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningVSK5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealVSK5>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers9, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers12
+public partial interface IPlugVehicleCarPhyTuningVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningVSK5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers7, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers9<global::GBX.NET.Interfaces.Function.IFuncKeysRealVSK5>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers11, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers13, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers14
 {
+    new string? Name { get; set; }
 }
 
-public partial interface IPlugVehicleCarPhyTuningTMF : IPlugVehicleCarPhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningTMF, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMF>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers9, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers12
+public partial interface IPlugVehicleCarPhyTuningTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningTMF, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers7, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers9<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMF>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers11, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers13, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers14
 {
+    new string? Name { get; set; }
 }
 
-public partial interface IPlugVehicleCarPhyTuningMP3 : IPlugVehicleCarPhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMP3, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers9, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers12
+public partial interface IPlugVehicleCarPhyTuningMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMP3, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers7, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers11, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers13, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers14
 {
     NodeRefList<global::GBX.NET.Engines.Plug.CPlugCamControlModel>? CameraModels { get; set; }
     float? Drifting_InputSteerSensitivity { get; set; }
+    new string? Name { get; set; }
     float? Normal_InputSteerSensitivity { get; set; }
 }
 
-public partial interface IPlugVehicleCarPhyTuningTMT : IPlugVehicleCarPhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningTMT, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers9, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers11<global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTMT, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers12
+public partial interface IPlugVehicleCarPhyTuningTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningTMT, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers7, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers11, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers12<global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTMT, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers13, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers14
 {
     global::GBX.NET.Engines.Plug.CPlugVehicleGearBox? GearBox { get; set; }
+    new string? Name { get; set; }
     global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyShape? Shape { get; set; }
 }
 
-public partial interface IPlugVehicleCarPhyTuningMP4 : IPlugVehicleCarPhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers2<global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleGearBoxMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyShapeMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers9, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers11<global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMP4, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers12
+public partial interface IPlugVehicleCarPhyTuningMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers2<global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleGearBoxMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyShapeMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers7, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers11, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers12<global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMP4, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers13, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers14
 {
+    new string? Name { get; set; }
     float? TruckLinkHackHeaderPositiveRollMultiplier { get; set; }
     PlugCurve? WaterFluidFrictionDragCoefFromSpeedRatio { get; set; }
     PlugCurve? WaterPressureDragCoefFromSpeedRatio { get; set; }
@@ -613,7 +620,7 @@ public partial interface IPlugVehicleCarPhyTuningMP4 : IPlugVehicleCarPhyTuning,
     float WaterViscosity { get; set; }
 }
 
-public partial interface IPlugVehicleCarPhyTuningTM2020 : IPlugVehicleCarPhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers2<global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleGearBoxTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyShapeTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers6, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers11<global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTM2020, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers12
+public partial interface IPlugVehicleCarPhyTuningTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleCarPhyTuning>, global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers1, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers2<global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleGearBoxTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyShapeTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers7, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers11, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers12<global::GBX.NET.Interfaces.Plug.IPlugCamControlModelTM2020, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers13, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMembers14
 {
     PlugCurve? AccelCoefFromDamage { get; set; }
     int AfterWaterUprightDuration { get; set; }
@@ -657,6 +664,7 @@ public partial interface IPlugVehicleCarPhyTuningTM2020 : IPlugVehicleCarPhyTuni
     PlugCurve? LandingAccelDurationInc_FromNormalContactRelSpeed { get; set; }
     int LandingAccelDurationMax { get; set; }
     bool LandingAccelEnabled { get; set; }
+    new string? Name { get; set; }
     float NormalEnvWheel_MinNormalAngle { get; set; }
     PlugCurve? PlasticContactCoefFromNormalSpeed { get; set; }
     bool PlasticContactEnabled { get; set; }

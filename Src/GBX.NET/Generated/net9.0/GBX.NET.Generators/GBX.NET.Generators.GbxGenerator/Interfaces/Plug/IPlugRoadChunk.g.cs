@@ -7,11 +7,11 @@ public partial interface IPlugRoadChunk : IClassVersion<global::GBX.NET.Engines.
 {
 }
 
-public partial interface IPlugRoadChunkMP4 : IPlugRoadChunk
+public partial interface IPlugRoadChunkMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugRoadChunk>
 {
 }
 
-public partial interface IPlugRoadChunkTM2020 : IPlugRoadChunk
+public partial interface IPlugRoadChunkTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugRoadChunk>
 {
 }
 

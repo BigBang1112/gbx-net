@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBeamEmitterSubModelMembers1 : global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModel
+public interface IPlugBeamEmitterSubModelMembers1
 {
     bool BloomEnabled { get; set; }
     float BloomEnergy { get; set; }
@@ -28,15 +28,15 @@ public interface IPlugBeamEmitterSubModelMembers1 : global::GBX.NET.Interfaces.P
     float StartOffsetAtEndLife { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBeamEmitterSubModelMembers2<T0> : global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModel where T0 : class
+public interface IPlugBeamEmitterSubModelMembers2<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? AdditionalMaterials { get; set; }
-    new T0? Material { get; set; }
+    IReadOnlyList<T0>? AdditionalMaterials { get; set; }
+    T0? Material { get; set; }
 }
-public partial interface IPlugBeamEmitterSubModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBeamEmitterSubModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugBeamEmitterSubModelMembers3
 {
     string[]? AdditionalMaterialPaths { get; set; }
-    IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugMaterial>? AdditionalMaterials { get; set; }
     bool BackFace { get; set; }
     float BeamWithCylinders_FadeSpeed { get; set; }
     float BeamWithCylinders_HalfWidth { get; set; }
@@ -70,7 +70,6 @@ public partial interface IPlugBeamEmitterSubModel : IClassVersion<global::GBX.NE
     float LightningJitterRadius { get; set; }
     float LightningLenMax { get; set; }
     float LightningMaxJitterDistPerStep { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugMaterial? Material { get; set; }
     string? MaterialPath { get; set; }
     bool MaterialsAsStrings { get; set; }
     float Radius { get; set; }
@@ -78,16 +77,21 @@ public partial interface IPlugBeamEmitterSubModel : IClassVersion<global::GBX.NE
     float UVScale { get; set; }
     float VSpeed { get; set; }
 }
+public partial interface IPlugBeamEmitterSubModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBeamEmitterSubModel>, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers3
+{
+    IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugMaterial>? AdditionalMaterials { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugMaterial? Material { get; set; }
+}
 
-public partial interface IPlugBeamEmitterSubModelTMT : IPlugBeamEmitterSubModel, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>
+public partial interface IPlugBeamEmitterSubModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBeamEmitterSubModel>, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers3
 {
 }
 
-public partial interface IPlugBeamEmitterSubModelMP4 : IPlugBeamEmitterSubModel, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>
+public partial interface IPlugBeamEmitterSubModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBeamEmitterSubModel>, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers3
 {
 }
 
-public partial interface IPlugBeamEmitterSubModelTM2020 : IPlugBeamEmitterSubModel, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>
+public partial interface IPlugBeamEmitterSubModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBeamEmitterSubModel>, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>, global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterSubModelMembers3
 {
 }
 

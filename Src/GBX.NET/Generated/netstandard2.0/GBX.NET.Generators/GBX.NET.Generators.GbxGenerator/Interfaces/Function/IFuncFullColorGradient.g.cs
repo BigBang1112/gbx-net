@@ -3,15 +3,9 @@
 
 namespace GBX.NET.Interfaces.Function;
 
-public partial interface IFuncFullColorGradient : IClassVersion<global::GBX.NET.Engines.Function.CFuncFullColorGradient>, global::GBX.NET.Interfaces.Function.IFunc
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IFuncFullColorGradientMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     float KeyFramePos1 { get; set; }
     float KeyFramePos2 { get; set; }
     Vec3 KeyFrameValue0 { get; set; }
@@ -19,32 +13,35 @@ public partial interface IFuncFullColorGradient : IClassVersion<global::GBX.NET.
     Vec3 KeyFrameValue2 { get; set; }
     Vec3 KeyFrameValue3 { get; set; }
 }
-
-public partial interface IFuncFullColorGradientTMSX : IFuncFullColorGradient, global::GBX.NET.Interfaces.Function.IFuncTMSX
+public partial interface IFuncFullColorGradient : IClassVersion<global::GBX.NET.Engines.Function.CFuncFullColorGradient>, global::GBX.NET.Interfaces.Function.IFunc, global::GBX.NET.Interfaces.Function.IFuncFullColorGradientMembers1
 {
 }
 
-public partial interface IFuncFullColorGradientTMNESWC : IFuncFullColorGradient, global::GBX.NET.Interfaces.Function.IFuncTMNESWC
+public partial interface IFuncFullColorGradientTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncFullColorGradient>, global::GBX.NET.Interfaces.Function.IFuncTMSX, global::GBX.NET.Interfaces.Function.IFuncFullColorGradientMembers1
 {
 }
 
-public partial interface IFuncFullColorGradientTMU : IFuncFullColorGradient, global::GBX.NET.Interfaces.Function.IFuncTMU
+public partial interface IFuncFullColorGradientTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncFullColorGradient>, global::GBX.NET.Interfaces.Function.IFuncTMNESWC, global::GBX.NET.Interfaces.Function.IFuncFullColorGradientMembers1
 {
 }
 
-public partial interface IFuncFullColorGradientVSK5 : IFuncFullColorGradient, global::GBX.NET.Interfaces.Function.IFuncVSK5
+public partial interface IFuncFullColorGradientTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncFullColorGradient>, global::GBX.NET.Interfaces.Function.IFuncTMU, global::GBX.NET.Interfaces.Function.IFuncFullColorGradientMembers1
 {
 }
 
-public partial interface IFuncFullColorGradientTMF : IFuncFullColorGradient, global::GBX.NET.Interfaces.Function.IFuncTMF
+public partial interface IFuncFullColorGradientVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncFullColorGradient>, global::GBX.NET.Interfaces.Function.IFuncVSK5, global::GBX.NET.Interfaces.Function.IFuncFullColorGradientMembers1
 {
 }
 
-public partial interface IFuncFullColorGradientTMT : IFuncFullColorGradient, global::GBX.NET.Interfaces.Function.IFuncTMT
+public partial interface IFuncFullColorGradientTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncFullColorGradient>, global::GBX.NET.Interfaces.Function.IFuncTMF, global::GBX.NET.Interfaces.Function.IFuncFullColorGradientMembers1
 {
 }
 
-public partial interface IFuncFullColorGradientMP4 : IFuncFullColorGradient, global::GBX.NET.Interfaces.Function.IFuncMP4
+public partial interface IFuncFullColorGradientTMT : IClassVersion<global::GBX.NET.Engines.Function.CFuncFullColorGradient>, global::GBX.NET.Interfaces.Function.IFuncTMT, global::GBX.NET.Interfaces.Function.IFuncFullColorGradientMembers1
+{
+}
+
+public partial interface IFuncFullColorGradientMP4 : IClassVersion<global::GBX.NET.Engines.Function.CFuncFullColorGradient>, global::GBX.NET.Interfaces.Function.IFuncMP4, global::GBX.NET.Interfaces.Function.IFuncFullColorGradientMembers1
 {
 }
 

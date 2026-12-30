@@ -3,16 +3,20 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugAnimGraph : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimGraph>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugAnimGraphMembers1
 {
     global::GBX.NET.Engines.Plug.CPlugAnimFile.LegacyGraph? Graph { get; set; }
 }
-
-public partial interface IPlugAnimGraphMP4 : IPlugAnimGraph
+public partial interface IPlugAnimGraph : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimGraph>, global::GBX.NET.Interfaces.Plug.IPlugAnimGraphMembers1
 {
 }
 
-public partial interface IPlugAnimGraphTM2020 : IPlugAnimGraph
+public partial interface IPlugAnimGraphMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimGraph>, global::GBX.NET.Interfaces.Plug.IPlugAnimGraphMembers1
+{
+}
+
+public partial interface IPlugAnimGraphTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimGraph>, global::GBX.NET.Interfaces.Plug.IPlugAnimGraphMembers1
 {
 }
 

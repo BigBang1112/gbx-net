@@ -38,17 +38,6 @@ public partial class CPlugCurveSimpleNod : CFuncKeysReal, IClass
             base.DeepCloneFields(clone, context);
             ((Chunk09185000)clone).Version = context.Clone(this.Version)!;
         }
-
-        public override void ReadWrite(CPlugCurveSimpleNod n, GbxReaderWriter rw)
-        {
-            rw.VersionInt32(this);
-            if (Version > 0)
-            {
-                throw new global::GBX.NET.Exceptions.ChunkVersionNotSupportedException(Version);
-            }
-
-            rw.ReadableWritable<PlugCurve>(ref n.curve, version: 0);
-        }
     }
 
     internal override IChunk? NewChunk(uint chunkId) => chunkId switch

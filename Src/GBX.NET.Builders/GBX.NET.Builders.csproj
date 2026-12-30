@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <PackageId>GBX.NET.Builders</PackageId>
-        <VersionPrefix>2.5.3</VersionPrefix>
+        <VersionPrefix>2.5.4</VersionPrefix>
         <Authors>BigBang1112</Authors>
         <Description>Generated fluent builders that create GBX.NET nodes for a selected game version.</Description>
         <Copyright>Copyright (c) 2026 Petr Pivoňka</Copyright>
@@ -11,15 +11,15 @@
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageTags>gbx, builder, trackmania, shootmania, maniaplanet, gamebox, net</PackageTags>
         <PackageReleaseNotes>
-- Added a TM2020 builder for `CGameCtnMediaBlockInputIcon`
-- Updated ghost, player profile, vehicle tuning, and vehicle material builders for the new fields
+- Added `WithPhyModel` and `WithVisModel` to `CGameItemModel` builders
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
         </PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
     </PropertyGroup>
 
     <PropertyGroup>
-        <TargetFrameworks>net11.0;net10.0;net9.0;net8.0;netstandard2.0</TargetFrameworks>
-        <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+        <TargetFrameworks>net9.0;net8.0;netstandard2.0</TargetFrameworks>
+        <EmitCompilerGeneratedFiles Condition="'$(TargetFramework)' == 'net9.0' Or '$(EmitGbxGeneratedFiles)' == 'true'">true</EmitCompilerGeneratedFiles>
         <CompilerGeneratedFilesOutputPath>$(MSBuildProjectDirectory)\Generated\$(TargetFramework)</CompilerGeneratedFilesOutputPath>
         <LangVersion>15</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -27,7 +27,7 @@
         <IsTrimmable Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net6.0'))">true</IsTrimmable>
         <IsAotCompatible Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net7.0'))">true</IsAotCompatible>
 
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <GeneratePackageOnBuild Condition="'$(Configuration)' == 'Release'">true</GeneratePackageOnBuild>
         <IncludeSymbols>true</IncludeSymbols>
         <SymbolPackageFormat>snupkg</SymbolPackageFormat>
 
@@ -35,6 +35,7 @@
         <EmbedUntrackedSources>true</EmbedUntrackedSources>
 
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <GenerateDocumentationFile Condition="'$(Configuration)' != 'Release'">false</GenerateDocumentationFile>
         <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
         <NoWarn>1591</NoWarn>
 

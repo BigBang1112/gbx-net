@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <PackageId>GBX.NET.PAK</PackageId>
-        <VersionPrefix>2.4.7</VersionPrefix>
+        <VersionPrefix>2.4.8</VersionPrefix>
         <Authors>BigBang1112</Authors>
         <Description>Support for reading Pak (NadeoPak) package files, integrated with GBX.NET.</Description>
         <Copyright>Copyright (c) 2026 Petr Pivoňka</Copyright>
@@ -11,15 +11,16 @@
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageTags>gbx, trackmania, shootmania, maniaplanet, gamebox, net, chunk, file</PackageTags>
         <PackageReleaseNotes>
-- Fixed memory spikes when opening a PAK with an incorrect key
-- Fixed folder traversal for PAK headers with cyclic parent references
+- Fixed large allocations caused by counts and path lengths in damaged PAK headers
+- Fixed reading from a disposed LZ4 stream ending the process. It now throws `ObjectDisposedException`
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
         </PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
     </PropertyGroup>
 
     <PropertyGroup>
-        <TargetFrameworks>net11.0;net10.0;net9.0;net8.0</TargetFrameworks>
-        <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+        <TargetFrameworks>net9.0;net8.0</TargetFrameworks>
+        <EmitCompilerGeneratedFiles Condition="'$(TargetFramework)' == 'net9.0' Or '$(EmitGbxGeneratedFiles)' == 'true'">true</EmitCompilerGeneratedFiles>
         <CompilerGeneratedFilesOutputPath>$(MSBuildProjectDirectory)\Generated\$(TargetFramework)</CompilerGeneratedFilesOutputPath>
         <LangVersion>15</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -28,7 +29,7 @@
         <IsAotCompatible Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net7.0'))">true</IsAotCompatible>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <GeneratePackageOnBuild Condition="'$(Configuration)' == 'Release'">true</GeneratePackageOnBuild>
         <IncludeSymbols>true</IncludeSymbols>
         <SymbolPackageFormat>snupkg</SymbolPackageFormat>
 
@@ -36,6 +37,7 @@
         <EmbedUntrackedSources>true</EmbedUntrackedSources>
 
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <GenerateDocumentationFile Condition="'$(Configuration)' != 'Release'">false</GenerateDocumentationFile>
         <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
         <NoWarn>1591</NoWarn>
     </PropertyGroup>

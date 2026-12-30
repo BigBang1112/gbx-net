@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugWeatherModelMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugWeatherModel where T0 : class
+public interface IPlugWeatherModelMembers1<T0> where T0 : class
 {
     T0? BitmapWaterFog
     {
@@ -15,14 +15,14 @@ public interface IPlugWeatherModelMembers1<T0> : global::GBX.NET.Interfaces.Plug
     global::GBX.NET.Engines.Plug.CPlugMoodSetting? MoodSetting { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugWeatherModelMembers2<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugWeatherModel where T0 : class where T1 : class
+public interface IPlugWeatherModelMembers2<T0, T1> where T0 : class where T1 : class
 {
-    new T0? BitmapSpecularDir
+    T0? BitmapSpecularDir
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugWeatherModel)this).BitmapSpecularDir);
         set => ((global::GBX.NET.Engines.Plug.CPlugWeatherModel)this).BitmapSpecularDir = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new IReadOnlyList<T1>? Weathers
+    IReadOnlyList<T1>? Weathers
     {
         get => ((global::GBX.NET.Engines.Plug.CPlugWeatherModel)this).Weathers is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugWeather, T1>(((global::GBX.NET.Engines.Plug.CPlugWeatherModel)this).GetWeathersInterfaceReferences, true, "Weathers");
         set => ((global::GBX.NET.Engines.Plug.CPlugWeatherModel)this).Weathers = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugWeather>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugWeather, T1>(value, false));
@@ -42,35 +42,35 @@ public partial interface IPlugWeatherModel : IClassVersion<global::GBX.NET.Engin
     }
 }
 
-public partial interface IPlugWeatherModelTMSX : IPlugWeatherModel, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX, global::GBX.NET.Interfaces.Plug.IPlugWeatherTMSX>
+public partial interface IPlugWeatherModelTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugWeatherModel>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX, global::GBX.NET.Interfaces.Plug.IPlugWeatherTMSX>
 {
 }
 
-public partial interface IPlugWeatherModelTMNESWC : IPlugWeatherModel, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugWeatherTMNESWC>
+public partial interface IPlugWeatherModelTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugWeatherModel>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugWeatherTMNESWC>
 {
 }
 
-public partial interface IPlugWeatherModelVSK5 : IPlugWeatherModel, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5, global::GBX.NET.Interfaces.Plug.IPlugWeatherVSK5>
+public partial interface IPlugWeatherModelVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugWeatherModel>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5, global::GBX.NET.Interfaces.Plug.IPlugWeatherVSK5>
 {
 }
 
-public partial interface IPlugWeatherModelTMF : IPlugWeatherModel, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF, global::GBX.NET.Interfaces.Plug.IPlugWeatherTMF>
+public partial interface IPlugWeatherModelTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugWeatherModel>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF, global::GBX.NET.Interfaces.Plug.IPlugWeatherTMF>
 {
 }
 
-public partial interface IPlugWeatherModelMP3 : IPlugWeatherModel, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3, global::GBX.NET.Interfaces.Plug.IPlugWeatherMP3>
+public partial interface IPlugWeatherModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugWeatherModel>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3, global::GBX.NET.Interfaces.Plug.IPlugWeatherMP3>
 {
 }
 
-public partial interface IPlugWeatherModelTMT : IPlugWeatherModel, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Plug.IPlugWeatherTMT>
+public partial interface IPlugWeatherModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugWeatherModel>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Plug.IPlugWeatherTMT>
 {
 }
 
-public partial interface IPlugWeatherModelMP4 : IPlugWeatherModel, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugWeatherMP4>
+public partial interface IPlugWeatherModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugWeatherModel>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugWeatherMP4>
 {
 }
 
-public partial interface IPlugWeatherModelTM2020 : IPlugWeatherModel, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugWeatherTM2020>
+public partial interface IPlugWeatherModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugWeatherModel>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Plug.IPlugWeatherModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugWeatherTM2020>
 {
 }
 

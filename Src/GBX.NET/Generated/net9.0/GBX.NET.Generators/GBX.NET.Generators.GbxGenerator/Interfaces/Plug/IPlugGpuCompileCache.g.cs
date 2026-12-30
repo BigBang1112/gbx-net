@@ -4,28 +4,32 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugGpuCompileCacheMembers1 : global::GBX.NET.Interfaces.Plug.IPlugGpuCompileCache
+public interface IPlugGpuCompileCacheMembers1
 {
     ulong[]? Hashes { get; set; }
     global::GBX.NET.Engines.Plug.CPlugGpuCompileCache.Include[]? Includes { get; set; }
 }
-public partial interface IPlugGpuCompileCache : IClassVersion<global::GBX.NET.Engines.Plug.CPlugGpuCompileCache>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugGpuCompileCacheMembers2
 {
     global::GBX.NET.Engines.Plug.CPlugGpuCompileCache.CompileData? Data { get; set; }
     string? EntryPoint { get; set; }
     int Type { get; set; }
 }
+public partial interface IPlugGpuCompileCache : IClassVersion<global::GBX.NET.Engines.Plug.CPlugGpuCompileCache>, global::GBX.NET.Interfaces.Plug.IPlugGpuCompileCacheMembers2
+{
+}
 
-public partial interface IPlugGpuCompileCacheTMT : IPlugGpuCompileCache
+public partial interface IPlugGpuCompileCacheTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugGpuCompileCache>, global::GBX.NET.Interfaces.Plug.IPlugGpuCompileCacheMembers2
 {
     global::GBX.NET.Engines.Plug.CPlugGpuCompileCache.HashPair[]? LegacyHashes { get; set; }
 }
 
-public partial interface IPlugGpuCompileCacheMP4 : IPlugGpuCompileCache, global::GBX.NET.Interfaces.Plug.IPlugGpuCompileCacheMembers1
+public partial interface IPlugGpuCompileCacheMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugGpuCompileCache>, global::GBX.NET.Interfaces.Plug.IPlugGpuCompileCacheMembers1, global::GBX.NET.Interfaces.Plug.IPlugGpuCompileCacheMembers2
 {
 }
 
-public partial interface IPlugGpuCompileCacheTM2020 : IPlugGpuCompileCache, global::GBX.NET.Interfaces.Plug.IPlugGpuCompileCacheMembers1
+public partial interface IPlugGpuCompileCacheTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugGpuCompileCache>, global::GBX.NET.Interfaces.Plug.IPlugGpuCompileCacheMembers1, global::GBX.NET.Interfaces.Plug.IPlugGpuCompileCacheMembers2
 {
     bool HasSlots { get; set; }
     global::GBX.NET.Engines.Plug.CPlugGpuCompileCache.SlotTable? Slots { get; set; }

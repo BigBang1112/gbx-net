@@ -4,67 +4,71 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneObjectLinkMembers1<T0> : global::GBX.NET.Interfaces.Scene.ISceneObjectLink where T0 : class
+public interface ISceneObjectLinkMembers1<T0> where T0 : class
 {
-    new T0? Object
+    T0? Object
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Scene.CSceneObjectLink)this).Object);
         set => ((global::GBX.NET.Engines.Scene.CSceneObjectLink)this).Object = value is null ? null : value is global::GBX.NET.Engines.Scene.CSceneObject node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneObjectLinkMembers2 : global::GBX.NET.Interfaces.Scene.ISceneObjectLink
+public interface ISceneObjectLinkMembers2
 {
     string? MobilTreeId { get; set; }
 }
-public partial interface ISceneObjectLink : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObjectLink>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ISceneObjectLinkMembers3
 {
     global::GBX.NET.Engines.Scene.CSceneMobil.MobilPtr? Mobil { get; set; }
+    Iso4 RelativeLocation { get; set; }
+}
+public partial interface ISceneObjectLink : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObjectLink>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers3
+{
     global::GBX.NET.Interfaces.Scene.ISceneObject? Object
     {
         get => (global::GBX.NET.Interfaces.Scene.ISceneObject?)(object?)(((global::GBX.NET.Engines.Scene.CSceneObjectLink)this).Object);
         set => ((global::GBX.NET.Engines.Scene.CSceneObjectLink)this).Object = value is null ? null : value is global::GBX.NET.Engines.Scene.CSceneObject node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    Iso4 RelativeLocation { get; set; }
 }
 
-public partial interface ISceneObjectLinkTM10 : ISceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTM10>
+public partial interface ISceneObjectLinkTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObjectLink>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTM10>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers3
 {
 }
 
-public partial interface ISceneObjectLinkTMPU : ISceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTMPU>
+public partial interface ISceneObjectLinkTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObjectLink>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTMPU>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers3
 {
 }
 
-public partial interface ISceneObjectLinkTMSX : ISceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTMSX>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2
+public partial interface ISceneObjectLinkTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObjectLink>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTMSX>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers3
 {
 }
 
-public partial interface ISceneObjectLinkTMNESWC : ISceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTMNESWC>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2
+public partial interface ISceneObjectLinkTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObjectLink>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTMNESWC>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers3
 {
 }
 
-public partial interface ISceneObjectLinkTMU : ISceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTMU>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2
+public partial interface ISceneObjectLinkTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObjectLink>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTMU>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers3
 {
 }
 
-public partial interface ISceneObjectLinkVSK5 : ISceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectVSK5>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2
+public partial interface ISceneObjectLinkVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObjectLink>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectVSK5>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers3
 {
 }
 
-public partial interface ISceneObjectLinkTMF : ISceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTMF>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2
+public partial interface ISceneObjectLinkTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObjectLink>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTMF>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers3
 {
 }
 
-public partial interface ISceneObjectLinkMP3 : ISceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectMP3>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2
+public partial interface ISceneObjectLinkMP3 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObjectLink>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectMP3>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers3
 {
 }
 
-public partial interface ISceneObjectLinkTMT : ISceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTMT>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2
+public partial interface ISceneObjectLinkTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObjectLink>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectTMT>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers3
 {
 }
 
-public partial interface ISceneObjectLinkMP4 : ISceneObjectLink, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectMP4>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2
+public partial interface ISceneObjectLinkMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneObjectLink>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers1<global::GBX.NET.Interfaces.Scene.ISceneObjectMP4>, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers2, global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMembers3
 {
 }
 

@@ -4,12 +4,13 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugModelShadingMembers1 : global::GBX.NET.Interfaces.Plug.IPlugModelShading
+public interface IPlugModelShadingMembers1
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? MaterialFid_Vehicle_Shield { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? MaterialFid_Vehicle_Teleport { get; set; }
 }
-public partial interface IPlugModelShading : IClassVersion<global::GBX.NET.Engines.Plug.CPlugModelShading>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugModelShadingMembers2
 {
     global::GBX.NET.Engines.Plug.CPlugModelShading.FidId[]? CustomTextures { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? LightFid_Char_FakeShadowProj { get; set; }
@@ -22,16 +23,19 @@ public partial interface IPlugModelShading : IClassVersion<global::GBX.NET.Engin
     global::GBX.NET.Engines.Plug.CPlugModelShading.FidId[]? MaterialsMenuBox3d { get; set; }
     global::GBX.NET.Engines.Plug.CPlugModelShading.FidId[]? MaterialsVehicle { get; set; }
 }
-
-public partial interface IPlugModelShadingTMT : IPlugModelShading
+public partial interface IPlugModelShading : IClassVersion<global::GBX.NET.Engines.Plug.CPlugModelShading>, global::GBX.NET.Interfaces.Plug.IPlugModelShadingMembers2
 {
 }
 
-public partial interface IPlugModelShadingMP4 : IPlugModelShading, global::GBX.NET.Interfaces.Plug.IPlugModelShadingMembers1
+public partial interface IPlugModelShadingTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugModelShading>, global::GBX.NET.Interfaces.Plug.IPlugModelShadingMembers2
 {
 }
 
-public partial interface IPlugModelShadingTM2020 : IPlugModelShading, global::GBX.NET.Interfaces.Plug.IPlugModelShadingMembers1
+public partial interface IPlugModelShadingMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugModelShading>, global::GBX.NET.Interfaces.Plug.IPlugModelShadingMembers1, global::GBX.NET.Interfaces.Plug.IPlugModelShadingMembers2
+{
+}
+
+public partial interface IPlugModelShadingTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugModelShading>, global::GBX.NET.Interfaces.Plug.IPlugModelShadingMembers1, global::GBX.NET.Interfaces.Plug.IPlugModelShadingMembers2
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? BitmapFid_CarDecalStadium_BaseColorOp { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? BitmapFid_CarDecalStadium_RoughMetal { get; set; }

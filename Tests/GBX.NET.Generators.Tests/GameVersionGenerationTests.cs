@@ -540,8 +540,8 @@ public partial class GenerationTests
         await Assert.That(result.Diagnostics).IsEmpty();
         await AssertNoErrors(compilation);
         var contract = compilation.GetTypeByMetadataName("GBX.NET.Interfaces.Game.IExample")!;
-        await Assert.That(contract.GetMembers("Secret")).IsEmpty();
-        await Assert.That(contract.GetMembers("PublicValue").Length).IsEqualTo(1);
+        await Assert.That(contract.AllInterfaces.Add(contract).SelectMany(static i => i.GetMembers("Secret"))).IsEmpty();
+        await Assert.That(contract.AllInterfaces.Add(contract).SelectMany(static i => i.GetMembers("PublicValue")).Count()).IsEqualTo(1);
     }
 
     [Test]
@@ -784,6 +784,60 @@ public partial class GenerationTests
             """));
         await Assert.That(result.Diagnostics).IsEmpty();
         await AssertNoErrors(compilation);
+        await Assert.That((bool)InvokeGame(compilation, "Verify")!).IsTrue();
+    }
+
+    [Test]
+    public async Task Generate_GameInterfaces_StandApartFromCommonView()
+    {
+        var (result, compilation) = RunGame("""
+            namespace GBX.NET.Engines.Game
+            {
+                public partial class Example
+                {
+                    public static bool Verify()
+                    {
+                        var node = new Example { Link = new Target(), Extra = new Target(), Modern = 3 };
+                        GBX.NET.Interfaces.Game.IExampleMP4 mp4 = node;
+                        GBX.NET.Interfaces.Game.IExampleTM2020 modern = node;
+                        GBX.NET.Interfaces.Game.IExample common = node;
+                        GBX.NET.Interfaces.Game.ITargetMP4? link = mp4.Link;
+                        GBX.NET.Interfaces.Game.ITargetTM2020? extra = modern.Extra;
+                        GBX.NET.Interfaces.Game.IBaseTM2020 parent = modern;
+                        mp4.Modern++;
+                        mp4.Shared = 5;
+                        return ReferenceEquals(link, node.Link) && ReferenceEquals(modern.Link, node.Link)
+                            && ReferenceEquals(common.Link, node.Link) && ReferenceEquals(extra, node.Extra)
+                            && modern.Modern == 4 && common.Shared == 5 && parent.BaseValue == node.BaseValue;
+                    }
+                }
+            }
+            """, new Text("Engines/Game/Example.chunkl", """
+            Example 0x03043000
+            - inherits: Base
+            0x001 [TM10, MP4, TM2020]
+              Target Link
+              int Shared
+            0x002 [MP4, TM2020]
+              int Modern
+              Target Extra
+            """), new Text("Engines/Game/Target.chunkl", """
+            Target 0x03044000
+            0x001 [TM10, MP4, TM2020]
+              int Value
+            """), new Text("Engines/Game/Base.chunkl", """
+            Base 0x03045000
+            - abstract
+            0x001 [TM10, MP4, TM2020]
+              int BaseValue
+            """));
+        await Assert.That(result.Diagnostics).IsEmpty();
+        await AssertNoErrors(compilation);
+        // Inheriting the common view of every node multiplies the paths that trimming follows.
+        var inherited = compilation.GetTypeByMetadataName("GBX.NET.Interfaces.Game.IExampleTM2020")!.AllInterfaces.Select(static i => i.Name).ToArray();
+        await Assert.That(inherited).Contains("IBaseTM2020");
+        await Assert.That(inherited).DoesNotContain("IExample");
+        await Assert.That(inherited).DoesNotContain("IBase");
         await Assert.That((bool)InvokeGame(compilation, "Verify")!).IsTrue();
     }
 

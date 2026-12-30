@@ -4,43 +4,47 @@
 namespace GBX.NET.Interfaces.MwFoundations;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMwCmdIfMembers1<T0> : global::GBX.NET.Interfaces.MwFoundations.IMwCmdIf where T0 : class
+public interface IMwCmdIfMembers1<T0> where T0 : class
 {
-    new T0? ElseBlock { get; set; }
-    new T0? IfBlock { get; set; }
+    T0? ElseBlock { get; set; }
+    T0? IfBlock { get; set; }
 }
-public partial interface IMwCmdIf : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdIf>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdIfMembers2
 {
     global::GBX.NET.Engines.MwFoundations.CMwCmdExp? Condition { get; set; }
+}
+public partial interface IMwCmdIf : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdIf>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers2
+{
     global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlock? ElseBlock { get; set; }
     global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlock? IfBlock { get; set; }
 }
 
-public partial interface IMwCmdIfTM10 : IMwCmdIf, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTM10>
+public partial interface IMwCmdIfTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdIf>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTM10>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers2
 {
 }
 
-public partial interface IMwCmdIfTMPU : IMwCmdIf, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMPU>
+public partial interface IMwCmdIfTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdIf>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMPU>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers2
 {
 }
 
-public partial interface IMwCmdIfTMSX : IMwCmdIf, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMSX>
+public partial interface IMwCmdIfTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdIf>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMSX>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers2
 {
 }
 
-public partial interface IMwCmdIfTMNESWC : IMwCmdIf, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMNESWC>
+public partial interface IMwCmdIfTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdIf>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMNESWC>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers2
 {
 }
 
-public partial interface IMwCmdIfTMU : IMwCmdIf, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMU>
+public partial interface IMwCmdIfTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdIf>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMU>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers2
 {
 }
 
-public partial interface IMwCmdIfVSK5 : IMwCmdIf, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockVSK5>
+public partial interface IMwCmdIfVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdIf>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockVSK5>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers2
 {
 }
 
-public partial interface IMwCmdIfTMF : IMwCmdIf, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMF>
+public partial interface IMwCmdIfTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdIf>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers1<global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockTMF>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdIfMembers2
 {
 }
 

@@ -11,7 +11,7 @@ internal sealed partial class AsyncGbxReader : IDisposable, IAsyncDisposable
 
     private const long NadeoPakMagic = 0x6B61506F6564614E; // "NadeoPak" in little-endian
 
-    private const int MaxDataSize = 0x10000000; // ~268MB
+    internal const int MaxDataSize = 0x10000000; // ~268MB
 
     private readonly byte[] primitiveBuffer = new byte[16];
 
@@ -90,7 +90,7 @@ internal sealed partial class AsyncGbxReader : IDisposable, IAsyncDisposable
             ArgumentOutOfRangeException.ThrowIfNegative(length);
         }
 
-        if (length > MaxDataSize) // ~268MB
+        if (length > MaxDataSize || length > GetStreamLength())
         {
             throw new LengthLimitException(length);
         }

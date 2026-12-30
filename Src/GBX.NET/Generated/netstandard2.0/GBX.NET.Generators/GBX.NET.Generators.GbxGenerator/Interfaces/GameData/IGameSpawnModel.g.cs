@@ -4,26 +4,30 @@
 namespace GBX.NET.Interfaces.GameData;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameSpawnModelMembers1 : global::GBX.NET.Interfaces.GameData.IGameSpawnModel
+public interface IGameSpawnModelMembers1
 {
     int TorqueDuration { get; set; }
     float TorqueX { get; set; }
 }
-public partial interface IGameSpawnModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameSpawnModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameSpawnModelMembers2
 {
     Iso4 Loc { get; set; }
     bool Underground { get; set; }
 }
-
-public partial interface IGameSpawnModelMP3 : IGameSpawnModel
+public partial interface IGameSpawnModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameSpawnModel>, global::GBX.NET.Interfaces.GameData.IGameSpawnModelMembers2
 {
 }
 
-public partial interface IGameSpawnModelTMT : IGameSpawnModel, global::GBX.NET.Interfaces.GameData.IGameSpawnModelMembers1
+public partial interface IGameSpawnModelMP3 : IClassVersion<global::GBX.NET.Engines.GameData.CGameSpawnModel>, global::GBX.NET.Interfaces.GameData.IGameSpawnModelMembers2
 {
 }
 
-public partial interface IGameSpawnModelMP4 : IGameSpawnModel, global::GBX.NET.Interfaces.GameData.IGameSpawnModelMembers1
+public partial interface IGameSpawnModelTMT : IClassVersion<global::GBX.NET.Engines.GameData.CGameSpawnModel>, global::GBX.NET.Interfaces.GameData.IGameSpawnModelMembers1, global::GBX.NET.Interfaces.GameData.IGameSpawnModelMembers2
+{
+}
+
+public partial interface IGameSpawnModelMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameSpawnModel>, global::GBX.NET.Interfaces.GameData.IGameSpawnModelMembers1, global::GBX.NET.Interfaces.GameData.IGameSpawnModelMembers2
 {
     Vec3 DefaultGravitySpawn { get; set; }
 }

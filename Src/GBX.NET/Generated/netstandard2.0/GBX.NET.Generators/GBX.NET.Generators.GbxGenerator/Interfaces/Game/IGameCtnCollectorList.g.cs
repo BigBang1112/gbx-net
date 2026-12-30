@@ -3,52 +3,56 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnCollectorList : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollectorList>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnCollectorListMembers1
 {
     List<global::GBX.NET.Engines.Game.CGameCtnCollectorList.SCollectorStock>? CollectorStock { get; set; }
 }
-
-public partial interface IGameCtnCollectorListTM10 : IGameCtnCollectorList
+public partial interface IGameCtnCollectorList : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollectorList>, global::GBX.NET.Interfaces.Game.IGameCtnCollectorListMembers1
 {
 }
 
-public partial interface IGameCtnCollectorListTMPU : IGameCtnCollectorList
+public partial interface IGameCtnCollectorListTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollectorList>, global::GBX.NET.Interfaces.Game.IGameCtnCollectorListMembers1
 {
 }
 
-public partial interface IGameCtnCollectorListTMSX : IGameCtnCollectorList
+public partial interface IGameCtnCollectorListTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollectorList>, global::GBX.NET.Interfaces.Game.IGameCtnCollectorListMembers1
 {
 }
 
-public partial interface IGameCtnCollectorListTMNESWC : IGameCtnCollectorList
+public partial interface IGameCtnCollectorListTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollectorList>, global::GBX.NET.Interfaces.Game.IGameCtnCollectorListMembers1
 {
 }
 
-public partial interface IGameCtnCollectorListTMU : IGameCtnCollectorList
+public partial interface IGameCtnCollectorListTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollectorList>, global::GBX.NET.Interfaces.Game.IGameCtnCollectorListMembers1
 {
 }
 
-public partial interface IGameCtnCollectorListVSK5 : IGameCtnCollectorList
+public partial interface IGameCtnCollectorListTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollectorList>, global::GBX.NET.Interfaces.Game.IGameCtnCollectorListMembers1
 {
 }
 
-public partial interface IGameCtnCollectorListTMF : IGameCtnCollectorList
+public partial interface IGameCtnCollectorListVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollectorList>, global::GBX.NET.Interfaces.Game.IGameCtnCollectorListMembers1
 {
 }
 
-public partial interface IGameCtnCollectorListMP3 : IGameCtnCollectorList
+public partial interface IGameCtnCollectorListTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollectorList>, global::GBX.NET.Interfaces.Game.IGameCtnCollectorListMembers1
 {
 }
 
-public partial interface IGameCtnCollectorListTMT : IGameCtnCollectorList
+public partial interface IGameCtnCollectorListMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollectorList>, global::GBX.NET.Interfaces.Game.IGameCtnCollectorListMembers1
 {
 }
 
-public partial interface IGameCtnCollectorListMP4 : IGameCtnCollectorList
+public partial interface IGameCtnCollectorListTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollectorList>, global::GBX.NET.Interfaces.Game.IGameCtnCollectorListMembers1
 {
 }
 
-public partial interface IGameCtnCollectorListTM2020 : IGameCtnCollectorList
+public partial interface IGameCtnCollectorListMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollectorList>, global::GBX.NET.Interfaces.Game.IGameCtnCollectorListMembers1
+{
+}
+
+public partial interface IGameCtnCollectorListTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnCollectorList>, global::GBX.NET.Interfaces.Game.IGameCtnCollectorListMembers1
 {
 }
 

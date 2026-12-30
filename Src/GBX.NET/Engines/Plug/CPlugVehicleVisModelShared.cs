@@ -21,7 +21,7 @@ public partial class CPlugVehicleVisModelShared
     {
         public override void Read(CPlugVehicleVisModelShared n, GbxReader r)
         {
-            n.VisualVehicles = new VisualVehicle[r.ReadInt32()];
+            n.VisualVehicles = new VisualVehicle[r.ReadCount()];
         }
 
         public override void Write(CPlugVehicleVisModelShared n, GbxWriter w)
@@ -77,7 +77,7 @@ public partial class CPlugVehicleVisModelShared
 
         public override void Read(CPlugVehicleVisModelShared n, GbxReader r)
         {
-            var count = r.ReadInt32();
+            var count = r.ReadCount();
             U01 = new int[count][];
             for (int i = 0; i < count; i++)
             {

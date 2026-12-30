@@ -3,50 +3,47 @@
 
 namespace GBX.NET.Interfaces.Control;
 
-public partial interface IControlEffectMoveFrame : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMoveFrame>, global::GBX.NET.Interfaces.Control.IControlEffect
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IControlEffectMoveFrameMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     Vec3 AngleFrom { get; set; }
     Vec2 DefaultShift { get; set; }
     bool IsInverse { get; set; }
     float Period { get; set; }
 }
-
-public partial interface IControlEffectMoveFrameTMSX : IControlEffectMoveFrame, global::GBX.NET.Interfaces.Control.IControlEffectTMSX
+public partial interface IControlEffectMoveFrame : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMoveFrame>, global::GBX.NET.Interfaces.Control.IControlEffect, global::GBX.NET.Interfaces.Control.IControlEffectMoveFrameMembers1
 {
 }
 
-public partial interface IControlEffectMoveFrameTMNESWC : IControlEffectMoveFrame, global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC
+public partial interface IControlEffectMoveFrameTMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMoveFrame>, global::GBX.NET.Interfaces.Control.IControlEffectTMSX, global::GBX.NET.Interfaces.Control.IControlEffectMoveFrameMembers1
 {
 }
 
-public partial interface IControlEffectMoveFrameTMU : IControlEffectMoveFrame, global::GBX.NET.Interfaces.Control.IControlEffectTMU
+public partial interface IControlEffectMoveFrameTMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMoveFrame>, global::GBX.NET.Interfaces.Control.IControlEffectTMNESWC, global::GBX.NET.Interfaces.Control.IControlEffectMoveFrameMembers1
 {
 }
 
-public partial interface IControlEffectMoveFrameVSK5 : IControlEffectMoveFrame, global::GBX.NET.Interfaces.Control.IControlEffectVSK5
+public partial interface IControlEffectMoveFrameTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMoveFrame>, global::GBX.NET.Interfaces.Control.IControlEffectTMU, global::GBX.NET.Interfaces.Control.IControlEffectMoveFrameMembers1
 {
 }
 
-public partial interface IControlEffectMoveFrameTMF : IControlEffectMoveFrame, global::GBX.NET.Interfaces.Control.IControlEffectTMF
+public partial interface IControlEffectMoveFrameVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMoveFrame>, global::GBX.NET.Interfaces.Control.IControlEffectVSK5, global::GBX.NET.Interfaces.Control.IControlEffectMoveFrameMembers1
 {
 }
 
-public partial interface IControlEffectMoveFrameTMT : IControlEffectMoveFrame, global::GBX.NET.Interfaces.Control.IControlEffectTMT
+public partial interface IControlEffectMoveFrameTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMoveFrame>, global::GBX.NET.Interfaces.Control.IControlEffectTMF, global::GBX.NET.Interfaces.Control.IControlEffectMoveFrameMembers1
 {
 }
 
-public partial interface IControlEffectMoveFrameMP4 : IControlEffectMoveFrame, global::GBX.NET.Interfaces.Control.IControlEffectMP4
+public partial interface IControlEffectMoveFrameTMT : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMoveFrame>, global::GBX.NET.Interfaces.Control.IControlEffectTMT, global::GBX.NET.Interfaces.Control.IControlEffectMoveFrameMembers1
 {
 }
 
-public partial interface IControlEffectMoveFrameTM2020 : IControlEffectMoveFrame, global::GBX.NET.Interfaces.Control.IControlEffectTM2020
+public partial interface IControlEffectMoveFrameMP4 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMoveFrame>, global::GBX.NET.Interfaces.Control.IControlEffectMP4, global::GBX.NET.Interfaces.Control.IControlEffectMoveFrameMembers1
+{
+}
+
+public partial interface IControlEffectMoveFrameTM2020 : IClassVersion<global::GBX.NET.Engines.Control.CControlEffectMoveFrame>, global::GBX.NET.Interfaces.Control.IControlEffectTM2020, global::GBX.NET.Interfaces.Control.IControlEffectMoveFrameMembers1
 {
 }
 

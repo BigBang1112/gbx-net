@@ -4,41 +4,41 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugDecalModelMembers1<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugDecalModel where T0 : class where T1 : class
+public interface IPlugDecalModelMembers1<T0, T1> where T0 : class where T1 : class
 {
-    new T0? DiffuseA
+    T0? DiffuseA
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).DiffuseA);
         set => ((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).DiffuseA = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T0? Icon
+    T0? Icon
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Icon);
         set => ((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Icon = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T0? Normal
+    T0? Normal
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Normal);
         set => ((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Normal = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? Solid
+    T1? Solid
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Solid);
         set => ((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Solid = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T0? Specular
+    T0? Specular
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Specular);
         set => ((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Specular = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T0? Sprite3dBitmap
+    T0? Sprite3dBitmap
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Sprite3dBitmap);
         set => ((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Sprite3dBitmap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugDecalModelMembers2<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugDecalModel where T0 : class where T1 : class
+public interface IPlugDecalModelMembers2<T0, T1> where T0 : class where T1 : class
 {
     IReadOnlyList<T0>? DecalModels
     {
@@ -54,7 +54,7 @@ public interface IPlugDecalModelMembers2<T0, T1> : global::GBX.NET.Interfaces.Pl
     string RoughnessRef { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugDecalModelMembers3 : global::GBX.NET.Interfaces.Plug.IPlugDecalModel
+public interface IPlugDecalModelMembers3
 {
     string DiffuseARef { get; set; }
     int MinAngleN3d { get; set; }
@@ -65,29 +65,35 @@ public interface IPlugDecalModelMembers3 : global::GBX.NET.Interfaces.Plug.IPlug
     string SvgRef { get; set; }
     float SvgSize { get; set; }
 }
-public partial interface IPlugDecalModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecalModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugDecalModelMembers4
+{
+    bool FadeNormalAndZ { get; set; }
+    uint Flags { get; set; }
+    bool IsObsolete { get; set; }
+    float MaxAngleN3dCos { get; set; }
+    float MaxAngleNCos { get; set; }
+    bool RandomInstances { get; set; }
+    string? Sprite3dGroupId { get; set; }
+    float TexelByMeter { get; set; }
+}
+public partial interface IPlugDecalModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecalModel>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers4
 {
     global::GBX.NET.Interfaces.Plug.IPlugBitmap? DiffuseA
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).DiffuseA);
         set => ((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).DiffuseA = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    bool FadeNormalAndZ { get; set; }
-    uint Flags { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugBitmap? Icon
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Icon);
         set => ((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Icon = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    bool IsObsolete { get; set; }
-    float MaxAngleN3dCos { get; set; }
-    float MaxAngleNCos { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugBitmap? Normal
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Normal);
         set => ((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Normal = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    bool RandomInstances { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugSolid? Solid
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugSolid?)(object?)(((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Solid);
@@ -103,23 +109,21 @@ public partial interface IPlugDecalModel : IClassVersion<global::GBX.NET.Engines
         get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Sprite3dBitmap);
         set => ((global::GBX.NET.Engines.Plug.CPlugDecalModel)this).Sprite3dBitmap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    string? Sprite3dGroupId { get; set; }
-    float TexelByMeter { get; set; }
 }
 
-public partial interface IPlugDecalModelMP3 : IPlugDecalModel, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3, global::GBX.NET.Interfaces.Plug.IPlugSolidMP3>
+public partial interface IPlugDecalModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecalModel>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3, global::GBX.NET.Interfaces.Plug.IPlugSolidMP3>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers4
 {
 }
 
-public partial interface IPlugDecalModelTMT : IPlugDecalModel, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Plug.IPlugSolidTMT>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers3
+public partial interface IPlugDecalModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecalModel>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Plug.IPlugSolidTMT>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers4
 {
 }
 
-public partial interface IPlugDecalModelMP4 : IPlugDecalModel, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugSolidMP4>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugDecalModelMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers3
+public partial interface IPlugDecalModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecalModel>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugSolidMP4>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugDecalModelMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers4
 {
 }
 
-public partial interface IPlugDecalModelTM2020 : IPlugDecalModel, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugDecalModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers3
+public partial interface IPlugDecalModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecalModel>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugDecalModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecalModelMembers4
 {
 }
 

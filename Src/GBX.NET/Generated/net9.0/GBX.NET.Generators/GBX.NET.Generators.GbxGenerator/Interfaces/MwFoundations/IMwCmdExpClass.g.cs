@@ -7,31 +7,31 @@ public partial interface IMwCmdExpClass : IClassVersion<global::GBX.NET.Engines.
 {
 }
 
-public partial interface IMwCmdExpClassTM10 : IMwCmdExpClass
+public partial interface IMwCmdExpClassTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpClass>
 {
 }
 
-public partial interface IMwCmdExpClassTMPU : IMwCmdExpClass
+public partial interface IMwCmdExpClassTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpClass>
 {
 }
 
-public partial interface IMwCmdExpClassTMSX : IMwCmdExpClass
+public partial interface IMwCmdExpClassTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpClass>
 {
 }
 
-public partial interface IMwCmdExpClassTMNESWC : IMwCmdExpClass
+public partial interface IMwCmdExpClassTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpClass>
 {
 }
 
-public partial interface IMwCmdExpClassTMU : IMwCmdExpClass
+public partial interface IMwCmdExpClassTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpClass>
 {
 }
 
-public partial interface IMwCmdExpClassVSK5 : IMwCmdExpClass
+public partial interface IMwCmdExpClassVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpClass>
 {
 }
 
-public partial interface IMwCmdExpClassTMF : IMwCmdExpClass
+public partial interface IMwCmdExpClassTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpClass>
 {
 }
 

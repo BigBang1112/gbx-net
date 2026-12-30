@@ -5,40 +5,33 @@ namespace GBX.NET.Interfaces.MwFoundations;
 
 public partial interface IMwCmdAffectParamClass : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParamClass>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParam
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IMwCmdAffectParamClassTM10 : IMwCmdAffectParamClass, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamTM10
+public partial interface IMwCmdAffectParamClassTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParamClass>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamTM10
 {
 }
 
-public partial interface IMwCmdAffectParamClassTMPU : IMwCmdAffectParamClass, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamTMPU
+public partial interface IMwCmdAffectParamClassTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParamClass>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamTMPU
 {
 }
 
-public partial interface IMwCmdAffectParamClassTMSX : IMwCmdAffectParamClass, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamTMSX
+public partial interface IMwCmdAffectParamClassTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParamClass>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamTMSX
 {
 }
 
-public partial interface IMwCmdAffectParamClassTMNESWC : IMwCmdAffectParamClass, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamTMNESWC
+public partial interface IMwCmdAffectParamClassTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParamClass>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamTMNESWC
 {
 }
 
-public partial interface IMwCmdAffectParamClassTMU : IMwCmdAffectParamClass, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamTMU
+public partial interface IMwCmdAffectParamClassTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParamClass>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamTMU
 {
 }
 
-public partial interface IMwCmdAffectParamClassVSK5 : IMwCmdAffectParamClass, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamVSK5
+public partial interface IMwCmdAffectParamClassVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParamClass>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamVSK5
 {
 }
 
-public partial interface IMwCmdAffectParamClassTMF : IMwCmdAffectParamClass, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamTMF
+public partial interface IMwCmdAffectParamClassTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectParamClass>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectParamTMF
 {
 }
 

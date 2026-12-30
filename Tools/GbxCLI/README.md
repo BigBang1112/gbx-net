@@ -29,9 +29,12 @@ gbx <path>
 | `diff` | `<path> <path> [--max <n>] [--strict]` | List the properties that differ between two Gbx files. |
 | `verify` (alias `pack verify`) | `<path> [-g <game>] [--roundtrip] [--strict]` | Fully parse every Gbx in a file, folder or archive. |
 | `pack list` | `<archive>[/pattern] [--resolved \| --unresolved]` | List archive entries, resolving known hashes. |
-| `pack extract` | `<archive>[/pattern] [-o <dir>] [--overwrite \| --skip-existing]` | Extract all or matching entries. |
+| `pack hashes` | `<pak-or-folder> [--new] [--resolve] [--candidates <file>]` | List stored PAK filename hashes and look up their names. |
+| `pack extract` | `<archive>[/pattern] [-o <path>] [--overwrite \| --skip-existing]` | Extract all or matching entries to a folder or ZIP. |
 | `compress` | `<file> [-o <file>] [--no-backup]` | Compress a Gbx body. |
 | `decompress` | `<file> [-o <file>] [--no-backup]` | Decompress a Gbx body. |
+| `encrypt` | `<file>... [-o <file>] [--no-backup]` | Encrypt text to CRY, or Ogg music to MUX. |
+| `decrypt` | `<file>... [-o <file>] [--no-backup]` | Decrypt CRY and MUX files. |
 
 `gbx --help` lists the commands, and `gbx <command> --help` describes one of them.
 
@@ -258,6 +261,21 @@ A Gbx whose root class is unknown counts as a failure, because its body was not 
 
 Writes one entry path per line, as plain text for scripts. `--resolved` keeps the entries with known names, and `--unresolved` keeps the entries that are still hashes. ZIP entries always have names.
 
+### pack hashes
+
+Lists unique stored filename hashes as `HASH NAME` for known names and `HASH` for unnamed entries. A folder scans the `.pak` and `.Pack.Gbx` files directly inside it. The command does not change the archives or the bundled catalogue.
+
+```
+gbx pack hashes Packs --new --resolve > new-hashes.txt
+gbx pack hashes Packs/Stadium.pak --candidates filenames.txt
+```
+
+- `--new` excludes hashes already recorded in the bundled catalogue, even when they have no known name.
+- `--resolve` also looks for names in stored paths and Gbx reference tables. A reference in one PAK can resolve a hash in another. Entries it cannot read are skipped.
+- `--candidates` checks a UTF-8 text file with one possible filename or path per line. Repeat it to check more files. A discovered name is only reported if it hashes to a stored entry.
+
+If an archive index cannot be read, the command still writes results from the other PAKs, reports the error on standard error, and exits with `1`.
+
 ### pack extract
 
 Extracts the selected entries into the output folder, keeping their folder structure. Without `-o`, the folder is created in the working directory and named after the title ID of a title pack, such as `TMStadium@nadeo`. Other archives use their name without the whole extension, so `Model.Pack.Gbx` extracts to `Model`.
@@ -271,9 +289,33 @@ A PAK entry that is a Gbx is saved again through GBX.NET, so it includes a GBX.N
 
 An entry that cannot be read is reported as `<entry>: <error>`, and the other entries are still extracted. The summary counts the failed entries, and the command then exits with `1`. Each entry is written to a temporary file first, so a failed entry leaves no partial file and doesn't replace an existing one.
 
+An output that ends with `.zip` creates a ZIP file with the same contents:
+
+```
+gbx pack extract Stadium.pak -o Stadium.zip
+```
+
+An existing ZIP is only replaced with `--overwrite`, and `--skip-existing` doesn't work with ZIP output. Entries that cannot be read are left out of the ZIP. To extract to a folder with a name that ends with `.zip`, add a slash after it.
+
 ### compress and decompress
 
 The result is written to a temporary file beside the output, then moved over it. Without `-o`, the input file is replaced. An existing output is kept as `<output>.bak`, unless you pass `--no-backup`.
+
+### encrypt and decrypt
+
+These commands work with CRY files, which contain text such as shaders in older TrackMania games, and MUX files, which contain music.
+
+```
+gbx decrypt Song.mux
+gbx decrypt Media/Text
+gbx encrypt "Music/*.ogg"
+```
+
+`decrypt` detects the format from the contents. `Song.mux` is written as `Song.ogg`, and `Grass.PHlsl.cry` as `Grass.PHlsl`. A CRY file without another extension is written as `.txt`. A folder or pattern selects the `.cry` and `.mux` files in it, including subfolders.
+
+`encrypt` writes Ogg music as `.mux`, and adds `.cry` to text files. For anything else, choose the format with an `-o` path that ends with `.mux` or `.cry`.
+
+The result is written beside the input, and the input is kept. An existing output is kept as `<output>.bak`, unless you pass `--no-backup`. `-o` only works with one input file.
 
 ## Colors
 

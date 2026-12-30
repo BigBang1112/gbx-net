@@ -3,26 +3,30 @@
 
 namespace GBX.NET.Interfaces.GameData;
 
-public partial interface IGameWaypointSpecialProperty : IClassVersion<global::GBX.NET.Engines.GameData.CGameWaypointSpecialProperty>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameWaypointSpecialPropertyMembers1
 {
     int Order { get; set; }
     global::GBX.NET.Engines.Script.CScriptTraitsMetadata? ScriptMetadata { get; set; }
     string? Tag { get; set; }
 }
-
-public partial interface IGameWaypointSpecialPropertyMP3 : IGameWaypointSpecialProperty
+public partial interface IGameWaypointSpecialProperty : IClassVersion<global::GBX.NET.Engines.GameData.CGameWaypointSpecialProperty>, global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialPropertyMembers1
 {
 }
 
-public partial interface IGameWaypointSpecialPropertyTMT : IGameWaypointSpecialProperty
+public partial interface IGameWaypointSpecialPropertyMP3 : IClassVersion<global::GBX.NET.Engines.GameData.CGameWaypointSpecialProperty>, global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialPropertyMembers1
 {
 }
 
-public partial interface IGameWaypointSpecialPropertyMP4 : IGameWaypointSpecialProperty
+public partial interface IGameWaypointSpecialPropertyTMT : IClassVersion<global::GBX.NET.Engines.GameData.CGameWaypointSpecialProperty>, global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialPropertyMembers1
 {
 }
 
-public partial interface IGameWaypointSpecialPropertyTM2020 : IGameWaypointSpecialProperty
+public partial interface IGameWaypointSpecialPropertyMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameWaypointSpecialProperty>, global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialPropertyMembers1
+{
+}
+
+public partial interface IGameWaypointSpecialPropertyTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameWaypointSpecialProperty>, global::GBX.NET.Interfaces.GameData.IGameWaypointSpecialPropertyMembers1
 {
 }
 

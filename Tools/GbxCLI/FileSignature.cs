@@ -7,7 +7,8 @@ internal static class FileSignature
     /// </summary>
     public static async Task<FileKind> ReadAsync(Stream stream, CancellationToken cancellationToken = default)
     {
-        var signature = new byte[8];
+        // The longest signature is NadeoFile
+        var signature = new byte[9];
         var length = await stream.ReadAtLeastAsync(signature, signature.Length, throwOnEndOfStream: false, cancellationToken);
         stream.Position = 0;
 
@@ -30,6 +31,11 @@ internal static class FileSignature
         if (signature.StartsWith("PK\x03\x04"u8) || signature.StartsWith("PK\x05\x06"u8) || signature.StartsWith("PK\x07\x08"u8))
         {
             return FileKind.Zip;
+        }
+
+        if (signature.StartsWith("NadeoFile"u8))
+        {
+            return FileKind.Mux;
         }
 
         return FileKind.Unknown;

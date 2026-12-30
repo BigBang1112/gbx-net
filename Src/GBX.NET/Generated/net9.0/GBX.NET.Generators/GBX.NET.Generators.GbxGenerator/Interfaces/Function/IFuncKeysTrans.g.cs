@@ -4,62 +4,55 @@
 namespace GBX.NET.Interfaces.Function;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IFuncKeysTransMembers1 : global::GBX.NET.Interfaces.Function.IFuncKeysTrans
+public interface IFuncKeysTransMembers1
 {
     Vec3[]? Trans { get; set; }
 }
 public partial interface IFuncKeysTrans : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysTrans>, global::GBX.NET.Interfaces.Function.IFuncKeys
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IFuncKeysTransTM10 : IFuncKeysTrans, global::GBX.NET.Interfaces.Function.IFuncKeysTM10, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
+public partial interface IFuncKeysTransTM10 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysTrans>, global::GBX.NET.Interfaces.Function.IFuncKeysTM10, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
 {
 }
 
-public partial interface IFuncKeysTransTMPU : IFuncKeysTrans, global::GBX.NET.Interfaces.Function.IFuncKeysTMPU, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
+public partial interface IFuncKeysTransTMPU : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysTrans>, global::GBX.NET.Interfaces.Function.IFuncKeysTMPU, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
 {
 }
 
-public partial interface IFuncKeysTransTMSX : IFuncKeysTrans, global::GBX.NET.Interfaces.Function.IFuncKeysTMSX, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
+public partial interface IFuncKeysTransTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysTrans>, global::GBX.NET.Interfaces.Function.IFuncKeysTMSX, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
 {
 }
 
-public partial interface IFuncKeysTransTMNESWC : IFuncKeysTrans, global::GBX.NET.Interfaces.Function.IFuncKeysTMNESWC, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
+public partial interface IFuncKeysTransTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysTrans>, global::GBX.NET.Interfaces.Function.IFuncKeysTMNESWC, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
 {
 }
 
-public partial interface IFuncKeysTransTMU : IFuncKeysTrans, global::GBX.NET.Interfaces.Function.IFuncKeysTMU, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
+public partial interface IFuncKeysTransTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysTrans>, global::GBX.NET.Interfaces.Function.IFuncKeysTMU, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
 {
 }
 
-public partial interface IFuncKeysTransVSK5 : IFuncKeysTrans, global::GBX.NET.Interfaces.Function.IFuncKeysVSK5, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
+public partial interface IFuncKeysTransVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysTrans>, global::GBX.NET.Interfaces.Function.IFuncKeysVSK5, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
 {
 }
 
-public partial interface IFuncKeysTransTMF : IFuncKeysTrans, global::GBX.NET.Interfaces.Function.IFuncKeysTMF, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
+public partial interface IFuncKeysTransTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysTrans>, global::GBX.NET.Interfaces.Function.IFuncKeysTMF, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
 {
 }
 
-public partial interface IFuncKeysTransMP3 : IFuncKeysTrans, global::GBX.NET.Interfaces.Function.IFuncKeysMP3
+public partial interface IFuncKeysTransMP3 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysTrans>, global::GBX.NET.Interfaces.Function.IFuncKeysMP3
 {
 }
 
-public partial interface IFuncKeysTransTMT : IFuncKeysTrans, global::GBX.NET.Interfaces.Function.IFuncKeysTMT, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
+public partial interface IFuncKeysTransTMT : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysTrans>, global::GBX.NET.Interfaces.Function.IFuncKeysTMT, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
 {
 }
 
-public partial interface IFuncKeysTransMP4 : IFuncKeysTrans, global::GBX.NET.Interfaces.Function.IFuncKeysMP4, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
+public partial interface IFuncKeysTransMP4 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysTrans>, global::GBX.NET.Interfaces.Function.IFuncKeysMP4, global::GBX.NET.Interfaces.Function.IFuncKeysTransMembers1
 {
 }
 
-public partial interface IFuncKeysTransTM2020 : IFuncKeysTrans, global::GBX.NET.Interfaces.Function.IFuncKeysTM2020
+public partial interface IFuncKeysTransTM2020 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeysTrans>, global::GBX.NET.Interfaces.Function.IFuncKeysTM2020
 {
 }
 

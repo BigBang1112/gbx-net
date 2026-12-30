@@ -4,21 +4,25 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugPathMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugPath where T0 : class
+public interface IPlugPathMembers1<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? PolyLines { get; set; }
+    IReadOnlyList<T0>? PolyLines { get; set; }
 }
-public partial interface IPlugPath : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPath>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugPathMembers2
 {
     byte[]? LineGroups { get; set; }
+}
+public partial interface IPlugPath : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPath>, global::GBX.NET.Interfaces.Plug.IPlugPathMembers2
+{
     IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugPolyLine3>? PolyLines { get; set; }
 }
 
-public partial interface IPlugPathMP4 : IPlugPath, global::GBX.NET.Interfaces.Plug.IPlugPathMembers1<global::GBX.NET.Interfaces.Plug.IPlugPolyLine3MP4>
+public partial interface IPlugPathMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPath>, global::GBX.NET.Interfaces.Plug.IPlugPathMembers1<global::GBX.NET.Interfaces.Plug.IPlugPolyLine3MP4>, global::GBX.NET.Interfaces.Plug.IPlugPathMembers2
 {
 }
 
-public partial interface IPlugPathTM2020 : IPlugPath, global::GBX.NET.Interfaces.Plug.IPlugPathMembers1<global::GBX.NET.Interfaces.Plug.IPlugPolyLine3TM2020>
+public partial interface IPlugPathTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPath>, global::GBX.NET.Interfaces.Plug.IPlugPathMembers1<global::GBX.NET.Interfaces.Plug.IPlugPolyLine3TM2020>, global::GBX.NET.Interfaces.Plug.IPlugPathMembers2
 {
 }
 

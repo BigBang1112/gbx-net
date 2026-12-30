@@ -87,7 +87,8 @@ internal static class PakExtensions
 
         for (var start = 0; start < path.Length;)
         {
-            hashes.Add(path[..start] + MD5.Compute136(path[start..].Replace('/', '\\')));
+            var suffix = path[start..];
+            hashes.Add(path[..start] + MD5.Compute136(suffix));
             var separator = path.IndexOf('/', start);
 
             if (separator < 0)
@@ -95,6 +96,7 @@ internal static class PakExtensions
                 break;
             }
 
+            hashes.Add(path[..start] + MD5.Compute136(suffix.Replace('/', '\\')));
             start = separator + 1;
         }
 

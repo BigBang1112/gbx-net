@@ -4,61 +4,65 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSurfaceMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugSurface where T0 : class
+public interface IPlugSurfaceMembers1<T0> where T0 : class
 {
     T0? Skel { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSurfaceMembers2<T0> : global::GBX.NET.Interfaces.Plug.IPlugSurface where T0 : class
+public interface IPlugSurfaceMembers2<T0> where T0 : class
 {
     T0? Geom { get; set; }
 }
-public partial interface IPlugSurface : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurface>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugSurfaceMembers3
 {
     global::GBX.NET.Engines.Plug.CPlugSurface.SurfMaterial[] Materials { get; set; }
 }
-
-public partial interface IPlugSurfaceTM10 : IPlugSurface, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomTM10>
+public partial interface IPlugSurface : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurface>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers3
 {
 }
 
-public partial interface IPlugSurfaceTMPU : IPlugSurface, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomTMPU>
+public partial interface IPlugSurfaceTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurface>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomTM10>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers3
 {
 }
 
-public partial interface IPlugSurfaceTMSX : IPlugSurface, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomTMSX>
+public partial interface IPlugSurfaceTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurface>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomTMPU>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers3
 {
 }
 
-public partial interface IPlugSurfaceTMNESWC : IPlugSurface, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomTMNESWC>
+public partial interface IPlugSurfaceTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurface>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomTMSX>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers3
 {
 }
 
-public partial interface IPlugSurfaceTMU : IPlugSurface, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomTMU>
+public partial interface IPlugSurfaceTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurface>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers3
 {
 }
 
-public partial interface IPlugSurfaceVSK5 : IPlugSurface, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomVSK5>
+public partial interface IPlugSurfaceTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurface>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomTMU>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers3
 {
 }
 
-public partial interface IPlugSurfaceTMF : IPlugSurface, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomTMF>
+public partial interface IPlugSurfaceVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurface>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomVSK5>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers3
 {
 }
 
-public partial interface IPlugSurfaceMP3 : IPlugSurface, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSkelMP3>
+public partial interface IPlugSurfaceTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurface>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomTMF>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers3
 {
 }
 
-public partial interface IPlugSurfaceTMT : IPlugSurface, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSkelTMT>
+public partial interface IPlugSurfaceMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurface>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSkelMP3>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers3
 {
 }
 
-public partial interface IPlugSurfaceMP4 : IPlugSurface, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSkelMP4>
+public partial interface IPlugSurfaceTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurface>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSkelTMT>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers3
 {
 }
 
-public partial interface IPlugSurfaceTM2020 : IPlugSurface, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSkelTM2020>
+public partial interface IPlugSurfaceMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurface>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSkelMP4>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers3
+{
+}
+
+public partial interface IPlugSurfaceTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurface>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers1<global::GBX.NET.Interfaces.Plug.IPlugSkelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceMembers3
 {
 }
 

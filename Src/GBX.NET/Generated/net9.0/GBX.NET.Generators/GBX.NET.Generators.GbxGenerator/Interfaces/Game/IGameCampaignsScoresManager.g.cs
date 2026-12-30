@@ -4,24 +4,24 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCampaignsScoresManagerMembers1<T0, T1, T2, T3> : global::GBX.NET.Interfaces.Game.IGameCampaignsScoresManager where T0 : class where T1 : class where T2 : class where T3 : class
+public interface IGameCampaignsScoresManagerMembers1<T0, T1, T2, T3> where T0 : class where T1 : class where T2 : class where T3 : class
 {
-    new IReadOnlyList<T0>? CampaignScores
+    IReadOnlyList<T0>? CampaignScores
     {
         get => ((global::GBX.NET.Engines.Game.CGameCampaignsScoresManager)this).CampaignScores is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameCampaignScores, T0>(((global::GBX.NET.Engines.Game.CGameCampaignsScoresManager)this).GetCampaignScoresInterfaceReferences, true, "CampaignScores");
         set => ((global::GBX.NET.Engines.Game.CGameCampaignsScoresManager)this).CampaignScores = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameCampaignScores>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameCampaignScores, T0>(value, false));
     }
-    new IReadOnlyList<T1>? ChallengeScores
+    IReadOnlyList<T1>? ChallengeScores
     {
         get => ((global::GBX.NET.Engines.Game.CGameCampaignsScoresManager)this).ChallengeScores is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Game.CGameChallengeScores, T1>(((global::GBX.NET.Engines.Game.CGameCampaignsScoresManager)this).GetChallengeScoresInterfaceReferences, true, "ChallengeScores");
         set => ((global::GBX.NET.Engines.Game.CGameCampaignsScoresManager)this).ChallengeScores = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Game.CGameChallengeScores>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Game.CGameChallengeScores, T1>(value, false));
     }
-    new T2? GeneralScores
+    T2? GeneralScores
     {
         get => (T2?)(object?)(((global::GBX.NET.Engines.Game.CGameCampaignsScoresManager)this).GeneralScores);
         set => ((global::GBX.NET.Engines.Game.CGameCampaignsScoresManager)this).GeneralScores = value is null ? null : value is global::GBX.NET.Engines.Game.CGameGeneralScores node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T3? SkillScoreComputer
+    T3? SkillScoreComputer
     {
         get => (T3?)(object?)(((global::GBX.NET.Engines.Game.CGameCampaignsScoresManager)this).SkillScoreComputer);
         set => ((global::GBX.NET.Engines.Game.CGameCampaignsScoresManager)this).SkillScoreComputer = value is null ? null : value is global::GBX.NET.Engines.Game.CGameSkillScoreComputer node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
@@ -51,11 +51,11 @@ public partial interface IGameCampaignsScoresManager : IClassVersion<global::GBX
     }
 }
 
-public partial interface IGameCampaignsScoresManagerTMF : IGameCampaignsScoresManager, global::GBX.NET.Interfaces.Game.IGameCampaignsScoresManagerMembers1<global::GBX.NET.Interfaces.Game.IGameCampaignScoresTMF, global::GBX.NET.Interfaces.Game.IGameChallengeScoresTMF, global::GBX.NET.Interfaces.Game.IGameGeneralScoresTMF, global::GBX.NET.Interfaces.Game.IGameSkillScoreComputerTMF>
+public partial interface IGameCampaignsScoresManagerTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCampaignsScoresManager>, global::GBX.NET.Interfaces.Game.IGameCampaignsScoresManagerMembers1<global::GBX.NET.Interfaces.Game.IGameCampaignScoresTMF, global::GBX.NET.Interfaces.Game.IGameChallengeScoresTMF, global::GBX.NET.Interfaces.Game.IGameGeneralScoresTMF, global::GBX.NET.Interfaces.Game.IGameSkillScoreComputerTMF>
 {
 }
 
-public partial interface IGameCampaignsScoresManagerMP3 : IGameCampaignsScoresManager, global::GBX.NET.Interfaces.Game.IGameCampaignsScoresManagerMembers1<global::GBX.NET.Interfaces.Game.IGameCampaignScoresMP3, global::GBX.NET.Interfaces.Game.IGameChallengeScoresMP3, global::GBX.NET.Interfaces.Game.IGameGeneralScoresMP3, global::GBX.NET.Interfaces.Game.IGameSkillScoreComputerMP3>
+public partial interface IGameCampaignsScoresManagerMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCampaignsScoresManager>, global::GBX.NET.Interfaces.Game.IGameCampaignsScoresManagerMembers1<global::GBX.NET.Interfaces.Game.IGameCampaignScoresMP3, global::GBX.NET.Interfaces.Game.IGameChallengeScoresMP3, global::GBX.NET.Interfaces.Game.IGameGeneralScoresMP3, global::GBX.NET.Interfaces.Game.IGameSkillScoreComputerMP3>
 {
 }
 

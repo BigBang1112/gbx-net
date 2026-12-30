@@ -4,26 +4,30 @@
 namespace GBX.NET.Interfaces.GameData;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameTeleporterModelMembers1<T0> : global::GBX.NET.Interfaces.GameData.IGameTeleporterModel where T0 : class
+public interface IGameTeleporterModelMembers1<T0> where T0 : class
 {
-    new T0? Spawn
+    T0? Spawn
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.GameData.CGameTeleporterModel)this).Spawn);
         set => ((global::GBX.NET.Engines.GameData.CGameTeleporterModel)this).Spawn = value is null ? null : value is global::GBX.NET.Engines.GameData.CGameSpawnModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameTeleporterModelMembers2<T0> : global::GBX.NET.Interfaces.GameData.IGameTeleporterModel where T0 : class
+public interface IGameTeleporterModelMembers2<T0> where T0 : class
 {
-    new T0? TriggerShape
+    T0? TriggerShape
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.GameData.CGameTeleporterModel)this).TriggerShape);
         set => ((global::GBX.NET.Engines.GameData.CGameTeleporterModel)this).TriggerShape = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSurface node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IGameTeleporterModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameTeleporterModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameTeleporterModelMembers3
 {
     Vec3 CenterPos { get; set; }
+}
+public partial interface IGameTeleporterModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameTeleporterModel>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers3
+{
     global::GBX.NET.Interfaces.GameData.IGameSpawnModel? Spawn
     {
         get => (global::GBX.NET.Interfaces.GameData.IGameSpawnModel?)(object?)(((global::GBX.NET.Engines.GameData.CGameTeleporterModel)this).Spawn);
@@ -36,20 +40,20 @@ public partial interface IGameTeleporterModel : IClassVersion<global::GBX.NET.En
     }
 }
 
-public partial interface IGameTeleporterModelMP3 : IGameTeleporterModel, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers1<global::GBX.NET.Interfaces.GameData.IGameSpawnModelMP3>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP3>
+public partial interface IGameTeleporterModelMP3 : IClassVersion<global::GBX.NET.Engines.GameData.CGameTeleporterModel>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers1<global::GBX.NET.Interfaces.GameData.IGameSpawnModelMP3>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP3>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers3
 {
 }
 
-public partial interface IGameTeleporterModelTMT : IGameTeleporterModel, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers1<global::GBX.NET.Interfaces.GameData.IGameSpawnModelTMT>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceTMT>
+public partial interface IGameTeleporterModelTMT : IClassVersion<global::GBX.NET.Engines.GameData.CGameTeleporterModel>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers1<global::GBX.NET.Interfaces.GameData.IGameSpawnModelTMT>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceTMT>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers3
 {
 }
 
-public partial interface IGameTeleporterModelMP4 : IGameTeleporterModel, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers1<global::GBX.NET.Interfaces.GameData.IGameSpawnModelMP4>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP4>
+public partial interface IGameTeleporterModelMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameTeleporterModel>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers1<global::GBX.NET.Interfaces.GameData.IGameSpawnModelMP4>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceMP4>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers3
 {
 }
 
-public partial interface IGameTeleporterModelTM2020 : IGameTeleporterModel, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceTM2020>
+public partial interface IGameTeleporterModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameTeleporterModel>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugSurfaceTM2020>, global::GBX.NET.Interfaces.GameData.IGameTeleporterModelMembers3
 {
-    new global::GBX.NET.Engines.GameData.CGameSpawnModel? Spawn { get; set; }
+    global::GBX.NET.Engines.GameData.CGameSpawnModel? Spawn { get; set; }
 }
 

@@ -4,18 +4,18 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisModelMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModel where T0 : class
+public interface IPlugVehicleVisModelMembers1<T0> where T0 : class
 {
-    new T0? Shared { get; set; }
+    T0? Shared { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisModelMembers2 : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModel
+public interface IPlugVehicleVisModelMembers2
 {
     float DefaultSparkleRelSpeedThreshold { get; set; }
     float DefaultSparkleScale { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisModelMembers3<T0> : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModel where T0 : class
+public interface IPlugVehicleVisModelMembers3<T0> where T0 : class
 {
     T0? AudioEnvironmentForFirstPerson { get; set; }
     global::GBX.NET.Engines.Plug.CPlugVehicleVisGeomModel GeomModel { get; set; }
@@ -28,27 +28,31 @@ public interface IPlugVehicleVisModelMembers3<T0> : global::GBX.NET.Interfaces.P
     float SoundWheelImpact_Soft_ThresholdKmh { get; set; }
     int SurfVersion { get; set; }
 }
-public partial interface IPlugVehicleVisModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehicleVisModelMembers4
 {
     float DefaultDamperMinLen { get; set; }
     float DefaultWheelOffsetY { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelShared? Shared { get; set; }
     global::GBX.NET.Engines.Plug.CPlugVehicleVisModel.SoundSet Sounds { get; set; }
 }
+public partial interface IPlugVehicleVisModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisModel>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers4
+{
+    global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelShared? Shared { get; set; }
+}
 
-public partial interface IPlugVehicleVisModelMP3 : IPlugVehicleVisModel, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMP3>
+public partial interface IPlugVehicleVisModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisModel>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers4
 {
 }
 
-public partial interface IPlugVehicleVisModelTMT : IPlugVehicleVisModel, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMT>
+public partial interface IPlugVehicleVisModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisModel>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers4
 {
 }
 
-public partial interface IPlugVehicleVisModelMP4 : IPlugVehicleVisModel, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentMP4>
+public partial interface IPlugVehicleVisModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisModel>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers4
 {
 }
 
-public partial interface IPlugVehicleVisModelTM2020 : IPlugVehicleVisModel, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTM2020>
+public partial interface IPlugVehicleVisModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisModel>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugAudioEnvironmentTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelMembers4
 {
     global::GBX.NET.Interfaces.Plug.IPlugFxSystemTM2020? FxSystem { get; set; }
 }

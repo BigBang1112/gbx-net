@@ -350,6 +350,8 @@ public partial class Pak : IDisposable
     {
         var files = ImmutableDictionary.CreateBuilder<string, PakFile>();
 
+        var totalPathLength = 0L;
+
         var numFiles = await r.ReadCountAsync(minRecordSize: 36, cancellationToken); // fields of a file with an empty name in version 13
         for (var i = 0; i < numFiles; i++)
         {
@@ -368,6 +370,15 @@ public partial class Pak : IDisposable
             var folderPath = string.Join(Path.DirectorySeparatorChar, RecurseFoldersToParent(folderIndex, allFolders)
                 .Reverse()
                 .Select(f => f.Name.TrimEnd('\\')));
+
+            // Every file repeats the path of its folder, so many files in a long path can take much more memory than the header itself
+            totalPathLength += folderPath.Length + name.Length;
+
+            if (totalPathLength > AsyncGbxReader.MaxDataSize)
+            {
+                throw new LengthLimitException($"File paths exceed maximum allowed size {AsyncGbxReader.MaxDataSize}.");
+            }
+
             var filePath = Path.Combine(folderPath, name);
 
             var file = new PakFile(name, folderPath, classId, offset, uncompressedSize, compressedSize, size, checksum, fileFlags, u01);

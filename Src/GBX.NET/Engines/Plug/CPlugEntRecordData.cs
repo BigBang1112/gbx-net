@@ -344,6 +344,9 @@ public partial class CPlugEntRecordData : IReadableWritable
             throw new InvalidDataException($"Invalid header dimensions: {numSamples}x{sampleSize}");
         }
 
+        r.EnsureValidLength(numSamples);
+        r.EnsureValidLength(numSamples, elementSize: sampleSize);
+
         var samples = new (TimeInt32 deltaTime, byte[] data)[numSamples];
         for (var i = 0; i < numSamples; i++)
         {

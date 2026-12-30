@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugSpriteParam : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSpriteParam>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugSpriteParamMembers1
 {
     float GlobalDirTiltFactor { get; set; }
     Vec3 GlobalDirection { get; set; }
@@ -12,20 +13,23 @@ public partial interface IPlugSpriteParam : IClassVersion<global::GBX.NET.Engine
     float? VisibleMaxDistAtFov90 { get; set; }
     float? VisibleMinScreenHeight01 { get; set; }
 }
-
-public partial interface IPlugSpriteParamMP3 : IPlugSpriteParam
+public partial interface IPlugSpriteParam : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSpriteParam>, global::GBX.NET.Interfaces.Plug.IPlugSpriteParamMembers1
 {
 }
 
-public partial interface IPlugSpriteParamTMT : IPlugSpriteParam
+public partial interface IPlugSpriteParamMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSpriteParam>, global::GBX.NET.Interfaces.Plug.IPlugSpriteParamMembers1
 {
 }
 
-public partial interface IPlugSpriteParamMP4 : IPlugSpriteParam
+public partial interface IPlugSpriteParamTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSpriteParam>, global::GBX.NET.Interfaces.Plug.IPlugSpriteParamMembers1
 {
 }
 
-public partial interface IPlugSpriteParamTM2020 : IPlugSpriteParam
+public partial interface IPlugSpriteParamMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSpriteParam>, global::GBX.NET.Interfaces.Plug.IPlugSpriteParamMembers1
+{
+}
+
+public partial interface IPlugSpriteParamTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSpriteParam>, global::GBX.NET.Interfaces.Plug.IPlugSpriteParamMembers1
 {
 }
 

@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnZoneMembers1 : global::GBX.NET.Interfaces.Game.IGameCtnZone
+public interface IGameCtnZoneMembers1
 {
     string? ForcedParentZoneFrontierId { get; set; }
     bool IsLargeZone { get; set; }
@@ -12,64 +12,68 @@ public interface IGameCtnZoneMembers1 : global::GBX.NET.Interfaces.Game.IGameCtn
     string? WaterId { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnZoneMembers2 : global::GBX.NET.Interfaces.Game.IGameCtnZone
+public interface IGameCtnZoneMembers2
 {
     bool HasWater { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnZoneMembers3 : global::GBX.NET.Interfaces.Game.IGameCtnZone
+public interface IGameCtnZoneMembers3
 {
     int Depth { get; set; }
     bool OldZone { get; set; }
 }
-public partial interface IGameCtnZone : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZone>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnZoneMembers4
 {
     int Height { get; set; }
     string? SurfaceId { get; set; }
     string? ZoneId { get; set; }
 }
-
-public partial interface IGameCtnZoneTM10 : IGameCtnZone
+public partial interface IGameCtnZone : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZone>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers4
 {
 }
 
-public partial interface IGameCtnZoneTMPU : IGameCtnZone
+public partial interface IGameCtnZoneTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZone>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers4
 {
 }
 
-public partial interface IGameCtnZoneTMSX : IGameCtnZone, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers2, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3
+public partial interface IGameCtnZoneTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZone>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers4
 {
 }
 
-public partial interface IGameCtnZoneTMNESWC : IGameCtnZone, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers2, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3
+public partial interface IGameCtnZoneTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZone>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers2, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers4
 {
 }
 
-public partial interface IGameCtnZoneTMU : IGameCtnZone, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers2, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3
+public partial interface IGameCtnZoneTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZone>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers2, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers4
 {
 }
 
-public partial interface IGameCtnZoneVSK5 : IGameCtnZone, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers2, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3
+public partial interface IGameCtnZoneTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZone>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers2, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers4
 {
 }
 
-public partial interface IGameCtnZoneTMF : IGameCtnZone, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers2, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3
+public partial interface IGameCtnZoneVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZone>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers2, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers4
 {
 }
 
-public partial interface IGameCtnZoneMP3 : IGameCtnZone, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers1, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3
+public partial interface IGameCtnZoneTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZone>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers2, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers4
 {
 }
 
-public partial interface IGameCtnZoneTMT : IGameCtnZone, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers1, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3
+public partial interface IGameCtnZoneMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZone>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers1, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers4
 {
 }
 
-public partial interface IGameCtnZoneMP4 : IGameCtnZone, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers1, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3
+public partial interface IGameCtnZoneTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZone>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers1, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers4
 {
 }
 
-public partial interface IGameCtnZoneTM2020 : IGameCtnZone, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers1, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3
+public partial interface IGameCtnZoneMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZone>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers1, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers4
+{
+}
+
+public partial interface IGameCtnZoneTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnZone>, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers1, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers3, global::GBX.NET.Interfaces.Game.IGameCtnZoneMembers4
 {
 }
 

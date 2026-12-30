@@ -4,16 +4,16 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugParticleGpuModelMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModel where T0 : class
+public interface IPlugParticleGpuModelMembers1<T0> where T0 : class
 {
-    new T0? Bitmap
+    T0? Bitmap
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugParticleGpuModel)this).Bitmap);
         set => ((global::GBX.NET.Engines.Plug.CPlugParticleGpuModel)this).Bitmap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugParticleGpuModelMembers2<T0> : global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModel where T0 : class
+public interface IPlugParticleGpuModelMembers2<T0> where T0 : class
 {
     T0? BitmapOverLife
     {
@@ -23,13 +23,9 @@ public interface IPlugParticleGpuModelMembers2<T0> : global::GBX.NET.Interfaces.
     bool UseColorOverLife { get; set; }
     bool UseEnergyOverLife { get; set; }
 }
-public partial interface IPlugParticleGpuModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleGpuModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugParticleGpuModelMembers3
 {
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? Bitmap
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugParticleGpuModel)this).Bitmap);
-        set => ((global::GBX.NET.Engines.Plug.CPlugParticleGpuModel)this).Bitmap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     string? BitmapFile { get; set; }
     bool BitmapIsFile { get; set; }
     float Hue { get; set; }
@@ -53,20 +49,28 @@ public partial interface IPlugParticleGpuModel : IClassVersion<global::GBX.NET.E
     float Viscosity { get; set; }
     float Weight { get; set; }
 }
+public partial interface IPlugParticleGpuModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleGpuModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers3
+{
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? Bitmap
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugParticleGpuModel)this).Bitmap);
+        set => ((global::GBX.NET.Engines.Plug.CPlugParticleGpuModel)this).Bitmap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+}
 
-public partial interface IPlugParticleGpuModelMP3 : IPlugParticleGpuModel, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>
+public partial interface IPlugParticleGpuModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleGpuModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers3
 {
 }
 
-public partial interface IPlugParticleGpuModelTMT : IPlugParticleGpuModel, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>
+public partial interface IPlugParticleGpuModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleGpuModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers3
 {
 }
 
-public partial interface IPlugParticleGpuModelMP4 : IPlugParticleGpuModel, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>
+public partial interface IPlugParticleGpuModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleGpuModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers3
 {
 }
 
-public partial interface IPlugParticleGpuModelTM2020 : IPlugParticleGpuModel, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>
+public partial interface IPlugParticleGpuModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleGpuModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Plug.IPlugParticleGpuModelMembers3
 {
 }
 

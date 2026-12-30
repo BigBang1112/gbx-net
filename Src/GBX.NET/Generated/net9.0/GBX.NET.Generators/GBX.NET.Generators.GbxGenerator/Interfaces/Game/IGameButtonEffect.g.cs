@@ -3,29 +3,26 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameButtonEffect : IClassVersion<global::GBX.NET.Engines.Game.CGameButtonEffect>, global::GBX.NET.Interfaces.Control.IControlEffect
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameButtonEffectMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     bool Flash { get; set; }
     Vec3 HighlightColor { get; set; }
     Vec3 HighlightColor2 { get; set; }
 }
-
-public partial interface IGameButtonEffectTM10 : IGameButtonEffect, global::GBX.NET.Interfaces.Control.IControlEffectTM10
+public partial interface IGameButtonEffect : IClassVersion<global::GBX.NET.Engines.Game.CGameButtonEffect>, global::GBX.NET.Interfaces.Control.IControlEffect, global::GBX.NET.Interfaces.Game.IGameButtonEffectMembers1
 {
 }
 
-public partial interface IGameButtonEffectTMPU : IGameButtonEffect, global::GBX.NET.Interfaces.Control.IControlEffectTMPU
+public partial interface IGameButtonEffectTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameButtonEffect>, global::GBX.NET.Interfaces.Control.IControlEffectTM10, global::GBX.NET.Interfaces.Game.IGameButtonEffectMembers1
 {
 }
 
-public partial interface IGameButtonEffectTMSX : IGameButtonEffect, global::GBX.NET.Interfaces.Control.IControlEffectTMSX
+public partial interface IGameButtonEffectTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameButtonEffect>, global::GBX.NET.Interfaces.Control.IControlEffectTMPU, global::GBX.NET.Interfaces.Game.IGameButtonEffectMembers1
+{
+}
+
+public partial interface IGameButtonEffectTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameButtonEffect>, global::GBX.NET.Interfaces.Control.IControlEffectTMSX, global::GBX.NET.Interfaces.Game.IGameButtonEffectMembers1
 {
 }
 

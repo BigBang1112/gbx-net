@@ -4,13 +4,13 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameControlGridMembers1 : global::GBX.NET.Interfaces.Game.IGameControlGrid
+public interface IGameControlGridMembers1
 {
     bool HaveLocalData { get; set; }
     bool HideLocalDataIfNone { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameControlGridMembers2<T0, T1> : global::GBX.NET.Interfaces.Game.IGameControlGrid where T0 : class where T1 : class
+public interface IGameControlGridMembers2<T0, T1> where T0 : class where T1 : class
 {
     T0? ButtonFastNextPage { get; set; }
     T0? ButtonFastPreviousPage { get; set; }
@@ -28,111 +28,49 @@ public interface IGameControlGridMembers2<T0, T1> : global::GBX.NET.Interfaces.G
 }
 public partial interface IGameControlGrid : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGrid
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameControlGridTM10 : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTM10
+public partial interface IGameControlGridTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTM10
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTM10? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM10? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM10? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM10? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>? ObjectLink { get; set; }
 }
 
-public partial interface IGameControlGridTMPU : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTMPU
+public partial interface IGameControlGridTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTMPU
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMPU? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMPU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMPU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMPU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>? ObjectLink { get; set; }
 }
 
-public partial interface IGameControlGridTMSX : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTMSX
+public partial interface IGameControlGridTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTMSX
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMSX? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMSX? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMSX? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMSX? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>? ObjectLink { get; set; }
 }
 
-public partial interface IGameControlGridTMNESWC : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTMNESWC
+public partial interface IGameControlGridTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTMNESWC
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMNESWC? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>? ObjectLink { get; set; }
 }
 
-public partial interface IGameControlGridTMU : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTMU, global::GBX.NET.Interfaces.Game.IGameControlGridMembers2<global::GBX.NET.Interfaces.Control.IControlButtonTMU, global::GBX.NET.Interfaces.Control.IControlEntryTMU>
+public partial interface IGameControlGridTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTMU, global::GBX.NET.Interfaces.Game.IGameControlGridMembers2<global::GBX.NET.Interfaces.Control.IControlButtonTMU, global::GBX.NET.Interfaces.Control.IControlEntryTMU>
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMU? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>? ObjectLink { get; set; }
 }
 
-public partial interface IGameControlGridVSK5 : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridVSK5
+public partial interface IGameControlGridVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridVSK5
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainVSK5? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutVSK5? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleVSK5? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionVSK5? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>? ObjectLink { get; set; }
 }
 
-public partial interface IGameControlGridTMF : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTMF
+public partial interface IGameControlGridTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTMF
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMF? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMF? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMF? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMF? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>? ObjectLink { get; set; }
 }
 
-public partial interface IGameControlGridMP3 : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridMP3
+public partial interface IGameControlGridMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridMP3
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Engines.Control.CControlLayout? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP3? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP3? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>? ObjectLink { get; set; }
 }
 
-public partial interface IGameControlGridTMT : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTMT
+public partial interface IGameControlGridTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTMT
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMT? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMT? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMT? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>? ObjectLink { get; set; }
 }
 
-public partial interface IGameControlGridMP4 : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridMP4, global::GBX.NET.Interfaces.Game.IGameControlGridMembers1, global::GBX.NET.Interfaces.Game.IGameControlGridMembers2<global::GBX.NET.Interfaces.Control.IControlButtonMP4, global::GBX.NET.Interfaces.Control.IControlEntryMP4>
+public partial interface IGameControlGridMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridMP4, global::GBX.NET.Interfaces.Game.IGameControlGridMembers1, global::GBX.NET.Interfaces.Game.IGameControlGridMembers2<global::GBX.NET.Interfaces.Control.IControlButtonMP4, global::GBX.NET.Interfaces.Control.IControlEntryMP4>
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutMP4? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP4? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP4? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>? ObjectLink { get; set; }
 }
 
-public partial interface IGameControlGridTM2020 : IGameControlGrid, global::GBX.NET.Interfaces.Control.IControlGridTM2020, global::GBX.NET.Interfaces.Game.IGameControlGridMembers1, global::GBX.NET.Interfaces.Game.IGameControlGridMembers2<global::GBX.NET.Interfaces.Control.IControlButtonTM2020, global::GBX.NET.Interfaces.Control.IControlEntryTM2020>
+public partial interface IGameControlGridTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameControlGrid>, global::GBX.NET.Interfaces.Control.IControlGridTM2020, global::GBX.NET.Interfaces.Game.IGameControlGridMembers1, global::GBX.NET.Interfaces.Game.IGameControlGridMembers2<global::GBX.NET.Interfaces.Control.IControlButtonTM2020, global::GBX.NET.Interfaces.Control.IControlEntryTM2020>
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM2020? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM2020? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM2020? Motion { get; set; }
-    new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>? ObjectLink { get; set; }
 }
 

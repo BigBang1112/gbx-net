@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBulletModelMembers1 : global::GBX.NET.Interfaces.Plug.IPlugBulletModel
+public interface IPlugBulletModelMembers1
 {
     PlugCurve? DamageAttenuationFromDist { get; set; }
     bool DamageAttenuationWithDist { get; set; }
@@ -26,103 +26,84 @@ public interface IPlugBulletModelMembers1 : global::GBX.NET.Interfaces.Plug.IPlu
     float WardRadius { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBulletModelMembers2<T0, T1, T2, T3, T4> : global::GBX.NET.Interfaces.Plug.IPlugBulletModel where T0 : class where T1 : class where T2 : class where T3 : class where T4 : class
+public interface IPlugBulletModelMembers2<T0, T1, T2, T3, T4> where T0 : class where T1 : class where T2 : class where T3 : class where T4 : class
 {
-    new T0? BeamVisualModel
+    T0? BeamVisualModel
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BeamVisualModel);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BeamVisualModel = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBeamEmitterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? BitmapCrosshair
+    T1? BitmapCrosshair
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapCrosshair);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapCrosshair = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? BitmapCrosshairTriLaser
+    T1? BitmapCrosshairTriLaser
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapCrosshairTriLaser);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapCrosshairTriLaser = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? BitmapLasersight
+    T1? BitmapLasersight
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapLasersight);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapLasersight = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T2? ExplosionBullet
+    T2? ExplosionBullet
     {
         get => (T2?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ExplosionBullet);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ExplosionBullet = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T2? ExplosionSurface
+    T2? ExplosionSurface
     {
         get => (T2?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ExplosionSurface);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ExplosionSurface = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? Icon
+    T1? Icon
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).Icon);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).Icon = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T2? ImpactBounce
+    T2? ImpactBounce
     {
         get => (T2?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ImpactBounce);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ImpactBounce = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T3? ParticleModelAlive
+    T3? ParticleModelAlive
     {
         get => (T3?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ParticleModelAlive);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ParticleModelAlive = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T3? ParticleModelFire
+    T3? ParticleModelFire
     {
         get => (T3?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ParticleModelFire);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ParticleModelFire = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T4? SoundAlive
+    T4? SoundAlive
     {
         get => (T4?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundAlive);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundAlive = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T4? SoundFire
+    T4? SoundFire
     {
         get => (T4?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundFire);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundFire = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T4? SoundGauge
+    T4? SoundGauge
     {
         get => (T4?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundGauge);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundGauge = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T4? SoundReloading
+    T4? SoundReloading
     {
         get => (T4?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundReloading);
         set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundReloading = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBulletModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugBulletModelMembers3
 {
     int AmmoCostDuringTriggerDuration { get; set; }
     float BeamMaxLength { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModel? BeamVisualModel
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BeamVisualModel);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BeamVisualModel = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBeamEmitterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapCrosshair
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapCrosshair);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapCrosshair = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapCrosshairTriLaser
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapCrosshairTriLaser);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapCrosshairTriLaser = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapLasersight
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapLasersight);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapLasersight = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     float BulletRadius { get; set; }
     int BulletType { get; set; }
     int BulletVsMinAgeMs { get; set; }
@@ -137,11 +118,6 @@ public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engine
     float ExplosionBlowRadiusAttenuation { get; set; }
     float ExplosionBlowValue { get; set; }
     float ExplosionBlowVerticalScale { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? ExplosionBullet
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ExplosionBullet);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ExplosionBullet = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     float ExplosionDamageRadius { get; set; }
     float ExplosionDamageRadiusAttenuation { get; set; }
     int ExplosionDamageValue { get; set; }
@@ -156,11 +132,6 @@ public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engine
     byte ExplosionOnImpactCountOnlyOnMaterialId { get; set; }
     byte ExplosionOnSurfaceMaterialId { get; set; }
     PlugCurve? ExplosionRadiusCoefFromLifeTime { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? ExplosionSurface
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ExplosionSurface);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ExplosionSurface = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     int FireBulletCount { get; set; }
     float FireBulletCountSpeedCoef { get; set; }
     float FireBulletDispersionAngleDeg { get; set; }
@@ -186,32 +157,12 @@ public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engine
     float HomingDist { get; set; }
     float HomingMaxAngularSpeed { get; set; }
     float HomingPeriod { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? Icon
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).Icon);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).Icon = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? ImpactBounce
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ImpactBounce);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ImpactBounce = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     float ImpactBouncingN { get; set; }
     float ImpactBouncingT { get; set; }
     float LifeTime { get; set; }
     float LifeTimeAfterFirstImpact { get; set; }
     float Mass { get; set; }
     string? Name { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleModelAlive
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ParticleModelAlive);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ParticleModelAlive = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleModelFire
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ParticleModelFire);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ParticleModelFire = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     float ProjectileNearMissDelay { get; set; }
     float ProjectileNearMissDist { get; set; }
     float RestSpeed { get; set; }
@@ -233,31 +184,11 @@ public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engine
     string? Sm_SpModelName { get; set; }
     float Sm_ThisHitOtherBulletBonusAmmoCount { get; set; }
     int Sm_ThisHitOtherBulletBonusDuration { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundAlive
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugSound?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundAlive);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundAlive = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     PlugCurve? SoundAlivePitchFromRemainingLifeTime { get; set; }
     PlugCurve? SoundAliveVolumeFromRemainingLifeTime { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundFire
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugSound?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundFire);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundFire = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     Vec3 SoundFireOffset { get; set; }
     PlugCurve? SoundFirePitchFromRemainingAmmo { get; set; }
     PlugCurve? SoundFireVolumeFromRemainingAmmo { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundGauge
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugSound?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundGauge);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundGauge = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
-    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundReloading
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugSound?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundReloading);
-        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundReloading = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     float SpearLockDist { get; set; }
     float Speed { get; set; }
     PlugCurve? SpeedFromHorizonAngle { get; set; }
@@ -270,16 +201,89 @@ public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engine
     float VisualOffsetDuration { get; set; }
     Vec3 VisualOffsetFirstPerson { get; set; }
 }
+public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBulletModel>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers3
+{
+    global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModel? BeamVisualModel
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BeamVisualModel);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BeamVisualModel = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBeamEmitterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapCrosshair
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapCrosshair);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapCrosshair = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapCrosshairTriLaser
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapCrosshairTriLaser);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapCrosshairTriLaser = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapLasersight
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapLasersight);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).BitmapLasersight = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? ExplosionBullet
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ExplosionBullet);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ExplosionBullet = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? ExplosionSurface
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ExplosionSurface);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ExplosionSurface = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? Icon
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugBitmap?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).Icon);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).Icon = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? ImpactBounce
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ImpactBounce);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ImpactBounce = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleModelAlive
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ParticleModelAlive);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ParticleModelAlive = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleModelFire
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ParticleModelFire);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).ParticleModelFire = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundAlive
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugSound?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundAlive);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundAlive = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundFire
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugSound?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundFire);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundFire = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundGauge
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugSound?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundGauge);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundGauge = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundReloading
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugSound?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundReloading);
+        set => ((global::GBX.NET.Engines.Plug.CPlugBulletModel)this).SoundReloading = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+}
 
-public partial interface IPlugBulletModelTMT : IPlugBulletModel, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>
+public partial interface IPlugBulletModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBulletModel>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers3
 {
 }
 
-public partial interface IPlugBulletModelMP4 : IPlugBulletModel, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>
+public partial interface IPlugBulletModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBulletModel>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers3
 {
 }
 
-public partial interface IPlugBulletModelTM2020 : IPlugBulletModel, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>
+public partial interface IPlugBulletModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBulletModel>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers3
 {
 }
 

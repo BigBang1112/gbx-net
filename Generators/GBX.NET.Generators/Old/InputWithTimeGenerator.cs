@@ -7,9 +7,7 @@ public class InputWithTimeGenerator : IIncrementalGenerator
 {
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
-        var namesAndContents = context.CompilationProvider.Select(GetTypeSymbols);
-
-        context.RegisterLibraryOutput(namesAndContents, context.BuildersOnly(), GenerateSource);
+        context.RegisterLibrarySource("Input.WithTime", (compilation, token) => GenerateSource(GetTypeSymbols(compilation, token)));
     }
 
     private IEnumerable<INamedTypeSymbol> GetTypeSymbols(Compilation compilation, CancellationToken token)
@@ -43,7 +41,7 @@ public class InputWithTimeGenerator : IIncrementalGenerator
         }
     }
 
-    private void GenerateSource(SourceProductionContext context, IEnumerable<INamedTypeSymbol> inputSymbols)
+    private string GenerateSource(IEnumerable<INamedTypeSymbol> inputSymbols)
     {
         var builder = new StringBuilder();
         builder.AppendLine("namespace GBX.NET.Inputs;");
@@ -65,6 +63,6 @@ public class InputWithTimeGenerator : IIncrementalGenerator
             builder.AppendLine("}");
         }
 
-        context.AddSource("Input.WithTime", builder.ToString());
+        return builder.ToString();
     }
 }

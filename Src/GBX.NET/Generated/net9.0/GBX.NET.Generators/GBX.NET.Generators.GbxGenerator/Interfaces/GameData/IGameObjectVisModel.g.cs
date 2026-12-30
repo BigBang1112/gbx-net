@@ -4,27 +4,27 @@
 namespace GBX.NET.Interfaces.GameData;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameObjectVisModelMembers1<T0, T1> : global::GBX.NET.Interfaces.GameData.IGameObjectVisModel where T0 : class where T1 : class
+public interface IGameObjectVisModelMembers1<T0, T1> where T0 : class where T1 : class
 {
-    new T0? LocAnim
+    T0? LocAnim
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.GameData.CGameObjectVisModel)this).LocAnim);
         set => ((global::GBX.NET.Engines.GameData.CGameObjectVisModel)this).LocAnim = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugAnimLocSimple node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? MeshShaded
+    T1? MeshShaded
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.GameData.CGameObjectVisModel)this).MeshShaded);
         set => ((global::GBX.NET.Engines.GameData.CGameObjectVisModel)this).MeshShaded = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid2Model node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameObjectVisModelMembers2 : global::GBX.NET.Interfaces.GameData.IGameObjectVisModel
+public interface IGameObjectVisModelMembers2
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? MeshShadedFid { get; set; }
     string? VisEntFx { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameObjectVisModelMembers3<T0> : global::GBX.NET.Interfaces.GameData.IGameObjectVisModel where T0 : class
+public interface IGameObjectVisModelMembers3<T0> where T0 : class
 {
     global::GBX.NET.Engines.GameData.CGameCommonItemEntityModelEdition.ImageRef[]? Images { get; set; }
     T0? Solid
@@ -38,39 +38,43 @@ public interface IGameObjectVisModelMembers3<T0> : global::GBX.NET.Interfaces.Ga
     string? SoundRefSmashed { get; set; }
     global::GBX.NET.Engines.GameData.CGameCommonItemEntityModelEdition.SpriteParam[]? SpriteParams { get; set; }
 }
-public partial interface IGameObjectVisModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectVisModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameObjectVisModelMembers4
 {
     global::GBX.NET.Engines.GameData.CGameCommonItemEntityModel.LightBallStateSimple[]? LightBallStates { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimple? LocAnim
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimple?)(object?)(((global::GBX.NET.Engines.GameData.CGameObjectVisModel)this).LocAnim);
-        set => ((global::GBX.NET.Engines.GameData.CGameObjectVisModel)this).LocAnim = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugAnimLocSimple node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     string? Mesh { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSolid2Model? MeshShaded
-    {
-        get => (global::GBX.NET.Interfaces.Plug.IPlugSolid2Model?)(object?)(((global::GBX.NET.Engines.GameData.CGameObjectVisModel)this).MeshShaded);
-        set => ((global::GBX.NET.Engines.GameData.CGameObjectVisModel)this).MeshShaded = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid2Model node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
-    }
     string? SmashParticleRef { get; set; }
     string? SoundRefGrab { get; set; }
     string? SoundRefSpawn { get; set; }
     string? SoundRefUnspawn { get; set; }
 }
+public partial interface IGameObjectVisModel : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectVisModel>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers4
+{
+    global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimple? LocAnim
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimple?)(object?)(((global::GBX.NET.Engines.GameData.CGameObjectVisModel)this).LocAnim);
+        set => ((global::GBX.NET.Engines.GameData.CGameObjectVisModel)this).LocAnim = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugAnimLocSimple node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+    global::GBX.NET.Interfaces.Plug.IPlugSolid2Model? MeshShaded
+    {
+        get => (global::GBX.NET.Interfaces.Plug.IPlugSolid2Model?)(object?)(((global::GBX.NET.Engines.GameData.CGameObjectVisModel)this).MeshShaded);
+        set => ((global::GBX.NET.Engines.GameData.CGameObjectVisModel)this).MeshShaded = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSolid2Model node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
+    }
+}
 
-public partial interface IGameObjectVisModelMP3 : IGameObjectVisModel, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimpleMP3, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP3>
+public partial interface IGameObjectVisModelMP3 : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectVisModel>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimpleMP3, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP3>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers4
 {
 }
 
-public partial interface IGameObjectVisModelTMT : IGameObjectVisModel, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimpleTMT, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTMT>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugSolidTMT>
+public partial interface IGameObjectVisModelTMT : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectVisModel>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimpleTMT, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTMT>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugSolidTMT>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers4
 {
 }
 
-public partial interface IGameObjectVisModelMP4 : IGameObjectVisModel, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimpleMP4, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP4>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers2, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugSolidMP4>
+public partial interface IGameObjectVisModelMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectVisModel>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimpleMP4, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP4>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers2, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugSolidMP4>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers4
 {
 }
 
-public partial interface IGameObjectVisModelTM2020 : IGameObjectVisModel, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimpleTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTM2020>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers2, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020>
+public partial interface IGameObjectVisModelTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameObjectVisModel>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugAnimLocSimpleTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTM2020>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers2, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers3<global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020>, global::GBX.NET.Interfaces.GameData.IGameObjectVisModelMembers4
 {
     global::GBX.NET.Vec3? DomeShaderColor { get; set; }
 }

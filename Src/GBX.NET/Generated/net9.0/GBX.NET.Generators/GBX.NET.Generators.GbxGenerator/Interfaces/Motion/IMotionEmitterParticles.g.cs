@@ -4,59 +4,52 @@
 namespace GBX.NET.Interfaces.Motion;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMotionEmitterParticlesMembers1 : global::GBX.NET.Interfaces.Motion.IMotionEmitterParticles
+public interface IMotionEmitterParticlesMembers1
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? EmitterModel { get; set; }
     bool IsActive { get; set; }
     bool UseOwnerLoc { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMotionEmitterParticlesMembers2 : global::GBX.NET.Interfaces.Motion.IMotionEmitterParticles
+public interface IMotionEmitterParticlesMembers2
 {
     global::GBX.NET.Engines.Motion.CMotionEmitterParticles.EmitParams? Params { get; set; }
 }
 public partial interface IMotionEmitterParticles : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterParticles>, global::GBX.NET.Interfaces.Motion.IMotionManaged
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     string? Name { get; set; }
 }
 
-public partial interface IMotionEmitterParticlesTMSX : IMotionEmitterParticles, global::GBX.NET.Interfaces.Motion.IMotionManagedTMSX, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers1
+public partial interface IMotionEmitterParticlesTMSX : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterParticles>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMSX, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers1
 {
 }
 
-public partial interface IMotionEmitterParticlesTMNESWC : IMotionEmitterParticles, global::GBX.NET.Interfaces.Motion.IMotionManagedTMNESWC
+public partial interface IMotionEmitterParticlesTMNESWC : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterParticles>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMNESWC
 {
 }
 
-public partial interface IMotionEmitterParticlesTMU : IMotionEmitterParticles, global::GBX.NET.Interfaces.Motion.IMotionManagedTMU, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers1, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers2
+public partial interface IMotionEmitterParticlesTMU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterParticles>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMU, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers1, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers2
 {
 }
 
-public partial interface IMotionEmitterParticlesVSK5 : IMotionEmitterParticles, global::GBX.NET.Interfaces.Motion.IMotionManagedVSK5, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers1, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers2
+public partial interface IMotionEmitterParticlesVSK5 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterParticles>, global::GBX.NET.Interfaces.Motion.IMotionManagedVSK5, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers1, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers2
 {
 }
 
-public partial interface IMotionEmitterParticlesTMF : IMotionEmitterParticles, global::GBX.NET.Interfaces.Motion.IMotionManagedTMF, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers1, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers2
+public partial interface IMotionEmitterParticlesTMF : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterParticles>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMF, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers1, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers2
 {
     bool IsEventMode { get; set; }
 }
 
-public partial interface IMotionEmitterParticlesMP3 : IMotionEmitterParticles, global::GBX.NET.Interfaces.Motion.IMotionManagedMP3
+public partial interface IMotionEmitterParticlesMP3 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterParticles>, global::GBX.NET.Interfaces.Motion.IMotionManagedMP3
 {
 }
 
-public partial interface IMotionEmitterParticlesTMT : IMotionEmitterParticles, global::GBX.NET.Interfaces.Motion.IMotionManagedTMT, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers1, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers2
+public partial interface IMotionEmitterParticlesTMT : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterParticles>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMT, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers1, global::GBX.NET.Interfaces.Motion.IMotionEmitterParticlesMembers2
 {
 }
 
-public partial interface IMotionEmitterParticlesMP4 : IMotionEmitterParticles, global::GBX.NET.Interfaces.Motion.IMotionManagedMP4
+public partial interface IMotionEmitterParticlesMP4 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterParticles>, global::GBX.NET.Interfaces.Motion.IMotionManagedMP4
 {
 }
 

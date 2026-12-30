@@ -150,6 +150,12 @@ internal partial class LZ4Stream : Stream
 
     public override unsafe int Read(byte[] buffer, int offset, int count)
     {
+        // Native code would use freed memory, which ends the process
+        if (lz4_stream == IntPtr.Zero)
+        {
+            throw new ObjectDisposedException(nameof(LZ4Stream));
+        }
+
         int fullCount = count;
         while (count > 0)
         {

@@ -4,73 +4,66 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameAdvertisingMembers1 : global::GBX.NET.Interfaces.Game.IGameAdvertising
+public interface IGameAdvertisingMembers1
 {
     global::GBX.NET.Engines.Game.CGameAdvertising.EMode Mode { get; set; }
     string? Radial_Config { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameAdvertisingMembers2 : global::GBX.NET.Interfaces.Game.IGameAdvertising
+public interface IGameAdvertisingMembers2
 {
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? FilesOrig { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameAdvertisingMembers3 : global::GBX.NET.Interfaces.Game.IGameAdvertising
+public interface IGameAdvertisingMembers3
 {
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? Files { get; set; }
 }
 public partial interface IGameAdvertising : IClassVersion<global::GBX.NET.Engines.Game.CGameAdvertising>, global::GBX.NET.Interfaces.Game.IGameNod
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameAdvertisingTM10 : IGameAdvertising, global::GBX.NET.Interfaces.Game.IGameNodTM10
+public partial interface IGameAdvertisingTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameAdvertising>, global::GBX.NET.Interfaces.Game.IGameNodTM10
 {
 }
 
-public partial interface IGameAdvertisingTMPU : IGameAdvertising, global::GBX.NET.Interfaces.Game.IGameNodTMPU
+public partial interface IGameAdvertisingTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameAdvertising>, global::GBX.NET.Interfaces.Game.IGameNodTMPU
 {
 }
 
-public partial interface IGameAdvertisingTMSX : IGameAdvertising, global::GBX.NET.Interfaces.Game.IGameNodTMSX, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers2, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
+public partial interface IGameAdvertisingTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameAdvertising>, global::GBX.NET.Interfaces.Game.IGameNodTMSX, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers2, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
 {
 }
 
-public partial interface IGameAdvertisingTMNESWC : IGameAdvertising, global::GBX.NET.Interfaces.Game.IGameNodTMNESWC, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers2, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
+public partial interface IGameAdvertisingTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameAdvertising>, global::GBX.NET.Interfaces.Game.IGameNodTMNESWC, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers2, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
 {
 }
 
-public partial interface IGameAdvertisingTMU : IGameAdvertising, global::GBX.NET.Interfaces.Game.IGameNodTMU, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
+public partial interface IGameAdvertisingTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameAdvertising>, global::GBX.NET.Interfaces.Game.IGameNodTMU, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
 {
 }
 
-public partial interface IGameAdvertisingVSK5 : IGameAdvertising, global::GBX.NET.Interfaces.Game.IGameNodVSK5, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
+public partial interface IGameAdvertisingVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameAdvertising>, global::GBX.NET.Interfaces.Game.IGameNodVSK5, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
 {
 }
 
-public partial interface IGameAdvertisingTMF : IGameAdvertising, global::GBX.NET.Interfaces.Game.IGameNodTMF, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
+public partial interface IGameAdvertisingTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameAdvertising>, global::GBX.NET.Interfaces.Game.IGameNodTMF, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
 {
 }
 
-public partial interface IGameAdvertisingMP3 : IGameAdvertising, global::GBX.NET.Interfaces.Game.IGameNodMP3, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
+public partial interface IGameAdvertisingMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameAdvertising>, global::GBX.NET.Interfaces.Game.IGameNodMP3, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
 {
 }
 
-public partial interface IGameAdvertisingTMT : IGameAdvertising, global::GBX.NET.Interfaces.Game.IGameNodTMT, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
+public partial interface IGameAdvertisingTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameAdvertising>, global::GBX.NET.Interfaces.Game.IGameNodTMT, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
 {
 }
 
-public partial interface IGameAdvertisingMP4 : IGameAdvertising, global::GBX.NET.Interfaces.Game.IGameNodMP4, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
+public partial interface IGameAdvertisingMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameAdvertising>, global::GBX.NET.Interfaces.Game.IGameNodMP4, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers1, global::GBX.NET.Interfaces.Game.IGameAdvertisingMembers3
 {
 }
 
-public partial interface IGameAdvertisingTM2020 : IGameAdvertising, global::GBX.NET.Interfaces.Game.IGameNodTM2020
+public partial interface IGameAdvertisingTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameAdvertising>, global::GBX.NET.Interfaces.Game.IGameNodTM2020
 {
 }
 

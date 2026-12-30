@@ -4,68 +4,65 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneFxDistor2dMembers1<T0> : global::GBX.NET.Interfaces.Scene.ISceneFxDistor2d where T0 : class
+public interface ISceneFxDistor2dMembers1<T0> where T0 : class
 {
-    new T0? BitmapDistor
+    T0? BitmapDistor
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Scene.CSceneFxDistor2d)this).BitmapDistor);
         set => ((global::GBX.NET.Engines.Scene.CSceneFxDistor2d)this).BitmapDistor = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugShaderApply node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface ISceneFxDistor2d : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDistor2d>, global::GBX.NET.Interfaces.Scene.ISceneFxCompo
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ISceneFxDistor2dMembers2
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
+    float DistorScale { get; set; }
+}
+public partial interface ISceneFxDistor2d : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDistor2d>, global::GBX.NET.Interfaces.Scene.ISceneFxCompo, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers2
+{
     global::GBX.NET.Interfaces.Plug.IPlugShaderApply? BitmapDistor
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugShaderApply?)(object?)(((global::GBX.NET.Engines.Scene.CSceneFxDistor2d)this).BitmapDistor);
         set => ((global::GBX.NET.Engines.Scene.CSceneFxDistor2d)this).BitmapDistor = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugShaderApply node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    float DistorScale { get; set; }
 }
 
-public partial interface ISceneFxDistor2dTM10 : ISceneFxDistor2d, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTM10>
+public partial interface ISceneFxDistor2dTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDistor2d>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTM10>, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers2
 {
 }
 
-public partial interface ISceneFxDistor2dTMPU : ISceneFxDistor2d, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTMPU>
+public partial interface ISceneFxDistor2dTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDistor2d>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTMPU>, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers2
 {
 }
 
-public partial interface ISceneFxDistor2dTMSX : ISceneFxDistor2d, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTMSX>
+public partial interface ISceneFxDistor2dTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDistor2d>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTMSX>, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers2
 {
 }
 
-public partial interface ISceneFxDistor2dTMNESWC : ISceneFxDistor2d, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMNESWC, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTMNESWC>
+public partial interface ISceneFxDistor2dTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDistor2d>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMNESWC, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTMNESWC>, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers2
 {
 }
 
-public partial interface ISceneFxDistor2dTMU : ISceneFxDistor2d, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMU, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTMU>
+public partial interface ISceneFxDistor2dTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDistor2d>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMU, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTMU>, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers2
 {
 }
 
-public partial interface ISceneFxDistor2dVSK5 : ISceneFxDistor2d, global::GBX.NET.Interfaces.Scene.ISceneFxCompoVSK5, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyVSK5>
+public partial interface ISceneFxDistor2dVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDistor2d>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoVSK5, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyVSK5>, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers2
 {
 }
 
-public partial interface ISceneFxDistor2dTMF : ISceneFxDistor2d, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTMF>
+public partial interface ISceneFxDistor2dTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDistor2d>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTMF>, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers2
 {
 }
 
-public partial interface ISceneFxDistor2dTMT : ISceneFxDistor2d, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTMT>
+public partial interface ISceneFxDistor2dTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDistor2d>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTMT>, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers2
 {
 }
 
-public partial interface ISceneFxDistor2dMP4 : ISceneFxDistor2d, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyMP4>
+public partial interface ISceneFxDistor2dMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDistor2d>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyMP4>, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers2
 {
 }
 
-public partial interface ISceneFxDistor2dTM2020 : ISceneFxDistor2d, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM2020, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTM2020>
+public partial interface ISceneFxDistor2dTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxDistor2d>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM2020, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderApplyTM2020>, global::GBX.NET.Interfaces.Scene.ISceneFxDistor2dMembers2
 {
 }
 

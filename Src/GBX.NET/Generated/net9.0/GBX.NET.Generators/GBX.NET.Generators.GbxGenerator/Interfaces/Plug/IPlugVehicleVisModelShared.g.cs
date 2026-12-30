@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisModelSharedMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelShared where T0 : class
+public interface IPlugVehicleVisModelSharedMembers1<T0> where T0 : class
 {
     T0? MaterialBrakeDisc
     {
@@ -43,7 +43,7 @@ public interface IPlugVehicleVisModelSharedMembers1<T0> : global::GBX.NET.Interf
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisModelSharedMembers2<T0> : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelShared where T0 : class
+public interface IPlugVehicleVisModelSharedMembers2<T0> where T0 : class
 {
     T0? LegacyBrakeHeatSpeedFromFBrake
     {
@@ -52,7 +52,7 @@ public interface IPlugVehicleVisModelSharedMembers2<T0> : global::GBX.NET.Interf
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisModelSharedMembers3<T0, T1, T2> : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelShared where T0 : class where T1 : class where T2 : class
+public interface IPlugVehicleVisModelSharedMembers3<T0, T1, T2> where T0 : class where T1 : class where T2 : class
 {
     float BrakeCoolingSpeed { get; set; }
     T0? ExplosionEmitterModel
@@ -113,7 +113,7 @@ public interface IPlugVehicleVisModelSharedMembers3<T0, T1, T2> : global::GBX.NE
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisModelSharedMembers4<T0, T1, T2, T3, T4> : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelShared where T0 : class where T1 : class where T2 : class where T3 : class where T4 : class
+public interface IPlugVehicleVisModelSharedMembers4<T0, T1, T2, T3, T4> where T0 : class where T1 : class where T2 : class where T3 : class where T4 : class
 {
     T0? BackWaterWakeParticleModel
     {
@@ -172,12 +172,12 @@ public interface IPlugVehicleVisModelSharedMembers4<T0, T1, T2, T3, T4> : global
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisModelSharedMembers5 : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelShared
+public interface IPlugVehicleVisModelSharedMembers5
 {
     global::GBX.NET.Engines.Plug.CPlugVehicleVisModelShared.SimulationWheel[]? SimulationWheels { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisModelSharedMembers6<T0, T1, T2, T3> : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelShared where T0 : class where T1 : class where T2 : class where T3 : class
+public interface IPlugVehicleVisModelSharedMembers6<T0, T1, T2, T3> where T0 : class where T1 : class where T2 : class where T3 : class
 {
     T0? BodyMaterialImpact
     {
@@ -344,7 +344,7 @@ public interface IPlugVehicleVisModelSharedMembers6<T0, T1, T2, T3> : global::GB
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisModelSharedMembers7<T0> : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelShared where T0 : class
+public interface IPlugVehicleVisModelSharedMembers7<T0> where T0 : class
 {
     IReadOnlyList<T0>? VehicleEmitters
     {
@@ -353,7 +353,7 @@ public interface IPlugVehicleVisModelSharedMembers7<T0> : global::GBX.NET.Interf
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisModelSharedMembers8<T0> : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelShared where T0 : class
+public interface IPlugVehicleVisModelSharedMembers8<T0> where T0 : class
 {
     T0? LegacyDirtSpeedFromVehicleSpeedKmh
     {
@@ -367,7 +367,7 @@ public interface IPlugVehicleVisModelSharedMembers8<T0> : global::GBX.NET.Interf
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVehicleVisModelSharedMembers9<T0> : global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelShared where T0 : class
+public interface IPlugVehicleVisModelSharedMembers9<T0> where T0 : class
 {
     IReadOnlyList<T0>? VehicleMaterialGroups
     {
@@ -379,31 +379,31 @@ public partial interface IPlugVehicleVisModelShared : IClassVersion<global::GBX.
 {
 }
 
-public partial interface IPlugVehicleVisModelSharedTMNESWC : IPlugVehicleVisModelShared, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers5
+public partial interface IPlugVehicleVisModelSharedTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisModelShared>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers5
 {
 }
 
-public partial interface IPlugVehicleVisModelSharedVSK5 : IPlugVehicleVisModelShared, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers7<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelVSK5>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealVSK5>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers9<global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupVSK5>
+public partial interface IPlugVehicleVisModelSharedVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisModelShared>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers7<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelVSK5>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealVSK5>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers9<global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupVSK5>
 {
 }
 
-public partial interface IPlugVehicleVisModelSharedTMF : IPlugVehicleVisModelShared, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers7<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelTMF>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMF>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers9<global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupTMF>
+public partial interface IPlugVehicleVisModelSharedTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisModelShared>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers5, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers7<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelTMF>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMF>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers9<global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupTMF>
 {
 }
 
-public partial interface IPlugVehicleVisModelSharedMP3 : IPlugVehicleVisModelShared, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers2<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP3, global::GBX.NET.Interfaces.Plug.IPlugLightMP3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers7<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers9<global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupMP3>
+public partial interface IPlugVehicleVisModelSharedMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisModelShared>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers2<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP3, global::GBX.NET.Interfaces.Plug.IPlugLightMP3, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers7<global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP3>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers9<global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupMP3>
 {
 }
 
-public partial interface IPlugVehicleVisModelSharedTMT : IPlugVehicleVisModelShared, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers2<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugLightTMT, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers6<global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundTMT, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers9<global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupTMT>
+public partial interface IPlugVehicleVisModelSharedTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisModelShared>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers1<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers2<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugLightTMT, global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers6<global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundTMT, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMT>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers9<global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupTMT>
 {
 }
 
-public partial interface IPlugVehicleVisModelSharedMP4 : IPlugVehicleVisModelShared, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers2<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugLightMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers4<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP4, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMP4, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers6<global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers9<global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupMP4>
+public partial interface IPlugVehicleVisModelSharedMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisModelShared>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers2<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugLightMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers4<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelMP4, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMP4, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers6<global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers8<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers9<global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupMP4>
 {
 }
 
-public partial interface IPlugVehicleVisModelSharedTM2020 : IPlugVehicleVisModelShared, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugLightTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers4<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundTM2020, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers6<global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers9<global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupTM2020>
+public partial interface IPlugVehicleVisModelSharedTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleVisModelShared>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers3<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugLightTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers4<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Plug.IPlugSolid2ModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundTM2020, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers6<global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundTM2020, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisEmitterModelTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVehicleVisModelSharedMembers9<global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupTM2020>
 {
     PlugCurve? BrakeHeatSpeedFromFBrake { get; set; }
     PlugCurve? DirtSpeedFromVehicleSpeedKmh { get; set; }

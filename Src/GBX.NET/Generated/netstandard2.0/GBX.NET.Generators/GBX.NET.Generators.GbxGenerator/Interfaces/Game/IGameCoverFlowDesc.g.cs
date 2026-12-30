@@ -4,16 +4,16 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCoverFlowDescMembers1<T0, T1> : global::GBX.NET.Interfaces.Game.IGameCoverFlowDesc where T0 : class where T1 : class
+public interface IGameCoverFlowDescMembers1<T0, T1> where T0 : class where T1 : class
 {
-    new T0? GameSkin { get; set; }
-    new T1? Style { get; set; }
+    T0? GameSkin { get; set; }
+    T1? Style { get; set; }
 }
-public partial interface IGameCoverFlowDesc : IClassVersion<global::GBX.NET.Engines.Game.CGameCoverFlowDesc>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCoverFlowDescMembers2
 {
     Iso4 BoxesGroup_RelLoc { get; set; }
     global::GBX.NET.Engines.Game.CGameCoverFlowDesc.Camera[]? Cameras { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugGameSkin? GameSkin { get; set; }
     string? GameSkinFolder { get; set; }
     global::GBX.NET.Engines.Game.CGameCoverFlowDesc.LinearGroup[]? LinearGroups { get; set; }
     global::GBX.NET.Engines.Game.CGameCoverFlowDesc.LinearSoundSet[]? LinearSounds { get; set; }
@@ -23,21 +23,25 @@ public partial interface IGameCoverFlowDesc : IClassVersion<global::GBX.NET.Engi
     Iso4 StationsGroup_HomeManialinkRelLoc { get; set; }
     Iso4 StationsGroup_ListRelLoc { get; set; }
     Iso4 StationsGroup_MainRelLoc { get; set; }
-    global::GBX.NET.Interfaces.Game.IGameManialink3dStyle? Style { get; set; }
     float TimeRemapped { get; set; }
     float TransitionRotateAngleDegNext { get; set; }
     float TransitionRotateAngleDegPrev { get; set; }
 }
+public partial interface IGameCoverFlowDesc : IClassVersion<global::GBX.NET.Engines.Game.CGameCoverFlowDesc>, global::GBX.NET.Interfaces.Game.IGameCoverFlowDescMembers2
+{
+    global::GBX.NET.Interfaces.Plug.IPlugGameSkin? GameSkin { get; set; }
+    global::GBX.NET.Interfaces.Game.IGameManialink3dStyle? Style { get; set; }
+}
 
-public partial interface IGameCoverFlowDescTMT : IGameCoverFlowDesc, global::GBX.NET.Interfaces.Game.IGameCoverFlowDescMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMT, global::GBX.NET.Interfaces.Game.IGameManialink3dStyleTMT>
+public partial interface IGameCoverFlowDescTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCoverFlowDesc>, global::GBX.NET.Interfaces.Game.IGameCoverFlowDescMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMT, global::GBX.NET.Interfaces.Game.IGameManialink3dStyleTMT>, global::GBX.NET.Interfaces.Game.IGameCoverFlowDescMembers2
 {
 }
 
-public partial interface IGameCoverFlowDescMP4 : IGameCoverFlowDesc, global::GBX.NET.Interfaces.Game.IGameCoverFlowDescMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4, global::GBX.NET.Interfaces.Game.IGameManialink3dStyleMP4>
+public partial interface IGameCoverFlowDescMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCoverFlowDesc>, global::GBX.NET.Interfaces.Game.IGameCoverFlowDescMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4, global::GBX.NET.Interfaces.Game.IGameManialink3dStyleMP4>, global::GBX.NET.Interfaces.Game.IGameCoverFlowDescMembers2
 {
 }
 
-public partial interface IGameCoverFlowDescTM2020 : IGameCoverFlowDesc, global::GBX.NET.Interfaces.Game.IGameCoverFlowDescMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020, global::GBX.NET.Interfaces.Game.IGameManialink3dStyleTM2020>
+public partial interface IGameCoverFlowDescTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCoverFlowDesc>, global::GBX.NET.Interfaces.Game.IGameCoverFlowDescMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020, global::GBX.NET.Interfaces.Game.IGameManialink3dStyleTM2020>, global::GBX.NET.Interfaces.Game.IGameCoverFlowDescMembers2
 {
 }
 

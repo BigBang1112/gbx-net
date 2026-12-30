@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.GameData;
 
-public partial interface IGameItemPlacementParam : IClassVersion<global::GBX.NET.Engines.GameData.CGameItemPlacementParam>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameItemPlacementParamMembers1
 {
     Vec3 CubeCenter { get; set; }
     float CubeSize { get; set; }
@@ -18,20 +19,23 @@ public partial interface IGameItemPlacementParam : IClassVersion<global::GBX.NET
     Quat[]? PivotRotations { get; set; }
     float PivotSnapDistance { get; set; }
 }
-
-public partial interface IGameItemPlacementParamMP3 : IGameItemPlacementParam
+public partial interface IGameItemPlacementParam : IClassVersion<global::GBX.NET.Engines.GameData.CGameItemPlacementParam>, global::GBX.NET.Interfaces.GameData.IGameItemPlacementParamMembers1
 {
 }
 
-public partial interface IGameItemPlacementParamTMT : IGameItemPlacementParam
+public partial interface IGameItemPlacementParamMP3 : IClassVersion<global::GBX.NET.Engines.GameData.CGameItemPlacementParam>, global::GBX.NET.Interfaces.GameData.IGameItemPlacementParamMembers1
 {
 }
 
-public partial interface IGameItemPlacementParamMP4 : IGameItemPlacementParam
+public partial interface IGameItemPlacementParamTMT : IClassVersion<global::GBX.NET.Engines.GameData.CGameItemPlacementParam>, global::GBX.NET.Interfaces.GameData.IGameItemPlacementParamMembers1
 {
 }
 
-public partial interface IGameItemPlacementParamTM2020 : IGameItemPlacementParam
+public partial interface IGameItemPlacementParamMP4 : IClassVersion<global::GBX.NET.Engines.GameData.CGameItemPlacementParam>, global::GBX.NET.Interfaces.GameData.IGameItemPlacementParamMembers1
+{
+}
+
+public partial interface IGameItemPlacementParamTM2020 : IClassVersion<global::GBX.NET.Engines.GameData.CGameItemPlacementParam>, global::GBX.NET.Interfaces.GameData.IGameItemPlacementParamMembers1
 {
     global::GBX.NET.Engines.GameData.CGameItemPlacementParam.MagnetLoc[]? MagnetLocs { get; set; }
     global::GBX.NET.Engines.Plug.NPlugItemPlacement_SClass? PlacementClass { get; set; }

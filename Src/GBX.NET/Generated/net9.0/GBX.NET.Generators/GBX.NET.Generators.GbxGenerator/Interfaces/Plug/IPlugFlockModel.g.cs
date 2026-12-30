@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugFlockModelMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugFlockModel where T0 : class
+public interface IPlugFlockModelMembers1<T0> where T0 : class
 {
     int AnimFlappingEnd { get; set; }
     int AnimFlappingStart { get; set; }
@@ -24,7 +24,7 @@ public interface IPlugFlockModelMembers1<T0> : global::GBX.NET.Interfaces.Plug.I
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugFlockModelMembers2 : global::GBX.NET.Interfaces.Plug.IPlugFlockModel
+public interface IPlugFlockModelMembers2
 {
     float CosViewAngle { get; set; }
     float KAvoidance { get; set; }
@@ -43,49 +43,53 @@ public interface IPlugFlockModelMembers2 : global::GBX.NET.Interfaces.Plug.IPlug
     float Variance { get; set; }
     float Volatility { get; set; }
 }
-public partial interface IPlugFlockModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFlockModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugFlockModelMembers3
 {
     int AnimPeriod { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? BirdModelFid { get; set; }
 }
-
-public partial interface IPlugFlockModelTM10 : IPlugFlockModel, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2
+public partial interface IPlugFlockModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFlockModel>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers3
 {
 }
 
-public partial interface IPlugFlockModelTMPU : IPlugFlockModel, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2
+public partial interface IPlugFlockModelTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFlockModel>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers3
 {
 }
 
-public partial interface IPlugFlockModelTMSX : IPlugFlockModel, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2
+public partial interface IPlugFlockModelTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFlockModel>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers3
 {
 }
 
-public partial interface IPlugFlockModelTMNESWC : IPlugFlockModel, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2
+public partial interface IPlugFlockModelTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFlockModel>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers3
 {
 }
 
-public partial interface IPlugFlockModelTMU : IPlugFlockModel, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2
+public partial interface IPlugFlockModelTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFlockModel>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers3
 {
 }
 
-public partial interface IPlugFlockModelVSK5 : IPlugFlockModel, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2
+public partial interface IPlugFlockModelTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFlockModel>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers3
 {
 }
 
-public partial interface IPlugFlockModelTMF : IPlugFlockModel, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2
+public partial interface IPlugFlockModelVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFlockModel>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers3
 {
 }
 
-public partial interface IPlugFlockModelMP3 : IPlugFlockModel, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP3>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2
+public partial interface IPlugFlockModelTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFlockModel>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers3
 {
 }
 
-public partial interface IPlugFlockModelTMT : IPlugFlockModel, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2
+public partial interface IPlugFlockModelMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFlockModel>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP3>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers3
 {
 }
 
-public partial interface IPlugFlockModelMP4 : IPlugFlockModel, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2
+public partial interface IPlugFlockModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFlockModel>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers3
+{
+}
+
+public partial interface IPlugFlockModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFlockModel>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers2, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers3
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? AnimFileFid { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? BirdModel { get; set; }
@@ -93,7 +97,7 @@ public partial interface IPlugFlockModelMP4 : IPlugFlockModel, global::GBX.NET.I
     global::GBX.NET.Engines.Plug.CPlugFlockModel.EFlockType FlockType { get; set; }
 }
 
-public partial interface IPlugFlockModelTM2020 : IPlugFlockModel, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>
+public partial interface IPlugFlockModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFlockModel>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>, global::GBX.NET.Interfaces.Plug.IPlugFlockModelMembers3
 {
 }
 

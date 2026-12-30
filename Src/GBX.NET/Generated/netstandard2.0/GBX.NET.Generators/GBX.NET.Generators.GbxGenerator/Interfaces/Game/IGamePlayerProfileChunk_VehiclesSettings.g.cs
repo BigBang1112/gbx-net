@@ -3,24 +3,28 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGamePlayerProfileChunk_VehiclesSettings : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_VehiclesSettings>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerProfileChunk_VehiclesSettingsMembers1
 {
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_VehiclesSettings.VehicleProfile[]? VehicleProfiles { get; set; }
 }
-
-public partial interface IGamePlayerProfileChunk_VehiclesSettingsMP3 : IGamePlayerProfileChunk_VehiclesSettings
+public partial interface IGamePlayerProfileChunk_VehiclesSettings : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_VehiclesSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_VehiclesSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_VehiclesSettingsTMT : IGamePlayerProfileChunk_VehiclesSettings
+public partial interface IGamePlayerProfileChunk_VehiclesSettingsMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_VehiclesSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_VehiclesSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_VehiclesSettingsMP4 : IGamePlayerProfileChunk_VehiclesSettings
+public partial interface IGamePlayerProfileChunk_VehiclesSettingsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_VehiclesSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_VehiclesSettingsMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_VehiclesSettingsTM2020 : IGamePlayerProfileChunk_VehiclesSettings
+public partial interface IGamePlayerProfileChunk_VehiclesSettingsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_VehiclesSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_VehiclesSettingsMembers1
+{
+}
+
+public partial interface IGamePlayerProfileChunk_VehiclesSettingsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_VehiclesSettings>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_VehiclesSettingsMembers1
 {
 }
 

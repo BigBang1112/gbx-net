@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameManiaTitleMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameManiaTitle where T0 : class
+public interface IGameManiaTitleMembers1<T0> where T0 : class
 {
     global::GBX.NET.Engines.Game.CGameManiaTitle.Campaign[]? Campaigns { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? HudDefaultModule { get; set; }
@@ -12,7 +12,7 @@ public interface IGameManiaTitleMembers1<T0> : global::GBX.NET.Interfaces.Game.I
     global::GBX.NET.Engines.Game.CGameManiaTitle.ScoreContext[]? ScoreContexts { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameManiaTitleMembers2<T0, T1, T2> : global::GBX.NET.Interfaces.Game.IGameManiaTitle where T0 : class where T1 : class where T2 : class
+public interface IGameManiaTitleMembers2<T0, T1, T2> where T0 : class where T1 : class where T2 : class
 {
     T0? AnimEditor_DefaultChallenge { get; set; }
     string? BoxCaseManialinkUrl { get; set; }
@@ -49,59 +49,52 @@ public interface IGameManiaTitleMembers2<T0, T1, T2> : global::GBX.NET.Interface
 }
 public partial interface IGameManiaTitle : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaTitle>, global::GBX.NET.Interfaces.Game.IGameNod
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameManiaTitleTM10 : IGameManiaTitle, global::GBX.NET.Interfaces.Game.IGameNodTM10
+public partial interface IGameManiaTitleTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaTitle>, global::GBX.NET.Interfaces.Game.IGameNodTM10
 {
 }
 
-public partial interface IGameManiaTitleTMPU : IGameManiaTitle, global::GBX.NET.Interfaces.Game.IGameNodTMPU
+public partial interface IGameManiaTitleTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaTitle>, global::GBX.NET.Interfaces.Game.IGameNodTMPU
 {
 }
 
-public partial interface IGameManiaTitleTMSX : IGameManiaTitle, global::GBX.NET.Interfaces.Game.IGameNodTMSX
+public partial interface IGameManiaTitleTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaTitle>, global::GBX.NET.Interfaces.Game.IGameNodTMSX
 {
 }
 
-public partial interface IGameManiaTitleTMNESWC : IGameManiaTitle, global::GBX.NET.Interfaces.Game.IGameNodTMNESWC
+public partial interface IGameManiaTitleTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaTitle>, global::GBX.NET.Interfaces.Game.IGameNodTMNESWC
 {
 }
 
-public partial interface IGameManiaTitleTMU : IGameManiaTitle, global::GBX.NET.Interfaces.Game.IGameNodTMU
+public partial interface IGameManiaTitleTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaTitle>, global::GBX.NET.Interfaces.Game.IGameNodTMU
 {
 }
 
-public partial interface IGameManiaTitleVSK5 : IGameManiaTitle, global::GBX.NET.Interfaces.Game.IGameNodVSK5
+public partial interface IGameManiaTitleVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaTitle>, global::GBX.NET.Interfaces.Game.IGameNodVSK5
 {
 }
 
-public partial interface IGameManiaTitleTMF : IGameManiaTitle, global::GBX.NET.Interfaces.Game.IGameNodTMF
+public partial interface IGameManiaTitleTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaTitle>, global::GBX.NET.Interfaces.Game.IGameNodTMF
 {
 }
 
-public partial interface IGameManiaTitleMP3 : IGameManiaTitle, global::GBX.NET.Interfaces.Game.IGameNodMP3
+public partial interface IGameManiaTitleMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaTitle>, global::GBX.NET.Interfaces.Game.IGameNodMP3
 {
 }
 
-public partial interface IGameManiaTitleTMT : IGameManiaTitle, global::GBX.NET.Interfaces.Game.IGameNodTMT, global::GBX.NET.Interfaces.Game.IGameManiaTitleMembers2<global::GBX.NET.Interfaces.Game.IGameCtnChallengeTMT, global::GBX.NET.Interfaces.Game.IGameCtnCollectionTMT, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMT>
+public partial interface IGameManiaTitleTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaTitle>, global::GBX.NET.Interfaces.Game.IGameNodTMT, global::GBX.NET.Interfaces.Game.IGameManiaTitleMembers2<global::GBX.NET.Interfaces.Game.IGameCtnChallengeTMT, global::GBX.NET.Interfaces.Game.IGameCtnCollectionTMT, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTMT>
 {
     new string? Name { get; set; }
 }
 
-public partial interface IGameManiaTitleMP4 : IGameManiaTitle, global::GBX.NET.Interfaces.Game.IGameNodMP4, global::GBX.NET.Interfaces.Game.IGameManiaTitleMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Game.IGameManiaTitleMembers2<global::GBX.NET.Interfaces.Game.IGameCtnChallengeMP4, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMP4, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreMP4>
+public partial interface IGameManiaTitleMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaTitle>, global::GBX.NET.Interfaces.Game.IGameNodMP4, global::GBX.NET.Interfaces.Game.IGameManiaTitleMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Game.IGameManiaTitleMembers2<global::GBX.NET.Interfaces.Game.IGameCtnChallengeMP4, global::GBX.NET.Interfaces.Game.IGameCtnCollectionMP4, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreMP4>
 {
     string? DownloadUrl { get; set; }
     new string? Name { get; set; }
 }
 
-public partial interface IGameManiaTitleTM2020 : IGameManiaTitle, global::GBX.NET.Interfaces.Game.IGameNodTM2020, global::GBX.NET.Interfaces.Game.IGameManiaTitleMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>, global::GBX.NET.Interfaces.Game.IGameManiaTitleMembers2<global::GBX.NET.Interfaces.Game.IGameCtnChallengeTM2020, global::GBX.NET.Interfaces.Game.IGameCtnCollectionTM2020, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTM2020>
+public partial interface IGameManiaTitleTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameManiaTitle>, global::GBX.NET.Interfaces.Game.IGameNodTM2020, global::GBX.NET.Interfaces.Game.IGameManiaTitleMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>, global::GBX.NET.Interfaces.Game.IGameManiaTitleMembers2<global::GBX.NET.Interfaces.Game.IGameCtnChallengeTM2020, global::GBX.NET.Interfaces.Game.IGameCtnCollectionTM2020, global::GBX.NET.Interfaces.Game.IGameManiaTitleCoreTM2020>
 {
     new string? Name { get; set; }
 }

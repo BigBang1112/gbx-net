@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Control;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlTimeLine2Members1 : global::GBX.NET.Interfaces.Control.IControlTimeLine2
+public interface IControlTimeLine2Members1
 {
     float BlockHeight { get; set; }
     float Height { get; set; }
@@ -24,7 +24,7 @@ public interface IControlTimeLine2Members1 : global::GBX.NET.Interfaces.Control.
     float Width { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IControlTimeLine2Members2 : global::GBX.NET.Interfaces.Control.IControlTimeLine2
+public interface IControlTimeLine2Members2
 {
     Vec4 BgColor { get; set; }
     Vec4 BlockHighLightColor { get; set; }
@@ -35,100 +35,49 @@ public interface IControlTimeLine2Members2 : global::GBX.NET.Interfaces.Control.
 }
 public partial interface IControlTimeLine2 : IClassVersion<global::GBX.NET.Engines.Control.CControlTimeLine2>, global::GBX.NET.Interfaces.Control.IControlBase
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IControlTimeLine2TM10 : IControlTimeLine2, global::GBX.NET.Interfaces.Control.IControlBaseTM10
+public partial interface IControlTimeLine2TM10 : IClassVersion<global::GBX.NET.Engines.Control.CControlTimeLine2>, global::GBX.NET.Interfaces.Control.IControlBaseTM10
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM10? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM10? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM10? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>? ObjectLink { get; set; }
 }
 
-public partial interface IControlTimeLine2TMPU : IControlTimeLine2, global::GBX.NET.Interfaces.Control.IControlBaseTMPU
+public partial interface IControlTimeLine2TMPU : IClassVersion<global::GBX.NET.Engines.Control.CControlTimeLine2>, global::GBX.NET.Interfaces.Control.IControlBaseTMPU
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMPU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMPU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMPU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>? ObjectLink { get; set; }
 }
 
-public partial interface IControlTimeLine2TMSX : IControlTimeLine2, global::GBX.NET.Interfaces.Control.IControlBaseTMSX, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1
+public partial interface IControlTimeLine2TMSX : IClassVersion<global::GBX.NET.Engines.Control.CControlTimeLine2>, global::GBX.NET.Interfaces.Control.IControlBaseTMSX, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMSX? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMSX? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMSX? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>? ObjectLink { get; set; }
 }
 
-public partial interface IControlTimeLine2TMNESWC : IControlTimeLine2, global::GBX.NET.Interfaces.Control.IControlBaseTMNESWC, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1
+public partial interface IControlTimeLine2TMNESWC : IClassVersion<global::GBX.NET.Engines.Control.CControlTimeLine2>, global::GBX.NET.Interfaces.Control.IControlBaseTMNESWC, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>? ObjectLink { get; set; }
 }
 
-public partial interface IControlTimeLine2TMU : IControlTimeLine2, global::GBX.NET.Interfaces.Control.IControlBaseTMU, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1
+public partial interface IControlTimeLine2TMU : IClassVersion<global::GBX.NET.Engines.Control.CControlTimeLine2>, global::GBX.NET.Interfaces.Control.IControlBaseTMU, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>? ObjectLink { get; set; }
 }
 
-public partial interface IControlTimeLine2VSK5 : IControlTimeLine2, global::GBX.NET.Interfaces.Control.IControlBaseVSK5, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1
+public partial interface IControlTimeLine2VSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlTimeLine2>, global::GBX.NET.Interfaces.Control.IControlBaseVSK5, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutVSK5? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleVSK5? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionVSK5? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>? ObjectLink { get; set; }
 }
 
-public partial interface IControlTimeLine2TMF : IControlTimeLine2, global::GBX.NET.Interfaces.Control.IControlBaseTMF, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1
+public partial interface IControlTimeLine2TMF : IClassVersion<global::GBX.NET.Engines.Control.CControlTimeLine2>, global::GBX.NET.Interfaces.Control.IControlBaseTMF, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMF? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMF? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMF? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>? ObjectLink { get; set; }
 }
 
-public partial interface IControlTimeLine2MP3 : IControlTimeLine2, global::GBX.NET.Interfaces.Control.IControlBaseMP3
+public partial interface IControlTimeLine2MP3 : IClassVersion<global::GBX.NET.Engines.Control.CControlTimeLine2>, global::GBX.NET.Interfaces.Control.IControlBaseMP3
 {
-    new global::GBX.NET.Engines.Control.CControlLayout? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP3? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP3? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>? ObjectLink { get; set; }
 }
 
-public partial interface IControlTimeLine2TMT : IControlTimeLine2, global::GBX.NET.Interfaces.Control.IControlBaseTMT, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members2
+public partial interface IControlTimeLine2TMT : IClassVersion<global::GBX.NET.Engines.Control.CControlTimeLine2>, global::GBX.NET.Interfaces.Control.IControlBaseTMT, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members2
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMT? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMT? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMT? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>? ObjectLink { get; set; }
 }
 
-public partial interface IControlTimeLine2MP4 : IControlTimeLine2, global::GBX.NET.Interfaces.Control.IControlBaseMP4, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members2
+public partial interface IControlTimeLine2MP4 : IClassVersion<global::GBX.NET.Engines.Control.CControlTimeLine2>, global::GBX.NET.Interfaces.Control.IControlBaseMP4, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members2
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutMP4? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP4? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP4? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>? ObjectLink { get; set; }
 }
 
-public partial interface IControlTimeLine2TM2020 : IControlTimeLine2, global::GBX.NET.Interfaces.Control.IControlBaseTM2020, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members2
+public partial interface IControlTimeLine2TM2020 : IClassVersion<global::GBX.NET.Engines.Control.CControlTimeLine2>, global::GBX.NET.Interfaces.Control.IControlBaseTM2020, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members1, global::GBX.NET.Interfaces.Control.IControlTimeLine2Members2
 {
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM2020? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM2020? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM2020? Motion { get; set; }
-    new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>? ObjectLink { get; set; }
 }
 

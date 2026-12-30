@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneFxEdgeBlenderMembers1 : global::GBX.NET.Interfaces.Scene.ISceneFxEdgeBlender
+public interface ISceneFxEdgeBlenderMembers1
 {
     float EdgeDepthMax { get; set; }
     float EdgeDotMax { get; set; }
@@ -15,40 +15,33 @@ public interface ISceneFxEdgeBlenderMembers1 : global::GBX.NET.Interfaces.Scene.
 }
 public partial interface ISceneFxEdgeBlender : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxEdgeBlender>, global::GBX.NET.Interfaces.Scene.ISceneFxCompo
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ISceneFxEdgeBlenderTM10 : ISceneFxEdgeBlender, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10
+public partial interface ISceneFxEdgeBlenderTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxEdgeBlender>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM10
 {
 }
 
-public partial interface ISceneFxEdgeBlenderTMPU : ISceneFxEdgeBlender, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU
+public partial interface ISceneFxEdgeBlenderTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxEdgeBlender>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMPU
 {
 }
 
-public partial interface ISceneFxEdgeBlenderTMSX : ISceneFxEdgeBlender, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX
+public partial interface ISceneFxEdgeBlenderTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxEdgeBlender>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMSX
 {
 }
 
-public partial interface ISceneFxEdgeBlenderTMF : ISceneFxEdgeBlender, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF
+public partial interface ISceneFxEdgeBlenderTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxEdgeBlender>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMF
 {
 }
 
-public partial interface ISceneFxEdgeBlenderTMT : ISceneFxEdgeBlender, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT, global::GBX.NET.Interfaces.Scene.ISceneFxEdgeBlenderMembers1
+public partial interface ISceneFxEdgeBlenderTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxEdgeBlender>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTMT, global::GBX.NET.Interfaces.Scene.ISceneFxEdgeBlenderMembers1
 {
 }
 
-public partial interface ISceneFxEdgeBlenderMP4 : ISceneFxEdgeBlender, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4, global::GBX.NET.Interfaces.Scene.ISceneFxEdgeBlenderMembers1
+public partial interface ISceneFxEdgeBlenderMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxEdgeBlender>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoMP4, global::GBX.NET.Interfaces.Scene.ISceneFxEdgeBlenderMembers1
 {
 }
 
-public partial interface ISceneFxEdgeBlenderTM2020 : ISceneFxEdgeBlender, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM2020, global::GBX.NET.Interfaces.Scene.ISceneFxEdgeBlenderMembers1
+public partial interface ISceneFxEdgeBlenderTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxEdgeBlender>, global::GBX.NET.Interfaces.Scene.ISceneFxCompoTM2020, global::GBX.NET.Interfaces.Scene.ISceneFxEdgeBlenderMembers1
 {
 }
 

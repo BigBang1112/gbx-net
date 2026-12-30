@@ -3,15 +3,9 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugDayTime : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDayTime>, global::GBX.NET.Interfaces.Function.IFunc
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugDayTimeMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     Vec3 Atmo1Color { get; set; }
     float Atmo1ColorScale { get; set; }
     float Atmo1Power { get; set; }
@@ -41,16 +35,19 @@ public partial interface IPlugDayTime : IClassVersion<global::GBX.NET.Engines.Pl
     float MoonHdrScale { get; set; }
     float SunThroughIntens { get; set; }
 }
-
-public partial interface IPlugDayTimeTMT : IPlugDayTime, global::GBX.NET.Interfaces.Function.IFuncTMT
+public partial interface IPlugDayTime : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDayTime>, global::GBX.NET.Interfaces.Function.IFunc, global::GBX.NET.Interfaces.Plug.IPlugDayTimeMembers1
 {
 }
 
-public partial interface IPlugDayTimeMP4 : IPlugDayTime, global::GBX.NET.Interfaces.Function.IFuncMP4
+public partial interface IPlugDayTimeTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDayTime>, global::GBX.NET.Interfaces.Function.IFuncTMT, global::GBX.NET.Interfaces.Plug.IPlugDayTimeMembers1
 {
 }
 
-public partial interface IPlugDayTimeTM2020 : IPlugDayTime, global::GBX.NET.Interfaces.Function.IFuncTM2020
+public partial interface IPlugDayTimeMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDayTime>, global::GBX.NET.Interfaces.Function.IFuncMP4, global::GBX.NET.Interfaces.Plug.IPlugDayTimeMembers1
+{
+}
+
+public partial interface IPlugDayTimeTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDayTime>, global::GBX.NET.Interfaces.Function.IFuncTM2020, global::GBX.NET.Interfaces.Plug.IPlugDayTimeMembers1
 {
 }
 

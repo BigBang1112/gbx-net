@@ -3,37 +3,34 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdExpNumFunction : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpNumFunction>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNum
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdExpNumFunctionMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::GBX.NET.Engines.MwFoundations.CMwCmdExpNumFunction.FunctionArchive? Function { get; set; }
     int FunctionType { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwCmdExp? Value { get; set; }
 }
-
-public partial interface IMwCmdExpNumFunctionTM10 : IMwCmdExpNumFunction, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumTM10
+public partial interface IMwCmdExpNumFunction : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpNumFunction>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNum, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumFunctionMembers1
 {
 }
 
-public partial interface IMwCmdExpNumFunctionTMPU : IMwCmdExpNumFunction, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumTMPU
+public partial interface IMwCmdExpNumFunctionTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpNumFunction>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumTM10, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumFunctionMembers1
 {
 }
 
-public partial interface IMwCmdExpNumFunctionTMNESWC : IMwCmdExpNumFunction, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumTMNESWC
+public partial interface IMwCmdExpNumFunctionTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpNumFunction>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumTMPU, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumFunctionMembers1
 {
 }
 
-public partial interface IMwCmdExpNumFunctionTMU : IMwCmdExpNumFunction, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumTMU
+public partial interface IMwCmdExpNumFunctionTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpNumFunction>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumTMNESWC, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumFunctionMembers1
 {
 }
 
-public partial interface IMwCmdExpNumFunctionTMF : IMwCmdExpNumFunction, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumTMF
+public partial interface IMwCmdExpNumFunctionTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpNumFunction>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumTMU, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumFunctionMembers1
+{
+}
+
+public partial interface IMwCmdExpNumFunctionTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpNumFunction>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumTMF, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumFunctionMembers1
 {
 }
 

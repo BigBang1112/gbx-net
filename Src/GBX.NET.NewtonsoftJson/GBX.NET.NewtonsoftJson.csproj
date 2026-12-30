@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <PackageId>GBX.NET.NewtonsoftJson</PackageId>
-        <Version>1.0.5</Version>
+        <Version>1.0.6</Version>
         <Authors>BigBang1112</Authors>
         <Description>Better and easier JSON serialization with polymorphic support for GBX.NET objects.</Description>
         <Copyright>Copyright (c) 2026 Petr Pivoňka</Copyright>
@@ -11,13 +11,16 @@
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageTags>gbx, json, trackmania, shootmania, maniaplanet, gamebox, net, chunk, newtonsoft</PackageTags>
         <PackageReleaseNotes>
-- Updated to .NET 11
+- Fixed `ToJson` writing the content of referenced nodes twice. Nodes in `References` are now written without their content
+- Fixed deeply nested nodes ending the process with a stack overflow
+  - Nesting that is too deep now throws `InsufficientExecutionStackException`
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
         </PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
     </PropertyGroup>
 
     <PropertyGroup>
-        <TargetFrameworks>net11.0;net10.0;net9.0;net8.0;netstandard2.0</TargetFrameworks>
+        <TargetFrameworks>net9.0;net8.0;netstandard2.0</TargetFrameworks>
         <LangVersion>15</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
@@ -25,7 +28,7 @@
         <IsAotCompatible>false</IsAotCompatible>
         <EnableTrimAnalyzer>false</EnableTrimAnalyzer>
         
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <GeneratePackageOnBuild Condition="'$(Configuration)' == 'Release'">true</GeneratePackageOnBuild>
         <IncludeSymbols>true</IncludeSymbols>
         <SymbolPackageFormat>snupkg</SymbolPackageFormat>
 

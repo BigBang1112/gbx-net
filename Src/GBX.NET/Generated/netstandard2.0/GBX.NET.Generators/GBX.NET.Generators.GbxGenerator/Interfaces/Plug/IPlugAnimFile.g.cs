@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugAnimFileMembers1 : global::GBX.NET.Interfaces.Plug.IPlugAnimFile
+public interface IPlugAnimFileMembers1
 {
     global::GBX.NET.Engines.Plug.CPlugAnimFile.LegacyBaked[]? BakedClips { get; set; }
     int BakedVersion { get; set; }
@@ -30,23 +30,24 @@ public interface IPlugAnimFileMembers1 : global::GBX.NET.Interfaces.Plug.IPlugAn
     int VariantGroupVersion { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugAnimFileMembers2 : global::GBX.NET.Interfaces.Plug.IPlugAnimFile
+public interface IPlugAnimFileMembers2
 {
     global::GBX.NET.Engines.Plug.CPlugSkel[]? Skels { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugAnimFileMembers3 : global::GBX.NET.Interfaces.Plug.IPlugAnimFile
+public interface IPlugAnimFileMembers3
 {
     int GraphVersion { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugAnimFileMembers4<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugAnimFile where T0 : class where T1 : class
+public interface IPlugAnimFileMembers4<T0, T1> where T0 : class where T1 : class
 {
     IReadOnlyList<T0>? GraphStacks { get; set; }
     IReadOnlyList<T1>? PoseGrids { get; set; }
     NodeRefList<global::GBX.NET.Engines.Plug.CPlugAnimPoseGroup>? PoseGroups { get; set; }
 }
-public partial interface IPlugAnimFile : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimFile>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugAnimFileMembers5
 {
     string? ImportString { get; set; }
     int SpotVersion { get; set; }
@@ -54,21 +55,24 @@ public partial interface IPlugAnimFile : IClassVersion<global::GBX.NET.Engines.P
     string? UpdateString { get; set; }
     NodeRefList<global::GBX.NET.Engines.Plug.CPlugAnimVariantGroup>? VariantGroups { get; set; }
 }
-
-public partial interface IPlugAnimFileMP3 : IPlugAnimFile, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers1, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers2, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers3
+public partial interface IPlugAnimFile : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimFile>, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers5
 {
 }
 
-public partial interface IPlugAnimFileTMT : IPlugAnimFile, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers1, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers2, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers3
+public partial interface IPlugAnimFileMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimFile>, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers1, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers2, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers3, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers5
 {
 }
 
-public partial interface IPlugAnimFileMP4 : IPlugAnimFile, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers2, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers4<global::GBX.NET.Interfaces.Plug.IPlugAnimGraphStackMP4, global::GBX.NET.Interfaces.Plug.IPlugAnimPoseGridMP4>
+public partial interface IPlugAnimFileTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimFile>, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers1, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers2, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers3, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers5
+{
+}
+
+public partial interface IPlugAnimFileMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimFile>, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers2, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers4<global::GBX.NET.Interfaces.Plug.IPlugAnimGraphStackMP4, global::GBX.NET.Interfaces.Plug.IPlugAnimPoseGridMP4>, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers5
 {
     IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugAnimClipMP4>? Clips { get; set; }
 }
 
-public partial interface IPlugAnimFileTM2020 : IPlugAnimFile, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers3, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers4<global::GBX.NET.Interfaces.Plug.IPlugAnimGraphStackTM2020, global::GBX.NET.Interfaces.Plug.IPlugAnimPoseGridTM2020>
+public partial interface IPlugAnimFileTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAnimFile>, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers3, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers4<global::GBX.NET.Interfaces.Plug.IPlugAnimGraphStackTM2020, global::GBX.NET.Interfaces.Plug.IPlugAnimPoseGridTM2020>, global::GBX.NET.Interfaces.Plug.IPlugAnimFileMembers5
 {
     global::GBX.NET.Engines.Plug.CPlugAnimFile.Resource[]? BakedResources { get; set; }
     uint[]? ClassIds { get; set; }

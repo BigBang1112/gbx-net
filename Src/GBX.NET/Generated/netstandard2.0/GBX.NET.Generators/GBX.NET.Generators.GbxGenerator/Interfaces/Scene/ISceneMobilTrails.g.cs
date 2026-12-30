@@ -4,44 +4,32 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneMobilTrailsMembers1<T0> : global::GBX.NET.Interfaces.Scene.ISceneMobilTrails where T0 : class
+public interface ISceneMobilTrailsMembers1<T0> where T0 : class
 {
-    new T0? TrailShader { get; set; }
+    T0? TrailShader { get; set; }
 }
-public partial interface ISceneMobilTrails : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilTrails>, global::GBX.NET.Interfaces.Scene.ISceneMobil
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ISceneMobilTrailsMembers2
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
-    global::GBX.NET.Interfaces.Scene.ISceneMessageHandler? MessageHandler { get; set; }
     float MinDist { get; set; }
     int QuadMaxCount { get; set; }
+}
+public partial interface ISceneMobilTrails : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilTrails>, global::GBX.NET.Interfaces.Scene.ISceneMobil, global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsMembers2
+{
+    global::GBX.NET.Interfaces.Scene.ISceneMessageHandler? MessageHandler { get; set; }
     global::GBX.NET.Interfaces.Plug.IPlugShader? TrailShader { get; set; }
 }
 
-public partial interface ISceneMobilTrailsTM10 : ISceneMobilTrails, global::GBX.NET.Interfaces.Scene.ISceneMobilTM10, global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTM10>
+public partial interface ISceneMobilTrailsTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilTrails>, global::GBX.NET.Interfaces.Scene.ISceneMobilTM10, global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTM10>, global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsMembers2
 {
-    new global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerTM10? MessageHandler { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM10? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>? ObjectLink { get; set; }
 }
 
-public partial interface ISceneMobilTrailsTMPU : ISceneMobilTrails, global::GBX.NET.Interfaces.Scene.ISceneMobilTMPU, global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>
+public partial interface ISceneMobilTrailsTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilTrails>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMPU, global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>, global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsMembers2
 {
-    new global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerTMPU? MessageHandler { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMPU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>? ObjectLink { get; set; }
 }
 
-public partial interface ISceneMobilTrailsTMSX : ISceneMobilTrails, global::GBX.NET.Interfaces.Scene.ISceneMobilTMSX, global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>
+public partial interface ISceneMobilTrailsTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilTrails>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMSX, global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsMembers1<global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>, global::GBX.NET.Interfaces.Scene.ISceneMobilTrailsMembers2
 {
-    new global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerTMSX? MessageHandler { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMSX? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>? ObjectLink { get; set; }
     float TrailDistRatio { get; set; }
 }
 

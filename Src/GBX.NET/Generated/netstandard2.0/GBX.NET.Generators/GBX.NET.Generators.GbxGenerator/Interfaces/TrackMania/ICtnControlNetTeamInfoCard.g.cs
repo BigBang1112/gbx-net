@@ -5,111 +5,49 @@ namespace GBX.NET.Interfaces.TrackMania;
 
 public partial interface ICtnControlNetTeamInfoCard : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnControlNetTeamInfoCard>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCard
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ICtnControlNetTeamInfoCardTM10 : ICtnControlNetTeamInfoCard, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTM10
+public partial interface ICtnControlNetTeamInfoCardTM10 : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnControlNetTeamInfoCard>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTM10
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTM10? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM10? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM10? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM10? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>? ObjectLink { get; set; }
 }
 
-public partial interface ICtnControlNetTeamInfoCardTMPU : ICtnControlNetTeamInfoCard, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTMPU
+public partial interface ICtnControlNetTeamInfoCardTMPU : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnControlNetTeamInfoCard>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTMPU
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMPU? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMPU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMPU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMPU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>? ObjectLink { get; set; }
 }
 
-public partial interface ICtnControlNetTeamInfoCardTMSX : ICtnControlNetTeamInfoCard, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTMSX
+public partial interface ICtnControlNetTeamInfoCardTMSX : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnControlNetTeamInfoCard>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTMSX
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMSX? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMSX? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMSX? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMSX? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>? ObjectLink { get; set; }
 }
 
-public partial interface ICtnControlNetTeamInfoCardTMNESWC : ICtnControlNetTeamInfoCard, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTMNESWC
+public partial interface ICtnControlNetTeamInfoCardTMNESWC : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnControlNetTeamInfoCard>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTMNESWC
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMNESWC? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMNESWC? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMNESWC? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>? ObjectLink { get; set; }
 }
 
-public partial interface ICtnControlNetTeamInfoCardTMU : ICtnControlNetTeamInfoCard, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTMU
+public partial interface ICtnControlNetTeamInfoCardTMU : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnControlNetTeamInfoCard>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTMU
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMU? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMU? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMU? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>? ObjectLink { get; set; }
 }
 
-public partial interface ICtnControlNetTeamInfoCardVSK5 : ICtnControlNetTeamInfoCard, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardVSK5
+public partial interface ICtnControlNetTeamInfoCardVSK5 : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnControlNetTeamInfoCard>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardVSK5
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainVSK5? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutVSK5? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleVSK5? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionVSK5? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>? ObjectLink { get; set; }
 }
 
-public partial interface ICtnControlNetTeamInfoCardTMF : ICtnControlNetTeamInfoCard, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTMF
+public partial interface ICtnControlNetTeamInfoCardTMF : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnControlNetTeamInfoCard>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTMF
 {
-    new global::GBX.NET.Interfaces.MwFoundations.IMwCmdBlockMainTMF? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMF? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMF? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMF? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>? ObjectLink { get; set; }
 }
 
-public partial interface ICtnControlNetTeamInfoCardMP3 : ICtnControlNetTeamInfoCard, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardMP3
+public partial interface ICtnControlNetTeamInfoCardMP3 : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnControlNetTeamInfoCard>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardMP3
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Engines.Control.CControlLayout? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP3? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP3? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>? ObjectLink { get; set; }
 }
 
-public partial interface ICtnControlNetTeamInfoCardTMT : ICtnControlNetTeamInfoCard, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTMT
+public partial interface ICtnControlNetTeamInfoCardTMT : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnControlNetTeamInfoCard>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTMT
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTMT? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTMT? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTMT? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>? ObjectLink { get; set; }
 }
 
-public partial interface ICtnControlNetTeamInfoCardMP4 : ICtnControlNetTeamInfoCard, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardMP4
+public partial interface ICtnControlNetTeamInfoCardMP4 : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnControlNetTeamInfoCard>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardMP4
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutMP4? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleMP4? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionMP4? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>? ObjectLink { get; set; }
 }
 
-public partial interface ICtnControlNetTeamInfoCardTM2020 : ICtnControlNetTeamInfoCard, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTM2020
+public partial interface ICtnControlNetTeamInfoCardTM2020 : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnControlNetTeamInfoCard>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaControlCardTM2020
 {
-    new global::GBX.NET.Engines.MwFoundations.CMwCmdBlockMain? CreateScript { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlLayoutTM2020? Layout { get; set; }
-    new global::GBX.NET.Interfaces.Control.IControlStyleTM2020? LegacyStyle { get; set; }
-    new global::GBX.NET.Interfaces.Motion.IMotionTM2020? Motion { get; set; }
-    new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>? ObjectLink { get; set; }
 }
 

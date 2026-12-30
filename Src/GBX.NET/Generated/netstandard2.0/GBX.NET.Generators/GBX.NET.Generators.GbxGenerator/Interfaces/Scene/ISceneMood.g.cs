@@ -3,44 +3,48 @@
 
 namespace GBX.NET.Interfaces.Scene;
 
-public partial interface ISceneMood : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMood>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ISceneMoodMembers1
 {
     global::GBX.NET.Engines.Scene.CSceneMood.MoodLight[]? Lights { get; set; }
 }
-
-public partial interface ISceneMoodTM10 : ISceneMood
+public partial interface ISceneMood : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMood>, global::GBX.NET.Interfaces.Scene.ISceneMoodMembers1
 {
 }
 
-public partial interface ISceneMoodTMPU : ISceneMood
+public partial interface ISceneMoodTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMood>, global::GBX.NET.Interfaces.Scene.ISceneMoodMembers1
 {
 }
 
-public partial interface ISceneMoodTMSX : ISceneMood
+public partial interface ISceneMoodTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMood>, global::GBX.NET.Interfaces.Scene.ISceneMoodMembers1
 {
 }
 
-public partial interface ISceneMoodTMNESWC : ISceneMood
+public partial interface ISceneMoodTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMood>, global::GBX.NET.Interfaces.Scene.ISceneMoodMembers1
 {
 }
 
-public partial interface ISceneMoodTMU : ISceneMood
+public partial interface ISceneMoodTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMood>, global::GBX.NET.Interfaces.Scene.ISceneMoodMembers1
 {
 }
 
-public partial interface ISceneMoodVSK5 : ISceneMood
+public partial interface ISceneMoodTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMood>, global::GBX.NET.Interfaces.Scene.ISceneMoodMembers1
 {
 }
 
-public partial interface ISceneMoodTMF : ISceneMood
+public partial interface ISceneMoodVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMood>, global::GBX.NET.Interfaces.Scene.ISceneMoodMembers1
 {
 }
 
-public partial interface ISceneMoodTMT : ISceneMood
+public partial interface ISceneMoodTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMood>, global::GBX.NET.Interfaces.Scene.ISceneMoodMembers1
 {
 }
 
-public partial interface ISceneMoodMP4 : ISceneMood
+public partial interface ISceneMoodTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMood>, global::GBX.NET.Interfaces.Scene.ISceneMoodMembers1
+{
+}
+
+public partial interface ISceneMoodMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMood>, global::GBX.NET.Interfaces.Scene.ISceneMoodMembers1
 {
 }
 

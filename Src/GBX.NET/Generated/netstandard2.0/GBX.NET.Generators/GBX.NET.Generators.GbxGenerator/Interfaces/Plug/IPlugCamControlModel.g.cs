@@ -4,24 +4,24 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugCamControlModelMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugCamControlModel where T0 : class
+public interface IPlugCamControlModelMembers1<T0> where T0 : class
 {
-    new T0? Shake { get; set; }
+    T0? Shake { get; set; }
 }
 public partial interface IPlugCamControlModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCamControlModel>
 {
     global::GBX.NET.Interfaces.Plug.IPlugCamShakeModel? Shake { get; set; }
 }
 
-public partial interface IPlugCamControlModelTMT : IPlugCamControlModel, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelTMT>
+public partial interface IPlugCamControlModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCamControlModel>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelTMT>
 {
 }
 
-public partial interface IPlugCamControlModelMP4 : IPlugCamControlModel, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelMP4>
+public partial interface IPlugCamControlModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCamControlModel>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelMP4>
 {
 }
 
-public partial interface IPlugCamControlModelTM2020 : IPlugCamControlModel, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelTM2020>
+public partial interface IPlugCamControlModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCamControlModel>, global::GBX.NET.Interfaces.Plug.IPlugCamControlModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelTM2020>
 {
 }
 

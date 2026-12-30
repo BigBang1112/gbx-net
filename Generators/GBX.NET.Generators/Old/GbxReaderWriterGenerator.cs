@@ -7,9 +7,8 @@ public class GbxReaderWriterGenerator : IIncrementalGenerator
 {
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
-        var readAndWriteSymbols = context.CompilationProvider.Select(GetReaderAndWriterMethods);
-
-        context.RegisterLibraryOutput(readAndWriteSymbols, context.BuildersOnly(), GenerateReaderWriterSource);
+        context.RegisterLibrarySource("GbxReaderWriter", (compilation, token) =>
+            GenerateReaderWriterSource(GetReaderAndWriterMethods(compilation, token)));
     }
 
     private IEnumerable<(IMethodSymbol ReaderMethod, IMethodSymbol WriterMethod, bool IsNamed)> GetReaderAndWriterMethods(Compilation compilation, CancellationToken token)
@@ -117,7 +116,7 @@ public class GbxReaderWriterGenerator : IIncrementalGenerator
         }
     }
 
-    private void GenerateReaderWriterSource(SourceProductionContext context, IEnumerable<(IMethodSymbol ReaderMethod, IMethodSymbol WriterMethod, bool IsNamed)> symbols)
+    private string GenerateReaderWriterSource(IEnumerable<(IMethodSymbol ReaderMethod, IMethodSymbol WriterMethod, bool IsNamed)> symbols)
     {
         var sb = new StringBuilder();
         sb.AppendLine("using System.Diagnostics.CodeAnalysis;");
@@ -1118,7 +1117,7 @@ public class GbxReaderWriterGenerator : IIncrementalGenerator
         sb.Append(sbInterface.ToString());
         sb.AppendLine();
         sb.Append(sbClass.ToString());
-        context.AddSource("GbxReaderWriter", sb.ToString());
+        return sb.ToString();
     }
 
     private static string? ObsoleteAttribute(IMethodSymbol reader, IMethodSymbol writer)

@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugSurfaceGeomMembers1 : global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeom
+public interface IPlugSurfaceGeomMembers1
 {
     BoxAligned BoundingBox { get; set; }
 }
@@ -12,31 +12,31 @@ public partial interface IPlugSurfaceGeom : IClassVersion<global::GBX.NET.Engine
 {
 }
 
-public partial interface IPlugSurfaceGeomTM10 : IPlugSurfaceGeom
+public partial interface IPlugSurfaceGeomTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurfaceGeom>
 {
 }
 
-public partial interface IPlugSurfaceGeomTMPU : IPlugSurfaceGeom
+public partial interface IPlugSurfaceGeomTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurfaceGeom>
 {
 }
 
-public partial interface IPlugSurfaceGeomTMSX : IPlugSurfaceGeom
+public partial interface IPlugSurfaceGeomTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurfaceGeom>
 {
 }
 
-public partial interface IPlugSurfaceGeomTMNESWC : IPlugSurfaceGeom
+public partial interface IPlugSurfaceGeomTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurfaceGeom>
 {
 }
 
-public partial interface IPlugSurfaceGeomTMU : IPlugSurfaceGeom, global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomMembers1
+public partial interface IPlugSurfaceGeomTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurfaceGeom>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomMembers1
 {
 }
 
-public partial interface IPlugSurfaceGeomVSK5 : IPlugSurfaceGeom, global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomMembers1
+public partial interface IPlugSurfaceGeomVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurfaceGeom>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomMembers1
 {
 }
 
-public partial interface IPlugSurfaceGeomTMF : IPlugSurfaceGeom, global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomMembers1
+public partial interface IPlugSurfaceGeomTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugSurfaceGeom>, global::GBX.NET.Interfaces.Plug.IPlugSurfaceGeomMembers1
 {
 }
 

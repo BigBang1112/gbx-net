@@ -3,12 +3,16 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwRefBufferSelect : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBufferSelect>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwRefBufferSelectMembers1
 {
     NodeRefList<global::GBX.NET.Engines.MwFoundations.CMwNod>? Nods { get; set; }
 }
+public partial interface IMwRefBufferSelect : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBufferSelect>, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferSelectMembers1
+{
+}
 
-public partial interface IMwRefBufferSelectMP4 : IMwRefBufferSelect
+public partial interface IMwRefBufferSelectMP4 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwRefBufferSelect>, global::GBX.NET.Interfaces.MwFoundations.IMwRefBufferSelectMembers1
 {
 }
 

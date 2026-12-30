@@ -33,6 +33,6 @@ public static partial class Cry
             uncompressedData[i] ^= rotkeyBytes[i & 0x7];
         }
 
-        return global::System.Text.Encoding.ASCII.GetString(uncompressedData);
+        return encoding.GetString(uncompressedData);
     }
 }

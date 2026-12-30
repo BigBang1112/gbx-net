@@ -3,15 +3,19 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugVFXFile : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVFXFile>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVFXFileMembers1
 {
     uint ClassId { get; set; }
     global::GBX.NET.Engines.Plug.CPlugVFXFile.Mapping[]? Mappings { get; set; }
     int ParameterVersion { get; set; }
     global::GBX.NET.Engines.Plug.CPlugVFXFile.Parameter[]? Parameters { get; set; }
 }
+public partial interface IPlugVFXFile : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVFXFile>, global::GBX.NET.Interfaces.Plug.IPlugVFXFileMembers1
+{
+}
 
-public partial interface IPlugVFXFileTM2020 : IPlugVFXFile
+public partial interface IPlugVFXFileTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVFXFile>, global::GBX.NET.Interfaces.Plug.IPlugVFXFileMembers1
 {
 }
 

@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugVehicleGearBox : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleGearBox>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehicleGearBoxMembers1
 {
     int ChangeGearDeclutchDuration { get; set; }
     int ChangeGearPeriod { get; set; }
@@ -18,12 +19,15 @@ public partial interface IPlugVehicleGearBox : IClassVersion<global::GBX.NET.Eng
     bool Sequential { get; set; }
     float TakeOffSpeedKmh { get; set; }
 }
-
-public partial interface IPlugVehicleGearBoxMP4 : IPlugVehicleGearBox
+public partial interface IPlugVehicleGearBox : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleGearBox>, global::GBX.NET.Interfaces.Plug.IPlugVehicleGearBoxMembers1
 {
 }
 
-public partial interface IPlugVehicleGearBoxTM2020 : IPlugVehicleGearBox
+public partial interface IPlugVehicleGearBoxMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleGearBox>, global::GBX.NET.Interfaces.Plug.IPlugVehicleGearBoxMembers1
+{
+}
+
+public partial interface IPlugVehicleGearBoxTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleGearBox>, global::GBX.NET.Interfaces.Plug.IPlugVehicleGearBoxMembers1
 {
 }
 

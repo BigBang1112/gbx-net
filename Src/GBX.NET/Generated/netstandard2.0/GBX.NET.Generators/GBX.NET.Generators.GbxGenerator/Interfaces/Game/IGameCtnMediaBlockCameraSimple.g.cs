@@ -3,28 +3,25 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockCameraSimple : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraSimple>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCamera
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockCameraSimpleMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraSimple.Key>? Keys { get; set; }
     bool UseSmoothInterpolation { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockCameraSimpleTMT : IGameCtnMediaBlockCameraSimple, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMT
+public partial interface IGameCtnMediaBlockCameraSimple : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraSimple>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCamera, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraSimpleMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraSimpleMP4 : IGameCtnMediaBlockCameraSimple, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraMP4
+public partial interface IGameCtnMediaBlockCameraSimpleTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraSimple>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraSimpleMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraSimpleTM2020 : IGameCtnMediaBlockCameraSimple, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTM2020
+public partial interface IGameCtnMediaBlockCameraSimpleMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraSimple>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraSimpleMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockCameraSimpleTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraSimple>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraSimpleMembers1
 {
 }
 

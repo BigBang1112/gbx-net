@@ -4,63 +4,56 @@
 namespace GBX.NET.Interfaces.Graphic;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGxLightAmbientMembers1 : global::GBX.NET.Interfaces.Graphic.IGxLightAmbient
+public interface IGxLightAmbientMembers1
 {
     float ShadeMaxY { get; set; }
     float ShadeMinY { get; set; }
 }
 public partial interface IGxLightAmbient : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightAmbient>, global::GBX.NET.Interfaces.Graphic.IGxLight
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGxLightAmbientTM10 : IGxLightAmbient, global::GBX.NET.Interfaces.Graphic.IGxLightTM10
+public partial interface IGxLightAmbientTM10 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightAmbient>, global::GBX.NET.Interfaces.Graphic.IGxLightTM10
 {
 }
 
-public partial interface IGxLightAmbientTMPU : IGxLightAmbient, global::GBX.NET.Interfaces.Graphic.IGxLightTMPU
+public partial interface IGxLightAmbientTMPU : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightAmbient>, global::GBX.NET.Interfaces.Graphic.IGxLightTMPU
 {
 }
 
-public partial interface IGxLightAmbientTMSX : IGxLightAmbient, global::GBX.NET.Interfaces.Graphic.IGxLightTMSX, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
+public partial interface IGxLightAmbientTMSX : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightAmbient>, global::GBX.NET.Interfaces.Graphic.IGxLightTMSX, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
 {
 }
 
-public partial interface IGxLightAmbientTMNESWC : IGxLightAmbient, global::GBX.NET.Interfaces.Graphic.IGxLightTMNESWC, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
+public partial interface IGxLightAmbientTMNESWC : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightAmbient>, global::GBX.NET.Interfaces.Graphic.IGxLightTMNESWC, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
 {
 }
 
-public partial interface IGxLightAmbientTMU : IGxLightAmbient, global::GBX.NET.Interfaces.Graphic.IGxLightTMU, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
+public partial interface IGxLightAmbientTMU : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightAmbient>, global::GBX.NET.Interfaces.Graphic.IGxLightTMU, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
 {
 }
 
-public partial interface IGxLightAmbientVSK5 : IGxLightAmbient, global::GBX.NET.Interfaces.Graphic.IGxLightVSK5, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
+public partial interface IGxLightAmbientVSK5 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightAmbient>, global::GBX.NET.Interfaces.Graphic.IGxLightVSK5, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
 {
 }
 
-public partial interface IGxLightAmbientTMF : IGxLightAmbient, global::GBX.NET.Interfaces.Graphic.IGxLightTMF, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
+public partial interface IGxLightAmbientTMF : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightAmbient>, global::GBX.NET.Interfaces.Graphic.IGxLightTMF, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
 {
 }
 
-public partial interface IGxLightAmbientMP3 : IGxLightAmbient, global::GBX.NET.Interfaces.Graphic.IGxLightMP3, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
+public partial interface IGxLightAmbientMP3 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightAmbient>, global::GBX.NET.Interfaces.Graphic.IGxLightMP3, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
 {
 }
 
-public partial interface IGxLightAmbientTMT : IGxLightAmbient, global::GBX.NET.Interfaces.Graphic.IGxLightTMT, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
+public partial interface IGxLightAmbientTMT : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightAmbient>, global::GBX.NET.Interfaces.Graphic.IGxLightTMT, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
 {
 }
 
-public partial interface IGxLightAmbientMP4 : IGxLightAmbient, global::GBX.NET.Interfaces.Graphic.IGxLightMP4, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
+public partial interface IGxLightAmbientMP4 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightAmbient>, global::GBX.NET.Interfaces.Graphic.IGxLightMP4, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
 {
 }
 
-public partial interface IGxLightAmbientTM2020 : IGxLightAmbient, global::GBX.NET.Interfaces.Graphic.IGxLightTM2020, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
+public partial interface IGxLightAmbientTM2020 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightAmbient>, global::GBX.NET.Interfaces.Graphic.IGxLightTM2020, global::GBX.NET.Interfaces.Graphic.IGxLightAmbientMembers1
 {
 }
 

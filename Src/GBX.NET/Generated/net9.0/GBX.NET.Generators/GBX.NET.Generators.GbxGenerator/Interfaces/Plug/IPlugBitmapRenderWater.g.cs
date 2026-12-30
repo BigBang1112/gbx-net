@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapRenderWaterMembers1 : global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWater
+public interface IPlugBitmapRenderWaterMembers1
 {
     float ClipPlaneHeight { get; set; }
     float FMargin { get; set; }
@@ -13,62 +13,55 @@ public interface IPlugBitmapRenderWaterMembers1 : global::GBX.NET.Interfaces.Plu
     float MirrorScaleY { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapRenderWaterMembers2 : global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWater
+public interface IPlugBitmapRenderWaterMembers2
 {
     float FogMaxDepth { get; set; }
 }
 public partial interface IPlugBitmapRenderWater : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderWater>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRender
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IPlugBitmapRenderWaterTM10 : IPlugBitmapRenderWater, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM10, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1
+public partial interface IPlugBitmapRenderWaterTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderWater>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM10, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1
 {
 }
 
-public partial interface IPlugBitmapRenderWaterTMPU : IPlugBitmapRenderWater, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMPU, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1
+public partial interface IPlugBitmapRenderWaterTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderWater>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMPU, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1
 {
 }
 
-public partial interface IPlugBitmapRenderWaterTMSX : IPlugBitmapRenderWater, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMSX, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
+public partial interface IPlugBitmapRenderWaterTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderWater>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMSX, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
 {
 }
 
-public partial interface IPlugBitmapRenderWaterTMNESWC : IPlugBitmapRenderWater, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
+public partial interface IPlugBitmapRenderWaterTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderWater>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
 {
 }
 
-public partial interface IPlugBitmapRenderWaterTMU : IPlugBitmapRenderWater, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMU, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
+public partial interface IPlugBitmapRenderWaterTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderWater>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMU, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
 {
 }
 
-public partial interface IPlugBitmapRenderWaterVSK5 : IPlugBitmapRenderWater, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderVSK5, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
+public partial interface IPlugBitmapRenderWaterVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderWater>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderVSK5, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
 {
 }
 
-public partial interface IPlugBitmapRenderWaterTMF : IPlugBitmapRenderWater, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMF, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
+public partial interface IPlugBitmapRenderWaterTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderWater>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMF, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
 {
 }
 
-public partial interface IPlugBitmapRenderWaterMP3 : IPlugBitmapRenderWater, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP3
+public partial interface IPlugBitmapRenderWaterMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderWater>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP3
 {
 }
 
-public partial interface IPlugBitmapRenderWaterTMT : IPlugBitmapRenderWater, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
+public partial interface IPlugBitmapRenderWaterTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderWater>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
 {
 }
 
-public partial interface IPlugBitmapRenderWaterMP4 : IPlugBitmapRenderWater, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
+public partial interface IPlugBitmapRenderWaterMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderWater>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
 {
 }
 
-public partial interface IPlugBitmapRenderWaterTM2020 : IPlugBitmapRenderWater, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
+public partial interface IPlugBitmapRenderWaterTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderWater>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderWaterMembers2
 {
     int InvisibleSleepPeriod { get; set; }
     int MaxUpdatePeriod { get; set; }

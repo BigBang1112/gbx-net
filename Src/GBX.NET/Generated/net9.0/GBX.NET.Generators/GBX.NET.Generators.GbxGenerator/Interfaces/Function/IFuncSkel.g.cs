@@ -3,37 +3,41 @@
 
 namespace GBX.NET.Interfaces.Function;
 
-public partial interface IFuncSkel : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IFuncSkelMembers1
 {
     string[]? Bones { get; set; }
     int BonesCount { get; }
 }
-
-public partial interface IFuncSkelTM10 : IFuncSkel
+public partial interface IFuncSkel : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkel>, global::GBX.NET.Interfaces.Function.IFuncSkelMembers1
 {
 }
 
-public partial interface IFuncSkelTMPU : IFuncSkel
+public partial interface IFuncSkelTM10 : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkel>, global::GBX.NET.Interfaces.Function.IFuncSkelMembers1
 {
 }
 
-public partial interface IFuncSkelTMSX : IFuncSkel
+public partial interface IFuncSkelTMPU : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkel>, global::GBX.NET.Interfaces.Function.IFuncSkelMembers1
 {
 }
 
-public partial interface IFuncSkelTMNESWC : IFuncSkel
+public partial interface IFuncSkelTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkel>, global::GBX.NET.Interfaces.Function.IFuncSkelMembers1
 {
 }
 
-public partial interface IFuncSkelTMU : IFuncSkel
+public partial interface IFuncSkelTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkel>, global::GBX.NET.Interfaces.Function.IFuncSkelMembers1
 {
 }
 
-public partial interface IFuncSkelVSK5 : IFuncSkel
+public partial interface IFuncSkelTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkel>, global::GBX.NET.Interfaces.Function.IFuncSkelMembers1
 {
 }
 
-public partial interface IFuncSkelTMF : IFuncSkel
+public partial interface IFuncSkelVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkel>, global::GBX.NET.Interfaces.Function.IFuncSkelMembers1
+{
+}
+
+public partial interface IFuncSkelTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncSkel>, global::GBX.NET.Interfaces.Function.IFuncSkelMembers1
 {
 }
 

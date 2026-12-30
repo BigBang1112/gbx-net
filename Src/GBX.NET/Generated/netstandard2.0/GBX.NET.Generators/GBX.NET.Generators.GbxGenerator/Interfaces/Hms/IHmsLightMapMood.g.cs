@@ -4,44 +4,48 @@
 namespace GBX.NET.Interfaces.Hms;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsLightMapMoodMembers1 : global::GBX.NET.Interfaces.Hms.IHmsLightMapMood
+public interface IHmsLightMapMoodMembers1
 {
     float BounceFactor { get; set; }
     float MaxHDR { get; set; }
     float SkyFactor { get; set; }
     bool SkyUseClouds { get; set; }
 }
-public partial interface IHmsLightMapMood : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapMood>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IHmsLightMapMoodMembers2
 {
     Vec2 AmbientRange { get; set; }
     float DirectionalScale { get; set; }
 }
-
-public partial interface IHmsLightMapMoodTMU : IHmsLightMapMood
+public partial interface IHmsLightMapMood : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapMood>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers2
 {
 }
 
-public partial interface IHmsLightMapMoodVSK5 : IHmsLightMapMood
+public partial interface IHmsLightMapMoodTMU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapMood>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers2
 {
 }
 
-public partial interface IHmsLightMapMoodTMF : IHmsLightMapMood
+public partial interface IHmsLightMapMoodVSK5 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapMood>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers2
 {
 }
 
-public partial interface IHmsLightMapMoodMP3 : IHmsLightMapMood, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers1
+public partial interface IHmsLightMapMoodTMF : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapMood>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers2
 {
 }
 
-public partial interface IHmsLightMapMoodTMT : IHmsLightMapMood, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers1
+public partial interface IHmsLightMapMoodMP3 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapMood>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers1, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers2
 {
 }
 
-public partial interface IHmsLightMapMoodMP4 : IHmsLightMapMood, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers1
+public partial interface IHmsLightMapMoodTMT : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapMood>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers1, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers2
 {
 }
 
-public partial interface IHmsLightMapMoodTM2020 : IHmsLightMapMood, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers1
+public partial interface IHmsLightMapMoodMP4 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapMood>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers1, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers2
+{
+}
+
+public partial interface IHmsLightMapMoodTM2020 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMapMood>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers1, global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMembers2
 {
 }
 

@@ -7,19 +7,19 @@ public partial interface IPlugFogVolume : IClassVersion<global::GBX.NET.Engines.
 {
 }
 
-public partial interface IPlugFogVolumeMP3 : IPlugFogVolume
+public partial interface IPlugFogVolumeMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFogVolume>
 {
 }
 
-public partial interface IPlugFogVolumeTMT : IPlugFogVolume
+public partial interface IPlugFogVolumeTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFogVolume>
 {
 }
 
-public partial interface IPlugFogVolumeMP4 : IPlugFogVolume
+public partial interface IPlugFogVolumeMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFogVolume>
 {
 }
 
-public partial interface IPlugFogVolumeTM2020 : IPlugFogVolume
+public partial interface IPlugFogVolumeTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugFogVolume>
 {
 }
 

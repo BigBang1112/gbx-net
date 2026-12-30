@@ -4,17 +4,21 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugLocatedSoundMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugLocatedSound where T0 : class
+public interface IPlugLocatedSoundMembers1<T0> where T0 : class
 {
-    new T0? Sound
+    T0? Sound
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugLocatedSound)this).Sound);
         set => ((global::GBX.NET.Engines.Plug.CPlugLocatedSound)this).Sound = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugSound node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IPlugLocatedSound : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLocatedSound>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugLocatedSoundMembers2
 {
     Iso4 Loc { get; set; }
+}
+public partial interface IPlugLocatedSound : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLocatedSound>, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMembers2
+{
     global::GBX.NET.Interfaces.Plug.IPlugSound? Sound
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugSound?)(object?)(((global::GBX.NET.Engines.Plug.CPlugLocatedSound)this).Sound);
@@ -22,19 +26,19 @@ public partial interface IPlugLocatedSound : IClassVersion<global::GBX.NET.Engin
     }
 }
 
-public partial interface IPlugLocatedSoundMP3 : IPlugLocatedSound, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP3>
+public partial interface IPlugLocatedSoundMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLocatedSound>, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP3>, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMembers2
 {
 }
 
-public partial interface IPlugLocatedSoundTMT : IPlugLocatedSound, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>
+public partial interface IPlugLocatedSoundTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLocatedSound>, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMembers2
 {
 }
 
-public partial interface IPlugLocatedSoundMP4 : IPlugLocatedSound, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>
+public partial interface IPlugLocatedSoundMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLocatedSound>, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMembers2
 {
 }
 
-public partial interface IPlugLocatedSoundTM2020 : IPlugLocatedSound, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>
+public partial interface IPlugLocatedSoundTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLocatedSound>, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMembers1<global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>, global::GBX.NET.Interfaces.Plug.IPlugLocatedSoundMembers2
 {
 }
 

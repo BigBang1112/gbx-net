@@ -4,9 +4,9 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugParticleMaterialImpactModelMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel where T0 : class
+public interface IPlugParticleMaterialImpactModelMembers1<T0> where T0 : class
 {
-    new IReadOnlyList<T0?>? MaterialImpacts
+    IReadOnlyList<T0?>? MaterialImpacts
     {
         get => ((global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel)this).MaterialImpacts is null ? null : new global::GBX.NET.Interfaces.ScopedNodeList<global::GBX.NET.Engines.Plug.CPlugParticleImpactModel?, T0?>(((global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel)this).GetMaterialImpactsInterfaceReferences, false, "MaterialImpacts");
         set => ((global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel)this).MaterialImpacts = value is null ? null : new NodeRefList<global::GBX.NET.Engines.Plug.CPlugParticleImpactModel?>(global::GBX.NET.Interfaces.NodeInterfaceReferences.ToNodes<global::GBX.NET.Engines.Plug.CPlugParticleImpactModel?, T0?>(value, true));
@@ -21,15 +21,15 @@ public partial interface IPlugParticleMaterialImpactModel : IClassVersion<global
     }
 }
 
-public partial interface IPlugParticleMaterialImpactModelTMT : IPlugParticleMaterialImpactModel, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleImpactModelTMT>
+public partial interface IPlugParticleMaterialImpactModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleImpactModelTMT>
 {
 }
 
-public partial interface IPlugParticleMaterialImpactModelMP4 : IPlugParticleMaterialImpactModel, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleImpactModelMP4>
+public partial interface IPlugParticleMaterialImpactModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleImpactModelMP4>
 {
 }
 
-public partial interface IPlugParticleMaterialImpactModelTM2020 : IPlugParticleMaterialImpactModel, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleImpactModelTM2020>
+public partial interface IPlugParticleMaterialImpactModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugParticleMaterialImpactModel>, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleImpactModelTM2020>
 {
 }
 

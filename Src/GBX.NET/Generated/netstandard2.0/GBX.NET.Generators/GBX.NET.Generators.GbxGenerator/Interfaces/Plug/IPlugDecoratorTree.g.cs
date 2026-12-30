@@ -4,67 +4,71 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugDecoratorTreeMembers1 : global::GBX.NET.Interfaces.Plug.IPlugDecoratorTree
+public interface IPlugDecoratorTreeMembers1
 {
     int CollidableCond { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugDecoratorTreeMembers2<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugDecoratorTree where T0 : class where T1 : class
+public interface IPlugDecoratorTreeMembers2<T0, T1> where T0 : class where T1 : class
 {
-    new T0? Material { get; set; }
-    new T1? TreeLight { get; set; }
+    T0? Material { get; set; }
+    T1? TreeLight { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugDecoratorTreeMembers3 : global::GBX.NET.Interfaces.Plug.IPlugDecoratorTree
+public interface IPlugDecoratorTreeMembers3
 {
     int ExistCond { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugDecoratorTreeMembers4 : global::GBX.NET.Interfaces.Plug.IPlugDecoratorTree
+public interface IPlugDecoratorTreeMembers4
 {
     bool NoLocation { get; set; }
 }
-public partial interface IPlugDecoratorTree : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorTree>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugDecoratorTreeMembers5
 {
-    global::GBX.NET.Interfaces.Plug.IPlugMaterial? Material { get; set; }
     bool ShadowCasterApplyOnChilds { get; set; }
     int ShadowCasterCond { get; set; }
     bool TransformVisualToSurface { get; set; }
     string? TreeId { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugTreeLight? TreeLight { get; set; }
     bool VisibleApplyOnChilds { get; set; }
     int VisibleCond { get; set; }
 }
+public partial interface IPlugDecoratorTree : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorTree>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers5
+{
+    global::GBX.NET.Interfaces.Plug.IPlugMaterial? Material { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugTreeLight? TreeLight { get; set; }
+}
 
-public partial interface IPlugDecoratorTreeTMNESWC : IPlugDecoratorTree, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugTreeLightTMNESWC>
+public partial interface IPlugDecoratorTreeTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorTree>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugTreeLightTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers5
 {
 }
 
-public partial interface IPlugDecoratorTreeTMU : IPlugDecoratorTree, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU, global::GBX.NET.Interfaces.Plug.IPlugTreeLightTMU>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3
+public partial interface IPlugDecoratorTreeTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorTree>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMU, global::GBX.NET.Interfaces.Plug.IPlugTreeLightTMU>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers5
 {
 }
 
-public partial interface IPlugDecoratorTreeVSK5 : IPlugDecoratorTree, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5, global::GBX.NET.Interfaces.Plug.IPlugTreeLightVSK5>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers4
+public partial interface IPlugDecoratorTreeVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorTree>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialVSK5, global::GBX.NET.Interfaces.Plug.IPlugTreeLightVSK5>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers4, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers5
 {
 }
 
-public partial interface IPlugDecoratorTreeTMF : IPlugDecoratorTree, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers1, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF, global::GBX.NET.Interfaces.Plug.IPlugTreeLightTMF>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers4
+public partial interface IPlugDecoratorTreeTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorTree>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers1, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMF, global::GBX.NET.Interfaces.Plug.IPlugTreeLightTMF>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers4, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers5
 {
 }
 
-public partial interface IPlugDecoratorTreeMP3 : IPlugDecoratorTree, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers1, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3, global::GBX.NET.Interfaces.Plug.IPlugTreeLightMP3>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers4
+public partial interface IPlugDecoratorTreeMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorTree>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers1, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP3, global::GBX.NET.Interfaces.Plug.IPlugTreeLightMP3>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers4, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers5
 {
 }
 
-public partial interface IPlugDecoratorTreeTMT : IPlugDecoratorTree, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers1, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT, global::GBX.NET.Interfaces.Plug.IPlugTreeLightTMT>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers4
+public partial interface IPlugDecoratorTreeTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorTree>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers1, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTMT, global::GBX.NET.Interfaces.Plug.IPlugTreeLightTMT>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers4, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers5
 {
 }
 
-public partial interface IPlugDecoratorTreeMP4 : IPlugDecoratorTree, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers1, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugTreeLightMP4>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers4
+public partial interface IPlugDecoratorTreeMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorTree>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers1, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialMP4, global::GBX.NET.Interfaces.Plug.IPlugTreeLightMP4>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers4, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers5
 {
 }
 
-public partial interface IPlugDecoratorTreeTM2020 : IPlugDecoratorTree, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers1, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Plug.IPlugTreeLightTM2020>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers4
+public partial interface IPlugDecoratorTreeTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDecoratorTree>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers1, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers2<global::GBX.NET.Interfaces.Plug.IPlugMaterialTM2020, global::GBX.NET.Interfaces.Plug.IPlugTreeLightTM2020>, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers3, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers4, global::GBX.NET.Interfaces.Plug.IPlugDecoratorTreeMembers5
 {
 }
 

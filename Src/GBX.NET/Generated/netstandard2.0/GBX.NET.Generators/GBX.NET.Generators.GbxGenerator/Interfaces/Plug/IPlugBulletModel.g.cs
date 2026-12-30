@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBulletModelMembers1 : global::GBX.NET.Interfaces.Plug.IPlugBulletModel
+public interface IPlugBulletModelMembers1
 {
     PlugCurve? DamageAttenuationFromDist { get; set; }
     bool DamageAttenuationWithDist { get; set; }
@@ -26,31 +26,28 @@ public interface IPlugBulletModelMembers1 : global::GBX.NET.Interfaces.Plug.IPlu
     float WardRadius { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBulletModelMembers2<T0, T1, T2, T3, T4> : global::GBX.NET.Interfaces.Plug.IPlugBulletModel where T0 : class where T1 : class where T2 : class where T3 : class where T4 : class
+public interface IPlugBulletModelMembers2<T0, T1, T2, T3, T4> where T0 : class where T1 : class where T2 : class where T3 : class where T4 : class
 {
-    new T0? BeamVisualModel { get; set; }
-    new T1? BitmapCrosshair { get; set; }
-    new T1? BitmapCrosshairTriLaser { get; set; }
-    new T1? BitmapLasersight { get; set; }
-    new T2? ExplosionBullet { get; set; }
-    new T2? ExplosionSurface { get; set; }
-    new T1? Icon { get; set; }
-    new T2? ImpactBounce { get; set; }
-    new T3? ParticleModelAlive { get; set; }
-    new T3? ParticleModelFire { get; set; }
-    new T4? SoundAlive { get; set; }
-    new T4? SoundFire { get; set; }
-    new T4? SoundGauge { get; set; }
-    new T4? SoundReloading { get; set; }
+    T0? BeamVisualModel { get; set; }
+    T1? BitmapCrosshair { get; set; }
+    T1? BitmapCrosshairTriLaser { get; set; }
+    T1? BitmapLasersight { get; set; }
+    T2? ExplosionBullet { get; set; }
+    T2? ExplosionSurface { get; set; }
+    T1? Icon { get; set; }
+    T2? ImpactBounce { get; set; }
+    T3? ParticleModelAlive { get; set; }
+    T3? ParticleModelFire { get; set; }
+    T4? SoundAlive { get; set; }
+    T4? SoundFire { get; set; }
+    T4? SoundGauge { get; set; }
+    T4? SoundReloading { get; set; }
 }
-public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBulletModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugBulletModelMembers3
 {
     int AmmoCostDuringTriggerDuration { get; set; }
     float BeamMaxLength { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModel? BeamVisualModel { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapCrosshair { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapCrosshairTriLaser { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapLasersight { get; set; }
     float BulletRadius { get; set; }
     int BulletType { get; set; }
     int BulletVsMinAgeMs { get; set; }
@@ -65,7 +62,6 @@ public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engine
     float ExplosionBlowRadiusAttenuation { get; set; }
     float ExplosionBlowValue { get; set; }
     float ExplosionBlowVerticalScale { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? ExplosionBullet { get; set; }
     float ExplosionDamageRadius { get; set; }
     float ExplosionDamageRadiusAttenuation { get; set; }
     int ExplosionDamageValue { get; set; }
@@ -80,7 +76,6 @@ public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engine
     byte ExplosionOnImpactCountOnlyOnMaterialId { get; set; }
     byte ExplosionOnSurfaceMaterialId { get; set; }
     PlugCurve? ExplosionRadiusCoefFromLifeTime { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? ExplosionSurface { get; set; }
     int FireBulletCount { get; set; }
     float FireBulletCountSpeedCoef { get; set; }
     float FireBulletDispersionAngleDeg { get; set; }
@@ -106,16 +101,12 @@ public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engine
     float HomingDist { get; set; }
     float HomingMaxAngularSpeed { get; set; }
     float HomingPeriod { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? Icon { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? ImpactBounce { get; set; }
     float ImpactBouncingN { get; set; }
     float ImpactBouncingT { get; set; }
     float LifeTime { get; set; }
     float LifeTimeAfterFirstImpact { get; set; }
     float Mass { get; set; }
     string? Name { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleModelAlive { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleModelFire { get; set; }
     float ProjectileNearMissDelay { get; set; }
     float ProjectileNearMissDist { get; set; }
     float RestSpeed { get; set; }
@@ -137,15 +128,11 @@ public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engine
     string? Sm_SpModelName { get; set; }
     float Sm_ThisHitOtherBulletBonusAmmoCount { get; set; }
     int Sm_ThisHitOtherBulletBonusDuration { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundAlive { get; set; }
     PlugCurve? SoundAlivePitchFromRemainingLifeTime { get; set; }
     PlugCurve? SoundAliveVolumeFromRemainingLifeTime { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundFire { get; set; }
     Vec3 SoundFireOffset { get; set; }
     PlugCurve? SoundFirePitchFromRemainingAmmo { get; set; }
     PlugCurve? SoundFireVolumeFromRemainingAmmo { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundGauge { get; set; }
-    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundReloading { get; set; }
     float SpearLockDist { get; set; }
     float Speed { get; set; }
     PlugCurve? SpeedFromHorizonAngle { get; set; }
@@ -158,16 +145,33 @@ public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engine
     float VisualOffsetDuration { get; set; }
     Vec3 VisualOffsetFirstPerson { get; set; }
 }
+public partial interface IPlugBulletModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBulletModel>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers3
+{
+    global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModel? BeamVisualModel { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapCrosshair { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapCrosshairTriLaser { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? BitmapLasersight { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? ExplosionBullet { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? ExplosionSurface { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? Icon { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModel? ImpactBounce { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleModelAlive { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? ParticleModelFire { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundAlive { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundFire { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundGauge { get; set; }
+    global::GBX.NET.Interfaces.Plug.IPlugSound? SoundReloading { get; set; }
+}
 
-public partial interface IPlugBulletModelTMT : IPlugBulletModel, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>
+public partial interface IPlugBulletModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBulletModel>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTMT, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTMT, global::GBX.NET.Interfaces.Plug.IPlugSoundTMT>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers3
 {
 }
 
-public partial interface IPlugBulletModelMP4 : IPlugBulletModel, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>
+public partial interface IPlugBulletModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBulletModel>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelMP4, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Plug.IPlugSoundMP4>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers3
 {
 }
 
-public partial interface IPlugBulletModelTM2020 : IPlugBulletModel, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>
+public partial interface IPlugBulletModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBulletModel>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers2<global::GBX.NET.Interfaces.Plug.IPlugBeamEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleMaterialImpactModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Plug.IPlugSoundTM2020>, global::GBX.NET.Interfaces.Plug.IPlugBulletModelMembers3
 {
 }
 

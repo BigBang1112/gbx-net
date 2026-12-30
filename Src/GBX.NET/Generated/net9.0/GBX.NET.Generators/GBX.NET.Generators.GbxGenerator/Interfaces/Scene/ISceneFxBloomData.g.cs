@@ -3,26 +3,30 @@
 
 namespace GBX.NET.Interfaces.Scene;
 
-public partial interface ISceneFxBloomData : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxBloomData>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ISceneFxBloomDataMembers1
 {
     float FakeHdrExponent { get; set; }
     float FakeHdrMin { get; set; }
     float HighInvExponent { get; set; }
 }
-
-public partial interface ISceneFxBloomDataVSK5 : ISceneFxBloomData
+public partial interface ISceneFxBloomData : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxBloomData>, global::GBX.NET.Interfaces.Scene.ISceneFxBloomDataMembers1
 {
 }
 
-public partial interface ISceneFxBloomDataTMF : ISceneFxBloomData
+public partial interface ISceneFxBloomDataVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxBloomData>, global::GBX.NET.Interfaces.Scene.ISceneFxBloomDataMembers1
 {
 }
 
-public partial interface ISceneFxBloomDataTMT : ISceneFxBloomData
+public partial interface ISceneFxBloomDataTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxBloomData>, global::GBX.NET.Interfaces.Scene.ISceneFxBloomDataMembers1
 {
 }
 
-public partial interface ISceneFxBloomDataMP4 : ISceneFxBloomData
+public partial interface ISceneFxBloomDataTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxBloomData>, global::GBX.NET.Interfaces.Scene.ISceneFxBloomDataMembers1
+{
+}
+
+public partial interface ISceneFxBloomDataMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneFxBloomData>, global::GBX.NET.Interfaces.Scene.ISceneFxBloomDataMembers1
 {
 }
 

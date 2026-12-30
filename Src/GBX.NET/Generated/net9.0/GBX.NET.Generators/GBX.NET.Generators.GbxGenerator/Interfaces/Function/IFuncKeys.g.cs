@@ -3,59 +3,56 @@
 
 namespace GBX.NET.Interfaces.Function;
 
-public partial interface IFuncKeys : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeys>, global::GBX.NET.Interfaces.Function.IFunc
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IFuncKeysMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     float[]? Xs { get; set; }
 }
-
-public partial interface IFuncKeysTM10 : IFuncKeys, global::GBX.NET.Interfaces.Function.IFuncTM10
+public partial interface IFuncKeys : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeys>, global::GBX.NET.Interfaces.Function.IFunc, global::GBX.NET.Interfaces.Function.IFuncKeysMembers1
 {
 }
 
-public partial interface IFuncKeysTMPU : IFuncKeys, global::GBX.NET.Interfaces.Function.IFuncTMPU
+public partial interface IFuncKeysTM10 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeys>, global::GBX.NET.Interfaces.Function.IFuncTM10, global::GBX.NET.Interfaces.Function.IFuncKeysMembers1
 {
 }
 
-public partial interface IFuncKeysTMSX : IFuncKeys, global::GBX.NET.Interfaces.Function.IFuncTMSX
+public partial interface IFuncKeysTMPU : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeys>, global::GBX.NET.Interfaces.Function.IFuncTMPU, global::GBX.NET.Interfaces.Function.IFuncKeysMembers1
 {
 }
 
-public partial interface IFuncKeysTMNESWC : IFuncKeys, global::GBX.NET.Interfaces.Function.IFuncTMNESWC
+public partial interface IFuncKeysTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeys>, global::GBX.NET.Interfaces.Function.IFuncTMSX, global::GBX.NET.Interfaces.Function.IFuncKeysMembers1
 {
 }
 
-public partial interface IFuncKeysTMU : IFuncKeys, global::GBX.NET.Interfaces.Function.IFuncTMU
+public partial interface IFuncKeysTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeys>, global::GBX.NET.Interfaces.Function.IFuncTMNESWC, global::GBX.NET.Interfaces.Function.IFuncKeysMembers1
 {
 }
 
-public partial interface IFuncKeysVSK5 : IFuncKeys, global::GBX.NET.Interfaces.Function.IFuncVSK5
+public partial interface IFuncKeysTMU : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeys>, global::GBX.NET.Interfaces.Function.IFuncTMU, global::GBX.NET.Interfaces.Function.IFuncKeysMembers1
 {
 }
 
-public partial interface IFuncKeysTMF : IFuncKeys, global::GBX.NET.Interfaces.Function.IFuncTMF
+public partial interface IFuncKeysVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeys>, global::GBX.NET.Interfaces.Function.IFuncVSK5, global::GBX.NET.Interfaces.Function.IFuncKeysMembers1
 {
 }
 
-public partial interface IFuncKeysMP3 : IFuncKeys, global::GBX.NET.Interfaces.Function.IFuncMP3
+public partial interface IFuncKeysTMF : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeys>, global::GBX.NET.Interfaces.Function.IFuncTMF, global::GBX.NET.Interfaces.Function.IFuncKeysMembers1
 {
 }
 
-public partial interface IFuncKeysTMT : IFuncKeys, global::GBX.NET.Interfaces.Function.IFuncTMT
+public partial interface IFuncKeysMP3 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeys>, global::GBX.NET.Interfaces.Function.IFuncMP3, global::GBX.NET.Interfaces.Function.IFuncKeysMembers1
 {
 }
 
-public partial interface IFuncKeysMP4 : IFuncKeys, global::GBX.NET.Interfaces.Function.IFuncMP4
+public partial interface IFuncKeysTMT : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeys>, global::GBX.NET.Interfaces.Function.IFuncTMT, global::GBX.NET.Interfaces.Function.IFuncKeysMembers1
 {
 }
 
-public partial interface IFuncKeysTM2020 : IFuncKeys, global::GBX.NET.Interfaces.Function.IFuncTM2020
+public partial interface IFuncKeysMP4 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeys>, global::GBX.NET.Interfaces.Function.IFuncMP4, global::GBX.NET.Interfaces.Function.IFuncKeysMembers1
+{
+}
+
+public partial interface IFuncKeysTM2020 : IClassVersion<global::GBX.NET.Engines.Function.CFuncKeys>, global::GBX.NET.Interfaces.Function.IFuncTM2020, global::GBX.NET.Interfaces.Function.IFuncKeysMembers1
 {
 }
 

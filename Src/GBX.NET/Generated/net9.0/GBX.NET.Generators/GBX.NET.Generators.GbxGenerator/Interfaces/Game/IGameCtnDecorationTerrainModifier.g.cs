@@ -4,18 +4,22 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnDecorationTerrainModifierMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifier where T0 : class
+public interface IGameCtnDecorationTerrainModifierMembers1<T0> where T0 : class
 {
-    new T0? Remapping
+    T0? Remapping
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnDecorationTerrainModifier)this).Remapping);
         set => ((global::GBX.NET.Engines.Game.CGameCtnDecorationTerrainModifier)this).Remapping = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugGameSkin node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IGameCtnDecorationTerrainModifier : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationTerrainModifier>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnDecorationTerrainModifierMembers2
 {
     string? IdName { get; set; }
     string? RemapFolder { get; set; }
+}
+public partial interface IGameCtnDecorationTerrainModifier : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationTerrainModifier>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers2
+{
     global::GBX.NET.Interfaces.Plug.IPlugGameSkin? Remapping
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugGameSkin?)(object?)(((global::GBX.NET.Engines.Game.CGameCtnDecorationTerrainModifier)this).Remapping);
@@ -23,27 +27,27 @@ public partial interface IGameCtnDecorationTerrainModifier : IClassVersion<globa
     }
 }
 
-public partial interface IGameCtnDecorationTerrainModifierTMU : IGameCtnDecorationTerrainModifier, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMU>
+public partial interface IGameCtnDecorationTerrainModifierTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationTerrainModifier>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMU>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers2
 {
 }
 
-public partial interface IGameCtnDecorationTerrainModifierVSK5 : IGameCtnDecorationTerrainModifier, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinVSK5>
+public partial interface IGameCtnDecorationTerrainModifierVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationTerrainModifier>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinVSK5>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers2
 {
 }
 
-public partial interface IGameCtnDecorationTerrainModifierTMF : IGameCtnDecorationTerrainModifier, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMF>
+public partial interface IGameCtnDecorationTerrainModifierTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationTerrainModifier>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMF>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers2
 {
 }
 
-public partial interface IGameCtnDecorationTerrainModifierMP3 : IGameCtnDecorationTerrainModifier, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP3>
+public partial interface IGameCtnDecorationTerrainModifierMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationTerrainModifier>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP3>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers2
 {
 }
 
-public partial interface IGameCtnDecorationTerrainModifierTMT : IGameCtnDecorationTerrainModifier, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMT>
+public partial interface IGameCtnDecorationTerrainModifierTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationTerrainModifier>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMT>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers2
 {
 }
 
-public partial interface IGameCtnDecorationTerrainModifierMP4 : IGameCtnDecorationTerrainModifier, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>
+public partial interface IGameCtnDecorationTerrainModifierMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnDecorationTerrainModifier>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>, global::GBX.NET.Interfaces.Game.IGameCtnDecorationTerrainModifierMembers2
 {
 }
 

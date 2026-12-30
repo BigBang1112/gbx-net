@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameSkinnedNodMembers1<T0> : global::GBX.NET.Interfaces.Game.IGameSkinnedNod where T0 : class
+public interface IGameSkinnedNodMembers1<T0> where T0 : class
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? BaseNod { get; set; }
     T0? GameSkin { get; set; }
@@ -12,56 +12,49 @@ public interface IGameSkinnedNodMembers1<T0> : global::GBX.NET.Interfaces.Game.I
 }
 public partial interface IGameSkinnedNod : IClassVersion<global::GBX.NET.Engines.Game.CGameSkinnedNod>, global::GBX.NET.Interfaces.Game.IGameNod
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameSkinnedNodTM10 : IGameSkinnedNod, global::GBX.NET.Interfaces.Game.IGameNodTM10
+public partial interface IGameSkinnedNodTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGameSkinnedNod>, global::GBX.NET.Interfaces.Game.IGameNodTM10
 {
 }
 
-public partial interface IGameSkinnedNodTMPU : IGameSkinnedNod, global::GBX.NET.Interfaces.Game.IGameNodTMPU
+public partial interface IGameSkinnedNodTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGameSkinnedNod>, global::GBX.NET.Interfaces.Game.IGameNodTMPU
 {
 }
 
-public partial interface IGameSkinnedNodTMSX : IGameSkinnedNod, global::GBX.NET.Interfaces.Game.IGameNodTMSX
+public partial interface IGameSkinnedNodTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameSkinnedNod>, global::GBX.NET.Interfaces.Game.IGameNodTMSX
 {
 }
 
-public partial interface IGameSkinnedNodTMNESWC : IGameSkinnedNod, global::GBX.NET.Interfaces.Game.IGameNodTMNESWC
+public partial interface IGameSkinnedNodTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameSkinnedNod>, global::GBX.NET.Interfaces.Game.IGameNodTMNESWC
 {
 }
 
-public partial interface IGameSkinnedNodTMU : IGameSkinnedNod, global::GBX.NET.Interfaces.Game.IGameNodTMU
+public partial interface IGameSkinnedNodTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameSkinnedNod>, global::GBX.NET.Interfaces.Game.IGameNodTMU
 {
 }
 
-public partial interface IGameSkinnedNodVSK5 : IGameSkinnedNod, global::GBX.NET.Interfaces.Game.IGameNodVSK5
+public partial interface IGameSkinnedNodVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameSkinnedNod>, global::GBX.NET.Interfaces.Game.IGameNodVSK5
 {
 }
 
-public partial interface IGameSkinnedNodTMF : IGameSkinnedNod, global::GBX.NET.Interfaces.Game.IGameNodTMF
+public partial interface IGameSkinnedNodTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameSkinnedNod>, global::GBX.NET.Interfaces.Game.IGameNodTMF
 {
 }
 
-public partial interface IGameSkinnedNodMP3 : IGameSkinnedNod, global::GBX.NET.Interfaces.Game.IGameNodMP3
+public partial interface IGameSkinnedNodMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameSkinnedNod>, global::GBX.NET.Interfaces.Game.IGameNodMP3
 {
 }
 
-public partial interface IGameSkinnedNodTMT : IGameSkinnedNod, global::GBX.NET.Interfaces.Game.IGameNodTMT, global::GBX.NET.Interfaces.Game.IGameSkinnedNodMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMT>
+public partial interface IGameSkinnedNodTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameSkinnedNod>, global::GBX.NET.Interfaces.Game.IGameNodTMT, global::GBX.NET.Interfaces.Game.IGameSkinnedNodMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTMT>
 {
 }
 
-public partial interface IGameSkinnedNodMP4 : IGameSkinnedNod, global::GBX.NET.Interfaces.Game.IGameNodMP4, global::GBX.NET.Interfaces.Game.IGameSkinnedNodMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>
+public partial interface IGameSkinnedNodMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameSkinnedNod>, global::GBX.NET.Interfaces.Game.IGameNodMP4, global::GBX.NET.Interfaces.Game.IGameSkinnedNodMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>
 {
 }
 
-public partial interface IGameSkinnedNodTM2020 : IGameSkinnedNod, global::GBX.NET.Interfaces.Game.IGameNodTM2020, global::GBX.NET.Interfaces.Game.IGameSkinnedNodMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020>
+public partial interface IGameSkinnedNodTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameSkinnedNod>, global::GBX.NET.Interfaces.Game.IGameNodTM2020, global::GBX.NET.Interfaces.Game.IGameSkinnedNodMembers1<global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020>
 {
 }
 

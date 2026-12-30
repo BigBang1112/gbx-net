@@ -4,12 +4,13 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerScoreMembers1 : global::GBX.NET.Interfaces.Game.IGamePlayerScore
+public interface IGamePlayerScoreMembers1
 {
     global::GBX.NET.Engines.Game.CGamePlayerScore.SurvivalScore[]? SurvivalScores { get; set; }
     int SurvivalScoresVersion { get; set; }
 }
-public partial interface IGamePlayerScore : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerScore>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerScoreMembers2
 {
     string? NickName { get; set; }
     string? PlayerId { get; set; }
@@ -17,32 +18,35 @@ public partial interface IGamePlayerScore : IClassVersion<global::GBX.NET.Engine
     global::GBX.NET.Engines.Game.CGamePlayerScore.Score[]? Scores { get; set; }
     int ScoresVersion { get; set; }
 }
-
-public partial interface IGamePlayerScoreTM10 : IGamePlayerScore
+public partial interface IGamePlayerScore : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerScore>, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers2
 {
 }
 
-public partial interface IGamePlayerScoreTMPU : IGamePlayerScore
+public partial interface IGamePlayerScoreTM10 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerScore>, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers2
 {
 }
 
-public partial interface IGamePlayerScoreTMSX : IGamePlayerScore, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers1
+public partial interface IGamePlayerScoreTMPU : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerScore>, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers2
 {
 }
 
-public partial interface IGamePlayerScoreTMNESWC : IGamePlayerScore, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers1
+public partial interface IGamePlayerScoreTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerScore>, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers2
 {
 }
 
-public partial interface IGamePlayerScoreTMU : IGamePlayerScore, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers1
+public partial interface IGamePlayerScoreTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerScore>, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers2
 {
 }
 
-public partial interface IGamePlayerScoreVSK5 : IGamePlayerScore, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers1
+public partial interface IGamePlayerScoreTMU : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerScore>, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers2
 {
 }
 
-public partial interface IGamePlayerScoreTMF : IGamePlayerScore, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers1
+public partial interface IGamePlayerScoreVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerScore>, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers2
+{
+}
+
+public partial interface IGamePlayerScoreTMF : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerScore>, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers1, global::GBX.NET.Interfaces.Game.IGamePlayerScoreMembers2
 {
     IReadOnlyList<global::GBX.NET.Interfaces.Game.IGameCampaignPlayerScoresTMF>? CampaignPlayerScores
     {

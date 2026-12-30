@@ -30,6 +30,12 @@ public readonly record struct GbxReadSettings
     /// </summary>
     public int? MaxSkippableChunkSize { get; init; }
 
+    /// <summary>
+    /// Maximum allowed depth of nodes inside other nodes, and of folders inside other folders in the reference table. There is no fixed limit by default, but for backend it is recommended to set it to a lower value, like 100, to get the same result on every platform.
+    /// </summary>
+    /// <remarks>Without a limit, nesting that is too deep for the current stack throws <see cref="InsufficientExecutionStackException"/>.</remarks>
+    public int? MaxDepth { get; init; }
+
     public bool SkipUserData { get; init; }
     public SerializationMode DeserializationMode { get; init; }
 

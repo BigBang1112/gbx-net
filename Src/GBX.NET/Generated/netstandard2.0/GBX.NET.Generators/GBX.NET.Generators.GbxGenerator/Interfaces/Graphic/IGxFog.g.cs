@@ -4,11 +4,12 @@
 namespace GBX.NET.Interfaces.Graphic;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGxFogMembers1 : global::GBX.NET.Interfaces.Graphic.IGxFog
+public interface IGxFogMembers1
 {
     Vec3 Color { get; set; }
 }
-public partial interface IGxFog : IClassVersion<global::GBX.NET.Engines.Graphic.GxFog>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGxFogMembers2
 {
     float DepthMax { get; set; }
     float DepthMin { get; set; }
@@ -22,28 +23,31 @@ public partial interface IGxFog : IClassVersion<global::GBX.NET.Engines.Graphic.
     float IntensityMin { get; set; }
     int LegacyMode { get; set; }
 }
-
-public partial interface IGxFogVSK5 : IGxFog
+public partial interface IGxFog : IClassVersion<global::GBX.NET.Engines.Graphic.GxFog>, global::GBX.NET.Interfaces.Graphic.IGxFogMembers2
 {
 }
 
-public partial interface IGxFogTMF : IGxFog
+public partial interface IGxFogVSK5 : IClassVersion<global::GBX.NET.Engines.Graphic.GxFog>, global::GBX.NET.Interfaces.Graphic.IGxFogMembers2
 {
 }
 
-public partial interface IGxFogMP3 : IGxFog, global::GBX.NET.Interfaces.Graphic.IGxFogMembers1
+public partial interface IGxFogTMF : IClassVersion<global::GBX.NET.Engines.Graphic.GxFog>, global::GBX.NET.Interfaces.Graphic.IGxFogMembers2
 {
 }
 
-public partial interface IGxFogTMT : IGxFog, global::GBX.NET.Interfaces.Graphic.IGxFogMembers1
+public partial interface IGxFogMP3 : IClassVersion<global::GBX.NET.Engines.Graphic.GxFog>, global::GBX.NET.Interfaces.Graphic.IGxFogMembers1, global::GBX.NET.Interfaces.Graphic.IGxFogMembers2
 {
 }
 
-public partial interface IGxFogMP4 : IGxFog, global::GBX.NET.Interfaces.Graphic.IGxFogMembers1
+public partial interface IGxFogTMT : IClassVersion<global::GBX.NET.Engines.Graphic.GxFog>, global::GBX.NET.Interfaces.Graphic.IGxFogMembers1, global::GBX.NET.Interfaces.Graphic.IGxFogMembers2
 {
 }
 
-public partial interface IGxFogTM2020 : IGxFog, global::GBX.NET.Interfaces.Graphic.IGxFogMembers1
+public partial interface IGxFogMP4 : IClassVersion<global::GBX.NET.Engines.Graphic.GxFog>, global::GBX.NET.Interfaces.Graphic.IGxFogMembers1, global::GBX.NET.Interfaces.Graphic.IGxFogMembers2
+{
+}
+
+public partial interface IGxFogTM2020 : IClassVersion<global::GBX.NET.Engines.Graphic.GxFog>, global::GBX.NET.Interfaces.Graphic.IGxFogMembers1, global::GBX.NET.Interfaces.Graphic.IGxFogMembers2
 {
     int FogVersion { get; set; }
 }

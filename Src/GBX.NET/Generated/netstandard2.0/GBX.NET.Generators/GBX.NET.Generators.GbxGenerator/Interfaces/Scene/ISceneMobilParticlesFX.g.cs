@@ -4,84 +4,55 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneMobilParticlesFXMembers1 : global::GBX.NET.Interfaces.Scene.ISceneMobilParticlesFX
+public interface ISceneMobilParticlesFXMembers1
 {
     float SplashStrength { get; set; }
 }
 public partial interface ISceneMobilParticlesFX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilParticlesFX>, global::GBX.NET.Interfaces.Scene.ISceneMobil
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ISceneMobilParticlesFXTM10 : ISceneMobilParticlesFX, global::GBX.NET.Interfaces.Scene.ISceneMobilTM10, global::GBX.NET.Interfaces.Scene.ISceneMobilParticlesFXMembers1
+public partial interface ISceneMobilParticlesFXTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilParticlesFX>, global::GBX.NET.Interfaces.Scene.ISceneMobilTM10, global::GBX.NET.Interfaces.Scene.ISceneMobilParticlesFXMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTM10? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTM10>? ObjectLink { get; set; }
 }
 
-public partial interface ISceneMobilParticlesFXTMPU : ISceneMobilParticlesFX, global::GBX.NET.Interfaces.Scene.ISceneMobilTMPU, global::GBX.NET.Interfaces.Scene.ISceneMobilParticlesFXMembers1
+public partial interface ISceneMobilParticlesFXTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilParticlesFX>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMPU, global::GBX.NET.Interfaces.Scene.ISceneMobilParticlesFXMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMPU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMPU>? ObjectLink { get; set; }
 }
 
-public partial interface ISceneMobilParticlesFXTMSX : ISceneMobilParticlesFX, global::GBX.NET.Interfaces.Scene.ISceneMobilTMSX, global::GBX.NET.Interfaces.Scene.ISceneMobilParticlesFXMembers1
+public partial interface ISceneMobilParticlesFXTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilParticlesFX>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMSX, global::GBX.NET.Interfaces.Scene.ISceneMobilParticlesFXMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMSX? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMSX>? ObjectLink { get; set; }
 }
 
-public partial interface ISceneMobilParticlesFXTMNESWC : ISceneMobilParticlesFX, global::GBX.NET.Interfaces.Scene.ISceneMobilTMNESWC, global::GBX.NET.Interfaces.Scene.ISceneMobilParticlesFXMembers1
+public partial interface ISceneMobilParticlesFXTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilParticlesFX>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMNESWC, global::GBX.NET.Interfaces.Scene.ISceneMobilParticlesFXMembers1
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMNESWC? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMNESWC>? ObjectLink { get; set; }
 }
 
-public partial interface ISceneMobilParticlesFXTMU : ISceneMobilParticlesFX, global::GBX.NET.Interfaces.Scene.ISceneMobilTMU
+public partial interface ISceneMobilParticlesFXTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilParticlesFX>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMU
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMU? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMU>? ObjectLink { get; set; }
 }
 
-public partial interface ISceneMobilParticlesFXVSK5 : ISceneMobilParticlesFX, global::GBX.NET.Interfaces.Scene.ISceneMobilVSK5
+public partial interface ISceneMobilParticlesFXVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilParticlesFX>, global::GBX.NET.Interfaces.Scene.ISceneMobilVSK5
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionVSK5? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkVSK5>? ObjectLink { get; set; }
 }
 
-public partial interface ISceneMobilParticlesFXTMF : ISceneMobilParticlesFX, global::GBX.NET.Interfaces.Scene.ISceneMobilTMF
+public partial interface ISceneMobilParticlesFXTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilParticlesFX>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMF
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMF? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMF>? ObjectLink { get; set; }
 }
 
-public partial interface ISceneMobilParticlesFXMP3 : ISceneMobilParticlesFX, global::GBX.NET.Interfaces.Scene.ISceneMobilMP3
+public partial interface ISceneMobilParticlesFXMP3 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilParticlesFX>, global::GBX.NET.Interfaces.Scene.ISceneMobilMP3
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionMP3? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP3>? ObjectLink { get; set; }
 }
 
-public partial interface ISceneMobilParticlesFXTMT : ISceneMobilParticlesFX, global::GBX.NET.Interfaces.Scene.ISceneMobilTMT
+public partial interface ISceneMobilParticlesFXTMT : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilParticlesFX>, global::GBX.NET.Interfaces.Scene.ISceneMobilTMT
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTMT? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkTMT>? ObjectLink { get; set; }
 }
 
-public partial interface ISceneMobilParticlesFXMP4 : ISceneMobilParticlesFX, global::GBX.NET.Interfaces.Scene.ISceneMobilMP4
+public partial interface ISceneMobilParticlesFXMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilParticlesFX>, global::GBX.NET.Interfaces.Scene.ISceneMobilMP4
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionMP4? Motion { get; set; }
-    new IReadOnlyList<global::GBX.NET.Interfaces.Scene.ISceneObjectLinkMP4>? ObjectLink { get; set; }
 }
 
-public partial interface ISceneMobilParticlesFXTM2020 : ISceneMobilParticlesFX, global::GBX.NET.Interfaces.Scene.ISceneMobilTM2020
+public partial interface ISceneMobilParticlesFXTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMobilParticlesFX>, global::GBX.NET.Interfaces.Scene.ISceneMobilTM2020
 {
-    new global::GBX.NET.Interfaces.Motion.IMotionTM2020? Motion { get; set; }
-    new NodeRefList<global::GBX.NET.Engines.Scene.CSceneObjectLink>? ObjectLink { get; set; }
 }
 

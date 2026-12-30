@@ -3,36 +3,40 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdAffectIdent : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectIdent>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdAffectIdentMembers1
 {
     global::GBX.NET.Engines.MwFoundations.CMwCmdExp? Value { get; set; }
 }
-
-public partial interface IMwCmdAffectIdentTM10 : IMwCmdAffectIdent
+public partial interface IMwCmdAffectIdent : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectIdent>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectIdentMembers1
 {
 }
 
-public partial interface IMwCmdAffectIdentTMPU : IMwCmdAffectIdent
+public partial interface IMwCmdAffectIdentTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectIdent>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectIdentMembers1
 {
 }
 
-public partial interface IMwCmdAffectIdentTMSX : IMwCmdAffectIdent
+public partial interface IMwCmdAffectIdentTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectIdent>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectIdentMembers1
 {
 }
 
-public partial interface IMwCmdAffectIdentTMNESWC : IMwCmdAffectIdent
+public partial interface IMwCmdAffectIdentTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectIdent>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectIdentMembers1
 {
 }
 
-public partial interface IMwCmdAffectIdentTMU : IMwCmdAffectIdent
+public partial interface IMwCmdAffectIdentTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectIdent>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectIdentMembers1
 {
 }
 
-public partial interface IMwCmdAffectIdentVSK5 : IMwCmdAffectIdent
+public partial interface IMwCmdAffectIdentTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectIdent>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectIdentMembers1
 {
 }
 
-public partial interface IMwCmdAffectIdentTMF : IMwCmdAffectIdent
+public partial interface IMwCmdAffectIdentVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectIdent>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectIdentMembers1
+{
+}
+
+public partial interface IMwCmdAffectIdentTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdAffectIdent>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdAffectIdentMembers1
 {
 }
 

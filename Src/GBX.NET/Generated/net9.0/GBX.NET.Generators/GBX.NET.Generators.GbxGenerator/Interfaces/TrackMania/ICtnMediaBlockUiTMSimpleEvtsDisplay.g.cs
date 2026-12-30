@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.TrackMania;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ICtnMediaBlockUiTMSimpleEvtsDisplayMembers1 : global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockUiTMSimpleEvtsDisplay
+public interface ICtnMediaBlockUiTMSimpleEvtsDisplayMembers1
 {
     bool Checkpoints { get; set; }
     global::GBX.NET.Engines.TrackMania.CCtnMediaBlockUiTMSimpleEvtsDisplay.EDisplayMode DisplayMode { get; set; }
@@ -15,40 +15,33 @@ public interface ICtnMediaBlockUiTMSimpleEvtsDisplayMembers1 : global::GBX.NET.I
 }
 public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplay : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockUiTMSimpleEvtsDisplay>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplay
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayTMNESWC : ICtnMediaBlockUiTMSimpleEvtsDisplay, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayTMNESWC, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockUiTMSimpleEvtsDisplayMembers1
+public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayTMNESWC : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockUiTMSimpleEvtsDisplay>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayTMNESWC, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockUiTMSimpleEvtsDisplayMembers1
 {
 }
 
-public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayTMU : ICtnMediaBlockUiTMSimpleEvtsDisplay, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayTMU, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockUiTMSimpleEvtsDisplayMembers1
+public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayTMU : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockUiTMSimpleEvtsDisplay>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayTMU, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockUiTMSimpleEvtsDisplayMembers1
 {
 }
 
-public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayVSK5 : ICtnMediaBlockUiTMSimpleEvtsDisplay, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayVSK5, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockUiTMSimpleEvtsDisplayMembers1
+public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayVSK5 : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockUiTMSimpleEvtsDisplay>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayVSK5, global::GBX.NET.Interfaces.TrackMania.ICtnMediaBlockUiTMSimpleEvtsDisplayMembers1
 {
 }
 
-public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayTMF : ICtnMediaBlockUiTMSimpleEvtsDisplay, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayTMF
+public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayTMF : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockUiTMSimpleEvtsDisplay>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayTMF
 {
 }
 
-public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayMP3 : ICtnMediaBlockUiTMSimpleEvtsDisplay, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayMP3
+public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayMP3 : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockUiTMSimpleEvtsDisplay>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayMP3
 {
 }
 
-public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayTMT : ICtnMediaBlockUiTMSimpleEvtsDisplay, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayTMT
+public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayTMT : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockUiTMSimpleEvtsDisplay>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayTMT
 {
 }
 
-public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayMP4 : ICtnMediaBlockUiTMSimpleEvtsDisplay, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayMP4
+public partial interface ICtnMediaBlockUiTMSimpleEvtsDisplayMP4 : IClassVersion<global::GBX.NET.Engines.TrackMania.CCtnMediaBlockUiTMSimpleEvtsDisplay>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockUiSimpleEvtsDisplayMP4
 {
 }
 

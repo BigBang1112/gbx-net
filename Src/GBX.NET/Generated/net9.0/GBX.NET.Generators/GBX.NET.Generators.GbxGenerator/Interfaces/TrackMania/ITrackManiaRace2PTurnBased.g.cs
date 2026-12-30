@@ -5,56 +5,49 @@ namespace GBX.NET.Interfaces.TrackMania;
 
 public partial interface ITrackManiaRace2PTurnBased : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRace2PTurnBased>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1P
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface ITrackManiaRace2PTurnBasedTM10 : ITrackManiaRace2PTurnBased, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTM10
+public partial interface ITrackManiaRace2PTurnBasedTM10 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRace2PTurnBased>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTM10
 {
 }
 
-public partial interface ITrackManiaRace2PTurnBasedTMPU : ITrackManiaRace2PTurnBased, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTMPU
+public partial interface ITrackManiaRace2PTurnBasedTMPU : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRace2PTurnBased>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTMPU
 {
 }
 
-public partial interface ITrackManiaRace2PTurnBasedTMSX : ITrackManiaRace2PTurnBased, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTMSX
+public partial interface ITrackManiaRace2PTurnBasedTMSX : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRace2PTurnBased>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTMSX
 {
 }
 
-public partial interface ITrackManiaRace2PTurnBasedTMNESWC : ITrackManiaRace2PTurnBased, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTMNESWC
+public partial interface ITrackManiaRace2PTurnBasedTMNESWC : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRace2PTurnBased>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTMNESWC
 {
 }
 
-public partial interface ITrackManiaRace2PTurnBasedTMU : ITrackManiaRace2PTurnBased, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTMU
+public partial interface ITrackManiaRace2PTurnBasedTMU : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRace2PTurnBased>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTMU
 {
 }
 
-public partial interface ITrackManiaRace2PTurnBasedVSK5 : ITrackManiaRace2PTurnBased, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PVSK5
+public partial interface ITrackManiaRace2PTurnBasedVSK5 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRace2PTurnBased>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PVSK5
 {
 }
 
-public partial interface ITrackManiaRace2PTurnBasedTMF : ITrackManiaRace2PTurnBased, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTMF
+public partial interface ITrackManiaRace2PTurnBasedTMF : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRace2PTurnBased>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTMF
 {
 }
 
-public partial interface ITrackManiaRace2PTurnBasedMP3 : ITrackManiaRace2PTurnBased, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PMP3
+public partial interface ITrackManiaRace2PTurnBasedMP3 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRace2PTurnBased>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PMP3
 {
 }
 
-public partial interface ITrackManiaRace2PTurnBasedTMT : ITrackManiaRace2PTurnBased, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTMT
+public partial interface ITrackManiaRace2PTurnBasedTMT : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRace2PTurnBased>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTMT
 {
 }
 
-public partial interface ITrackManiaRace2PTurnBasedMP4 : ITrackManiaRace2PTurnBased, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PMP4
+public partial interface ITrackManiaRace2PTurnBasedMP4 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRace2PTurnBased>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PMP4
 {
 }
 
-public partial interface ITrackManiaRace2PTurnBasedTM2020 : ITrackManiaRace2PTurnBased, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTM2020
+public partial interface ITrackManiaRace2PTurnBasedTM2020 : IClassVersion<global::GBX.NET.Engines.TrackMania.CTrackManiaRace2PTurnBased>, global::GBX.NET.Interfaces.TrackMania.ITrackManiaRace1PTM2020
 {
 }
 

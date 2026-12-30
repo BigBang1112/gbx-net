@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnSolidDecals : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnSolidDecals>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnSolidDecalsMembers1
 {
     uint DecalFrequency { get; set; }
     string Name { get; set; }
@@ -11,20 +12,23 @@ public partial interface IGameCtnSolidDecals : IClassVersion<global::GBX.NET.Eng
     string TypeId { get; set; }
     uint TypeIntensity { get; set; }
 }
-
-public partial interface IGameCtnSolidDecalsMP3 : IGameCtnSolidDecals
+public partial interface IGameCtnSolidDecals : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnSolidDecals>, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecalsMembers1
 {
 }
 
-public partial interface IGameCtnSolidDecalsTMT : IGameCtnSolidDecals
+public partial interface IGameCtnSolidDecalsMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnSolidDecals>, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecalsMembers1
 {
 }
 
-public partial interface IGameCtnSolidDecalsMP4 : IGameCtnSolidDecals
+public partial interface IGameCtnSolidDecalsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnSolidDecals>, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecalsMembers1
 {
 }
 
-public partial interface IGameCtnSolidDecalsTM2020 : IGameCtnSolidDecals
+public partial interface IGameCtnSolidDecalsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnSolidDecals>, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecalsMembers1
+{
+}
+
+public partial interface IGameCtnSolidDecalsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnSolidDecals>, global::GBX.NET.Interfaces.Game.IGameCtnSolidDecalsMembers1
 {
 }
 

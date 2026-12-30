@@ -7,47 +7,47 @@ public partial interface IFunc : IClassVersion<global::GBX.NET.Engines.Function.
 {
 }
 
-public partial interface IFuncTM10 : IFunc
+public partial interface IFuncTM10 : IClassVersion<global::GBX.NET.Engines.Function.CFunc>
 {
 }
 
-public partial interface IFuncTMPU : IFunc
+public partial interface IFuncTMPU : IClassVersion<global::GBX.NET.Engines.Function.CFunc>
 {
 }
 
-public partial interface IFuncTMSX : IFunc
+public partial interface IFuncTMSX : IClassVersion<global::GBX.NET.Engines.Function.CFunc>
 {
 }
 
-public partial interface IFuncTMNESWC : IFunc
+public partial interface IFuncTMNESWC : IClassVersion<global::GBX.NET.Engines.Function.CFunc>
 {
 }
 
-public partial interface IFuncTMU : IFunc
+public partial interface IFuncTMU : IClassVersion<global::GBX.NET.Engines.Function.CFunc>
 {
 }
 
-public partial interface IFuncVSK5 : IFunc
+public partial interface IFuncVSK5 : IClassVersion<global::GBX.NET.Engines.Function.CFunc>
 {
 }
 
-public partial interface IFuncTMF : IFunc
+public partial interface IFuncTMF : IClassVersion<global::GBX.NET.Engines.Function.CFunc>
 {
 }
 
-public partial interface IFuncMP3 : IFunc
+public partial interface IFuncMP3 : IClassVersion<global::GBX.NET.Engines.Function.CFunc>
 {
 }
 
-public partial interface IFuncTMT : IFunc
+public partial interface IFuncTMT : IClassVersion<global::GBX.NET.Engines.Function.CFunc>
 {
 }
 
-public partial interface IFuncMP4 : IFunc
+public partial interface IFuncMP4 : IClassVersion<global::GBX.NET.Engines.Function.CFunc>
 {
 }
 
-public partial interface IFuncTM2020 : IFunc
+public partial interface IFuncTM2020 : IClassVersion<global::GBX.NET.Engines.Function.CFunc>
 {
 }
 

@@ -5,7 +5,7 @@ namespace GBX.NET.Engines.Plug;
 
 public partial class CPlugVehicleCarPhyTuning : global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuning, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningTM10, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningTMPU, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningTMSX, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningVSK5, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningTMF, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMP3, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningTMT, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningMP4, global::GBX.NET.Interfaces.Plug.IPlugVehicleCarPhyTuningTM2020
 {
-    string global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuning.Name
+    string global::GBX.NET.Interfaces.Plug.IPlugVehiclePhyTuningMembers2.Name
     {
         get => ((global::GBX.NET.Engines.Plug.CPlugVehiclePhyTuning)this).Name ?? throw new MemberNullException("Name");
         set => ((global::GBX.NET.Engines.Plug.CPlugVehiclePhyTuning)this).Name = value;

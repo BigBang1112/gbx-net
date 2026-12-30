@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugAudioBalanceMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugAudioBalance where T0 : class
+public interface IPlugAudioBalanceMembers1<T0> where T0 : class
 {
     float AttackDuration { get; set; }
     global::GBX.NET.Engines.Plug.CPlugAudioBalance.Group[]? Groups { get; set; }
@@ -44,7 +44,7 @@ public interface IPlugAudioBalanceMembers1<T0> : global::GBX.NET.Interfaces.Plug
     float SceneVolume { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugAudioBalanceMembers2 : global::GBX.NET.Interfaces.Plug.IPlugAudioBalance
+public interface IPlugAudioBalanceMembers2
 {
     float AutoRadiusFactor { get; set; }
     float GlobalLfeSend { get; set; }
@@ -55,49 +55,42 @@ public interface IPlugAudioBalanceMembers2 : global::GBX.NET.Interfaces.Plug.IPl
 }
 public partial interface IPlugAudioBalance : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudioBalance>, global::GBX.NET.Interfaces.Plug.IPlugAudio
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     string Name { get; set; }
 }
 
-public partial interface IPlugAudioBalanceTMSX : IPlugAudioBalance, global::GBX.NET.Interfaces.Plug.IPlugAudioTMSX
+public partial interface IPlugAudioBalanceTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudioBalance>, global::GBX.NET.Interfaces.Plug.IPlugAudioTMSX
 {
 }
 
-public partial interface IPlugAudioBalanceTMNESWC : IPlugAudioBalance, global::GBX.NET.Interfaces.Plug.IPlugAudioTMNESWC
+public partial interface IPlugAudioBalanceTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudioBalance>, global::GBX.NET.Interfaces.Plug.IPlugAudioTMNESWC
 {
 }
 
-public partial interface IPlugAudioBalanceTMU : IPlugAudioBalance, global::GBX.NET.Interfaces.Plug.IPlugAudioTMU
+public partial interface IPlugAudioBalanceTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudioBalance>, global::GBX.NET.Interfaces.Plug.IPlugAudioTMU
 {
 }
 
-public partial interface IPlugAudioBalanceVSK5 : IPlugAudioBalance, global::GBX.NET.Interfaces.Plug.IPlugAudioVSK5
+public partial interface IPlugAudioBalanceVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudioBalance>, global::GBX.NET.Interfaces.Plug.IPlugAudioVSK5
 {
 }
 
-public partial interface IPlugAudioBalanceTMF : IPlugAudioBalance, global::GBX.NET.Interfaces.Plug.IPlugAudioTMF
+public partial interface IPlugAudioBalanceTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudioBalance>, global::GBX.NET.Interfaces.Plug.IPlugAudioTMF
 {
 }
 
-public partial interface IPlugAudioBalanceMP3 : IPlugAudioBalance, global::GBX.NET.Interfaces.Plug.IPlugAudioMP3, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP3>
+public partial interface IPlugAudioBalanceMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudioBalance>, global::GBX.NET.Interfaces.Plug.IPlugAudioMP3, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP3>
 {
 }
 
-public partial interface IPlugAudioBalanceTMT : IPlugAudioBalance, global::GBX.NET.Interfaces.Plug.IPlugAudioTMT, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMT>, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers2
+public partial interface IPlugAudioBalanceTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudioBalance>, global::GBX.NET.Interfaces.Plug.IPlugAudioTMT, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMT>, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers2
 {
 }
 
-public partial interface IPlugAudioBalanceMP4 : IPlugAudioBalance, global::GBX.NET.Interfaces.Plug.IPlugAudioMP4, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4>, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers2
+public partial interface IPlugAudioBalanceMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudioBalance>, global::GBX.NET.Interfaces.Plug.IPlugAudioMP4, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealMP4>, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers2
 {
 }
 
-public partial interface IPlugAudioBalanceTM2020 : IPlugAudioBalance, global::GBX.NET.Interfaces.Plug.IPlugAudioTM2020, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTM2020>, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers2
+public partial interface IPlugAudioBalanceTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAudioBalance>, global::GBX.NET.Interfaces.Plug.IPlugAudioTM2020, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTM2020>, global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMembers2
 {
 }
 

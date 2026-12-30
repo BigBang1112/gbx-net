@@ -98,15 +98,31 @@ internal static class CliHelp
               list                   List archive entries, resolving known hashes.
                 --resolved           Only list entries with known names.
                 --unresolved         Only list entries that are still hashes.
+              hashes                 List stored filename hashes from a PAK or folder. See gbx pack hashes --help.
               extract                Extract all or matching entries.
-                -o, --output <dir>   Output folder. Defaults to the title ID, or the archive name.
-                --overwrite          Replace existing files.
-                --skip-existing      Keep existing files and extract only the missing ones.
+                -o, --output <path>  Output folder, or a ZIP file if it ends with .zip.
+                                     Defaults to a folder named after the title ID, or the archive.
+                --overwrite          Replace existing files, or the existing ZIP file.
+                --skip-existing      Keep existing files and extract only the missing ones. Not for ZIP output.
               verify                 Same as gbx verify.
 
             A pattern with * or ? matches whole entry paths or their ends, and * also matches folders (Media/*).
             A pattern without wildcards selects the entry with that path, or entries ending with it.
             A Gbx entry in a PAK is saved again through GBX.NET, so it includes a GBX.NET signature.
+            """,
+        ["pack hashes"] = $"""
+            {H}Usage:{Z} gbx pack hashes <pak-or-folder> [--new] [--resolve] [--candidates <file>]
+
+            Lists unique stored filename hashes, one per line as HASH or HASH NAME.
+            A folder scans its .pak and .Pack.Gbx files, without recursing.
+
+            {H}Options:{Z}
+              --new                  Only list hashes absent from the bundled catalogue.
+              --resolve              Look for names in stored paths and Gbx reference tables across the PAKs.
+              --candidates <file>    Check a text file with one possible filename or path per line. Repeatable.
+
+            Discovered names are only printed if they match a stored hash. No archives are modified.
+            Unreadable archives are reported after listing the available hashes, with exit code 1.
             """,
         ["compress"] = $"""
             {H}Usage:{Z} gbx compress <file> [-o <file>] [--no-backup]
@@ -124,6 +140,28 @@ internal static class CliHelp
 
             {H}Options:{Z}
               -o, --output <file>    Output file.
+              --no-backup            Don't keep an existing output as <output>.bak.
+            """,
+        ["encrypt"] = $"""
+            {H}Usage:{Z} gbx encrypt <file>... [-o <file>] [--no-backup]
+
+            Encrypts Ogg music to MUX, such as Song.mux, and text to CRY, such as Grass.PHlsl.cry.
+            For other files, choose the format with an -o path that ends with .mux or .cry.
+            A pattern such as "Music/*.ogg" encrypts many files. The input files are kept.
+
+            {H}Options:{Z}
+              -o, --output <file>    Output file, for one input file. Defaults to a file beside the input.
+              --no-backup            Don't keep an existing output as <output>.bak.
+            """,
+        ["decrypt"] = $"""
+            {H}Usage:{Z} gbx decrypt <file>... [-o <file>] [--no-backup]
+
+            Decrypts MUX music to Ogg, such as Song.ogg, and CRY files to text, such as Grass.PHlsl.
+            The format is detected from the contents.
+            A folder or a pattern such as "Music/*" decrypts its .mux and .cry files. The input files are kept.
+
+            {H}Options:{Z}
+              -o, --output <file>    Output file, for one input file. Defaults to a file beside the input.
               --no-backup            Don't keep an existing output as <output>.bak.
             """,
     };
@@ -144,9 +182,12 @@ internal static class CliHelp
               diff <path> <path>              List the properties that differ between two Gbx files.
               verify <path>                   Fully parse Gbx files, also inside folders and PAK or ZIP archives.
               pack list <archive>             List PAK or ZIP entries, resolving known hashes.
+              pack hashes <pak-or-folder>     List and discover PAK filename hashes.
               pack extract <archive>          Extract all or matching PAK or ZIP entries.
               compress <file>                 Compress a Gbx body.
               decompress <file>               Decompress a Gbx body.
+              encrypt <file>...               Encrypt text to CRY, or Ogg music to MUX.
+              decrypt <file>...               Decrypt CRY and MUX files.
 
             {H}Global options:{Z}
               -h, --help                      Show this help. Use gbx <command> --help for a command.

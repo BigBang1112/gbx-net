@@ -3,13 +3,17 @@
 
 namespace GBX.NET.Interfaces.VirtualSkipper;
 
-public partial interface IVskCourse : IClassVersion<global::GBX.NET.Engines.VirtualSkipper.CVskCourse>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IVskCourseMembers1
 {
     global::GBX.NET.Engines.VirtualSkipper.CVskCourse.CourseComponent[]? Components { get; set; }
     global::GBX.NET.Engines.VirtualSkipper.CVskCourse.CourseLink[]? Links { get; set; }
 }
+public partial interface IVskCourse : IClassVersion<global::GBX.NET.Engines.VirtualSkipper.CVskCourse>, global::GBX.NET.Interfaces.VirtualSkipper.IVskCourseMembers1
+{
+}
 
-public partial interface IVskCourseVSK5 : IVskCourse
+public partial interface IVskCourseVSK5 : IClassVersion<global::GBX.NET.Engines.VirtualSkipper.CVskCourse>, global::GBX.NET.Interfaces.VirtualSkipper.IVskCourseMembers1
 {
 }
 

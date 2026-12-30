@@ -8,8 +8,8 @@ public partial interface IPlugAdnRandomGenList : IClassVersion<global::GBX.NET.E
     IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugAdnRandomGen>? Datas { get; set; }
 }
 
-public partial interface IPlugAdnRandomGenListTM2020 : IPlugAdnRandomGenList
+public partial interface IPlugAdnRandomGenListTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugAdnRandomGenList>
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugAdnRandomGenTM2020>? Datas { get; set; }
+    IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugAdnRandomGenTM2020>? Datas { get; set; }
 }
 

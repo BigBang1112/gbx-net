@@ -5,36 +5,29 @@ namespace GBX.NET.Interfaces.MwFoundations;
 
 public partial interface IMwCmdExpPower : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpPower>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumBin
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IMwCmdExpPowerTM10 : IMwCmdExpPower, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumBinTM10
+public partial interface IMwCmdExpPowerTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpPower>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumBinTM10
 {
 }
 
-public partial interface IMwCmdExpPowerTMPU : IMwCmdExpPower, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumBinTMPU
+public partial interface IMwCmdExpPowerTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpPower>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumBinTMPU
 {
 }
 
-public partial interface IMwCmdExpPowerTMSX : IMwCmdExpPower, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumBinTMSX
+public partial interface IMwCmdExpPowerTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpPower>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumBinTMSX
 {
 }
 
-public partial interface IMwCmdExpPowerTMNESWC : IMwCmdExpPower, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumBinTMNESWC
+public partial interface IMwCmdExpPowerTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpPower>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumBinTMNESWC
 {
 }
 
-public partial interface IMwCmdExpPowerTMU : IMwCmdExpPower, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumBinTMU
+public partial interface IMwCmdExpPowerTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpPower>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumBinTMU
 {
 }
 
-public partial interface IMwCmdExpPowerTMF : IMwCmdExpPower, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumBinTMF
+public partial interface IMwCmdExpPowerTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpPower>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpNumBinTMF
 {
 }
 

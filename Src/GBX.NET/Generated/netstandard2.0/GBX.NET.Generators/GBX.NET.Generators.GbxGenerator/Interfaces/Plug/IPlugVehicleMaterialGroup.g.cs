@@ -3,32 +3,36 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugVehicleMaterialGroup : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterialGroup>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVehicleMaterialGroupMembers1
 {
     int[] MaterialIds { get; set; }
 }
-
-public partial interface IPlugVehicleMaterialGroupVSK5 : IPlugVehicleMaterialGroup
+public partial interface IPlugVehicleMaterialGroup : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterialGroup>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupMembers1
 {
 }
 
-public partial interface IPlugVehicleMaterialGroupTMF : IPlugVehicleMaterialGroup
+public partial interface IPlugVehicleMaterialGroupVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterialGroup>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupMembers1
 {
 }
 
-public partial interface IPlugVehicleMaterialGroupMP3 : IPlugVehicleMaterialGroup
+public partial interface IPlugVehicleMaterialGroupTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterialGroup>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupMembers1
 {
 }
 
-public partial interface IPlugVehicleMaterialGroupTMT : IPlugVehicleMaterialGroup
+public partial interface IPlugVehicleMaterialGroupMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterialGroup>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupMembers1
 {
 }
 
-public partial interface IPlugVehicleMaterialGroupMP4 : IPlugVehicleMaterialGroup
+public partial interface IPlugVehicleMaterialGroupTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterialGroup>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupMembers1
 {
 }
 
-public partial interface IPlugVehicleMaterialGroupTM2020 : IPlugVehicleMaterialGroup
+public partial interface IPlugVehicleMaterialGroupMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterialGroup>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupMembers1
+{
+}
+
+public partial interface IPlugVehicleMaterialGroupTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVehicleMaterialGroup>, global::GBX.NET.Interfaces.Plug.IPlugVehicleMaterialGroupMembers1
 {
 }
 

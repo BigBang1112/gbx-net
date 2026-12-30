@@ -25,17 +25,34 @@ public sealed partial class Mux
 
     public static async Task<MuxStream> DecryptAsync(string fileName, CancellationToken cancellationToken = default)
     {
-#if !NETSTANDARD2_0
-        await
-#endif
-        using var fs = new FileStream(fileName, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, useAsync: true);
-        return await DecryptAsync(fs, cancellationToken);
+        // The returned stream closes the file
+        var fs = new FileStream(fileName, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, useAsync: true);
+
+        try
+        {
+            return await DecryptAsync(fs, cancellationToken);
+        }
+        catch
+        {
+            fs.Dispose();
+            throw;
+        }
     }
 
     public static MuxStream Decrypt(string fileName)
     {
-        using var fs = File.OpenRead(fileName);
-        return Decrypt(fs);
+        // The returned stream closes the file
+        var fs = File.OpenRead(fileName);
+
+        try
+        {
+            return Decrypt(fs);
+        }
+        catch
+        {
+            fs.Dispose();
+            throw;
+        }
     }
 
     [Zomp.SyncMethodGenerator.CreateSyncVersion]
@@ -52,16 +69,33 @@ public sealed partial class Mux
 
     public static async Task<MuxStream> EncryptAsync(string fileName, int keySalt, byte version = 1, CancellationToken cancellationToken = default)
     {
-#if !NETSTANDARD2_0
-        await
-#endif
-        using var fs = new FileStream(fileName, FileMode.Create, FileAccess.Write, FileShare.None, 4096, useAsync: true);
-        return await EncryptAsync(fs, keySalt, version, cancellationToken);
+        // The returned stream closes the file
+        var fs = new FileStream(fileName, FileMode.Create, FileAccess.Write, FileShare.None, 4096, useAsync: true);
+
+        try
+        {
+            return await EncryptAsync(fs, keySalt, version, cancellationToken);
+        }
+        catch
+        {
+            fs.Dispose();
+            throw;
+        }
     }
 
     public static MuxStream Encrypt(string fileName, int keySalt, byte version = 1)
     {
-        using var fs = File.Create(fileName);
-        return Encrypt(fs, keySalt, version);
+        // The returned stream closes the file
+        var fs = File.Create(fileName);
+
+        try
+        {
+            return Encrypt(fs, keySalt, version);
+        }
+        catch
+        {
+            fs.Dispose();
+            throw;
+        }
     }
 }

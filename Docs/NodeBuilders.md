@@ -55,6 +55,8 @@ The generated interfaces retain `IClassVersion<T>` operations such as `Save()` a
 
 Derived node interfaces inherit their base node's interfaces for the same game. For example, an `IGameCtnMediaBlockTextTMF` can be supplied to a track's `WithBlocks()` method as an `IGameCtnMediaBlockTMF`. Shared file operations remain unambiguous through the derived view.
 
+A game interface does not inherit the common interface of its node, so an `IGameCtnMediaBlockTextTMF` does not convert to `IGameCtnMediaBlockText` on its own. It declares the common members itself. If you need the common interface, cast to it, as the node implements both. The map and block interfaces are an exception, so an `IGameCtnChallengeTMF` is also an `IGameCtnChallenge`.
+
 ## Reusing builders and references
 
 Choosing a game snapshots the common pending assignments. Changing the original builder afterwards does not change the selected stage. Repeated builds create independent collection containers while sharing supplied child nodes. Assignments run in caller order, including repeated assignments to overlapping properties such as `Flags` and `IsGround`.

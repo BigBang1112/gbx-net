@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugDataTape : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDataTape>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugDataTapeMembers1
 {
     global::GBX.NET.Engines.Plug.CPlugDataTape.TapeHeader? Header { get; set; }
     int NoticeCount { get; set; }
@@ -12,20 +13,23 @@ public partial interface IPlugDataTape : IClassVersion<global::GBX.NET.Engines.P
     int[] StateOffsets { get; set; }
     int[] StateTimes { get; set; }
 }
-
-public partial interface IPlugDataTapeMP3 : IPlugDataTape
+public partial interface IPlugDataTape : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDataTape>, global::GBX.NET.Interfaces.Plug.IPlugDataTapeMembers1
 {
 }
 
-public partial interface IPlugDataTapeTMT : IPlugDataTape
+public partial interface IPlugDataTapeMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDataTape>, global::GBX.NET.Interfaces.Plug.IPlugDataTapeMembers1
 {
 }
 
-public partial interface IPlugDataTapeMP4 : IPlugDataTape
+public partial interface IPlugDataTapeTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDataTape>, global::GBX.NET.Interfaces.Plug.IPlugDataTapeMembers1
 {
 }
 
-public partial interface IPlugDataTapeTM2020 : IPlugDataTape
+public partial interface IPlugDataTapeMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDataTape>, global::GBX.NET.Interfaces.Plug.IPlugDataTapeMembers1
+{
+}
+
+public partial interface IPlugDataTapeTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugDataTape>, global::GBX.NET.Interfaces.Plug.IPlugDataTapeMembers1
 {
 }
 

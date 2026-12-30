@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Hms;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsLightMapMembers1<T0> : global::GBX.NET.Interfaces.Hms.IHmsLightMap where T0 : class
+public interface IHmsLightMapMembers1<T0> where T0 : class
 {
     bool BackgroundUseClouds { get; set; }
     T0? BitmapLM_ILightDir
@@ -77,7 +77,7 @@ public interface IHmsLightMapMembers1<T0> : global::GBX.NET.Interfaces.Hms.IHmsL
     bool UseHDR { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsLightMapMembers2<T0> : global::GBX.NET.Interfaces.Hms.IHmsLightMap where T0 : class
+public interface IHmsLightMapMembers2<T0> where T0 : class
 {
     T0? BitmapProbeGridAmbSV
     {
@@ -91,7 +91,7 @@ public interface IHmsLightMapMembers2<T0> : global::GBX.NET.Interfaces.Hms.IHmsL
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsLightMapMembers3<T0> : global::GBX.NET.Interfaces.Hms.IHmsLightMap where T0 : class
+public interface IHmsLightMapMembers3<T0> where T0 : class
 {
     T0? BitmapArrayLightSH
     {
@@ -105,14 +105,14 @@ public interface IHmsLightMapMembers3<T0> : global::GBX.NET.Interfaces.Hms.IHmsL
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IHmsLightMapMembers4<T0, T1> : global::GBX.NET.Interfaces.Hms.IHmsLightMap where T0 : class where T1 : class
+public interface IHmsLightMapMembers4<T0, T1> where T0 : class where T1 : class
 {
-    new T0? Mood
+    T0? Mood
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Hms.CHmsLightMap)this).Mood);
         set => ((global::GBX.NET.Engines.Hms.CHmsLightMap)this).Mood = value is null ? null : value is global::GBX.NET.Engines.Hms.CHmsLightMapMood node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? PointsInSphereOpt
+    T1? PointsInSphereOpt
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Hms.CHmsLightMap)this).PointsInSphereOpt);
         set => ((global::GBX.NET.Engines.Hms.CHmsLightMap)this).PointsInSphereOpt = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugPointsInSphereOpt node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
@@ -132,33 +132,33 @@ public partial interface IHmsLightMap : IClassVersion<global::GBX.NET.Engines.Hm
     }
 }
 
-public partial interface IHmsLightMapTMU : IHmsLightMap, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodTMU, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptTMU>
+public partial interface IHmsLightMapTMU : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMap>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodTMU, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptTMU>
 {
 }
 
-public partial interface IHmsLightMapVSK5 : IHmsLightMap, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodVSK5, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptVSK5>
+public partial interface IHmsLightMapVSK5 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMap>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodVSK5, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptVSK5>
 {
 }
 
-public partial interface IHmsLightMapTMF : IHmsLightMap, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodTMF, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptTMF>
+public partial interface IHmsLightMapTMF : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMap>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodTMF, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptTMF>
 {
 }
 
-public partial interface IHmsLightMapMP3 : IHmsLightMap, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMP3, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMP3>
+public partial interface IHmsLightMapMP3 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMap>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMP3, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMP3>
 {
     global::GBX.NET.Engines.Plug.CPlugBitmapArray? BitmapArrayLightSH { get; set; }
     global::GBX.NET.Engines.Plug.CPlugBitmapArray? BitmapLightSumBump { get; set; }
 }
 
-public partial interface IHmsLightMapTMT : IHmsLightMap, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapArrayTMT>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodTMT, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptTMT>
+public partial interface IHmsLightMapTMT : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMap>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapArrayTMT>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodTMT, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptTMT>
 {
 }
 
-public partial interface IHmsLightMapMP4 : IHmsLightMap, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapArrayMP4>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMP4, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMP4>
+public partial interface IHmsLightMapMP4 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMap>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapArrayMP4>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodMP4, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptMP4>
 {
 }
 
-public partial interface IHmsLightMapTM2020 : IHmsLightMap, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapArrayTM2020>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodTM2020, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptTM2020>
+public partial interface IHmsLightMapTM2020 : IClassVersion<global::GBX.NET.Engines.Hms.CHmsLightMap>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapArrayTM2020>, global::GBX.NET.Interfaces.Hms.IHmsLightMapMembers4<global::GBX.NET.Interfaces.Hms.IHmsLightMapMoodTM2020, global::GBX.NET.Interfaces.Plug.IPlugPointsInSphereOptTM2020>
 {
 }
 

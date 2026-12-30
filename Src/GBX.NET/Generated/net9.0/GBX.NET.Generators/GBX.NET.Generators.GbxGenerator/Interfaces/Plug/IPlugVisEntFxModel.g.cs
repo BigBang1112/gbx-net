@@ -4,39 +4,43 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugVisEntFxModelMembers1<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModel where T0 : class where T1 : class
+public interface IPlugVisEntFxModelMembers1<T0, T1> where T0 : class where T1 : class
 {
-    new T0? Part_Deactivated
+    T0? Part_Deactivated
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVisEntFxModel)this).Part_Deactivated);
         set => ((global::GBX.NET.Engines.Plug.CPlugVisEntFxModel)this).Part_Deactivated = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T0? Part_DeactivatedShot
+    T0? Part_DeactivatedShot
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVisEntFxModel)this).Part_DeactivatedShot);
         set => ((global::GBX.NET.Engines.Plug.CPlugVisEntFxModel)this).Part_DeactivatedShot = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T0? Part_TeleportSpawn
+    T0? Part_TeleportSpawn
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVisEntFxModel)this).Part_TeleportSpawn);
         set => ((global::GBX.NET.Engines.Plug.CPlugVisEntFxModel)this).Part_TeleportSpawn = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T0? Part_TeleportUnspawn
+    T0? Part_TeleportUnspawn
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVisEntFxModel)this).Part_TeleportUnspawn);
         set => ((global::GBX.NET.Engines.Plug.CPlugVisEntFxModel)this).Part_TeleportUnspawn = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugParticleEmitterModel node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? TacticalLight
+    T1? TacticalLight
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVisEntFxModel)this).TacticalLight);
         set => ((global::GBX.NET.Engines.Plug.CPlugVisEntFxModel)this).TacticalLight = value is null ? null : value is global::GBX.NET.Engines.Graphic.GxLightBall node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
 }
-public partial interface IPlugVisEntFxModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisEntFxModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugVisEntFxModelMembers2
 {
     PlugCurve? EliminatedHighlight { get; set; }
     Vec3 EliminatedHighlightRgb { get; set; }
     PlugCurve? EliminatedTeleportIntens { get; set; }
+}
+public partial interface IPlugVisEntFxModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisEntFxModel>, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelMembers2
+{
     global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel? Part_Deactivated
     {
         get => (global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModel?)(object?)(((global::GBX.NET.Engines.Plug.CPlugVisEntFxModel)this).Part_Deactivated);
@@ -64,11 +68,11 @@ public partial interface IPlugVisEntFxModel : IClassVersion<global::GBX.NET.Engi
     }
 }
 
-public partial interface IPlugVisEntFxModelMP4 : IPlugVisEntFxModel, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Graphic.IGxLightBallMP4>
+public partial interface IPlugVisEntFxModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisEntFxModel>, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelMP4, global::GBX.NET.Interfaces.Graphic.IGxLightBallMP4>, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelMembers2
 {
 }
 
-public partial interface IPlugVisEntFxModelTM2020 : IPlugVisEntFxModel, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Graphic.IGxLightBallTM2020>
+public partial interface IPlugVisEntFxModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugVisEntFxModel>, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelMembers1<global::GBX.NET.Interfaces.Plug.IPlugParticleEmitterModelTM2020, global::GBX.NET.Interfaces.Graphic.IGxLightBallTM2020>, global::GBX.NET.Interfaces.Plug.IPlugVisEntFxModelMembers2
 {
 }
 

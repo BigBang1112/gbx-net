@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapShaderMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugBitmapShader where T0 : class
+public interface IPlugBitmapShaderMembers1<T0> where T0 : class
 {
     IReadOnlyList<T0>? LegacyBitmaps
     {
@@ -13,14 +13,14 @@ public interface IPlugBitmapShaderMembers1<T0> : global::GBX.NET.Interfaces.Plug
     }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapShaderMembers2<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugBitmapShader where T0 : class where T1 : class
+public interface IPlugBitmapShaderMembers2<T0, T1> where T0 : class where T1 : class
 {
-    new T0? BitmapToSwap
+    T0? BitmapToSwap
     {
         get => (T0?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBitmapShader)this).BitmapToSwap);
         set => ((global::GBX.NET.Engines.Plug.CPlugBitmapShader)this).BitmapToSwap = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugBitmap node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
     }
-    new T1? Shader
+    T1? Shader
     {
         get => (T1?)(object?)(((global::GBX.NET.Engines.Plug.CPlugBitmapShader)this).Shader);
         set => ((global::GBX.NET.Engines.Plug.CPlugBitmapShader)this).Shader = value is null ? null : value is global::GBX.NET.Engines.Plug.CPlugShader node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value));
@@ -40,47 +40,47 @@ public partial interface IPlugBitmapShader : IClassVersion<global::GBX.NET.Engin
     }
 }
 
-public partial interface IPlugBitmapShaderTM10 : IPlugBitmapShader, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10, global::GBX.NET.Interfaces.Plug.IPlugShaderTM10>
+public partial interface IPlugBitmapShaderTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapShader>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10, global::GBX.NET.Interfaces.Plug.IPlugShaderTM10>
 {
 }
 
-public partial interface IPlugBitmapShaderTMPU : IPlugBitmapShader, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU, global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>
+public partial interface IPlugBitmapShaderTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapShader>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU, global::GBX.NET.Interfaces.Plug.IPlugShaderTMPU>
 {
 }
 
-public partial interface IPlugBitmapShaderTMSX : IPlugBitmapShader, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX, global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>
+public partial interface IPlugBitmapShaderTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapShader>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX, global::GBX.NET.Interfaces.Plug.IPlugShaderTMSX>
 {
 }
 
-public partial interface IPlugBitmapShaderTMNESWC : IPlugBitmapShader, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>
+public partial interface IPlugBitmapShaderTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapShader>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugShaderTMNESWC>
 {
 }
 
-public partial interface IPlugBitmapShaderTMU : IPlugBitmapShader, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU, global::GBX.NET.Interfaces.Plug.IPlugShaderTMU>
+public partial interface IPlugBitmapShaderTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapShader>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU, global::GBX.NET.Interfaces.Plug.IPlugShaderTMU>
 {
 }
 
-public partial interface IPlugBitmapShaderVSK5 : IPlugBitmapShader, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5, global::GBX.NET.Interfaces.Plug.IPlugShaderVSK5>
+public partial interface IPlugBitmapShaderVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapShader>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5, global::GBX.NET.Interfaces.Plug.IPlugShaderVSK5>
 {
 }
 
-public partial interface IPlugBitmapShaderTMF : IPlugBitmapShader, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF, global::GBX.NET.Interfaces.Plug.IPlugShaderTMF>
+public partial interface IPlugBitmapShaderTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapShader>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF, global::GBX.NET.Interfaces.Plug.IPlugShaderTMF>
 {
 }
 
-public partial interface IPlugBitmapShaderMP3 : IPlugBitmapShader, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3, global::GBX.NET.Interfaces.Plug.IPlugShaderMP3>
+public partial interface IPlugBitmapShaderMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapShader>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3, global::GBX.NET.Interfaces.Plug.IPlugShaderMP3>
 {
 }
 
-public partial interface IPlugBitmapShaderTMT : IPlugBitmapShader, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Plug.IPlugShaderTMT>
+public partial interface IPlugBitmapShaderTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapShader>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Plug.IPlugShaderTMT>
 {
 }
 
-public partial interface IPlugBitmapShaderMP4 : IPlugBitmapShader, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugShaderMP4>
+public partial interface IPlugBitmapShaderMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapShader>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugShaderMP4>
 {
 }
 
-public partial interface IPlugBitmapShaderTM2020 : IPlugBitmapShader, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugShaderTM2020>
+public partial interface IPlugBitmapShaderTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapShader>, global::GBX.NET.Interfaces.Plug.IPlugBitmapShaderMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugShaderTM2020>
 {
 }
 

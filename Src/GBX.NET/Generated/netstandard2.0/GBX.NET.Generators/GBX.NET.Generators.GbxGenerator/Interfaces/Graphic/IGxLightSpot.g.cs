@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Graphic;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGxLightSpotMembers1 : global::GBX.NET.Interfaces.Graphic.IGxLightSpot
+public interface IGxLightSpotMembers1
 {
     float AngleFlare { get; set; }
     float AngleInnerShadow { get; set; }
@@ -12,69 +12,66 @@ public interface IGxLightSpotMembers1 : global::GBX.NET.Interfaces.Graphic.IGxLi
     bool CustomAngleFlare { get; set; }
     bool CustomAngleShadow { get; set; }
 }
-public partial interface IGxLightSpot : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightSpot>, global::GBX.NET.Interfaces.Graphic.IGxLightBall
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGxLightSpotMembers2
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     float AngleInner { get; set; }
     float AngleOuter { get; set; }
     float FalloffExponent { get; set; }
 }
-
-public partial interface IGxLightSpotTM10 : IGxLightSpot, global::GBX.NET.Interfaces.Graphic.IGxLightBallTM10
+public partial interface IGxLightSpot : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightSpot>, global::GBX.NET.Interfaces.Graphic.IGxLightBall, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers2
 {
 }
 
-public partial interface IGxLightSpotTMPU : IGxLightSpot, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMPU
+public partial interface IGxLightSpotTM10 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightSpot>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTM10, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers2
 {
 }
 
-public partial interface IGxLightSpotTMSX : IGxLightSpot, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMSX, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1
+public partial interface IGxLightSpotTMPU : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightSpot>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMPU, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers2
 {
-    new uint Flags { get; set; }
 }
 
-public partial interface IGxLightSpotTMNESWC : IGxLightSpot, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMNESWC, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1
+public partial interface IGxLightSpotTMSX : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightSpot>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMSX, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers2
 {
     new uint Flags { get; set; }
 }
 
-public partial interface IGxLightSpotTMU : IGxLightSpot, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMU, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1
+public partial interface IGxLightSpotTMNESWC : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightSpot>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMNESWC, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers2
 {
     new uint Flags { get; set; }
 }
 
-public partial interface IGxLightSpotVSK5 : IGxLightSpot, global::GBX.NET.Interfaces.Graphic.IGxLightBallVSK5, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1
+public partial interface IGxLightSpotTMU : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightSpot>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMU, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers2
 {
     new uint Flags { get; set; }
 }
 
-public partial interface IGxLightSpotTMF : IGxLightSpot, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMF, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1
+public partial interface IGxLightSpotVSK5 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightSpot>, global::GBX.NET.Interfaces.Graphic.IGxLightBallVSK5, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers2
 {
     new uint Flags { get; set; }
 }
 
-public partial interface IGxLightSpotMP3 : IGxLightSpot, global::GBX.NET.Interfaces.Graphic.IGxLightBallMP3, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1
+public partial interface IGxLightSpotTMF : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightSpot>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMF, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers2
 {
     new uint Flags { get; set; }
 }
 
-public partial interface IGxLightSpotTMT : IGxLightSpot, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMT, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1
+public partial interface IGxLightSpotMP3 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightSpot>, global::GBX.NET.Interfaces.Graphic.IGxLightBallMP3, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers2
 {
     new uint Flags { get; set; }
 }
 
-public partial interface IGxLightSpotMP4 : IGxLightSpot, global::GBX.NET.Interfaces.Graphic.IGxLightBallMP4, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1
+public partial interface IGxLightSpotTMT : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightSpot>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTMT, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers2
 {
     new uint Flags { get; set; }
 }
 
-public partial interface IGxLightSpotTM2020 : IGxLightSpot, global::GBX.NET.Interfaces.Graphic.IGxLightBallTM2020, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1
+public partial interface IGxLightSpotMP4 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightSpot>, global::GBX.NET.Interfaces.Graphic.IGxLightBallMP4, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers2
+{
+    new uint Flags { get; set; }
+}
+
+public partial interface IGxLightSpotTM2020 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightSpot>, global::GBX.NET.Interfaces.Graphic.IGxLightBallTM2020, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightSpotMembers2
 {
     new uint Flags { get; set; }
     byte SubLightCountX { get; set; }

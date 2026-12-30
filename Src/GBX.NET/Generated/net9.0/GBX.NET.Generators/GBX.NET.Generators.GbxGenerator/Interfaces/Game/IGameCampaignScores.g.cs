@@ -7,11 +7,11 @@ public partial interface IGameCampaignScores : IClassVersion<global::GBX.NET.Eng
 {
 }
 
-public partial interface IGameCampaignScoresTMF : IGameCampaignScores
+public partial interface IGameCampaignScoresTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCampaignScores>
 {
 }
 
-public partial interface IGameCampaignScoresMP3 : IGameCampaignScores
+public partial interface IGameCampaignScoresMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCampaignScores>
 {
 }
 

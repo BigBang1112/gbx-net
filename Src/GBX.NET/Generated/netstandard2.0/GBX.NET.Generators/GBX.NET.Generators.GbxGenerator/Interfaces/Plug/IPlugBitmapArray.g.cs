@@ -4,24 +4,24 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapArrayMembers1<T0> : global::GBX.NET.Interfaces.Plug.IPlugBitmapArray where T0 : class
+public interface IPlugBitmapArrayMembers1<T0> where T0 : class
 {
-    new IReadOnlyList<T0>? Bitmaps { get; set; }
+    IReadOnlyList<T0>? Bitmaps { get; set; }
 }
 public partial interface IPlugBitmapArray : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapArray>
 {
     IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugBitmap>? Bitmaps { get; set; }
 }
 
-public partial interface IPlugBitmapArrayTMT : IPlugBitmapArray, global::GBX.NET.Interfaces.Plug.IPlugBitmapArrayMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>
+public partial interface IPlugBitmapArrayTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapArray>, global::GBX.NET.Interfaces.Plug.IPlugBitmapArrayMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>
 {
 }
 
-public partial interface IPlugBitmapArrayMP4 : IPlugBitmapArray, global::GBX.NET.Interfaces.Plug.IPlugBitmapArrayMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>
+public partial interface IPlugBitmapArrayMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapArray>, global::GBX.NET.Interfaces.Plug.IPlugBitmapArrayMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>
 {
 }
 
-public partial interface IPlugBitmapArrayTM2020 : IPlugBitmapArray, global::GBX.NET.Interfaces.Plug.IPlugBitmapArrayMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>
+public partial interface IPlugBitmapArrayTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapArray>, global::GBX.NET.Interfaces.Plug.IPlugBitmapArrayMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>
 {
 }
 

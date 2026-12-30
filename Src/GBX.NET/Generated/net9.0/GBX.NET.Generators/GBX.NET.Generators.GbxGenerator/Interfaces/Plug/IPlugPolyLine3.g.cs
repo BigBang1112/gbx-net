@@ -3,17 +3,21 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugPolyLine3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPolyLine3>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugPolyLine3Members1
 {
     Vec3[]? Lefts { get; set; }
     Vec3[]? Poss { get; set; }
 }
-
-public partial interface IPlugPolyLine3MP4 : IPlugPolyLine3
+public partial interface IPlugPolyLine3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPolyLine3>, global::GBX.NET.Interfaces.Plug.IPlugPolyLine3Members1
 {
 }
 
-public partial interface IPlugPolyLine3TM2020 : IPlugPolyLine3
+public partial interface IPlugPolyLine3MP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPolyLine3>, global::GBX.NET.Interfaces.Plug.IPlugPolyLine3Members1
+{
+}
+
+public partial interface IPlugPolyLine3TM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugPolyLine3>, global::GBX.NET.Interfaces.Plug.IPlugPolyLine3Members1
 {
 }
 

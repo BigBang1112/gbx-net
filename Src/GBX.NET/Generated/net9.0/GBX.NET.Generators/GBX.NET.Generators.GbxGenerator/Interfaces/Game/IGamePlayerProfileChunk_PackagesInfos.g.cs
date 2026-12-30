@@ -3,24 +3,28 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGamePlayerProfileChunk_PackagesInfos : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_PackagesInfos>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerProfileChunk_PackagesInfosMembers1
 {
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_PackagesInfos.PackageInfo[]? PackagesInfos { get; set; }
 }
-
-public partial interface IGamePlayerProfileChunk_PackagesInfosMP3 : IGamePlayerProfileChunk_PackagesInfos
+public partial interface IGamePlayerProfileChunk_PackagesInfos : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_PackagesInfos>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_PackagesInfosMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_PackagesInfosTMT : IGamePlayerProfileChunk_PackagesInfos
+public partial interface IGamePlayerProfileChunk_PackagesInfosMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_PackagesInfos>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_PackagesInfosMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_PackagesInfosMP4 : IGamePlayerProfileChunk_PackagesInfos
+public partial interface IGamePlayerProfileChunk_PackagesInfosTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_PackagesInfos>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_PackagesInfosMembers1
 {
 }
 
-public partial interface IGamePlayerProfileChunk_PackagesInfosTM2020 : IGamePlayerProfileChunk_PackagesInfos
+public partial interface IGamePlayerProfileChunk_PackagesInfosMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_PackagesInfos>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_PackagesInfosMembers1
+{
+}
+
+public partial interface IGamePlayerProfileChunk_PackagesInfosTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_PackagesInfos>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_PackagesInfosMembers1
 {
 }
 

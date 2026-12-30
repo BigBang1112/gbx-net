@@ -3,31 +3,28 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockFxBloom : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBloom>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFx
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockFxBloomMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBloom.Key>? Keys { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockFxBloomVSK5 : IGameCtnMediaBlockFxBloom, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxVSK5
+public partial interface IGameCtnMediaBlockFxBloom : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBloom>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFx, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBloomMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBloomTMF : IGameCtnMediaBlockFxBloom, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMF
+public partial interface IGameCtnMediaBlockFxBloomVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBloom>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBloomMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBloomTMT : IGameCtnMediaBlockFxBloom, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMT
+public partial interface IGameCtnMediaBlockFxBloomTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBloom>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBloomMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxBloomMP4 : IGameCtnMediaBlockFxBloom, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxMP4
+public partial interface IGameCtnMediaBlockFxBloomTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBloom>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBloomMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockFxBloomMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxBloom>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxBloomMembers1
 {
 }
 

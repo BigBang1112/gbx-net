@@ -4,69 +4,73 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapSamplerMembers1 : global::GBX.NET.Interfaces.Plug.IPlugBitmapSampler
+public interface IPlugBitmapSamplerMembers1
 {
     uint LegacyFlags { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapSamplerMembers2<T0> : global::GBX.NET.Interfaces.Plug.IPlugBitmapSampler where T0 : class
+public interface IPlugBitmapSamplerMembers2<T0> where T0 : class
 {
-    new T0? Bitmap { get; set; }
+    T0? Bitmap { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapSamplerMembers3 : global::GBX.NET.Interfaces.Plug.IPlugBitmapSampler
+public interface IPlugBitmapSamplerMembers3
 {
     uint BorderColor { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapSamplerMembers4 : global::GBX.NET.Interfaces.Plug.IPlugBitmapSampler
+public interface IPlugBitmapSamplerMembers4
 {
     uint Flags { get; set; }
 }
-public partial interface IPlugBitmapSampler : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapSampler>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugBitmapSamplerMembers5
 {
-    global::GBX.NET.Interfaces.Plug.IPlugBitmap? Bitmap { get; set; }
     float MipMapLodBias { get; set; }
     string? Name { get; set; }
 }
+public partial interface IPlugBitmapSampler : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapSampler>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers5
+{
+    global::GBX.NET.Interfaces.Plug.IPlugBitmap? Bitmap { get; set; }
+}
 
-public partial interface IPlugBitmapSamplerTM10 : IPlugBitmapSampler, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10>
+public partial interface IPlugBitmapSamplerTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapSampler>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers5
 {
 }
 
-public partial interface IPlugBitmapSamplerTMPU : IPlugBitmapSampler, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU>
+public partial interface IPlugBitmapSamplerTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapSampler>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers5
 {
 }
 
-public partial interface IPlugBitmapSamplerTMSX : IPlugBitmapSampler, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX>
+public partial interface IPlugBitmapSamplerTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapSampler>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers5
 {
 }
 
-public partial interface IPlugBitmapSamplerTMNESWC : IPlugBitmapSampler, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC>
+public partial interface IPlugBitmapSamplerTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapSampler>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers5
 {
 }
 
-public partial interface IPlugBitmapSamplerTMU : IPlugBitmapSampler, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU>
+public partial interface IPlugBitmapSamplerTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapSampler>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers5
 {
 }
 
-public partial interface IPlugBitmapSamplerVSK5 : IPlugBitmapSampler, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5>
+public partial interface IPlugBitmapSamplerVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapSampler>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers5
 {
 }
 
-public partial interface IPlugBitmapSamplerTMF : IPlugBitmapSampler, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers3
+public partial interface IPlugBitmapSamplerTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapSampler>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers3, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers5
 {
 }
 
-public partial interface IPlugBitmapSamplerTMT : IPlugBitmapSampler, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers3, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers4
+public partial interface IPlugBitmapSamplerTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapSampler>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers3, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers4, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers5
 {
 }
 
-public partial interface IPlugBitmapSamplerMP4 : IPlugBitmapSampler, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers3, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers4
+public partial interface IPlugBitmapSamplerMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapSampler>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers3, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers4, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers5
 {
 }
 
-public partial interface IPlugBitmapSamplerTM2020 : IPlugBitmapSampler, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers3, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers4
+public partial interface IPlugBitmapSamplerTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapSampler>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers3, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers4, global::GBX.NET.Interfaces.Plug.IPlugBitmapSamplerMembers5
 {
 }
 

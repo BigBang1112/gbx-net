@@ -3,27 +3,31 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugScriptWithSettings : IClassVersion<global::GBX.NET.Engines.Plug.CPlugScriptWithSettings>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugScriptWithSettingsMembers1
 {
     global::GBX.NET.Engines.Plug.CPlugFileTextScript? Script { get; set; }
     byte SettingTypeVersion { get; set; }
     global::GBX.NET.Engines.Script.CScriptSetting[]? Settings { get; set; }
     int SettingsVersion { get; set; }
 }
-
-public partial interface IPlugScriptWithSettingsMP3 : IPlugScriptWithSettings
+public partial interface IPlugScriptWithSettings : IClassVersion<global::GBX.NET.Engines.Plug.CPlugScriptWithSettings>, global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettingsMembers1
 {
 }
 
-public partial interface IPlugScriptWithSettingsTMT : IPlugScriptWithSettings
+public partial interface IPlugScriptWithSettingsMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugScriptWithSettings>, global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettingsMembers1
 {
 }
 
-public partial interface IPlugScriptWithSettingsMP4 : IPlugScriptWithSettings
+public partial interface IPlugScriptWithSettingsTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugScriptWithSettings>, global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettingsMembers1
 {
 }
 
-public partial interface IPlugScriptWithSettingsTM2020 : IPlugScriptWithSettings
+public partial interface IPlugScriptWithSettingsMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugScriptWithSettings>, global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettingsMembers1
+{
+}
+
+public partial interface IPlugScriptWithSettingsTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugScriptWithSettings>, global::GBX.NET.Interfaces.Plug.IPlugScriptWithSettingsMembers1
 {
 }
 

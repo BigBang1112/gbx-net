@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameResourcesMembers1<T0, T1, T2> : global::GBX.NET.Interfaces.Game.IGameResources where T0 : class where T1 : class where T2 : class
+public interface IGameResourcesMembers1<T0, T1, T2> where T0 : class where T1 : class where T2 : class
 {
     T0? AudioBalance_Base
     {
@@ -113,7 +113,7 @@ public interface IGameResourcesMembers1<T0, T1, T2> : global::GBX.NET.Interfaces
     string? TitleTemplateFolder { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameResourcesMembers2 : global::GBX.NET.Interfaces.Game.IGameResources
+public interface IGameResourcesMembers2
 {
     bool HasInterfacePuzzleFid { get; set; }
     bool HasRaceInterfaceFid { get; set; }
@@ -124,7 +124,7 @@ public interface IGameResourcesMembers2 : global::GBX.NET.Interfaces.Game.IGameR
     global::GBX.NET.Engines.MwFoundations.CMwNod? ReplayInterfaceFid { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameResourcesMembers3<T0> : global::GBX.NET.Interfaces.Game.IGameResources where T0 : class
+public interface IGameResourcesMembers3<T0> where T0 : class
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? DefaultAvatarBitmapFid { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? DefaultLeagueLogoBitmapFid { get; set; }
@@ -147,11 +147,12 @@ public interface IGameResourcesMembers3<T0> : global::GBX.NET.Interfaces.Game.IG
     global::GBX.NET.Engines.MwFoundations.CMwNod? StyleSheetFid { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameResourcesMembers4 : global::GBX.NET.Interfaces.Game.IGameResources
+public interface IGameResourcesMembers4
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? UnknownFlagBitmap { get; set; }
 }
-public partial interface IGameResources : IClassVersion<global::GBX.NET.Engines.Game.CGameResources>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameResourcesMembers5
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? ArticleIconStyle { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? ArticleStyle { get; set; }
@@ -166,17 +167,20 @@ public partial interface IGameResources : IClassVersion<global::GBX.NET.Engines.
     global::GBX.NET.Engines.MwFoundations.CMwNod? ShaderInactiveAvailable { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? ShaderInactiveUnavailable { get; set; }
 }
-
-public partial interface IGameResourcesTMU : IGameResources, global::GBX.NET.Interfaces.Game.IGameResourcesMembers2, global::GBX.NET.Interfaces.Game.IGameResourcesMembers3<global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingTMU>, global::GBX.NET.Interfaces.Game.IGameResourcesMembers4
+public partial interface IGameResources : IClassVersion<global::GBX.NET.Engines.Game.CGameResources>, global::GBX.NET.Interfaces.Game.IGameResourcesMembers5
 {
 }
 
-public partial interface IGameResourcesTMF : IGameResources, global::GBX.NET.Interfaces.Game.IGameResourcesMembers4
+public partial interface IGameResourcesTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameResources>, global::GBX.NET.Interfaces.Game.IGameResourcesMembers2, global::GBX.NET.Interfaces.Game.IGameResourcesMembers3<global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingTMU>, global::GBX.NET.Interfaces.Game.IGameResourcesMembers4, global::GBX.NET.Interfaces.Game.IGameResourcesMembers5
+{
+}
+
+public partial interface IGameResourcesTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameResources>, global::GBX.NET.Interfaces.Game.IGameResourcesMembers4, global::GBX.NET.Interfaces.Game.IGameResourcesMembers5
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? MenusRemapping { get; set; }
 }
 
-public partial interface IGameResourcesMP4 : IGameResources, global::GBX.NET.Interfaces.Game.IGameResourcesMembers1<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>, global::GBX.NET.Interfaces.Game.IGameResourcesMembers2, global::GBX.NET.Interfaces.Game.IGameResourcesMembers3<global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMP4>
+public partial interface IGameResourcesMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameResources>, global::GBX.NET.Interfaces.Game.IGameResourcesMembers1<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Plug.IPlugGameSkinMP4>, global::GBX.NET.Interfaces.Game.IGameResourcesMembers2, global::GBX.NET.Interfaces.Game.IGameResourcesMembers3<global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingMP4>, global::GBX.NET.Interfaces.Game.IGameResourcesMembers5
 {
     bool HasInterfaceBlockEditorFid { get; set; }
     bool HasRaceNetInterfaceFid { get; set; }
@@ -184,7 +188,7 @@ public partial interface IGameResourcesMP4 : IGameResources, global::GBX.NET.Int
     global::GBX.NET.Engines.MwFoundations.CMwNod? RaceNetInterfaceFid { get; set; }
 }
 
-public partial interface IGameResourcesTM2020 : IGameResources, global::GBX.NET.Interfaces.Game.IGameResourcesMembers1<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020>, global::GBX.NET.Interfaces.Game.IGameResourcesMembers3<global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingTM2020>
+public partial interface IGameResourcesTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameResources>, global::GBX.NET.Interfaces.Game.IGameResourcesMembers1<global::GBX.NET.Interfaces.Plug.IPlugAudioBalanceTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Plug.IPlugGameSkinTM2020>, global::GBX.NET.Interfaces.Game.IGameResourcesMembers3<global::GBX.NET.Interfaces.Game.IGameCtnPainterSettingTM2020>, global::GBX.NET.Interfaces.Game.IGameResourcesMembers5
 {
     string? AdnFolder { get; set; }
     global::GBX.NET.Engines.MwFoundations.CMwNod? BadWordDict { get; set; }

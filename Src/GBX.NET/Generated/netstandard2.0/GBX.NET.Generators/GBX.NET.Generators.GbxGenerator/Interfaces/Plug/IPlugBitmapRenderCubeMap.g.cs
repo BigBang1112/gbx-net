@@ -4,73 +4,70 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapRenderCubeMapMembers1 : global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMap
+public interface IPlugBitmapRenderCubeMapMembers1
 {
     uint Flags { get; set; }
     float MinDistToUpdate { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapRenderCubeMapMembers2<T0> : global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMap where T0 : class
+public interface IPlugBitmapRenderCubeMapMembers2<T0> where T0 : class
 {
     T0? BitmapImageSpace { get; set; }
     float BitmapImageSpaceDistToCenter { get; set; }
     float BitmapImageSpaceScaleHeight { get; set; }
 }
-public partial interface IPlugBitmapRenderCubeMap : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderCubeMap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRender
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugBitmapRenderCubeMapMembers3
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     int CubeFaceCount { get; set; }
     float FarZ { get; set; }
     float NearZ { get; set; }
 }
-
-public partial interface IPlugBitmapRenderCubeMapTM10 : IPlugBitmapRenderCubeMap, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM10
+public partial interface IPlugBitmapRenderCubeMap : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderCubeMap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRender, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers3
 {
 }
 
-public partial interface IPlugBitmapRenderCubeMapTMPU : IPlugBitmapRenderCubeMap, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMPU
+public partial interface IPlugBitmapRenderCubeMapTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderCubeMap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM10, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers3
 {
 }
 
-public partial interface IPlugBitmapRenderCubeMapTMSX : IPlugBitmapRenderCubeMap, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMSX
+public partial interface IPlugBitmapRenderCubeMapTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderCubeMap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMPU, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers3
 {
 }
 
-public partial interface IPlugBitmapRenderCubeMapTMNESWC : IPlugBitmapRenderCubeMap, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMNESWC
+public partial interface IPlugBitmapRenderCubeMapTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderCubeMap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMSX, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers3
 {
 }
 
-public partial interface IPlugBitmapRenderCubeMapTMU : IPlugBitmapRenderCubeMap, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMU
+public partial interface IPlugBitmapRenderCubeMapTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderCubeMap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers3
 {
 }
 
-public partial interface IPlugBitmapRenderCubeMapVSK5 : IPlugBitmapRenderCubeMap, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderVSK5
+public partial interface IPlugBitmapRenderCubeMapTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderCubeMap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMU, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers3
 {
 }
 
-public partial interface IPlugBitmapRenderCubeMapTMF : IPlugBitmapRenderCubeMap, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMF, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>
+public partial interface IPlugBitmapRenderCubeMapVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderCubeMap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderVSK5, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers3
 {
 }
 
-public partial interface IPlugBitmapRenderCubeMapMP3 : IPlugBitmapRenderCubeMap, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP3, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers1
+public partial interface IPlugBitmapRenderCubeMapTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderCubeMap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMF, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers3
 {
 }
 
-public partial interface IPlugBitmapRenderCubeMapTMT : IPlugBitmapRenderCubeMap, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>
+public partial interface IPlugBitmapRenderCubeMapMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderCubeMap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP3, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers3
 {
 }
 
-public partial interface IPlugBitmapRenderCubeMapMP4 : IPlugBitmapRenderCubeMap, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>
+public partial interface IPlugBitmapRenderCubeMapTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderCubeMap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMT, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers3
 {
 }
 
-public partial interface IPlugBitmapRenderCubeMapTM2020 : IPlugBitmapRenderCubeMap, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>
+public partial interface IPlugBitmapRenderCubeMapMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderCubeMap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP4, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers3
+{
+}
+
+public partial interface IPlugBitmapRenderCubeMapTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmapRenderCubeMap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM2020, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers1, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers2<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020>, global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderCubeMapMembers3
 {
 }
 

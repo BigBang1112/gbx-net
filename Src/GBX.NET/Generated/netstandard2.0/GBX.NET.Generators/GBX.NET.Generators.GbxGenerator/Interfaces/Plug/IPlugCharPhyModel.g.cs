@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugCharPhyModelMembers1 : global::GBX.NET.Interfaces.Plug.IPlugCharPhyModel
+public interface IPlugCharPhyModelMembers1
 {
     int GrapnelAfterGrapnelFrictionDuration { get; set; }
     bool GrapnelAimControlEndJump { get; set; }
@@ -60,18 +60,22 @@ public interface IPlugCharPhyModelMembers1 : global::GBX.NET.Interfaces.Plug.IPl
     float PowerBootsSuperJumpCoef { get; set; }
     bool PowerBootsWalkOnWaterEnabled { get; set; }
 }
-public partial interface IPlugCharPhyModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugCharPhyModelMembers2
 {
     string? Name { get; set; }
     global::GBX.NET.Engines.Plug.CPlugCharPhyModel.SmoothRealModel[]? Smoothing { get; set; }
     int SmoothingVersion { get; set; }
 }
-
-public partial interface IPlugCharPhyModelTMT : IPlugCharPhyModel
+public partial interface IPlugCharPhyModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyModel>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyModelMembers2
 {
 }
 
-public partial interface IPlugCharPhyModelMP4 : IPlugCharPhyModel, global::GBX.NET.Interfaces.Plug.IPlugCharPhyModelMembers1
+public partial interface IPlugCharPhyModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyModel>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyModelMembers2
+{
+}
+
+public partial interface IPlugCharPhyModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyModel>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugCharPhyModelMembers2
 {
     ushort SniperTurretAmmoGain { get; set; }
     int SniperTurretCooldown { get; set; }
@@ -79,7 +83,7 @@ public partial interface IPlugCharPhyModelMP4 : IPlugCharPhyModel, global::GBX.N
     bool SniperTurretEnabled { get; set; }
 }
 
-public partial interface IPlugCharPhyModelTM2020 : IPlugCharPhyModel, global::GBX.NET.Interfaces.Plug.IPlugCharPhyModelMembers1
+public partial interface IPlugCharPhyModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCharPhyModel>, global::GBX.NET.Interfaces.Plug.IPlugCharPhyModelMembers1, global::GBX.NET.Interfaces.Plug.IPlugCharPhyModelMembers2
 {
 }
 

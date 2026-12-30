@@ -4,63 +4,60 @@
 namespace GBX.NET.Interfaces.Graphic;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGxLightPointMembers1 : global::GBX.NET.Interfaces.Graphic.IGxLightPoint
+public interface IGxLightPointMembers1
 {
     float FlareBiasZ { get; set; }
 }
-public partial interface IGxLightPoint : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightPoint>, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbient
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGxLightPointMembers2
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     float FlareSize { get; set; }
 }
-
-public partial interface IGxLightPointTM10 : IGxLightPoint, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTM10
+public partial interface IGxLightPoint : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightPoint>, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbient, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers2
 {
 }
 
-public partial interface IGxLightPointTMPU : IGxLightPoint, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTMPU
+public partial interface IGxLightPointTM10 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightPoint>, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTM10, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers2
 {
 }
 
-public partial interface IGxLightPointTMSX : IGxLightPoint, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTMSX, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1
+public partial interface IGxLightPointTMPU : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightPoint>, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTMPU, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers2
 {
 }
 
-public partial interface IGxLightPointTMNESWC : IGxLightPoint, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTMNESWC, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1
+public partial interface IGxLightPointTMSX : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightPoint>, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTMSX, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers2
 {
 }
 
-public partial interface IGxLightPointTMU : IGxLightPoint, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTMU, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1
+public partial interface IGxLightPointTMNESWC : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightPoint>, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTMNESWC, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers2
 {
 }
 
-public partial interface IGxLightPointVSK5 : IGxLightPoint, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientVSK5, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1
+public partial interface IGxLightPointTMU : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightPoint>, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTMU, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers2
 {
 }
 
-public partial interface IGxLightPointTMF : IGxLightPoint, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTMF, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1
+public partial interface IGxLightPointVSK5 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightPoint>, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientVSK5, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers2
 {
 }
 
-public partial interface IGxLightPointMP3 : IGxLightPoint, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientMP3, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1
+public partial interface IGxLightPointTMF : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightPoint>, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTMF, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers2
 {
 }
 
-public partial interface IGxLightPointTMT : IGxLightPoint, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTMT, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1
+public partial interface IGxLightPointMP3 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightPoint>, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientMP3, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers2
 {
 }
 
-public partial interface IGxLightPointMP4 : IGxLightPoint, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientMP4, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1
+public partial interface IGxLightPointTMT : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightPoint>, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTMT, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers2
 {
 }
 
-public partial interface IGxLightPointTM2020 : IGxLightPoint, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTM2020, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1
+public partial interface IGxLightPointMP4 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightPoint>, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientMP4, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers2
+{
+}
+
+public partial interface IGxLightPointTM2020 : IClassVersion<global::GBX.NET.Engines.Graphic.GxLightPoint>, global::GBX.NET.Interfaces.Graphic.IGxLightNotAmbientTM2020, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers1, global::GBX.NET.Interfaces.Graphic.IGxLightPointMembers2
 {
 }
 

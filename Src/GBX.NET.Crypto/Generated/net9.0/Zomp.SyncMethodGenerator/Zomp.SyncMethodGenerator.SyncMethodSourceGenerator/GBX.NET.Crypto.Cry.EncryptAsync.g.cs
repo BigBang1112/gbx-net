@@ -15,7 +15,7 @@ public static partial class Cry
             throw new global::GBX.NET.Exceptions.LzoNotDefinedException();
         }
 
-        var uncompressedData = global::System.Text.Encoding.ASCII.GetBytes(contents);
+        var uncompressedData = encoding.GetBytes(contents);
 
         var shift = uncompressedData.Length & 0x3F;
         var rotkey = (global::GBX.NET.Crypto.Cry.Key << shift) | (global::GBX.NET.Crypto.Cry.Key >> (64 - shift));

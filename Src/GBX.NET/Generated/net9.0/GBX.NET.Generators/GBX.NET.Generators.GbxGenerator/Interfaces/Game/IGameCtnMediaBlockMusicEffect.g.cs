@@ -3,47 +3,44 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockMusicEffect : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockMusicEffect>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockMusicEffectMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockMusicEffect.Key>? Keys { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockMusicEffectTMSX : IGameCtnMediaBlockMusicEffect, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMSX
+public partial interface IGameCtnMediaBlockMusicEffect : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockMusicEffect>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMusicEffectMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockMusicEffectTMNESWC : IGameCtnMediaBlockMusicEffect, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMNESWC
+public partial interface IGameCtnMediaBlockMusicEffectTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockMusicEffect>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMSX, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMusicEffectMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockMusicEffectTMU : IGameCtnMediaBlockMusicEffect, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMU
+public partial interface IGameCtnMediaBlockMusicEffectTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockMusicEffect>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMusicEffectMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockMusicEffectVSK5 : IGameCtnMediaBlockMusicEffect, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockVSK5
+public partial interface IGameCtnMediaBlockMusicEffectTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockMusicEffect>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMU, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMusicEffectMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockMusicEffectTMF : IGameCtnMediaBlockMusicEffect, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF
+public partial interface IGameCtnMediaBlockMusicEffectVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockMusicEffect>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMusicEffectMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockMusicEffectTMT : IGameCtnMediaBlockMusicEffect, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT
+public partial interface IGameCtnMediaBlockMusicEffectTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockMusicEffect>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMusicEffectMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockMusicEffectMP4 : IGameCtnMediaBlockMusicEffect, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4
+public partial interface IGameCtnMediaBlockMusicEffectTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockMusicEffect>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMusicEffectMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockMusicEffectTM2020 : IGameCtnMediaBlockMusicEffect, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020
+public partial interface IGameCtnMediaBlockMusicEffectMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockMusicEffect>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMusicEffectMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockMusicEffectTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockMusicEffect>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMusicEffectMembers1
 {
 }
 

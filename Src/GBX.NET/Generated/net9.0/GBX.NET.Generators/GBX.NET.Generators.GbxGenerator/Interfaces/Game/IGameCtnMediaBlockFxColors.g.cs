@@ -3,47 +3,44 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockFxColors : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxColors>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFx
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockFxColorsMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     List<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxColors.Key>? Keys { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockFxColorsTMSX : IGameCtnMediaBlockFxColors, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMSX
+public partial interface IGameCtnMediaBlockFxColors : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxColors>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFx, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxColorsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxColorsTMNESWC : IGameCtnMediaBlockFxColors, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMNESWC
+public partial interface IGameCtnMediaBlockFxColorsTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxColors>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMSX, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxColorsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxColorsTMU : IGameCtnMediaBlockFxColors, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMU
+public partial interface IGameCtnMediaBlockFxColorsTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxColors>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxColorsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxColorsVSK5 : IGameCtnMediaBlockFxColors, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxVSK5
+public partial interface IGameCtnMediaBlockFxColorsTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxColors>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMU, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxColorsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxColorsTMF : IGameCtnMediaBlockFxColors, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMF
+public partial interface IGameCtnMediaBlockFxColorsVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxColors>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxColorsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxColorsTMT : IGameCtnMediaBlockFxColors, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMT
+public partial interface IGameCtnMediaBlockFxColorsTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxColors>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxColorsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxColorsMP4 : IGameCtnMediaBlockFxColors, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxMP4
+public partial interface IGameCtnMediaBlockFxColorsTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxColors>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxColorsMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxColorsTM2020 : IGameCtnMediaBlockFxColors, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTM2020
+public partial interface IGameCtnMediaBlockFxColorsMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxColors>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxColorsMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockFxColorsTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxColors>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxColorsMembers1
 {
 }
 

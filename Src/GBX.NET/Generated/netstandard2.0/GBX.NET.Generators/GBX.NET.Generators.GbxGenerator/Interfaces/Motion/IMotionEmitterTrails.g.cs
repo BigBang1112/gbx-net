@@ -4,31 +4,24 @@
 namespace GBX.NET.Interfaces.Motion;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMotionEmitterTrailsMembers1<T0> : global::GBX.NET.Interfaces.Motion.IMotionEmitterTrails where T0 : class
+public interface IMotionEmitterTrailsMembers1<T0> where T0 : class
 {
-    new T0? ManagerModel { get; set; }
+    T0? ManagerModel { get; set; }
 }
 public partial interface IMotionEmitterTrails : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterTrails>, global::GBX.NET.Interfaces.Motion.IMotionManaged
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::GBX.NET.Interfaces.Motion.IMotionManagerTrails? ManagerModel { get; set; }
 }
 
-public partial interface IMotionEmitterTrailsTM10 : IMotionEmitterTrails, global::GBX.NET.Interfaces.Motion.IMotionManagedTM10, global::GBX.NET.Interfaces.Motion.IMotionEmitterTrailsMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerTrailsTM10>
+public partial interface IMotionEmitterTrailsTM10 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterTrails>, global::GBX.NET.Interfaces.Motion.IMotionManagedTM10, global::GBX.NET.Interfaces.Motion.IMotionEmitterTrailsMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerTrailsTM10>
 {
 }
 
-public partial interface IMotionEmitterTrailsTMPU : IMotionEmitterTrails, global::GBX.NET.Interfaces.Motion.IMotionManagedTMPU, global::GBX.NET.Interfaces.Motion.IMotionEmitterTrailsMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerTrailsTMPU>
+public partial interface IMotionEmitterTrailsTMPU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterTrails>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMPU, global::GBX.NET.Interfaces.Motion.IMotionEmitterTrailsMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerTrailsTMPU>
 {
 }
 
-public partial interface IMotionEmitterTrailsTMSX : IMotionEmitterTrails, global::GBX.NET.Interfaces.Motion.IMotionManagedTMSX, global::GBX.NET.Interfaces.Motion.IMotionEmitterTrailsMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerTrailsTMSX>
+public partial interface IMotionEmitterTrailsTMSX : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterTrails>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMSX, global::GBX.NET.Interfaces.Motion.IMotionEmitterTrailsMembers1<global::GBX.NET.Interfaces.Motion.IMotionManagerTrailsTMSX>
 {
 }
 

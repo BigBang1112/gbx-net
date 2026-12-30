@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.TrackMania;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameControlCameraTrackManiaRace3Members1<T0> : global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRace3 where T0 : class
+public interface IGameControlCameraTrackManiaRace3Members1<T0> where T0 : class
 {
     float ConstantFlyingLookDownFactor { get; set; }
     float EventBurningLookAtFactorDelta { get; set; }
@@ -76,48 +76,41 @@ public interface IGameControlCameraTrackManiaRace3Members1<T0> : global::GBX.NET
 }
 public partial interface IGameControlCameraTrackManiaRace3 : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace3>, global::GBX.NET.Interfaces.Game.IGameControlCameraTarget
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
 }
 
-public partial interface IGameControlCameraTrackManiaRace3TMSX : IGameControlCameraTrackManiaRace3, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMSX, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRace3Members1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMSX>
+public partial interface IGameControlCameraTrackManiaRace3TMSX : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace3>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMSX, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRace3Members1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMSX>
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRace3TMNESWC : IGameControlCameraTrackManiaRace3, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMNESWC, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRace3Members1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMNESWC>
+public partial interface IGameControlCameraTrackManiaRace3TMNESWC : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace3>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMNESWC, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRace3Members1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMNESWC>
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRace3TMU : IGameControlCameraTrackManiaRace3, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMU, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRace3Members1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMU>
+public partial interface IGameControlCameraTrackManiaRace3TMU : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace3>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMU, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRace3Members1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMU>
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRace3VSK5 : IGameControlCameraTrackManiaRace3, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetVSK5, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRace3Members1<global::GBX.NET.Interfaces.Function.IFuncKeysRealVSK5>
+public partial interface IGameControlCameraTrackManiaRace3VSK5 : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace3>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetVSK5, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRace3Members1<global::GBX.NET.Interfaces.Function.IFuncKeysRealVSK5>
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRace3TMF : IGameControlCameraTrackManiaRace3, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMF, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRace3Members1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMF>
+public partial interface IGameControlCameraTrackManiaRace3TMF : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace3>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMF, global::GBX.NET.Interfaces.TrackMania.IGameControlCameraTrackManiaRace3Members1<global::GBX.NET.Interfaces.Function.IFuncKeysRealTMF>
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRace3MP3 : IGameControlCameraTrackManiaRace3, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetMP3
+public partial interface IGameControlCameraTrackManiaRace3MP3 : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace3>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetMP3
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRace3TMT : IGameControlCameraTrackManiaRace3, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMT
+public partial interface IGameControlCameraTrackManiaRace3TMT : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace3>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTMT
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRace3MP4 : IGameControlCameraTrackManiaRace3, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetMP4
+public partial interface IGameControlCameraTrackManiaRace3MP4 : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace3>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetMP4
 {
 }
 
-public partial interface IGameControlCameraTrackManiaRace3TM2020 : IGameControlCameraTrackManiaRace3, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTM2020
+public partial interface IGameControlCameraTrackManiaRace3TM2020 : IClassVersion<global::GBX.NET.Engines.TrackMania.CGameControlCameraTrackManiaRace3>, global::GBX.NET.Interfaces.Game.IGameControlCameraTargetTM2020
 {
 }
 

@@ -3,15 +3,9 @@
 
 namespace GBX.NET.Interfaces.Game;
 
-public partial interface IGameCtnMediaBlockFxCameraMap : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxCameraMap>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockFxCameraMapMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     byte ArchiveMarker { get; set; }
     TimeSingle End { get; set; }
     float FarZ { get; set; }
@@ -21,16 +15,19 @@ public partial interface IGameCtnMediaBlockFxCameraMap : IClassVersion<global::G
     TimeSingle Start { get; set; }
     Iso4 Transform { get; set; }
 }
-
-public partial interface IGameCtnMediaBlockFxCameraMapTMT : IGameCtnMediaBlockFxCameraMap, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT
+public partial interface IGameCtnMediaBlockFxCameraMap : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxCameraMap>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlock, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxCameraMapMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxCameraMapMP4 : IGameCtnMediaBlockFxCameraMap, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4
+public partial interface IGameCtnMediaBlockFxCameraMapTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxCameraMap>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxCameraMapMembers1
 {
 }
 
-public partial interface IGameCtnMediaBlockFxCameraMapTM2020 : IGameCtnMediaBlockFxCameraMap, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020
+public partial interface IGameCtnMediaBlockFxCameraMapMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxCameraMap>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxCameraMapMembers1
+{
+}
+
+public partial interface IGameCtnMediaBlockFxCameraMapTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockFxCameraMap>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockFxCameraMapMembers1
 {
 }
 

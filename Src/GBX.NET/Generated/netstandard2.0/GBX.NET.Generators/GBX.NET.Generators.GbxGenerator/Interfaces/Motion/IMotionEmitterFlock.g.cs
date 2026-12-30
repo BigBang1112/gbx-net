@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Motion;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IMotionEmitterFlockMembers1<T0> : global::GBX.NET.Interfaces.Motion.IMotionEmitterFlock where T0 : class
+public interface IMotionEmitterFlockMembers1<T0> where T0 : class
 {
     T0? FlockModel { get; set; }
     bool IsLandingArea { get; set; }
@@ -15,45 +15,38 @@ public interface IMotionEmitterFlockMembers1<T0> : global::GBX.NET.Interfaces.Mo
 }
 public partial interface IMotionEmitterFlock : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterFlock>, global::GBX.NET.Interfaces.Motion.IMotionManaged
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     string? Name { get; set; }
 }
 
-public partial interface IMotionEmitterFlockTMSX : IMotionEmitterFlock, global::GBX.NET.Interfaces.Motion.IMotionManagedTMSX
+public partial interface IMotionEmitterFlockTMSX : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterFlock>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMSX
 {
 }
 
-public partial interface IMotionEmitterFlockTMNESWC : IMotionEmitterFlock, global::GBX.NET.Interfaces.Motion.IMotionManagedTMNESWC
+public partial interface IMotionEmitterFlockTMNESWC : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterFlock>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMNESWC
 {
 }
 
-public partial interface IMotionEmitterFlockTMU : IMotionEmitterFlock, global::GBX.NET.Interfaces.Motion.IMotionManagedTMU
+public partial interface IMotionEmitterFlockTMU : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterFlock>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMU
 {
 }
 
-public partial interface IMotionEmitterFlockVSK5 : IMotionEmitterFlock, global::GBX.NET.Interfaces.Motion.IMotionManagedVSK5
+public partial interface IMotionEmitterFlockVSK5 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterFlock>, global::GBX.NET.Interfaces.Motion.IMotionManagedVSK5
 {
 }
 
-public partial interface IMotionEmitterFlockTMF : IMotionEmitterFlock, global::GBX.NET.Interfaces.Motion.IMotionManagedTMF
+public partial interface IMotionEmitterFlockTMF : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterFlock>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMF
 {
 }
 
-public partial interface IMotionEmitterFlockMP3 : IMotionEmitterFlock, global::GBX.NET.Interfaces.Motion.IMotionManagedMP3, global::GBX.NET.Interfaces.Motion.IMotionEmitterFlockMembers1<global::GBX.NET.Interfaces.Plug.IPlugFlockModelMP3>
+public partial interface IMotionEmitterFlockMP3 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterFlock>, global::GBX.NET.Interfaces.Motion.IMotionManagedMP3, global::GBX.NET.Interfaces.Motion.IMotionEmitterFlockMembers1<global::GBX.NET.Interfaces.Plug.IPlugFlockModelMP3>
 {
 }
 
-public partial interface IMotionEmitterFlockTMT : IMotionEmitterFlock, global::GBX.NET.Interfaces.Motion.IMotionManagedTMT, global::GBX.NET.Interfaces.Motion.IMotionEmitterFlockMembers1<global::GBX.NET.Interfaces.Plug.IPlugFlockModelTMT>
+public partial interface IMotionEmitterFlockTMT : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterFlock>, global::GBX.NET.Interfaces.Motion.IMotionManagedTMT, global::GBX.NET.Interfaces.Motion.IMotionEmitterFlockMembers1<global::GBX.NET.Interfaces.Plug.IPlugFlockModelTMT>
 {
 }
 
-public partial interface IMotionEmitterFlockMP4 : IMotionEmitterFlock, global::GBX.NET.Interfaces.Motion.IMotionManagedMP4
+public partial interface IMotionEmitterFlockMP4 : IClassVersion<global::GBX.NET.Engines.Motion.CMotionEmitterFlock>, global::GBX.NET.Interfaces.Motion.IMotionManagedMP4
 {
 }
 

@@ -3,20 +3,24 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugCamShakeModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCamShakeModel>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugCamShakeModelMembers1
 {
     global::GBX.NET.Engines.Plug.CPlugCamShakeModel.CamShakeParams[] Params { get; set; }
 }
-
-public partial interface IPlugCamShakeModelTMT : IPlugCamShakeModel
+public partial interface IPlugCamShakeModel : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCamShakeModel>, global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelMembers1
 {
 }
 
-public partial interface IPlugCamShakeModelMP4 : IPlugCamShakeModel
+public partial interface IPlugCamShakeModelTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCamShakeModel>, global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelMembers1
 {
 }
 
-public partial interface IPlugCamShakeModelTM2020 : IPlugCamShakeModel
+public partial interface IPlugCamShakeModelMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCamShakeModel>, global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelMembers1
+{
+}
+
+public partial interface IPlugCamShakeModelTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugCamShakeModel>, global::GBX.NET.Interfaces.Plug.IPlugCamShakeModelMembers1
 {
 }
 

@@ -7,19 +7,19 @@ public partial interface IPlugProbe : IClassVersion<global::GBX.NET.Engines.Plug
 {
 }
 
-public partial interface IPlugProbeMP3 : IPlugProbe
+public partial interface IPlugProbeMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugProbe>
 {
 }
 
-public partial interface IPlugProbeTMT : IPlugProbe
+public partial interface IPlugProbeTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugProbe>
 {
 }
 
-public partial interface IPlugProbeMP4 : IPlugProbe
+public partial interface IPlugProbeMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugProbe>
 {
 }
 
-public partial interface IPlugProbeTM2020 : IPlugProbe
+public partial interface IPlugProbeTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugProbe>
 {
 }
 

@@ -7,39 +7,39 @@ public partial interface IGameCtnMediaBlock : IClassVersion<global::GBX.NET.Engi
 {
 }
 
-public partial interface IGameCtnMediaBlockTMSX : IGameCtnMediaBlock
+public partial interface IGameCtnMediaBlockTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlock>
 {
 }
 
-public partial interface IGameCtnMediaBlockTMNESWC : IGameCtnMediaBlock
+public partial interface IGameCtnMediaBlockTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlock>
 {
 }
 
-public partial interface IGameCtnMediaBlockTMU : IGameCtnMediaBlock
+public partial interface IGameCtnMediaBlockTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlock>
 {
 }
 
-public partial interface IGameCtnMediaBlockVSK5 : IGameCtnMediaBlock
+public partial interface IGameCtnMediaBlockVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlock>
 {
 }
 
-public partial interface IGameCtnMediaBlockTMF : IGameCtnMediaBlock
+public partial interface IGameCtnMediaBlockTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlock>
 {
 }
 
-public partial interface IGameCtnMediaBlockMP3 : IGameCtnMediaBlock
+public partial interface IGameCtnMediaBlockMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlock>
 {
 }
 
-public partial interface IGameCtnMediaBlockTMT : IGameCtnMediaBlock
+public partial interface IGameCtnMediaBlockTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlock>
 {
 }
 
-public partial interface IGameCtnMediaBlockMP4 : IGameCtnMediaBlock
+public partial interface IGameCtnMediaBlockMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlock>
 {
 }
 
-public partial interface IGameCtnMediaBlockTM2020 : IGameCtnMediaBlock
+public partial interface IGameCtnMediaBlockTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlock>
 {
 }
 

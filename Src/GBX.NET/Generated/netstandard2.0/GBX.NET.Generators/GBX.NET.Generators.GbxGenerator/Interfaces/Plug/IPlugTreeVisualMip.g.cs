@@ -3,114 +3,56 @@
 
 namespace GBX.NET.Interfaces.Plug;
 
-public partial interface IPlugTreeVisualMip : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip>, global::GBX.NET.Interfaces.Plug.IPlugTree
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugTreeVisualMipMembers1
 {
-    new global::GBX.NET.GameVersion GameVersion { get; }
-    new bool IsGameVersion(global::GBX.NET.GameVersion version, bool strict = false);
-    new bool CanBeGameVersion(global::GBX.NET.GameVersion version);
-    new global::GBX.NET.Gbx ToGbx(global::GBX.NET.Components.GbxHeaderBasic headerBasic);
-    new global::GBX.NET.Gbx ToGbx();
-    new void Save(global::System.IO.Stream stream, global::GBX.NET.GbxWriteSettings settings = default);
-    new void Save(string fileName, global::GBX.NET.GbxWriteSettings settings = default);
     global::System.Collections.Generic.List<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip.Level> Levels { get; set; }
 }
-
-public partial interface IPlugTreeVisualMipTM10 : IPlugTreeVisualMip, global::GBX.NET.Interfaces.Plug.IPlugTreeTM10
+public partial interface IPlugTreeVisualMip : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip>, global::GBX.NET.Interfaces.Plug.IPlugTree, global::GBX.NET.Interfaces.Plug.IPlugTreeVisualMipMembers1
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugTreeTM10>? Children { get; set; }
-    new global::GBX.NET.Interfaces.Function.IFuncTreeTM10? FuncTree { get; set; }
-    new global::GBX.NET.Engines.Plug.CPlugTreeGenerator? Generator { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugSolidTM10? ModelSolid { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugVisualTM10? Visual { get; set; }
 }
 
-public partial interface IPlugTreeVisualMipTMPU : IPlugTreeVisualMip, global::GBX.NET.Interfaces.Plug.IPlugTreeTMPU
+public partial interface IPlugTreeVisualMipTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip>, global::GBX.NET.Interfaces.Plug.IPlugTreeTM10, global::GBX.NET.Interfaces.Plug.IPlugTreeVisualMipMembers1
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugTreeTMPU>? Children { get; set; }
-    new global::GBX.NET.Interfaces.Function.IFuncTreeTMPU? FuncTree { get; set; }
-    new global::GBX.NET.Engines.Plug.CPlugTreeGenerator? Generator { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugSolidTMPU? ModelSolid { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugVisualTMPU? Visual { get; set; }
 }
 
-public partial interface IPlugTreeVisualMipTMSX : IPlugTreeVisualMip, global::GBX.NET.Interfaces.Plug.IPlugTreeTMSX
+public partial interface IPlugTreeVisualMipTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip>, global::GBX.NET.Interfaces.Plug.IPlugTreeTMPU, global::GBX.NET.Interfaces.Plug.IPlugTreeVisualMipMembers1
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugTreeTMSX>? Children { get; set; }
-    new global::GBX.NET.Interfaces.Function.IFuncTreeTMSX? FuncTree { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMSX? Generator { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugSolidTMSX? ModelSolid { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugVisualTMSX? Visual { get; set; }
 }
 
-public partial interface IPlugTreeVisualMipTMNESWC : IPlugTreeVisualMip, global::GBX.NET.Interfaces.Plug.IPlugTreeTMNESWC
+public partial interface IPlugTreeVisualMipTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip>, global::GBX.NET.Interfaces.Plug.IPlugTreeTMSX, global::GBX.NET.Interfaces.Plug.IPlugTreeVisualMipMembers1
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugTreeTMNESWC>? Children { get; set; }
-    new global::GBX.NET.Interfaces.Function.IFuncTreeTMNESWC? FuncTree { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMNESWC? Generator { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugSolidTMNESWC? ModelSolid { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugVisualTMNESWC? Visual { get; set; }
 }
 
-public partial interface IPlugTreeVisualMipTMU : IPlugTreeVisualMip, global::GBX.NET.Interfaces.Plug.IPlugTreeTMU
+public partial interface IPlugTreeVisualMipTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip>, global::GBX.NET.Interfaces.Plug.IPlugTreeTMNESWC, global::GBX.NET.Interfaces.Plug.IPlugTreeVisualMipMembers1
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugTreeTMU>? Children { get; set; }
-    new global::GBX.NET.Interfaces.Function.IFuncTreeTMU? FuncTree { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMU? Generator { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugSolidTMU? ModelSolid { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugVisualTMU? Visual { get; set; }
 }
 
-public partial interface IPlugTreeVisualMipVSK5 : IPlugTreeVisualMip, global::GBX.NET.Interfaces.Plug.IPlugTreeVSK5
+public partial interface IPlugTreeVisualMipTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip>, global::GBX.NET.Interfaces.Plug.IPlugTreeTMU, global::GBX.NET.Interfaces.Plug.IPlugTreeVisualMipMembers1
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugTreeVSK5>? Children { get; set; }
-    new global::GBX.NET.Interfaces.Function.IFuncTreeVSK5? FuncTree { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorVSK5? Generator { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugSolidVSK5? ModelSolid { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugVisualVSK5? Visual { get; set; }
 }
 
-public partial interface IPlugTreeVisualMipTMF : IPlugTreeVisualMip, global::GBX.NET.Interfaces.Plug.IPlugTreeTMF
+public partial interface IPlugTreeVisualMipVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip>, global::GBX.NET.Interfaces.Plug.IPlugTreeVSK5, global::GBX.NET.Interfaces.Plug.IPlugTreeVisualMipMembers1
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugTreeTMF>? Children { get; set; }
-    new global::GBX.NET.Interfaces.Function.IFuncTreeTMF? FuncTree { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMF? Generator { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugSolidTMF? ModelSolid { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugVisualTMF? Visual { get; set; }
 }
 
-public partial interface IPlugTreeVisualMipMP3 : IPlugTreeVisualMip, global::GBX.NET.Interfaces.Plug.IPlugTreeMP3
+public partial interface IPlugTreeVisualMipTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip>, global::GBX.NET.Interfaces.Plug.IPlugTreeTMF, global::GBX.NET.Interfaces.Plug.IPlugTreeVisualMipMembers1
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugTreeMP3>? Children { get; set; }
-    new global::GBX.NET.Interfaces.Function.IFuncTreeMP3? FuncTree { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMP3? Generator { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugSolidMP3? ModelSolid { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugVisualMP3? Visual { get; set; }
 }
 
-public partial interface IPlugTreeVisualMipTMT : IPlugTreeVisualMip, global::GBX.NET.Interfaces.Plug.IPlugTreeTMT
+public partial interface IPlugTreeVisualMipMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip>, global::GBX.NET.Interfaces.Plug.IPlugTreeMP3, global::GBX.NET.Interfaces.Plug.IPlugTreeVisualMipMembers1
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugTreeTMT>? Children { get; set; }
-    new global::GBX.NET.Interfaces.Function.IFuncTreeTMT? FuncTree { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTMT? Generator { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugSolidTMT? ModelSolid { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugVisualTMT? Visual { get; set; }
 }
 
-public partial interface IPlugTreeVisualMipMP4 : IPlugTreeVisualMip, global::GBX.NET.Interfaces.Plug.IPlugTreeMP4
+public partial interface IPlugTreeVisualMipTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip>, global::GBX.NET.Interfaces.Plug.IPlugTreeTMT, global::GBX.NET.Interfaces.Plug.IPlugTreeVisualMipMembers1
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugTreeMP4>? Children { get; set; }
-    new global::GBX.NET.Interfaces.Function.IFuncTreeMP4? FuncTree { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorMP4? Generator { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugSolidMP4? ModelSolid { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugVisualMP4? Visual { get; set; }
 }
 
-public partial interface IPlugTreeVisualMipTM2020 : IPlugTreeVisualMip, global::GBX.NET.Interfaces.Plug.IPlugTreeTM2020
+public partial interface IPlugTreeVisualMipMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip>, global::GBX.NET.Interfaces.Plug.IPlugTreeMP4, global::GBX.NET.Interfaces.Plug.IPlugTreeVisualMipMembers1
 {
-    new IReadOnlyList<global::GBX.NET.Interfaces.Plug.IPlugTreeTM2020>? Children { get; set; }
-    new global::GBX.NET.Interfaces.Function.IFuncTreeTM2020? FuncTree { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugTreeGeneratorTM2020? Generator { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugSolidTM2020? ModelSolid { get; set; }
-    new global::GBX.NET.Interfaces.Plug.IPlugVisualTM2020? Visual { get; set; }
+}
+
+public partial interface IPlugTreeVisualMipTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugTreeVisualMip>, global::GBX.NET.Interfaces.Plug.IPlugTreeTM2020, global::GBX.NET.Interfaces.Plug.IPlugTreeVisualMipMembers1
+{
 }
 

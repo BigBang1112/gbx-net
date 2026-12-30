@@ -3,37 +3,41 @@
 
 namespace GBX.NET.Interfaces.MwFoundations;
 
-public partial interface IMwCmdExpEnum : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEnum>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IMwCmdExpEnumMembers1
 {
     int EnumValue { get; set; }
     uint ParamId { get; set; }
 }
-
-public partial interface IMwCmdExpEnumTM10 : IMwCmdExpEnum
+public partial interface IMwCmdExpEnum : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEnum>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEnumMembers1
 {
 }
 
-public partial interface IMwCmdExpEnumTMPU : IMwCmdExpEnum
+public partial interface IMwCmdExpEnumTM10 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEnum>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEnumMembers1
 {
 }
 
-public partial interface IMwCmdExpEnumTMSX : IMwCmdExpEnum
+public partial interface IMwCmdExpEnumTMPU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEnum>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEnumMembers1
 {
 }
 
-public partial interface IMwCmdExpEnumTMNESWC : IMwCmdExpEnum
+public partial interface IMwCmdExpEnumTMSX : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEnum>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEnumMembers1
 {
 }
 
-public partial interface IMwCmdExpEnumTMU : IMwCmdExpEnum
+public partial interface IMwCmdExpEnumTMNESWC : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEnum>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEnumMembers1
 {
 }
 
-public partial interface IMwCmdExpEnumVSK5 : IMwCmdExpEnum
+public partial interface IMwCmdExpEnumTMU : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEnum>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEnumMembers1
 {
 }
 
-public partial interface IMwCmdExpEnumTMF : IMwCmdExpEnum
+public partial interface IMwCmdExpEnumVSK5 : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEnum>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEnumMembers1
+{
+}
+
+public partial interface IMwCmdExpEnumTMF : IClassVersion<global::GBX.NET.Engines.MwFoundations.CMwCmdExpEnum>, global::GBX.NET.Interfaces.MwFoundations.IMwCmdExpEnumMembers1
 {
 }
 

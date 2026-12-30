@@ -4,7 +4,7 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapMembers1<T0, T1> : global::GBX.NET.Interfaces.Plug.IPlugBitmap where T0 : class where T1 : class
+public interface IPlugBitmapMembers1<T0, T1> where T0 : class where T1 : class
 {
     global::GBX.NET.Engines.Plug.CPlugBitmapAtlas? Atlas { get; set; }
     T0? Decals { get; set; }
@@ -15,7 +15,7 @@ public interface IPlugBitmapMembers1<T0, T1> : global::GBX.NET.Interfaces.Plug.I
     T1? SpriteParam { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapMembers2<T0> : global::GBX.NET.Interfaces.Plug.IPlugBitmap where T0 : class
+public interface IPlugBitmapMembers2<T0> where T0 : class
 {
     float HeightInMeters { get; set; }
     T0? ImageArray { get; set; }
@@ -23,27 +23,27 @@ public interface IPlugBitmapMembers2<T0> : global::GBX.NET.Interfaces.Plug.IPlug
     string ImageArraySuffix { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapMembers3<T0> : global::GBX.NET.Interfaces.Plug.IPlugBitmap where T0 : class
+public interface IPlugBitmapMembers3<T0> where T0 : class
 {
-    new T0? BitmapRender { get; set; }
+    T0? BitmapRender { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapMembers4 : global::GBX.NET.Interfaces.Plug.IPlugBitmap
+public interface IPlugBitmapMembers4
 {
     global::GBX.NET.Engines.Plug.CPlugBitmap.AdditionalParameters? Additional { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapMembers5 : global::GBX.NET.Interfaces.Plug.IPlugBitmap
+public interface IPlugBitmapMembers5
 {
     global::GBX.NET.Engines.Plug.CPlugBitmap.AtlasCount[]? AtlasCountUVs { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapMembers6 : global::GBX.NET.Interfaces.Plug.IPlugBitmap
+public interface IPlugBitmapMembers6
 {
     float[] MipMapFadeAlphas { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapMembers7 : global::GBX.NET.Interfaces.Plug.IPlugBitmap
+public interface IPlugBitmapMembers7
 {
     float BumpScaleMipLevel { get; set; }
     float DefaultTexCoordRotate { get; set; }
@@ -52,13 +52,13 @@ public interface IPlugBitmapMembers7 : global::GBX.NET.Interfaces.Plug.IPlugBitm
     uint Flags2 { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugBitmapMembers8 : global::GBX.NET.Interfaces.Plug.IPlugBitmap
+public interface IPlugBitmapMembers8
 {
     uint FlagsHigh { get; set; }
 }
-public partial interface IPlugBitmap : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmap>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IPlugBitmapMembers9
 {
-    global::GBX.NET.Interfaces.Plug.IPlugBitmapRender? BitmapRender { get; set; }
     global::GBX.NET.Engines.Plug.CPlugBitmapShader? BitmapShader { get; set; }
     int BorderRGB { get; set; }
     float BumpScaleFactor { get; set; }
@@ -69,50 +69,54 @@ public partial interface IPlugBitmap : IClassVersion<global::GBX.NET.Engines.Plu
     float MipMapLowerAlpha { get; set; }
     global::GBX.NET.Engines.Plug.CPlugBitmap.SpecularSubMapCat[]? SpecularSubMapCats { get; set; }
 }
+public partial interface IPlugBitmap : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers9
+{
+    global::GBX.NET.Interfaces.Plug.IPlugBitmapRender? BitmapRender { get; set; }
+}
 
-public partial interface IPlugBitmapTM10 : IPlugBitmap, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM10>
+public partial interface IPlugBitmapTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM10>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers9
 {
 }
 
-public partial interface IPlugBitmapTMPU : IPlugBitmap, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMPU>
+public partial interface IPlugBitmapTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMPU>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers9
 {
 }
 
-public partial interface IPlugBitmapTMSX : IPlugBitmap, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMSX>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7
+public partial interface IPlugBitmapTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMSX>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers9
 {
     ushort AtlasCountU { get; set; }
     ushort AtlasCountV { get; set; }
 }
 
-public partial interface IPlugBitmapTMNESWC : IPlugBitmap, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers5, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7
+public partial interface IPlugBitmapTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers5, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers9
 {
 }
 
-public partial interface IPlugBitmapTMU : IPlugBitmap, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMU>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers5, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7
+public partial interface IPlugBitmapTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMU>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers5, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers9
 {
 }
 
-public partial interface IPlugBitmapVSK5 : IPlugBitmap, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderVSK5>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers5, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7
+public partial interface IPlugBitmapVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderVSK5>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers5, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers9
 {
 }
 
-public partial interface IPlugBitmapTMF : IPlugBitmap, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMF>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers5, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7
+public partial interface IPlugBitmapTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMF>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers5, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers9
 {
 }
 
-public partial interface IPlugBitmapMP3 : IPlugBitmap, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMP3, global::GBX.NET.Interfaces.Plug.IPlugSpriteParamMP3>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP3>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7
+public partial interface IPlugBitmapMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMP3, global::GBX.NET.Interfaces.Plug.IPlugSpriteParamMP3>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP3>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers9
 {
 }
 
-public partial interface IPlugBitmapTMT : IPlugBitmap, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsTMT, global::GBX.NET.Interfaces.Plug.IPlugSpriteParamTMT>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMT>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers8
+public partial interface IPlugBitmapTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsTMT, global::GBX.NET.Interfaces.Plug.IPlugSpriteParamTMT>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTMT>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers8, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers9
 {
 }
 
-public partial interface IPlugBitmapMP4 : IPlugBitmap, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMP4, global::GBX.NET.Interfaces.Plug.IPlugSpriteParamMP4>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers2<global::GBX.NET.Interfaces.Plug.IPlugImageArrayMP4>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP4>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers8
+public partial interface IPlugBitmapMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsMP4, global::GBX.NET.Interfaces.Plug.IPlugSpriteParamMP4>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers2<global::GBX.NET.Interfaces.Plug.IPlugImageArrayMP4>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderMP4>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers8, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers9
 {
 }
 
-public partial interface IPlugBitmapTM2020 : IPlugBitmap, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsTM2020, global::GBX.NET.Interfaces.Plug.IPlugSpriteParamTM2020>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers2<global::GBX.NET.Interfaces.Plug.IPlugImageArrayTM2020>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM2020>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers8
+public partial interface IPlugBitmapTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugBitmap>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapDecalsTM2020, global::GBX.NET.Interfaces.Plug.IPlugSpriteParamTM2020>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers2<global::GBX.NET.Interfaces.Plug.IPlugImageArrayTM2020>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers3<global::GBX.NET.Interfaces.Plug.IPlugBitmapRenderTM2020>, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers4, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers6, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers7, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers8, global::GBX.NET.Interfaces.Plug.IPlugBitmapMembers9
 {
     global::GBX.NET.Engines.Plug.CPlugBitmap.ImageArraySettings? ArraySettings { get; set; }
     uint AtlasCubeFlags { get; set; }

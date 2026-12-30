@@ -3,7 +3,8 @@
 
 namespace GBX.NET.Interfaces.Control;
 
-public partial interface IControlIconIndex : IClassVersion<global::GBX.NET.Engines.Control.CControlIconIndex>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IControlIconIndexMembers1
 {
     int IndexOff { get; set; }
     int IndexOffFocused { get; set; }
@@ -13,16 +14,19 @@ public partial interface IControlIconIndex : IClassVersion<global::GBX.NET.Engin
     int IndexOnGrayed { get; set; }
     string? Name { get; set; }
 }
-
-public partial interface IControlIconIndexTMU : IControlIconIndex
+public partial interface IControlIconIndex : IClassVersion<global::GBX.NET.Engines.Control.CControlIconIndex>, global::GBX.NET.Interfaces.Control.IControlIconIndexMembers1
 {
 }
 
-public partial interface IControlIconIndexVSK5 : IControlIconIndex
+public partial interface IControlIconIndexTMU : IClassVersion<global::GBX.NET.Engines.Control.CControlIconIndex>, global::GBX.NET.Interfaces.Control.IControlIconIndexMembers1
 {
 }
 
-public partial interface IControlIconIndexTMF : IControlIconIndex
+public partial interface IControlIconIndexVSK5 : IClassVersion<global::GBX.NET.Engines.Control.CControlIconIndex>, global::GBX.NET.Interfaces.Control.IControlIconIndexMembers1
+{
+}
+
+public partial interface IControlIconIndexTMF : IClassVersion<global::GBX.NET.Engines.Control.CControlIconIndex>, global::GBX.NET.Interfaces.Control.IControlIconIndexMembers1
 {
     int MarginPercentU { get; set; }
     int MarginPercentV { get; set; }

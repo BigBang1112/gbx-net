@@ -4,15 +4,15 @@
 namespace GBX.NET.Interfaces.Plug;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugLightMembers1<T0, T1, T2> : global::GBX.NET.Interfaces.Plug.IPlugLight where T0 : class where T1 : class where T2 : class
+public interface IPlugLightMembers1<T0, T1, T2> where T0 : class where T1 : class where T2 : class
 {
-    new T0? BitmapFlare { get; set; }
-    new T0? BitmapProjector { get; set; }
-    new T1? FuncLight { get; set; }
-    new T2? GxLightModel { get; set; }
+    T0? BitmapFlare { get; set; }
+    T0? BitmapProjector { get; set; }
+    T1? FuncLight { get; set; }
+    T2? GxLightModel { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IPlugLightMembers2 : global::GBX.NET.Interfaces.Plug.IPlugLight
+public interface IPlugLightMembers2
 {
     global::GBX.NET.Engines.Plug.CPlugLight.EFlags Flags { get; set; }
 }
@@ -24,47 +24,47 @@ public partial interface IPlugLight : IClassVersion<global::GBX.NET.Engines.Plug
     global::GBX.NET.Interfaces.Graphic.IGxLight? GxLightModel { get; set; }
 }
 
-public partial interface IPlugLightTM10 : IPlugLight, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10, global::GBX.NET.Interfaces.Function.IFuncLightTM10, global::GBX.NET.Interfaces.Graphic.IGxLightTM10>
+public partial interface IPlugLightTM10 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLight>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM10, global::GBX.NET.Interfaces.Function.IFuncLightTM10, global::GBX.NET.Interfaces.Graphic.IGxLightTM10>
 {
 }
 
-public partial interface IPlugLightTMPU : IPlugLight, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU, global::GBX.NET.Interfaces.Function.IFuncLightTMPU, global::GBX.NET.Interfaces.Graphic.IGxLightTMPU>
+public partial interface IPlugLightTMPU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLight>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMPU, global::GBX.NET.Interfaces.Function.IFuncLightTMPU, global::GBX.NET.Interfaces.Graphic.IGxLightTMPU>
 {
 }
 
-public partial interface IPlugLightTMSX : IPlugLight, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX, global::GBX.NET.Interfaces.Function.IFuncLightTMSX, global::GBX.NET.Interfaces.Graphic.IGxLightTMSX>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
+public partial interface IPlugLightTMSX : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLight>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMSX, global::GBX.NET.Interfaces.Function.IFuncLightTMSX, global::GBX.NET.Interfaces.Graphic.IGxLightTMSX>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
 {
 }
 
-public partial interface IPlugLightTMNESWC : IPlugLight, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC, global::GBX.NET.Interfaces.Function.IFuncLightTMNESWC, global::GBX.NET.Interfaces.Graphic.IGxLightTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
+public partial interface IPlugLightTMNESWC : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLight>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMNESWC, global::GBX.NET.Interfaces.Function.IFuncLightTMNESWC, global::GBX.NET.Interfaces.Graphic.IGxLightTMNESWC>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
 {
 }
 
-public partial interface IPlugLightTMU : IPlugLight, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU, global::GBX.NET.Interfaces.Function.IFuncLightTMU, global::GBX.NET.Interfaces.Graphic.IGxLightTMU>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
+public partial interface IPlugLightTMU : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLight>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMU, global::GBX.NET.Interfaces.Function.IFuncLightTMU, global::GBX.NET.Interfaces.Graphic.IGxLightTMU>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
 {
 }
 
-public partial interface IPlugLightVSK5 : IPlugLight, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5, global::GBX.NET.Interfaces.Function.IFuncLightVSK5, global::GBX.NET.Interfaces.Graphic.IGxLightVSK5>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
+public partial interface IPlugLightVSK5 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLight>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapVSK5, global::GBX.NET.Interfaces.Function.IFuncLightVSK5, global::GBX.NET.Interfaces.Graphic.IGxLightVSK5>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
 {
 }
 
-public partial interface IPlugLightTMF : IPlugLight, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF, global::GBX.NET.Interfaces.Function.IFuncLightTMF, global::GBX.NET.Interfaces.Graphic.IGxLightTMF>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
+public partial interface IPlugLightTMF : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLight>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMF, global::GBX.NET.Interfaces.Function.IFuncLightTMF, global::GBX.NET.Interfaces.Graphic.IGxLightTMF>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
 {
 }
 
-public partial interface IPlugLightMP3 : IPlugLight, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3, global::GBX.NET.Interfaces.Function.IFuncLightMP3, global::GBX.NET.Interfaces.Graphic.IGxLightMP3>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
+public partial interface IPlugLightMP3 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLight>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP3, global::GBX.NET.Interfaces.Function.IFuncLightMP3, global::GBX.NET.Interfaces.Graphic.IGxLightMP3>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
 {
 }
 
-public partial interface IPlugLightTMT : IPlugLight, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Function.IFuncLightTMT, global::GBX.NET.Interfaces.Graphic.IGxLightTMT>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
+public partial interface IPlugLightTMT : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLight>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTMT, global::GBX.NET.Interfaces.Function.IFuncLightTMT, global::GBX.NET.Interfaces.Graphic.IGxLightTMT>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
 {
 }
 
-public partial interface IPlugLightMP4 : IPlugLight, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Function.IFuncLightMP4, global::GBX.NET.Interfaces.Graphic.IGxLightMP4>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
+public partial interface IPlugLightMP4 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLight>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapMP4, global::GBX.NET.Interfaces.Function.IFuncLightMP4, global::GBX.NET.Interfaces.Graphic.IGxLightMP4>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
 {
 }
 
-public partial interface IPlugLightTM2020 : IPlugLight, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Function.IFuncLightTM2020, global::GBX.NET.Interfaces.Graphic.IGxLightTM2020>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
+public partial interface IPlugLightTM2020 : IClassVersion<global::GBX.NET.Engines.Plug.CPlugLight>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers1<global::GBX.NET.Interfaces.Plug.IPlugBitmapTM2020, global::GBX.NET.Interfaces.Function.IFuncLightTM2020, global::GBX.NET.Interfaces.Graphic.IGxLightTM2020>, global::GBX.NET.Interfaces.Plug.IPlugLightMembers2
 {
     float AnimPeriodMax { get; set; }
     float AnimPeriodMin { get; set; }

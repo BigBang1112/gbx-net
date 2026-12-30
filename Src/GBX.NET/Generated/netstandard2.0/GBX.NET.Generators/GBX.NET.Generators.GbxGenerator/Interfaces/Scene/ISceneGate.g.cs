@@ -4,10 +4,10 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneGateMembers1<T0> : global::GBX.NET.Interfaces.Scene.ISceneGate where T0 : class
+public interface ISceneGateMembers1<T0> where T0 : class
 {
-    new T0? FirstPortal { get; set; }
-    new T0? SecondPortal { get; set; }
+    T0? FirstPortal { get; set; }
+    T0? SecondPortal { get; set; }
 }
 public partial interface ISceneGate : IClassVersion<global::GBX.NET.Engines.Scene.CSceneGate>
 {
@@ -15,31 +15,31 @@ public partial interface ISceneGate : IClassVersion<global::GBX.NET.Engines.Scen
     global::GBX.NET.Interfaces.Hms.IHmsPortal? SecondPortal { get; set; }
 }
 
-public partial interface ISceneGateTM10 : ISceneGate, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalTM10>
+public partial interface ISceneGateTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneGate>, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalTM10>
 {
 }
 
-public partial interface ISceneGateTMPU : ISceneGate, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalTMPU>
+public partial interface ISceneGateTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneGate>, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalTMPU>
 {
 }
 
-public partial interface ISceneGateTMSX : ISceneGate, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalTMSX>
+public partial interface ISceneGateTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneGate>, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalTMSX>
 {
 }
 
-public partial interface ISceneGateTMNESWC : ISceneGate, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalTMNESWC>
+public partial interface ISceneGateTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneGate>, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalTMNESWC>
 {
 }
 
-public partial interface ISceneGateTMU : ISceneGate, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalTMU>
+public partial interface ISceneGateTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneGate>, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalTMU>
 {
 }
 
-public partial interface ISceneGateVSK5 : ISceneGate, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalVSK5>
+public partial interface ISceneGateVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneGate>, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalVSK5>
 {
 }
 
-public partial interface ISceneGateTMF : ISceneGate, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalTMF>
+public partial interface ISceneGateTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneGate>, global::GBX.NET.Interfaces.Scene.ISceneGateMembers1<global::GBX.NET.Interfaces.Hms.IHmsPortalTMF>
 {
 }
 

@@ -4,28 +4,32 @@
 namespace GBX.NET.Interfaces.Game;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGamePlayerProfileChunk_GameScoresMembers1<T0> : global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameScores where T0 : class
+public interface IGamePlayerProfileChunk_GameScoresMembers1<T0> where T0 : class
 {
-    new T0? OfficialScores1 { get; set; }
-    new T0? OfficialScores2 { get; set; }
+    T0? OfficialScores1 { get; set; }
+    T0? OfficialScores2 { get; set; }
 }
-public partial interface IGamePlayerProfileChunk_GameScores : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameScores>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGamePlayerProfileChunk_GameScoresMembers2
 {
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameScores.LadderMatchResult[]? LadderMatchResults { get; set; }
-    global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScores? OfficialScores1 { get; set; }
-    global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScores? OfficialScores2 { get; set; }
     global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameScores.STrainingMedalsScores[]? TrainingMedalsScores { get; set; }
 }
+public partial interface IGamePlayerProfileChunk_GameScores : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameScores>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameScoresMembers2
+{
+    global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScores? OfficialScores1 { get; set; }
+    global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScores? OfficialScores2 { get; set; }
+}
 
-public partial interface IGamePlayerProfileChunk_GameScoresMP3 : IGamePlayerProfileChunk_GameScores, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameScoresMembers1<global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScoresMP3>
+public partial interface IGamePlayerProfileChunk_GameScoresMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameScores>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameScoresMembers1<global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScoresMP3>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameScoresMembers2
 {
 }
 
-public partial interface IGamePlayerProfileChunk_GameScoresTMT : IGamePlayerProfileChunk_GameScores, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameScoresMembers1<global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScoresTMT>
+public partial interface IGamePlayerProfileChunk_GameScoresTMT : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameScores>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameScoresMembers1<global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScoresTMT>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameScoresMembers2
 {
 }
 
-public partial interface IGamePlayerProfileChunk_GameScoresMP4 : IGamePlayerProfileChunk_GameScores, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameScoresMembers1<global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScoresMP4>
+public partial interface IGamePlayerProfileChunk_GameScoresMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGamePlayerProfileChunk_GameScores>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameScoresMembers1<global::GBX.NET.Interfaces.Game.IGamePlayerOfficialScoresMP4>, global::GBX.NET.Interfaces.Game.IGamePlayerProfileChunk_GameScoresMembers2
 {
 }
 

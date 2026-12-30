@@ -4,48 +4,52 @@
 namespace GBX.NET.Interfaces.Scene;
 
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface ISceneMessageHandlerMembers1 : global::GBX.NET.Interfaces.Scene.ISceneMessageHandler
+public interface ISceneMessageHandlerMembers1
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? OnClickScript { get; set; }
 }
-public partial interface ISceneMessageHandler : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMessageHandler>
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface ISceneMessageHandlerMembers2
 {
     global::GBX.NET.Engines.MwFoundations.CMwNod? OnContactScript { get; set; }
 }
-
-public partial interface ISceneMessageHandlerTM10 : ISceneMessageHandler, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1
+public partial interface ISceneMessageHandler : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMessageHandler>, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers2
 {
 }
 
-public partial interface ISceneMessageHandlerTMPU : ISceneMessageHandler, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1
+public partial interface ISceneMessageHandlerTM10 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMessageHandler>, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers2
 {
 }
 
-public partial interface ISceneMessageHandlerTMSX : ISceneMessageHandler, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1
+public partial interface ISceneMessageHandlerTMPU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMessageHandler>, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers2
 {
 }
 
-public partial interface ISceneMessageHandlerTMNESWC : ISceneMessageHandler, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1
+public partial interface ISceneMessageHandlerTMSX : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMessageHandler>, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers2
 {
 }
 
-public partial interface ISceneMessageHandlerTMU : ISceneMessageHandler, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1
+public partial interface ISceneMessageHandlerTMNESWC : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMessageHandler>, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers2
 {
 }
 
-public partial interface ISceneMessageHandlerVSK5 : ISceneMessageHandler, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1
+public partial interface ISceneMessageHandlerTMU : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMessageHandler>, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers2
 {
 }
 
-public partial interface ISceneMessageHandlerTMF : ISceneMessageHandler, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1
+public partial interface ISceneMessageHandlerVSK5 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMessageHandler>, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers2
 {
 }
 
-public partial interface ISceneMessageHandlerMP4 : ISceneMessageHandler
+public partial interface ISceneMessageHandlerTMF : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMessageHandler>, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers1, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers2
 {
 }
 
-public partial interface ISceneMessageHandlerTM2020 : ISceneMessageHandler
+public partial interface ISceneMessageHandlerMP4 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMessageHandler>, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers2
+{
+}
+
+public partial interface ISceneMessageHandlerTM2020 : IClassVersion<global::GBX.NET.Engines.Scene.CSceneMessageHandler>, global::GBX.NET.Interfaces.Scene.ISceneMessageHandlerMembers2
 {
 }
 

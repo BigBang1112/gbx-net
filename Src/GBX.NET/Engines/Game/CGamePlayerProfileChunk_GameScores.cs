@@ -46,6 +46,7 @@ public partial class CGamePlayerProfileChunk_GameScores : IReadableWritable
 
         if (rw.Reader is not null)
         {
+            rw.Reader.EnsureValidLength(trainingCount);
             trainingMedalsScores = new STrainingMedalsScores[trainingCount];
         }
 
@@ -60,6 +61,7 @@ public partial class CGamePlayerProfileChunk_GameScores : IReadableWritable
 
         if (rw.Reader is not null)
         {
+            rw.Reader.EnsureValidLength(campaignCount);
             oldCampaignPlayerScoresRefs = new NodeRef<CGameCampaignPlayerScores>?[campaignCount];
         }
 
@@ -76,6 +78,7 @@ public partial class CGamePlayerProfileChunk_GameScores : IReadableWritable
 
         if (rw.Reader is not null)
         {
+            rw.Reader.EnsureValidLength(count);
             OldU02 = new string?[count];
             OldU03 = new DateTime?[count];
         }
