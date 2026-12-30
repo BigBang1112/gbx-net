@@ -1,5 +1,86 @@
 # Changelog
 
+## [GBX.NET 2.5.4](https://github.com/BigBang1112/gbx-net/releases/tag/v2.5.4) - 2026-12-30
+
+- Added `MaxDepth` to `GbxReadSettings` to limit the depth of nested nodes and reference table folders
+- Added `PhyModel` and `VisModel` to `CGameItemModel`
+  - Older items used to have these nodes in `PhyModelCustom` and `VisModelCustom`. **Use the new properties to read them.**
+- Fixed specific Gbx files ending the process with a stack overflow
+  - Nesting that is too deep now throws `InsufficientExecutionStackException`, also when writing and cloning
+- Fixed large allocations caused by counts that are higher than the available data
+- Fixed `MaxDataSize` not limiting decompressed zlib data and path lengths in the reference table
+- Fixed `PackDescVersion` and `ClassIdRemapMode` of `GbxWriteSettings` not being applied to `GbxWriter` created directly, and to some nested data
+- Fixed writing strings with a byte length prefix on .NET Standard 2.0
+- Fixed trimming taking many minutes, and reduced the library size by 9%
+  - **Breaking:** Game interfaces no longer inherit the common interface, for example `IGameCtnMediaClipTMF` does not convert to `IGameCtnMediaClip`.
+  - Cast the node instead. Interfaces of `CGameCtnChallenge` and `CGameCtnBlock` are not affected
+- Improved trimming of apps that only read Gbx headers
+- Removed `CGameCtnCollector.Ident` returning `Name` in place of an empty `Id`
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
+
+### GBX.NET.Builders 2.5.4
+
+- Added `WithPhyModel` and `WithVisModel` to `CGameItemModel` builders
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
+
+### GBX.NET.CLI 0.4.0
+
+- Added `gbx pack hashes` to list filename hashes stored in PAKs
+  - `--new` only lists hashes that are not known yet, `--resolve` and `--candidates` look for their names
+- Added 2,471 filename mappings so `gbx pack list` can resolve more hashes in PAKs
+- Fixed hashed entries not being found by path if their hash was made from a path with forward slashes
+
+### GBX.NET.Crypto 1.2.6
+
+- Fixed `MD5.Compute136` ending the process with a stack overflow on very long text
+- Fixed `MD5.Compute136` throwing on some non-Latin text
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
+
+### GBX.NET.Hashing 1.0.4
+
+- Removed the separate .NET 10 build. It uses the .NET 9 build, which works the same
+
+### GBX.NET.Imaging 2.0.6
+
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
+
+### GBX.NET.Imaging.ImageSharp 1.0.6
+
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
+
+### GBX.NET.Imaging.SkiaSharp 1.1.6
+
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
+
+### GBX.NET.LZO 2.1.8
+
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
+
+### GBX.NET.NewtonsoftJson 1.0.6
+
+- Fixed `ToJson` writing the content of referenced nodes twice. Nodes in `References` are now written without their content
+- Fixed deeply nested nodes ending the process with a stack overflow
+  - Nesting that is too deep now throws `InsufficientExecutionStackException`
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
+
+### GBX.NET.PAK 2.4.8
+
+- Fixed large allocations caused by counts and path lengths in damaged PAK headers
+- Fixed reading from a disposed LZ4 stream ending the process. It now throws `ObjectDisposedException`
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
+
+### GBX.NET.Tool 0.3.6
+
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
+
+### GBX.NET.Tool.CLI 0.5.6
+
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
+
+### GBX.NET.ZLib 1.1.5
+
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
+
 ## GBX.NET 2.5.3
 
 - Added `RecalculateMedalTimes()` to `CGameCtnChallenge` and `CGameCtnChallengeParameters` to calculate the default gold, silver, and bronze times from the author time
