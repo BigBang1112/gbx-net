@@ -25,21 +25,17 @@
         <ToolCommandName>gbx</ToolCommandName>
         <PackageId>GBX.NET.CLI</PackageId>
         <Title>GBX.NET.CLI</Title>
-        <VersionPrefix>0.3.0</VersionPrefix>
+        <VersionPrefix>0.4.0</VersionPrefix>
         <Authors>BigBang1112</Authors>
         <Description>A command-line interface for inspecting and transforming Gbx files with GBX.NET.</Description>
         <PackageProjectUrl>https://github.com/BigBang1112/gbx-net</PackageProjectUrl>
         <PackageIcon>logo_icon_outline.png</PackageIcon>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageReleaseNotes>
-- Added `gbx set` to edit Gbx members, with `--dry-run` to preview changes
-- Added `eval -w` and `eval -o` to save edits, `save` to the `eval -i` prompt, and `SaveAsync` to scripts
-- Added `set`, `save`, and `save as` to the interactive browser
-- Added `gbx diff` to compare Gbx properties, replacing the separate GbxDiff tool
-- Added folder and wildcard support to `eval` and `set`, including patterns inside archives
-- Added disk wildcard support to `verify` and `GetGbxFiles` to scripts
-- Checked saves reload and compare the output before replacing a file, keep a `.bak` by default
-- Added 423 filename mappings so `gbx pack list` can resolve more hashes in TM2020 PAKs
+- Added `gbx pack hashes` to list filename hashes stored in PAKs
+  - `--new` only lists hashes that are not known yet, `--resolve` and `--candidates` look for their names
+- Added 2,471 filename mappings so `gbx pack list` can resolve more hashes in PAKs
+- Fixed hashed entries not being found by path if their hash was made from a path with forward slashes
         </PackageReleaseNotes>
         <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
     </PropertyGroup>

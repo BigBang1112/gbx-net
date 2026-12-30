@@ -12,11 +12,20 @@
         <PackageTags>gbx, trackmania, shootmania, maniaplanet, gamebox, net, chunk, file</PackageTags>
         <PackageReleaseNotes>
 - Added `MaxDepth` to `GbxReadSettings` to limit the depth of nested nodes and reference table folders
+- Added `PhyModel` and `VisModel` to `CGameItemModel`
+  - Older items used to have these nodes in `PhyModelCustom` and `VisModelCustom`. **Use the new properties to read them.**
 - Fixed specific Gbx files ending the process with a stack overflow
-  - Nesting that is too deep now throws `InsufficientExecutionStackException`
-- Fixed large allocations caused by input and node counts that are higher than the available data
+  - Nesting that is too deep now throws `InsufficientExecutionStackException`, also when writing and cloning
+- Fixed large allocations caused by counts that are higher than the available data
+- Fixed `MaxDataSize` not limiting decompressed zlib data and path lengths in the reference table
+- Fixed `PackDescVersion` and `ClassIdRemapMode` of `GbxWriteSettings` not being applied to `GbxWriter` created directly, and to some nested data
+- Fixed writing strings with a byte length prefix on .NET Standard 2.0
 - Fixed trimming taking many minutes, and reduced the library size by 9%
-  - **Breaking:** Game interfaces no longer inherit the common interface, for example `IGameCtnMediaClipTMF` does not convert to `IGameCtnMediaClip`. Cast the node instead. Interfaces of `CGameCtnChallenge` and `CGameCtnBlock` are not affected
+  - **Breaking:** Game interfaces no longer inherit the common interface, for example `IGameCtnMediaClipTMF` does not convert to `IGameCtnMediaClip`.
+  - Cast the node instead. Interfaces of `CGameCtnChallenge` and `CGameCtnBlock` are not affected
+- Improved trimming of apps that only read Gbx headers
+- Removed `CGameCtnCollector.Ident` returning `Name` in place of an empty `Id`
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
         </PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
     </PropertyGroup>

@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <PackageId>GBX.NET.Crypto</PackageId>
-        <VersionPrefix>1.2.5</VersionPrefix>
+        <VersionPrefix>1.2.6</VersionPrefix>
         <Authors>BigBang1112</Authors>
         <Description>Cryptographic features for GBX.NET 2.</Description>
         <Copyright>Copyright (c) 2026 Petr Pivoňka</Copyright>
@@ -11,8 +11,9 @@
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageTags>gbx, encryption, trackmania, shootmania, maniaplanet, gamebox, net, chunk</PackageTags>
         <PackageReleaseNotes>
-- Changed `Blowfish` block operations to throw `ArgumentException` when the input length is not a multiple of eight bytes
-- Updated to .NET 11
+- Fixed `MD5.Compute136` ending the process with a stack overflow on very long text
+- Fixed `MD5.Compute136` throwing on some non-Latin text
+- Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
         </PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
     </PropertyGroup>
