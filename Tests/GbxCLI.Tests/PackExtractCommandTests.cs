@@ -1,4 +1,5 @@
 using GBX.NET;
+using System.IO.Compression;
 
 namespace GbxCLI.Tests;
 
@@ -348,5 +349,143 @@ public class PackExtractCommandTests
                 Directory.Delete(extracted, recursive: true);
             }
         }
+    }
+
+    [Test]
+    public async Task Extract_PakToZip_WritesSameContentsAsFolder()
+    {
+        using var directory = new TempDirectory();
+        var path = directory.Write("archive.pak", Fixtures.CreatePak(true,
+            ("Media/Nested/empty.bin", []),
+            ("Media/Nested/large.bin", [.. Enumerable.Range(0, 200003).Select(i => (byte)i)]),
+            ("Media/Time.Gbx", Fixtures.CreateGbx()),
+            ("readme.txt", "content"u8.ToArray())));
+        var output = directory.Combine("out");
+        var zipPath = directory.Combine("new", "out.ZIP");
+
+        await CliRun.RunAsync("pack", "extract", path, "-o", output);
+        var run = await CliRun.RunAsync("pack", "extract", path, "-o", zipPath);
+
+        await Assert.That(run.Error).IsEqualTo(string.Empty);
+        await Assert.That(run.ExitCode).IsEqualTo(0);
+        await Assert.That(run.Output).Contains($"Extracted 4 files to {zipPath}.");
+
+        using var zip = ZipFile.OpenRead(zipPath);
+        await Assert.That(zip.Entries.Select(entry => entry.FullName)).IsEquivalentTo(["Media/Nested/empty.bin", "Media/Nested/large.bin", "Media/Time.Gbx", "readme.txt"]);
+
+        foreach (var entry in zip.Entries)
+        {
+            // The signature of a saved Gbx is different every time.
+            if (entry.Name == "Time.Gbx")
+            {
+                using var stream = new MemoryStream(ReadEntry(entry));
+                await Assert.That(Gbx.Parse(stream).Node).IsNotNull();
+                continue;
+            }
+
+            var expected = await File.ReadAllBytesAsync(Path.Combine(output, entry.FullName));
+            await Assert.That(ReadEntry(entry).SequenceEqual(expected)).IsTrue();
+        }
+    }
+
+    [Test]
+    public async Task Extract_PatternToZip_WritesOnlyMatches()
+    {
+        using var directory = new TempDirectory();
+        var path = directory.Write("archive.zip", Fixtures.CreateZip(("Media/one.txt", [1]), ("two.bin", [2])));
+        var zipPath = directory.Combine("out.zip");
+
+        var run = await CliRun.RunAsync("pack", "extract", path + "/*.txt", "-o", zipPath);
+
+        await Assert.That(run.ExitCode).IsEqualTo(0);
+
+        using var zip = ZipFile.OpenRead(zipPath);
+        await Assert.That(zip.Entries.Select(entry => entry.FullName)).IsEquivalentTo(["Media/one.txt"]);
+    }
+
+    [Test]
+    public async Task Extract_UnreadableEntryToZip_LeavesItOutAndFails()
+    {
+        using var directory = new TempDirectory();
+        var path = directory.Write("archive.pak", CreatePakWithUnreadableFirstEntry());
+        var zipPath = directory.Combine("out.zip");
+
+        var run = await CliRun.RunAsync("pack", "extract", path, "-o", zipPath);
+
+        await Assert.That(run.ExitCode).IsEqualTo(1);
+        await Assert.That(run.Output).Contains($"Extracted 1 files to {zipPath}; 1 failed.");
+
+        using var zip = ZipFile.OpenRead(zipPath);
+        await Assert.That(zip.Entries.Select(entry => entry.FullName)).IsEquivalentTo(["readme.txt"]);
+        await Assert.That(ReadEntry(zip.Entries[0])).IsEquivalentTo("readable"u8.ToArray());
+    }
+
+    [Test]
+    public async Task Extract_ExistingZip_IsOnlyReplacedWithOverwrite()
+    {
+        using var directory = new TempDirectory();
+        var path = directory.Write("archive.pak", Fixtures.CreatePak(false, ("readme.txt", "content"u8.ToArray())));
+        var zipPath = directory.Write("out.zip", "original"u8.ToArray());
+
+        var rejected = await CliRun.RunAsync("pack", "extract", path, "-o", zipPath);
+
+        await Assert.That(rejected.ExitCode).IsEqualTo(1);
+        await Assert.That(rejected.Error).Contains("already exists. Use --overwrite.");
+        await Assert.That(await File.ReadAllTextAsync(zipPath)).IsEqualTo("original");
+
+        var replaced = await CliRun.RunAsync("pack", "extract", path, "-o", zipPath, "--overwrite");
+
+        await Assert.That(replaced.ExitCode).IsEqualTo(0);
+        await Assert.That(Directory.GetFileSystemEntries(directory.Path)).IsEquivalentTo([path, zipPath]);
+
+        using var zip = ZipFile.OpenRead(zipPath);
+        await Assert.That(ReadEntry(zip.Entries.Single())).IsEquivalentTo("content"u8.ToArray());
+    }
+
+    [Test]
+    public async Task Extract_SkipExistingToZip_IsRejected()
+    {
+        using var directory = new TempDirectory();
+        var path = directory.Write("archive.pak", Fixtures.CreatePak(false, ("readme.txt", "content"u8.ToArray())));
+
+        var run = await CliRun.RunAsync("pack", "extract", path, "-o", directory.Combine("out.zip"), "--skip-existing");
+
+        await Assert.That(run.ExitCode).IsEqualTo(1);
+        await Assert.That(run.Error).Contains("--skip-existing cannot be used with a ZIP output.");
+        await Assert.That(Directory.GetFileSystemEntries(directory.Path)).IsEquivalentTo([path]);
+    }
+
+    [Test]
+    public async Task Extract_UnsafeEntryToZip_WritesNothing()
+    {
+        using var directory = new TempDirectory();
+        var path = directory.Write("archive.pak", Fixtures.CreatePak(false, ("safe.txt", [1]), ("../escaped.txt", [2])));
+
+        var run = await CliRun.RunAsync("pack", "extract", path, "-o", directory.Combine("out.zip"));
+
+        await Assert.That(run.ExitCode).IsEqualTo(1);
+        await Assert.That(run.Error).Contains("not a safe relative file path");
+        await Assert.That(Directory.GetFileSystemEntries(directory.Path)).IsEquivalentTo([path]);
+    }
+
+    [Test]
+    public async Task Extract_ZipNameWithSeparator_CreatesFolder()
+    {
+        using var directory = new TempDirectory();
+        var path = directory.Write("archive.pak", Fixtures.CreatePak(false, ("readme.txt", "content"u8.ToArray())));
+        var output = directory.Combine("out.zip");
+
+        var run = await CliRun.RunAsync("pack", "extract", path, "-o", output + "/");
+
+        await Assert.That(run.ExitCode).IsEqualTo(0);
+        await Assert.That(await File.ReadAllTextAsync(Path.Combine(output, "readme.txt"))).IsEqualTo("content");
+    }
+
+    private static byte[] ReadEntry(ZipArchiveEntry entry)
+    {
+        using var stream = entry.Open();
+        using var memory = new MemoryStream();
+        stream.CopyTo(memory);
+        return memory.ToArray();
     }
 }

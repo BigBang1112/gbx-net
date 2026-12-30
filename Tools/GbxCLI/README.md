@@ -30,7 +30,7 @@ gbx <path>
 | `verify` (alias `pack verify`) | `<path> [-g <game>] [--roundtrip] [--strict]` | Fully parse every Gbx in a file, folder or archive. |
 | `pack list` | `<archive>[/pattern] [--resolved \| --unresolved]` | List archive entries, resolving known hashes. |
 | `pack hashes` | `<pak-or-folder> [--new] [--resolve] [--candidates <file>]` | List stored PAK filename hashes and look up their names. |
-| `pack extract` | `<archive>[/pattern] [-o <dir>] [--overwrite \| --skip-existing]` | Extract all or matching entries. |
+| `pack extract` | `<archive>[/pattern] [-o <path>] [--overwrite \| --skip-existing]` | Extract all or matching entries to a folder or ZIP. |
 | `compress` | `<file> [-o <file>] [--no-backup]` | Compress a Gbx body. |
 | `decompress` | `<file> [-o <file>] [--no-backup]` | Decompress a Gbx body. |
 
@@ -286,6 +286,14 @@ Every destination is checked before anything is written. Extraction fails withou
 A PAK entry that is a Gbx is saved again through GBX.NET, so it includes a GBX.NET signature. Other entries are written exactly as stored.
 
 An entry that cannot be read is reported as `<entry>: <error>`, and the other entries are still extracted. The summary counts the failed entries, and the command then exits with `1`. Each entry is written to a temporary file first, so a failed entry leaves no partial file and doesn't replace an existing one.
+
+An output that ends with `.zip` creates a ZIP file with the same contents:
+
+```
+gbx pack extract Stadium.pak -o Stadium.zip
+```
+
+An existing ZIP is only replaced with `--overwrite`, and `--skip-existing` doesn't work with ZIP output. Entries that cannot be read are left out of the ZIP. To extract to a folder with a name that ends with `.zip`, add a slash after it.
 
 ### compress and decompress
 

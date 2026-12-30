@@ -27,6 +27,8 @@
 
 - Added `gbx pack hashes` to list filename hashes stored in PAKs
   - `--new` only lists hashes that are not known yet, `--resolve` and `--candidates` look for their names
+- Added ZIP output to `gbx pack extract` when the `-o` path ends with `.zip`
+- Added the key of TM2020 `Skins_StadiumPrestige.pak`
 - Added 2,471 filename mappings so `gbx pack list` can resolve more hashes in PAKs
 - Fixed hashed entries not being found by path if their hash was made from a path with forward slashes
 

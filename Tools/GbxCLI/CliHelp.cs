@@ -100,9 +100,10 @@ internal static class CliHelp
                 --unresolved         Only list entries that are still hashes.
               hashes                 List stored filename hashes from a PAK or folder. See gbx pack hashes --help.
               extract                Extract all or matching entries.
-                -o, --output <dir>   Output folder. Defaults to the title ID, or the archive name.
-                --overwrite          Replace existing files.
-                --skip-existing      Keep existing files and extract only the missing ones.
+                -o, --output <path>  Output folder, or a ZIP file if it ends with .zip.
+                                     Defaults to a folder named after the title ID, or the archive.
+                --overwrite          Replace existing files, or the existing ZIP file.
+                --skip-existing      Keep existing files and extract only the missing ones. Not for ZIP output.
               verify                 Same as gbx verify.
 
             A pattern with * or ? matches whole entry paths or their ends, and * also matches folders (Media/*).
