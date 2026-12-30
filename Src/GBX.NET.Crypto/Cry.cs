@@ -8,6 +8,11 @@ public static partial class Cry
 {
     private const ulong Key = 0xCF08317C90460052;
 
+    /// <summary>
+    /// Latin-1, because some game files have characters outside ASCII, and it keeps every byte.
+    /// </summary>
+    private static readonly Encoding encoding = Encoding.GetEncoding(28591);
+
     [Zomp.SyncMethodGenerator.CreateSyncVersion]
     public static async Task<string> DecryptAsync(Stream stream, CancellationToken cancellationToken = default)
     {
@@ -34,7 +39,7 @@ public static partial class Cry
             uncompressedData[i] ^= rotkeyBytes[i & 0x7];
         }
 
-        return Encoding.ASCII.GetString(uncompressedData);
+        return encoding.GetString(uncompressedData);
     }
 
     public static async Task<string> DecryptAsync(string fileName, CancellationToken cancellationToken = default)
@@ -60,7 +65,7 @@ public static partial class Cry
             throw new LzoNotDefinedException();
         }
 
-        var uncompressedData = Encoding.ASCII.GetBytes(contents);
+        var uncompressedData = encoding.GetBytes(contents);
 
         var shift = uncompressedData.Length & 0x3F;
         var rotkey = (Key << shift) | (Key >> (64 - shift));

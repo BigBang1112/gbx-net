@@ -13,6 +13,7 @@
         <PackageReleaseNotes>
 - Fixed `MD5.Compute136` ending the process with a stack overflow on very long text
 - Fixed `MD5.Compute136` throwing on some non-Latin text
+- Fixed `Cry` replacing characters outside ASCII with `?`
 - Removed the separate .NET 10 and .NET 11 builds. Both versions use the .NET 9 build, which works the same
         </PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>

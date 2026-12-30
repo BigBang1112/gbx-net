@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Src\GBX.NET.Crypto\GBX.NET.Crypto.csproj" />
+    <ProjectReference Include="..\..\Src\GBX.NET.LZO\GBX.NET.LZO.csproj" />
   </ItemGroup>
 
 </Project>
