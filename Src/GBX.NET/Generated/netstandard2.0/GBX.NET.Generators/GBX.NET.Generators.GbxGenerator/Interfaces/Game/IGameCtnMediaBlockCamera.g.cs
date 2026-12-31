@@ -27,6 +27,10 @@ public partial interface IGameCtnMediaBlockCameraTMF : IClassVersion<global::GBX
 {
 }
 
+public partial interface IGameCtnMediaBlockCameraMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCamera>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockMP3
+{
+}
+
 public partial interface IGameCtnMediaBlockCameraTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCamera>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockTMT
 {
 }

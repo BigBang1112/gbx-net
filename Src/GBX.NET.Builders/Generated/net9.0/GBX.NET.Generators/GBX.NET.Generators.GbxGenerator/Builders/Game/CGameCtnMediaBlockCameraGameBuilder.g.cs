@@ -7,8 +7,8 @@ public abstract class CGameCtnMediaBlockCameraGameBuilderBase<TSelf> : NodeBuild
 {
     private protected CGameCtnMediaBlockCameraGameBuilderBase() { }
     private protected CGameCtnMediaBlockCameraGameBuilderBase(NodeBuilderState<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame> state) : base(state) { }
-    private protected const GameVersion SupportedGames1 = GameVersion.MP4 | GameVersion.TM2020 | GameVersion.TMF | GameVersion.TMNESWC | GameVersion.TMSX | GameVersion.TMT | GameVersion.TMU | GameVersion.VSK5;
-    private protected const GameVersion SupportedGames2 = GameVersion.MP4 | GameVersion.TM2020 | GameVersion.TMT;
+    private protected const GameVersion SupportedGames1 = GameVersion.MP3 | GameVersion.MP4 | GameVersion.TM2020 | GameVersion.TMF | GameVersion.TMNESWC | GameVersion.TMSX | GameVersion.TMT | GameVersion.TMU | GameVersion.VSK5;
+    private protected const GameVersion SupportedGames2 = GameVersion.MP3 | GameVersion.MP4 | GameVersion.TM2020 | GameVersion.TMT;
     public TSelf WithClipEntId(int value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetClipEntIdAssignment(), value, SupportedGames1);
     public TSelf WithEnd(TimeSingle value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetEndAssignment(), value, SupportedGames1);
     public TSelf WithStart(TimeSingle value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetStartAssignment(), value, SupportedGames1);
@@ -28,7 +28,6 @@ public abstract class CGameCtnMediaBlockCameraGameBuilderMembers2<TSelf> : CGame
     public TSelf WithCamPosition(Vec3 value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetCamPositionAssignment(), value, SupportedGames2);
     public TSelf WithCrossHairSizeScale(float value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetCrossHairSizeScaleAssignment(), value, SupportedGames2);
     public TSelf WithFocusZ(float value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetFocusZAssignment(), value, SupportedGames2);
-    public TSelf WithGameCam(global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame.EGameCam value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetGameCamAssignment(), value, SupportedGames2);
     public TSelf WithLensSize(float value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetLensSizeAssignment(), value, SupportedGames2);
     public TSelf WithShowCrossHair(bool value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetShowCrossHairAssignment(), value, SupportedGames2);
     public TSelf WithShowHUD(bool value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetShowHUDAssignment(), value, SupportedGames2);
@@ -37,6 +36,11 @@ public abstract class CGameCtnMediaBlockCameraGameBuilderMembers2<TSelf> : CGame
 public abstract class CGameCtnMediaBlockCameraGameBuilderMembers3<TSelf> : CGameCtnMediaBlockCameraGameBuilderMembers2<TSelf> where TSelf : CGameCtnMediaBlockCameraGameBuilderMembers3<TSelf>
 {
     private protected CGameCtnMediaBlockCameraGameBuilderMembers3(NodeBuilderState<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame> state) : base(state) { }
+    public TSelf WithGameCam(global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame.EGameCam value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetGameCamAssignment(), value, GameVersion.MP4 | GameVersion.TM2020 | GameVersion.TMT);
+}
+public abstract class CGameCtnMediaBlockCameraGameBuilderMembers4<TSelf> : CGameCtnMediaBlockCameraGameBuilderMembers3<TSelf> where TSelf : CGameCtnMediaBlockCameraGameBuilderMembers4<TSelf>
+{
+    private protected CGameCtnMediaBlockCameraGameBuilderMembers4(NodeBuilderState<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame> state) : base(state) { }
     public TSelf WithLegacySceneUId(int value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetLegacySceneUIdAssignment(), value, GameVersion.MP4 | GameVersion.TM2020);
 }
 public partial class CGameCtnMediaBlockCameraGameBuilder : CGameCtnMediaBlockCameraGameBuilderBase<CGameCtnMediaBlockCameraGameBuilder>
@@ -64,6 +68,7 @@ public partial class CGameCtnMediaBlockCameraGameBuilder : CGameCtnMediaBlockCam
     public TMU ForTMU() => new(state.Snapshot());
     public VSK5 ForVSK5() => new(state.Snapshot());
     public TMF ForTMF() => new(state.Snapshot());
+    public MP3 ForMP3() => new(state.Snapshot());
     public TMT ForTMT() => new(state.Snapshot());
     public MP4 ForMP4() => new(state.Snapshot());
     public MP4 ForTM2() => ForMP4();
@@ -100,26 +105,34 @@ public partial class CGameCtnMediaBlockCameraGameBuilder : CGameCtnMediaBlockCam
     public partial class TMF : CGameCtnMediaBlockCameraGameBuilderBase<TMF>
     {
         internal TMF(NodeBuilderState<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame> state) : base(state) { }
-        public TMF WithGameCamId(string? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetGameCamIdAssignment(), value, GameVersion.TMF);
+        public TMF WithGameCamId(string? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetGameCamIdAssignment(), value, GameVersion.MP3 | GameVersion.TMF);
         public global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameTMF BuildInterface() => Build();
         public global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame Build() => BuildNode(CGameCtnMediaBlockCameraGameBuilder.CreateRecipe1(GameVersion.TMF), GameVersion.TMF);
         partial void CustomizeNode(global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame node);
     }
-    public partial class TMT : CGameCtnMediaBlockCameraGameBuilderMembers2<TMT>
+    public partial class MP3 : CGameCtnMediaBlockCameraGameBuilderMembers2<MP3>
+    {
+        internal MP3(NodeBuilderState<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame> state) : base(state) { }
+        public MP3 WithGameCamId(string? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockCameraGameBuilderAssignments.GetGameCamIdAssignment(), value, GameVersion.MP3 | GameVersion.TMF);
+        public global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMP3 BuildInterface() => Build();
+        public global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame Build() => BuildNode(CGameCtnMediaBlockCameraGameBuilder.CreateRecipe2(GameVersion.MP3), GameVersion.MP3);
+        partial void CustomizeNode(global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame node);
+    }
+    public partial class TMT : CGameCtnMediaBlockCameraGameBuilderMembers3<TMT>
     {
         internal TMT(NodeBuilderState<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame> state) : base(state) { }
         public global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameTMT BuildInterface() => Build();
         public global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame Build() => BuildNode(CGameCtnMediaBlockCameraGameBuilder.CreateRecipe2(GameVersion.TMT), GameVersion.TMT);
         partial void CustomizeNode(global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame node);
     }
-    public partial class MP4 : CGameCtnMediaBlockCameraGameBuilderMembers3<MP4>
+    public partial class MP4 : CGameCtnMediaBlockCameraGameBuilderMembers4<MP4>
     {
         internal MP4(NodeBuilderState<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame> state) : base(state) { }
         public global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMP4 BuildInterface() => Build();
         public global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame Build() => BuildNode(CGameCtnMediaBlockCameraGameBuilder.CreateRecipe2(GameVersion.MP4), GameVersion.MP4);
         partial void CustomizeNode(global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame node);
     }
-    public partial class TM2020 : CGameCtnMediaBlockCameraGameBuilderMembers3<TM2020>
+    public partial class TM2020 : CGameCtnMediaBlockCameraGameBuilderMembers4<TM2020>
     {
         internal TM2020(NodeBuilderState<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame> state) : base(state) { }
         public global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameTM2020 BuildInterface() => Build();

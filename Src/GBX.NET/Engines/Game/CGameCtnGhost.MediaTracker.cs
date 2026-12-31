@@ -102,36 +102,47 @@ public partial class CGameCtnGhost
     }
 
     /// <summary>
-    /// Creates a MediaTracker clip with one track that plays the whole ghost.
+    /// Creates a MediaTracker clip with a track that plays the whole ghost.
     /// </summary>
+    /// <param name="includeCamera">If to add a second track, with a game camera that follows the ghost for its whole duration.</param>
     /// <returns>A clip with an entity block if the ghost has <see cref="RecordData"/>, otherwise with a ghost block.</returns>
     /// <exception cref="InvalidOperationException">The ghost has nothing to play.</exception>
     /// <exception cref="ZLibNotDefinedException">Zlib is not defined.</exception>
-    public CGameCtnMediaClip ToMediaClip()
+    public CGameCtnMediaClip ToMediaClip(bool includeCamera = false)
     {
         var game = GetMediaTrackerGame();
 
-        var track = new CGameCtnMediaTrack
-        {
-            Name = $"Ghost:{GhostNickname}", // named the same by the game
-            Blocks = [RecordData is null ? ToMediaBlockGhost() : ToMediaBlockEntity()]
-        };
-        track.CreateChunk<CGameCtnMediaTrack.Chunk03078001>();
+        CGameCtnMediaBlock block;
+        TimeSingle start;
+        TimeSingle end;
 
-        var clip = new CGameCtnMediaClip { Tracks = [track] };
+        if (RecordData is null)
+        {
+            var ghostBlock = ToMediaBlockGhost();
+            (block, start, end) = (ghostBlock, ghostBlock.Start, ghostBlock.End);
+        }
+        else
+        {
+            var entityBlock = ToMediaBlockEntity();
+            (block, start, end) = (entityBlock, entityBlock.Start.GetValueOrDefault(), entityBlock.End.GetValueOrDefault());
+        }
+
+        // Tracks are named the same by the game
+        var clip = new CGameCtnMediaClip { Tracks = [CreateMediaTrack($"Ghost:{GhostNickname}", block, game)] };
+
+        if (includeCamera)
+        {
+            clip.Tracks.Add(CreateMediaTrack("Camera", CreateMediaBlockCameraGame(start, end, game), game));
+        }
 
         if (game == GameVersion.TMF)
         {
-            track.CreateChunk<CGameCtnMediaTrack.Chunk03078004>();
-
             clip.CreateChunk<CGameCtnMediaClip.Chunk03079004>();
             clip.CreateChunk<CGameCtnMediaClip.Chunk03079005>();
             clip.CreateChunk<CGameCtnMediaClip.Chunk03079007>();
 
             return clip;
         }
-
-        track.Chunks.Add(new CGameCtnMediaTrack.Chunk03078005(game));
 
         if (game == GameVersion.MP3)
         {
@@ -155,6 +166,90 @@ public partial class CGameCtnGhost
         return clip;
     }
 
+    /// <summary>
+    /// Saves the ghost together with a map as a replay (<c>Replay.Gbx</c>) that can be opened in MediaTracker.
+    /// </summary>
+    /// <param name="stream">Stream to write the replay to.</param>
+    /// <param name="map">Map to embed into the replay. It also decides if the replay is written for TrackMania Forever or for ManiaPlanet and newer. It is not modified.</param>
+    /// <param name="includeCamera">If to add a game camera that follows the ghost for its whole duration.</param>
+    /// <param name="settings">Settings used to write the replay and the map in it.</param>
+    /// <remarks>The ghost is saved in a clip from <see cref="ToMediaClip"/>, using <see cref="CGameCtnMediaClip.SaveToReplay(Stream, CGameCtnChallenge, GbxWriteSettings)"/>. <see cref="Gbx.LZO"/> has to be set.</remarks>
+    /// <exception cref="ArgumentNullException"></exception>
+    /// <exception cref="InvalidOperationException">The ghost has nothing to play.</exception>
+    /// <exception cref="LzoNotDefinedException"></exception>
+    /// <exception cref="ZLibNotDefinedException">Zlib is not defined.</exception>
+    public void SaveToReplay(Stream stream, CGameCtnChallenge map, bool includeCamera = false, GbxWriteSettings settings = default)
+    {
+        ToMediaClip(includeCamera).SaveToReplay(stream, map, settings);
+    }
+
+    /// <inheritdoc cref="SaveToReplay(Stream, CGameCtnChallenge, bool, GbxWriteSettings)"/>
+    /// <param name="filePath">Path of the replay file to create.</param>
+    public void SaveToReplay(string filePath, CGameCtnChallenge map, bool includeCamera = false, GbxWriteSettings settings = default)
+    {
+        ToMediaClip(includeCamera).SaveToReplay(filePath, map, settings);
+    }
+
+    /// <inheritdoc cref="SaveToReplay(Stream, CGameCtnChallenge, bool, GbxWriteSettings)"/>
+    /// <param name="filePath">Path of the replay file to create.</param>
+    public void SaveToReplay(string filePath, Gbx<CGameCtnChallenge> map, bool includeCamera = false, GbxWriteSettings settings = default)
+    {
+        ToMediaClip(includeCamera).SaveToReplay(filePath, map, settings);
+    }
+
+    /// <inheritdoc cref="SaveToReplay(Stream, CGameCtnChallenge, bool, GbxWriteSettings)"/>
+    public void SaveToReplay(Stream stream, Gbx<CGameCtnChallenge> map, bool includeCamera = false, GbxWriteSettings settings = default)
+    {
+        ToMediaClip(includeCamera).SaveToReplay(stream, map, settings);
+    }
+
+    private static CGameCtnMediaTrack CreateMediaTrack(string name, CGameCtnMediaBlock block, GameVersion game)
+    {
+        var track = new CGameCtnMediaTrack
+        {
+            Name = name,
+            Blocks = [block]
+        };
+        track.CreateChunk<CGameCtnMediaTrack.Chunk03078001>();
+
+        if (game == GameVersion.TMF)
+        {
+            track.CreateChunk<CGameCtnMediaTrack.Chunk03078004>();
+        }
+        else
+        {
+            track.Chunks.Add(new CGameCtnMediaTrack.Chunk03078005(game));
+        }
+
+        return track;
+    }
+
+    private static CGameCtnMediaBlockCameraGame CreateMediaBlockCameraGame(TimeSingle start, TimeSingle end, GameVersion game)
+    {
+        var block = new CGameCtnMediaBlockCameraGame
+        {
+            Start = start,
+            End = end,
+            ClipEntId = 1 // 0 is the local player, ghosts in the clip start from 1
+        };
+
+        if (game is GameVersion.TMF or GameVersion.MP3)
+        {
+            block.GameCamId = "<Default>"; // newer games use the GameCam enum
+        }
+
+        if (game == GameVersion.TMF)
+        {
+            block.CreateChunk<CGameCtnMediaBlockCameraGame.Chunk03084003>();
+        }
+        else
+        {
+            block.Chunks.Add(new CGameCtnMediaBlockCameraGame.Chunk03084007(game));
+        }
+
+        return block;
+    }
+
     private GameVersion GetMediaTrackerGame()
     {
         if (RecordData is not null)
@@ -164,7 +259,13 @@ public partial class CGameCtnGhost
 
         if (GetChunk<Chunk03092000>() is { } chunk000)
         {
-            return chunk000.Version > 2 ? GameVersion.TM2020 : GameVersion.MP4;
+            if (chunk000.Version > 2)
+            {
+                return GameVersion.TM2020;
+            }
+
+            // ManiaPlanet 4 can also read the chunk versions of Turbo, but not the other way around
+            return GetChunk<Chunk03092028>() is null ? GameVersion.TMT : GameVersion.MP4;
         }
 
         return Chunks.Any(chunk => chunk.Id is > 0x03092019 and <= 0x03092FFF)

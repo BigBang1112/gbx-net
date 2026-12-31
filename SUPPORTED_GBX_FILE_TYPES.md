@@ -353,7 +353,7 @@ Extensions are naming conventions. GBX.NET identifies a class from the Gbx class
 
 ## Limitations
 
-1. Replay writing is restricted. To create a replay, extract `CGameCtnGhost`, assign it to a `CGameCtnMediaBlockGhost`, add the block to a `CGameCtnMediaClip`, and save a `.Clip.Gbx` file or use the `SaveToReplay` method.
+1. Replay writing is restricted. To create a replay, extract `CGameCtnGhost`, assign it to a `CGameCtnMediaBlockGhost`, add the block to a `CGameCtnMediaClip`, and save a `.Clip.Gbx` file or use the `SaveToReplay` method. `CGameCtnGhost.SaveToReplay` does all of this for a single ghost.
 2. `CMwRefBuffer` stores arbitrary node classes. Reading and writing its contents depends on support for those classes.
 3. `CPlugAnimFile` rejects unsupported legacy animation node types. Its legacy animation dependencies also have version restrictions.
 4. `CGameCoverFlowDesc` does not support the inline mood in version 4 of chunk `0x0316F000`.

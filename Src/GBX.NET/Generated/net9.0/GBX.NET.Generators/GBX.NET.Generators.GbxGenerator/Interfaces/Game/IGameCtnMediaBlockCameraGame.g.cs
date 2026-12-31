@@ -6,16 +6,6 @@ namespace GBX.NET.Interfaces.Game;
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 public interface IGameCtnMediaBlockCameraGameMembers1
 {
-    int LegacySceneUId { get; set; }
-}
-[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnMediaBlockCameraGameMembers2
-{
-    global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame.EGameCamOld? GameCamOld { get; set; }
-}
-[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-public interface IGameCtnMediaBlockCameraGameMembers3
-{
     float CamFarClipPlane { get; set; }
     float CamFov { get; set; }
     float CamNearClipPlane { get; set; }
@@ -23,53 +13,75 @@ public interface IGameCtnMediaBlockCameraGameMembers3
     Vec3 CamPosition { get; set; }
     float CrossHairSizeScale { get; set; }
     float FocusZ { get; set; }
-    global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame.EGameCam GameCam { get; set; }
     float LensSize { get; set; }
     bool ShowCrossHair { get; set; }
     bool ShowHUD { get; set; }
     bool ShowPing { get; set; }
 }
 [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockCameraGameMembers2
+{
+    int LegacySceneUId { get; set; }
+}
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockCameraGameMembers3
+{
+    string? GameCamId { get; set; }
+}
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
 public interface IGameCtnMediaBlockCameraGameMembers4
+{
+    global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame.EGameCamOld? GameCamOld { get; set; }
+}
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockCameraGameMembers5
+{
+    global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame.EGameCam GameCam { get; set; }
+}
+[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+public interface IGameCtnMediaBlockCameraGameMembers6
 {
     int ClipEntId { get; set; }
     TimeSingle End { get; set; }
     TimeSingle Start { get; set; }
 }
-public partial interface IGameCtnMediaBlockCameraGame : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCamera, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers4
+public partial interface IGameCtnMediaBlockCameraGame : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCamera, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers6
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraGameTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMSX, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers4
+public partial interface IGameCtnMediaBlockCameraGameTMSX : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMSX, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers6
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraGameTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers4
+public partial interface IGameCtnMediaBlockCameraGameTMNESWC : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMNESWC, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers6
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraGameTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMU, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers4
+public partial interface IGameCtnMediaBlockCameraGameTMU : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMU, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers6
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraGameVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers4
+public partial interface IGameCtnMediaBlockCameraGameVSK5 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraVSK5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers6
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraGameTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers4
-{
-    string? GameCamId { get; set; }
-}
-
-public partial interface IGameCtnMediaBlockCameraGameTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers3, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers4
+public partial interface IGameCtnMediaBlockCameraGameTMF : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers3, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers6
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraGameMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers3, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers4
+public partial interface IGameCtnMediaBlockCameraGameMP3 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraMP3, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers3, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers6
 {
 }
 
-public partial interface IGameCtnMediaBlockCameraGameTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers3, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers4
+public partial interface IGameCtnMediaBlockCameraGameTMT : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers6
+{
+}
+
+public partial interface IGameCtnMediaBlockCameraGameMP4 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers6
+{
+}
+
+public partial interface IGameCtnMediaBlockCameraGameTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnMediaBlockCameraGame>, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraTM2020, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers1, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers2, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers5, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockCameraGameMembers6
 {
 }
 

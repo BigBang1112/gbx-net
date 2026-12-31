@@ -445,15 +445,16 @@ public partial class CGameCtnMediaBlockCameraGame : CGameCtnMediaBlockCamera, IC
     /// CGameCtnMediaBlockCameraGame 0x007 chunk
     /// </summary>
     [Chunk(0x03084007)]
-    [ChunkGameVersion(GameVersion.TMT | GameVersion.MP4 | GameVersion.TM2020, 2, 4, 4)]
+    [ChunkGameVersion(GameVersion.MP3 | GameVersion.TMT | GameVersion.MP4 | GameVersion.TM2020, 1, 2, 4, 4)]
     public partial class Chunk03084007 : Chunk<CGameCtnMediaBlockCameraGame>, IVersionable
     {
         public override uint Id => 0x03084007;
         public override GameVersion GameVersion => Version switch
         {
+            <= 1 => GameVersion.MP3 | GameVersion.TMT | GameVersion.MP4 | GameVersion.TM2020,
             <= 2 => GameVersion.TMT | GameVersion.MP4 | GameVersion.TM2020,
             <= 4 => GameVersion.MP4 | GameVersion.TM2020,
-            _ => GameVersion.TMT | GameVersion.MP4 | GameVersion.TM2020,
+            _ => GameVersion.MP3 | GameVersion.TMT | GameVersion.MP4 | GameVersion.TM2020,
         };
         public int Version { get; set; }
 
@@ -463,7 +464,11 @@ public partial class CGameCtnMediaBlockCameraGame : CGameCtnMediaBlockCamera, IC
 
         public Chunk03084007(GameVersion gameVersion)
         {
-            if (gameVersion == GameVersion.TMT)
+            if (gameVersion == GameVersion.MP3)
+            {
+                Version = 1;
+            }
+            else if (gameVersion == GameVersion.TMT)
             {
                 Version = 2;
             }
