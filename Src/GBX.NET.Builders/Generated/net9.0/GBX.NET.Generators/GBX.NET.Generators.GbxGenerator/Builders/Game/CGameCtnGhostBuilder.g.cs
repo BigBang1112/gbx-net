@@ -446,6 +446,8 @@ public partial class CGameCtnGhostBuilder : CGameCtnGhostBuilderBase<CGameCtnGho
     {
         internal TM2020(NodeBuilderState<global::GBX.NET.Engines.Game.CGameCtnGhost> state) : base(state) { }
         public TM2020 WithAppearanceVersion(int value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnGhostBuilderAssignments.GetAppearanceVersionAssignment(), value, SupportedGames8);
+        public TM2020 WithEntRecords(params int[]? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnGhostBuilderAssignments.GetEntRecordsAssignment(), value, SupportedGames8);
+        public TM2020 WithEntRecords(IEnumerable<int> values) => WithEntRecords(values.ToArray());
         public TM2020 WithGhostClubTag(string? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnGhostBuilderAssignments.GetGhostClubTagAssignment(), value, SupportedGames8);
         public TM2020 WithGhostCountryPath(string? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnGhostBuilderAssignments.GetGhostCountryPathAssignment(), value, SupportedGames8);
         public TM2020 WithGhostTrigram(string? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnGhostBuilderAssignments.GetGhostTrigramAssignment(), value, SupportedGames8);

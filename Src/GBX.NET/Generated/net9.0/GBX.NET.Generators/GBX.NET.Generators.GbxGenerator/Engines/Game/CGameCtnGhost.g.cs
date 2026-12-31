@@ -129,6 +129,18 @@ public partial class CGameCtnGhost : CGameGhost, IClass
         set => NodeRef.SetEmbedded(ref recordDataRef, value);
     }
 
+    private int[]? entRecords;
+    /// <summary>
+    /// Indices of the ghost's entities in the EntList of RecordData.
+    /// </summary>
+    /// <remarks>Applied with: 0x000 v5+ body chunk</remarks>
+    [AppliedWithChunk<Chunk03092000>(5)]
+    public int[]? EntRecords
+    {
+        get => this.entRecords;
+        set => this.entRecords = value;
+    }
+
     private string? ghostTrigram;
     /// <remarks>Applied with: 0x000 v6+ body chunk</remarks>
     [AppliedWithChunk<Chunk03092000>(6)]
@@ -746,6 +758,7 @@ public partial class CGameCtnGhost : CGameGhost, IClass
         ((CGameCtnGhost)clone).ghostAvatarName = context.Clone(this.ghostAvatarName)!;
         ((CGameCtnGhost)clone).recordingContext = context.Clone(this.recordingContext)!;
         ((CGameCtnGhost)clone).recordDataRef = context.Clone(this.recordDataRef)!;
+        ((CGameCtnGhost)clone).entRecords = context.CloneArray(this.entRecords)!;
         ((CGameCtnGhost)clone).ghostTrigram = context.Clone(this.ghostTrigram)!;
         ((CGameCtnGhost)clone).ghostCountryPath = context.Clone(this.ghostCountryPath)!;
         ((CGameCtnGhost)clone).ghostClubTag = context.Clone(this.ghostClubTag)!;
@@ -853,7 +866,6 @@ public partial class CGameCtnGhost : CGameGhost, IClass
         };
         public int Version { get; set; }
         public int U01;
-        public int[]? U02;
 
         public Chunk03092000() : this(GameVersion.Unspecified)
         {
@@ -878,7 +890,6 @@ public partial class CGameCtnGhost : CGameGhost, IClass
             base.DeepCloneFields(clone, context);
             ((Chunk03092000)clone).Version = context.Clone(this.Version)!;
             ((Chunk03092000)clone).U01 = context.Clone(this.U01)!;
-            ((Chunk03092000)clone).U02 = context.CloneArray(this.U02)!;
         }
 
         public override void ReadWrite(CGameCtnGhost n, GbxReaderWriter rw)
@@ -923,7 +934,7 @@ public partial class CGameCtnGhost : CGameGhost, IClass
                     if (Version >= 5)
                     {
                         rw.NodeRef(ref n.recordDataRef);
-                        rw.Array<int>(ref U02!);
+                        rw.Array<int>(ref n.entRecords!);
 
                         if (Version >= 6)
                         {

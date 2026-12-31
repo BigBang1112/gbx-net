@@ -1,4 +1,5 @@
 using GBX.NET.Engines.Game;
+using GBX.NET.Engines.Plug;
 using GBX.NET.Serialization;
 using GBX.NET.Serialization.Chunking;
 using System.Net;
@@ -125,7 +126,7 @@ public class CGameCtnGhostTests
 
         await Assert.That(ghost.SkinCustomization).IsEqualTo(appearanceVersion >= 1 ? customization : null);
         await Assert.That(appearanceChunk.U01).IsEqualTo(unknown);
-        await Assert.That(appearanceChunk.U02!.SequenceEqual(new[] { 3, 5 })).IsTrue();
+        await Assert.That(ghost.EntRecords!.SequenceEqual(new[] { 3, 5 })).IsTrue();
         await Assert.That(ghost.GhostNickname).IsEqualTo("Nickname");
         await Assert.That(stream.Position).IsEqualTo((long)payload.Length);
 
@@ -485,6 +486,85 @@ public class CGameCtnGhostTests
         });
         await Assert.That(rewritten.SequenceEqual(payload)).IsTrue();
     }
+
+    [Test]
+    public async Task ToMediaBlockGhost_NoSamples_Throws()
+    {
+        var ghost = new CGameCtnGhost();
+
+        await Assert.That(() => ghost.ToMediaBlockGhost()).Throws<InvalidOperationException>();
+        await Assert.That(() => ghost.ToMediaClip()).Throws<InvalidOperationException>();
+    }
+
+    [Test]
+    public async Task ToMediaBlockEntity_NothingRecorded_Throws()
+    {
+        await Assert.That(() => new CGameCtnGhost().ToMediaBlockEntity()).Throws<InvalidOperationException>();
+        await Assert.That(() => new CGameCtnGhost { RecordData = new() }.ToMediaBlockEntity()).Throws<InvalidOperationException>();
+    }
+
+    [Test]
+    [Arguments(new[] { 1, 2 }, new[] { 1, 2 }, 2, 9)]
+    [Arguments(new[] { 1 }, new[] { 1 }, 3, 9)]
+    [Arguments(new int[0], new[] { 0, 1, 2 }, 0, 20)]
+    [Arguments(null, new[] { 0, 1, 2 }, 0, 20)]
+    public async Task ToMediaBlockEntity_CoversEntitiesOfTheGhost(int[]? entRecords, int[] expected, int start, int end)
+    {
+        var ghost = new CGameCtnGhost
+        {
+            EntRecords = entRecords,
+            RecordData = new CPlugEntRecordData { EntList = [EntRecord(0, 20), EntRecord(3, 9), EntRecord(2, 5)] }
+        };
+
+        var block = ghost.ToMediaBlockEntity();
+
+        await Assert.That(block.RecordData).IsSameReferenceAs(ghost.RecordData);
+        await Assert.That(block.NoticeRecords!.SequenceEqual(expected)).IsTrue();
+        await Assert.That(block.StartOffset).IsEqualTo(new TimeSingle(start));
+        await Assert.That(block.Keys!.Select(key => key.Time).SequenceEqual([new TimeSingle(start), new TimeSingle(end)])).IsTrue();
+    }
+
+    [Test]
+    public async Task ToMediaBlockEntity_CopiesAppearance()
+    {
+        var ghost = new CGameCtnGhost
+        {
+            RecordData = new CPlugEntRecordData { EntList = [EntRecord(0, 1)] },
+            PlayerModel = new Ident("CarSport", 10003, "Nadeo"),
+            LightTrailColor = new Vec3(0.1f, 0.2f, 0.3f),
+            SkinPackDescs = [new PackDesc(@"Skins\Models\CarSport\Test.zip")],
+            HasBadges = true,
+            Badge = new CGameCtnGhost.SBadge
+            {
+                Color = new Vec3(1, 2, 3),
+                Stickers = [new CGameCtnGhost.SSticker { Name = "Sticker", Slot = "Slot" }],
+                Layers = ["Layer"]
+            },
+            SkinCustomization = "Skin&Team=Team01",
+            GhostNickname = "Nickname",
+            RaceTime = new TimeInt32(12345)
+        };
+
+        var block = ghost.ToMediaBlockEntity();
+
+        await Assert.That(block.PlayerModel).IsEqualTo(ghost.PlayerModel);
+        await Assert.That(block.AppearanceColor).IsEqualTo(ghost.LightTrailColor);
+        await Assert.That(block.SkinNames!.SequenceEqual(ghost.SkinPackDescs)).IsTrue();
+        await Assert.That(block.HasBadges).IsTrue();
+        await Assert.That(block.Badge!.Color).IsEqualTo(ghost.Badge.Color);
+        await Assert.That(block.Badge.Stickers![0].Name).IsEqualTo("Sticker");
+        await Assert.That(block.Badge.Stickers[0].Slot).IsEqualTo("Slot");
+        await Assert.That(block.Badge.Layers!.SequenceEqual(ghost.Badge.Layers)).IsTrue();
+        await Assert.That(block.SkinOptions).IsEqualTo(ghost.SkinCustomization);
+        await Assert.That(block.GhostName).IsEqualTo(ghost.GhostNickname);
+        await Assert.That(block.RaceTime).IsEqualTo(ghost.RaceTime);
+    }
+
+    private static CPlugEntRecordData.EntRecordListElem EntRecord(int start, int end) => new()
+    {
+        BeginTime = TimeInt32.FromSeconds(start),
+        EndTime = TimeInt32.FromSeconds(end)
+    };
 
     private static Chunk<CGameCtnGhost> ValidationInputChunk(int offset, int version) => offset switch
     {

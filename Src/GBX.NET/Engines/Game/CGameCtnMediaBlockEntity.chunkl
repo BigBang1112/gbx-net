@@ -8,7 +8,7 @@ CGameCtnMediaBlockEntity 0x0329F000
     float? Start (time)
     float? End (time)
   float StartOffset (time)
-  int[] NoticeRecords // SPlugEntRecord array
+  int[] NoticeRecords // Indices of the block's entities (SPlugEntRecord) in the EntList of RecordData.
   v2+
     bool NoDamage
     bool ForceTrail // Legacy trail override, converted to intensity 0.6 by TM2020.

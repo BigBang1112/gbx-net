@@ -50,7 +50,7 @@ public partial class CGameCtnMediaBlockEntity : CGameCtnMediaBlock, IClass, CGam
 
     private int[]? noticeRecords;
     /// <summary>
-    /// SPlugEntRecord array
+    /// Indices of the block's entities (SPlugEntRecord) in the EntList of RecordData.
     /// </summary>
     /// <remarks>Applied with: 0x000 body chunk</remarks>
     [AppliedWithChunk<Chunk0329F000>]

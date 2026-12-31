@@ -7,8 +7,8 @@ public abstract class CGameCtnMediaBlockGhostBuilderBase<TSelf> : NodeBuilder<gl
 {
     private protected CGameCtnMediaBlockGhostBuilderBase() { }
     private protected CGameCtnMediaBlockGhostBuilderBase(NodeBuilderState<global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost> state) : base(state) { }
-    private protected const GameVersion SupportedGames1 = GameVersion.MP4 | GameVersion.TM2020 | GameVersion.TMF | GameVersion.TMT;
-    private protected const GameVersion SupportedGames2 = GameVersion.MP4 | GameVersion.TM2020 | GameVersion.TMT;
+    private protected const GameVersion SupportedGames1 = GameVersion.MP3 | GameVersion.MP4 | GameVersion.TM2020 | GameVersion.TMF | GameVersion.TMT;
+    private protected const GameVersion SupportedGames2 = GameVersion.MP3 | GameVersion.MP4 | GameVersion.TM2020 | GameVersion.TMT;
     private protected const GameVersion SupportedGames3 = GameVersion.TMF;
     public TSelf WithGhostModel(global::GBX.NET.Engines.Game.CGameCtnGhost? value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockGhostBuilderAssignments.GetGhostModelAssignment(), value, SupportedGames1);
     public TSelf WithGhostModelReference(NodeRef<global::GBX.NET.Engines.Game.CGameCtnGhost> value) => SetReference(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockGhostBuilderAssignments.GetGhostModelReferenceAssignment(), value, SupportedGames1);
@@ -39,6 +39,7 @@ public partial class CGameCtnMediaBlockGhostBuilder : CGameCtnMediaBlockGhostBui
         return node;
     }
     public TMF ForTMF() => new(state.Snapshot());
+    public MP3 ForMP3() => new(state.Snapshot());
     public TMT ForTMT() => new(state.Snapshot());
     public MP4 ForMP4() => new(state.Snapshot());
     public MP4 ForTM2() => ForMP4();
@@ -52,6 +53,14 @@ public partial class CGameCtnMediaBlockGhostBuilder : CGameCtnMediaBlockGhostBui
         public TMF WithStart(TimeSingle value) => Set(global::GBX.NET.Builders.Engines.Game.CGameCtnMediaBlockGhostBuilderAssignments.GetStartAssignment(), value, SupportedGames3);
         public global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostTMF BuildInterface() => Build();
         public global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost Build() => BuildNode(CGameCtnMediaBlockGhostBuilder.CreateRecipe0(GameVersion.TMF), GameVersion.TMF);
+        partial void CustomizeNode(global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost node);
+    }
+    public partial class MP3 : CGameCtnMediaBlockGhostBuilderMembers1<MP3>
+    {
+        internal MP3(NodeBuilderState<global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost> state) : base(state) { }
+        public MP3 WithGhostModel(global::GBX.NET.Interfaces.Game.IGameCtnGhostMP3? value) => base.WithGhostModel(value is null ? (global::GBX.NET.Engines.Game.CGameCtnGhost?)null : value is global::GBX.NET.Engines.Game.CGameCtnGhost node ? node : throw new ArgumentException("A GBX.NET node is required.", nameof(value)));
+        public global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMP3 BuildInterface() => Build();
+        public global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost Build() => BuildNode(CGameCtnMediaBlockGhostBuilder.CreateRecipe1(GameVersion.MP3), GameVersion.MP3);
         partial void CustomizeNode(global::GBX.NET.Engines.Game.CGameCtnMediaBlockGhost node);
     }
     public partial class TMT : CGameCtnMediaBlockGhostBuilderMembers1<TMT>

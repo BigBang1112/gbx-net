@@ -154,6 +154,7 @@ public partial interface IGameCtnGhostMP4 : IClassVersion<global::GBX.NET.Engine
 public partial interface IGameCtnGhostTM2020 : IClassVersion<global::GBX.NET.Engines.Game.CGameCtnGhost>, global::GBX.NET.Interfaces.Game.IGameGhostTM2020, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers1, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers2, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers4, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers5, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers6, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers7, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers8, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers9, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers11, global::GBX.NET.Interfaces.Game.IGameCtnGhostMembers12
 {
     int AppearanceVersion { get; set; }
+    int[]? EntRecords { get; set; }
     string? GhostClubTag { get; set; }
     string? GhostCountryPath { get; set; }
     string? GhostTrigram { get; set; }

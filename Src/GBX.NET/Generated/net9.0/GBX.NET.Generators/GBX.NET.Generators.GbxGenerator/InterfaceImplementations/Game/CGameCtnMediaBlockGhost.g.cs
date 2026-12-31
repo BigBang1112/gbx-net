@@ -3,6 +3,6 @@
 
 namespace GBX.NET.Engines.Game;
 
-public partial class CGameCtnMediaBlockGhost : global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhost, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostTM2020
+public partial class CGameCtnMediaBlockGhost : global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhost, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostTMF, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMP3, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostTMT, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostMP4, global::GBX.NET.Interfaces.Game.IGameCtnMediaBlockGhostTM2020
 {
 }

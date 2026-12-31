@@ -21,7 +21,7 @@ CGameCtnGhost 0x03092000 // A ghost.
       int = 2
       v5+
         CPlugEntRecordData RecordData
-        int[]
+        int[] EntRecords // Indices of the ghost's entities in the EntList of RecordData.
         v6+
           string GhostTrigram
           v7+
