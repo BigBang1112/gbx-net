@@ -22,7 +22,7 @@ foreach (var filePath in Directory.GetFiles("../../../../../Resources", "FileHas
 
 using (var writer = File.CreateText("../../../../../Resources/FileHashes.txt"))
 {
-    foreach (var (hash, name) in hashes.OrderBy(x => x.Value).ThenBy(x => x.Key))
+    foreach (var (hash, name) in hashes.OrderBy(x => x.Value, StringComparer.InvariantCulture).ThenBy(x => x.Key, StringComparer.Ordinal))
     {
         await writer.WriteLineAsync($"{hash} {name}");
     }
@@ -73,7 +73,7 @@ foreach (var pakFilePath in Directory.EnumerateFiles(directoryPath, "*.pak").Con
             {
                 using var writer = File.CreateText(perPakHashesPath);
 
-                foreach (var (hash, name) in perPakHashes.OrderBy(x => x.Value).ThenBy(x => x.Key))
+                foreach (var (hash, name) in perPakHashes.OrderBy(x => x.Value, StringComparer.InvariantCulture).ThenBy(x => x.Key, StringComparer.Ordinal))
                 {
                     await writer.WriteLineAsync($"{hash} {name}");
                 }
