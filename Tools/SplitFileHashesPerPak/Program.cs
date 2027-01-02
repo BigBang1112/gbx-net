@@ -51,21 +51,19 @@ foreach (var pakFilePath in Directory.EnumerateFiles(directoryPath, "*.pak").Con
                 {
                     var parts = line.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries);
 
-                    if (parts.Length == 0)
+                    // Unnamed hashes are only kept in the combined and per-game lists
+                    if (parts.Length != 2)
                     {
                         continue;
                     }
 
-                    var hash = parts[0];
-                    var fileName = parts.Length > 1 ? parts[1] : string.Empty;
-
-                    perPakHashes[hash] = fileName;
+                    perPakHashes[parts[0]] = parts[1];
                 }
             }
 
             foreach (var (_, file) in pak.Files)
             {
-                if (hashes.TryGetValue(file.Name, out var fileName))
+                if (hashes.TryGetValue(file.Name, out var fileName) && fileName.Length > 0)
                 {
                     perPakHashes[file.Name] = fileName;
                 }
@@ -77,7 +75,7 @@ foreach (var pakFilePath in Directory.EnumerateFiles(directoryPath, "*.pak").Con
 
                 foreach (var (hash, name) in perPakHashes.OrderBy(x => x.Value).ThenBy(x => x.Key))
                 {
-                    await writer.WriteLineAsync(name.Length == 0 ? hash : $"{hash} {name}");
+                    await writer.WriteLineAsync($"{hash} {name}");
                 }
             }
         }
